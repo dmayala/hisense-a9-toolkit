@@ -1,0 +1,25 @@
+--- a/src/android/camera_device.cpp
++++ b/src/android/camera_device.cpp
+@@ -430,0 +431,4 @@
++	/* The pipeline stop does not join Android stream post-processing. */
++	for (CameraStream &stream : streams_)
++		stream.flush();
++
+@@ -440,0 +445,5 @@
++
++	/* Workers still own pointers into descriptors_ and stream buffers.
++	 * Return their queued buffers and join before freeing either owner. */
++	for (CameraStream &stream : streams_)
++		stream.flush();
+--- a/src/android/camera_stream.cpp
++++ b/src/android/camera_stream.cpp
+@@ -67,0 +68,2 @@
++	/* A worker can still be accessing allocatedBuffers_ and allocator_. */
++	worker_.reset();
+@@ -347 +349,5 @@
+-}
++	/* Finish the active job and error-complete every queued job before
++	 * returning to the HAL. A later request may resume this same stream. */
++	wait();
++	start();
++}

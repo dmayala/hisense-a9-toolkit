@@ -1,0 +1,2246 @@
+
+===== include/android/hardware/libhardware/include/hardware/camera3.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/hardware/libhardware/include/hardware/camera_common.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/hardware/libhardware/include/hardware/fb.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/hardware/libhardware/include/hardware/gralloc.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/hardware/libhardware/include/hardware/hardware.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/metadata/camera_metadata_hidden.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/metadata/system/camera_metadata.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/metadata/system/camera_metadata_tags.h =====
+/*
+ * Copyright (C) 2012 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+===== include/android/metadata/system/camera_vendor_tags.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/system/core/include/android/log.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/system/core/include/cutils/compiler.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/system/core/include/cutils/native_handle.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/system/core/include/system/camera.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/system/core/include/system/graphics-base-v1.0.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/system/core/include/system/graphics-base-v1.1.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/system/core/include/system/graphics-base.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/system/core/include/system/graphics-sw.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/android/system/core/include/system/graphics.h =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== include/libcamera/base/backtrace.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/bound_method.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/class.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/event_dispatcher.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/event_dispatcher_poll.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/event_notifier.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/file.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/flags.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/log.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/memfd.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/message.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/mutex.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/object.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/private.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/regex.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/semaphore.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/shared_fd.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/signal.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/span.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/thread.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/thread_annotations.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/timer.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/unique_fd.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/base/utils.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/camera.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/camera_manager.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/color_space.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/controls.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/fence.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/framebuffer.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/framebuffer_allocator.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/geometry.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/a6l_quality_debug.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/a6l_sensor_control_guard.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/a9_bionic_child.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/a9_frame_timing.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/bayer_format.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/byte_stream_buffer.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/camera.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/camera_controls.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/camera_lens.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/camera_manager.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/camera_sensor.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/camera_sensor_properties.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/clock_recovery.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/control_serializer.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/control_validator.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/converter/converter_dw100.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/converter/converter_dw100_vertexmap.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/converter/converter_v4l2_m2m.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/converter.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/debug_controls.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/delayed_controls.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/device_enumerator.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/device_enumerator_sysfs.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/device_enumerator_udev.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/dma_buf_allocator.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/egl.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/formats.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/framebuffer.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/global_configuration.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/ipa_data_serializer.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/ipa_manager.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/ipa_module.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/ipa_proxy.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/ipc_pipe.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/ipc_pipe_unixsocket.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/ipc_unixsocket.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/mapped_framebuffer.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/matrix.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/media_device.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/media_object.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/media_pipeline.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/pipeline_handler.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/process.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/pub_key.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/request.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/shared_mem_object.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/software_isp/benchmark.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/software_isp/debayer_params.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/software_isp/software_isp.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/software_isp/stats_ownership.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/software_isp/swisp_stats.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/software_isp/swstats_cpu.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/source_paths.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/sysfs.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/v4l2_device.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/v4l2_pixelformat.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/v4l2_request.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/v4l2_subdevice.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/v4l2_videodevice.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/value_node.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/vector.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/internal/yaml_parser.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/ipa/ipa_controls.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/ipa/ipa_interface.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/ipa/ipa_module_info.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/logging.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/orientation.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/pixel_format.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/request.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/stream.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/libcamera/transform.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== include/linux/bcm2835-isp.h =====
+/* SPDX-License-Identifier: ((GPL-2.0+ WITH Linux-syscall-note) OR BSD-3-Clause) */
+
+===== include/linux/bits.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux/dma-buf.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux/dma-heap.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux/drm.h =====
+/* SPDX-License-Identifier: MIT */
+
+===== include/linux/drm_fourcc.h =====
+/* SPDX-License-Identifier: MIT */
+
+===== include/linux/drm_mode.h =====
+/* SPDX-License-Identifier: MIT */
+
+===== include/linux/dw100.h =====
+/* SPDX-License-Identifier: GPL-2.0-only WITH Linux-syscall-note */
+
+===== include/linux/intel-ipu3.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux/media/arm/mali-c55-config.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux/media/v4l2-isp.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux/media-bus-format.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux/media.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux/rkisp1-config.h =====
+/* SPDX-License-Identifier: ((GPL-2.0+ WITH Linux-syscall-note) OR MIT) */
+
+===== include/linux/stddef.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux/udmabuf.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux/v4l2-common.h =====
+/* SPDX-License-Identifier: ((GPL-2.0+ WITH Linux-syscall-note) OR BSD-3-Clause) */
+
+===== include/linux/v4l2-controls.h =====
+/* SPDX-License-Identifier: ((GPL-2.0+ WITH Linux-syscall-note) OR BSD-3-Clause) */
+
+===== include/linux/v4l2-mediabus.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux/v4l2-subdev.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux/videodev2.h =====
+/* SPDX-License-Identifier: ((GPL-2.0+ WITH Linux-syscall-note) OR BSD-3-Clause) */
+
+===== src/android/camera3_hal.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_buffer.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_capabilities.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_capabilities.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_device.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_device.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_hal_config.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_hal_config.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_hal_manager.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_hal_manager.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_metadata.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_metadata.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_ops.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_ops.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_preview.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_request.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_request.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_stream.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_stream.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_stream_config.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/camera_torch.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/cros/camera3_hal.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/cros_mojo_token.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/frame_buffer_allocator.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/hal_framebuffer.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/hal_framebuffer.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/jpeg/encoder.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/jpeg/encoder_jea.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/jpeg/encoder_jea.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/jpeg/encoder_libjpeg.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/jpeg/encoder_libjpeg.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/jpeg/exif.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/jpeg/exif.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/jpeg/jpeg_blob.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/jpeg/post_processor_jpeg.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/jpeg/post_processor_jpeg.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/jpeg/thumbnailer.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/jpeg/thumbnailer.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/metadata/camera_metadata.c =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== src/android/metadata/camera_metadata_tag_info.c =====
+/*
+ * Copyright (C) 2012 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+===== src/android/mm/cros_camera_buffer.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/mm/cros_frame_buffer_allocator.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/mm/cros_gralloc_handle.h =====
+/*
+ * Copyright 2016 The Chromium OS Authors. All rights reserved.
+ * Use of this source code is governed by a BSD-style license that can be
+ * found in the LICENSE file.
+ */
+
+===== src/android/mm/generic_camera_buffer.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/mm/generic_frame_buffer_allocator.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/mm/libhardware_stub.c =====
+/* SPDX-License-Identifier: Apache-2.0 */
+
+===== src/android/post_processor.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/yuv/post_processor_yuv.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/android/yuv/post_processor_yuv.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/apps/cam/camera_session.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/camera_session.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/capture_script.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/capture_script.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/drm.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/drm.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/file_sink.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/file_sink.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/frame_sink.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/frame_sink.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/kms_sink.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/kms_sink.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/main.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/main.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/sdl_sink.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/sdl_sink.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/sdl_texture.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/sdl_texture.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/sdl_texture_1plane.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/sdl_texture_1plane.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/sdl_texture_mjpg.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/sdl_texture_mjpg.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/sdl_texture_yuv.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/cam/sdl_texture_yuv.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/common/dng_writer.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/apps/common/dng_writer.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/apps/common/event_loop.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/common/event_loop.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/common/image.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/apps/common/image.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/apps/common/options.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/common/options.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/common/ppm_writer.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/apps/common/ppm_writer.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/apps/common/stream_options.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/common/stream_options.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/ipa-verify/main.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/lc-compliance/environment.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/lc-compliance/environment.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/lc-compliance/helpers/capture.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/lc-compliance/helpers/capture.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/lc-compliance/main.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/lc-compliance/test_base.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/lc-compliance/test_base.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/lc-compliance/tests/capture_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/qcam/cam_select_dialog.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/qcam/cam_select_dialog.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/qcam/format_converter.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/qcam/format_converter.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/qcam/main.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/qcam/main_window.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/qcam/main_window.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/qcam/message_handler.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/qcam/message_handler.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/qcam/viewfinder.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/qcam/viewfinder_gl.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/apps/qcam/viewfinder_gl.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/apps/qcam/viewfinder_qt.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/apps/qcam/viewfinder_qt.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== src/gstreamer/gstlibcamera-controls.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/gstreamer/gstlibcamera-utils.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/gstreamer/gstlibcamera-utils.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/gstreamer/gstlibcamera.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/gstreamer/gstlibcameraallocator.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/gstreamer/gstlibcameraallocator.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/gstreamer/gstlibcamerapad.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/gstreamer/gstlibcamerapad.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/gstreamer/gstlibcamerapool.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/gstreamer/gstlibcamerapool.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/gstreamer/gstlibcameraprovider.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/gstreamer/gstlibcameraprovider.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/gstreamer/gstlibcamerasrc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/gstreamer/gstlibcamerasrc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/algorithms/af.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/algorithms/af.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/algorithms/agc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/algorithms/agc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/algorithms/algorithm.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/algorithms/awb.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/algorithms/awb.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/algorithms/blc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/algorithms/blc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/algorithms/tone_mapping.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/algorithms/tone_mapping.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/ipa_context.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/ipa_context.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/ipu3.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/ipu3/module.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/agc_mean_luminance.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/agc_mean_luminance.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/algorithm.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/algorithm.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/awb.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/awb.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/awb_bayes.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/awb_bayes.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/awb_grey.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/awb_grey.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/camera_sensor_helper.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/camera_sensor_helper.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/colours.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/libipa/colours.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/libipa/exposure_mode_helper.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/exposure_mode_helper.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/fc_queue.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/fc_queue.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/fixedpoint.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/fixedpoint.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/histogram.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/libipa/histogram.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/libipa/interpolator.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/interpolator.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/lsc_polynomial.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/lsc_polynomial.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/lux.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/libipa/lux.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/libipa/module.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/module.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/pwl.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/libipa/pwl.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/libipa/quantized.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/quantized.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/v4l2_params.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/libipa/v4l2_params.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/mali-c55/algorithms/agc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/mali-c55/algorithms/agc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/mali-c55/algorithms/algorithm.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/mali-c55/algorithms/awb.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/mali-c55/algorithms/awb.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/mali-c55/algorithms/blc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/mali-c55/algorithms/blc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/mali-c55/algorithms/lsc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/mali-c55/algorithms/lsc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/mali-c55/ipa_context.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/mali-c55/ipa_context.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/mali-c55/mali-c55.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/mali-c55/module.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/mali-c55/params.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/agc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/agc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/algorithm.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/awb.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/awb.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/blc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/blc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/ccm.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/ccm.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/compress.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/compress.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/cproc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/cproc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/dpcc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/dpcc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/dpf.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/dpf.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/filter.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/filter.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/goc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/goc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/gsl.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/gsl.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/lsc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/lsc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/lux.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/lux.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/wdr.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/algorithms/wdr.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/ipa_context.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/ipa_context.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/module.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/params.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/params.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rkisp1/rkisp1.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/rpi/cam_helper/cam_helper.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_imx219.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_imx283.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_imx290.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_imx296.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_imx415.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_imx477.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_imx519.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_imx678.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_imx708.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_ov5647.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_ov64a40.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_ov7251.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_ov9281.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_vd55g1.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/cam_helper_vd56g3.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/md_parser.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/cam_helper/md_parser_smia.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/common/ipa_base.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/common/ipa_base.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/af_algorithm.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/af_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/agc_algorithm.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/agc_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/algorithm.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/algorithm.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/alsc_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/awb_algorithm.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/awb_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/black_level_algorithm.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/black_level_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/cac_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/camera_mode.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/ccm_algorithm.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/ccm_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/contrast_algorithm.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/contrast_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/controller.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/controller.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/decompand_algorithm.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/decompand_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/denoise_algorithm.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/denoise_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/device_status.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/device_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/dpc_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/geq_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/hdr_algorithm.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/hdr_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/histogram.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/histogram.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/lux_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/metadata.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/noise_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/pdaf_data.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/region_stats.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/af.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/af.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/agc.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/agc.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/agc_channel.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/agc_channel.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/alsc.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/alsc.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/awb.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/awb.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/awb_bayes.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/awb_nn.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/black_level.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/black_level.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/cac.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/cac.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/ccm.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/ccm.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/contrast.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/contrast.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/decompand.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/decompand.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/denoise.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/denoise.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/dpc.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/dpc.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/focus.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/geq.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/geq.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/hdr.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/hdr.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/lux.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/lux.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/noise.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/noise.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/saturation.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/saturation.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/sdn.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/sdn.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/sharpen.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/sharpen.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/tonemap.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/rpi/tonemap.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/saturation_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/sharpen_algorithm.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/sharpen_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/statistics.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/stitch_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/controller/tonemap_status.h =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/pisp/pisp.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/rpi/vc4/vc4.cpp =====
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+===== src/ipa/simple/algorithms/adjust.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/algorithms/adjust.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/algorithms/af.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/algorithms/af.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/algorithms/af_search.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/algorithms/agc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/algorithms/agc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/algorithms/algorithm.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/algorithms/awb.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/algorithms/awb.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/algorithms/blc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/algorithms/blc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/algorithms/ccm.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/algorithms/ccm.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/ipa_context.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/ipa_context.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/module.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/simple/soft_simple.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/ipa/vimc/vimc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/backtrace.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/bound_method.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/class.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/event_dispatcher.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/event_dispatcher_poll.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/event_notifier.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/file.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/flags.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/log.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/memfd.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/message.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/mutex.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/object.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/semaphore.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/shared_fd.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/signal.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/thread.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/timer.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/unique_fd.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/base/utils.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/bayer_format.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/byte_stream_buffer.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/camera.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/camera_controls.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/camera_lens.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/camera_manager.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/clock_recovery.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/color_space.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/control_serializer.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/control_validator.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/controls.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/converter/converter_dw100.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/converter/converter_dw100_vertexmap.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/converter/converter_v4l2_m2m.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/converter.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/debug_controls.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/delayed_controls.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/device_enumerator.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/device_enumerator_sysfs.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/device_enumerator_udev.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/dma_buf_allocator.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/egl.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/fence.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/formats.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/framebuffer.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/framebuffer_allocator.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/geometry.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/global_configuration.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/ipa_controls.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/ipa_data_serializer.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/ipa_interface.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/ipa_manager.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/ipa_module.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/ipa_proxy.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/ipc_pipe.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/ipc_pipe_unixsocket.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/ipc_unixsocket.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/mapped_framebuffer.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/matrix.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/media_device.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/media_object.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/media_pipeline.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/orientation.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/imx8-isi/imx8-isi.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/ipu3/cio2.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/ipu3/cio2.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/ipu3/frames.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/ipu3/frames.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/ipu3/imgu.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/ipu3/imgu.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/ipu3/ipu3.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/mali-c55/mali-c55.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/mali-c55/rzg2l-cru.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/mali-c55/rzg2l-cru.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/rkisp1/rkisp1.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/rkisp1/rkisp1_path.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/rkisp1/rkisp1_path.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/rpi/common/delayed_controls.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/rpi/common/delayed_controls.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/rpi/common/pipeline_base.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/rpi/common/pipeline_base.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/rpi/common/rpi_stream.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/rpi/common/rpi_stream.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/rpi/pisp/pisp.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/rpi/vc4/vc4.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/simple/simple.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/uvcvideo/uvcvideo.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/vimc/vimc.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/virtual/config_parser.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/virtual/config_parser.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/virtual/frame_generator.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/virtual/image_frame_generator.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/virtual/image_frame_generator.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/virtual/test_pattern_generator.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/virtual/test_pattern_generator.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/virtual/virtual.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline/virtual/virtual.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pipeline_handler.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pixel_format.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/process.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/pub_key.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/request.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/sensor/camera_sensor.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/sensor/camera_sensor_legacy.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/sensor/camera_sensor_properties.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/sensor/camera_sensor_raw.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/shared_mem_object.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/software_isp/benchmark.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/software_isp/debayer.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/software_isp/debayer.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/software_isp/debayer_cpu.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/software_isp/debayer_cpu.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/software_isp/debayer_egl.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/software_isp/debayer_egl.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/software_isp/software_isp.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/software_isp/swstats_cpu.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/source_paths.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/stream.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/sysfs.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/tracepoints.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/transform.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/v4l2_device.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/v4l2_pixelformat.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/v4l2_request.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/v4l2_subdevice.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/v4l2_videodevice.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/value_node.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/vector.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/libcamera/yaml_parser.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/py/libcamera/py_camera_manager.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/py/libcamera/py_camera_manager.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/py/libcamera/py_color_space.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/py/libcamera/py_enums.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/py/libcamera/py_geometry.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/py/libcamera/py_helpers.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/py/libcamera/py_helpers.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/py/libcamera/py_main.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/py/libcamera/py_main.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/py/libcamera/py_transform.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/v4l2/v4l2_camera.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/v4l2/v4l2_camera.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/v4l2/v4l2_camera_file.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/v4l2/v4l2_camera_file.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/v4l2/v4l2_camera_proxy.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/v4l2/v4l2_camera_proxy.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/v4l2/v4l2_compat.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/v4l2/v4l2_compat_manager.cpp =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== src/v4l2/v4l2_compat_manager.h =====
+/* SPDX-License-Identifier: LGPL-2.1-or-later */
+
+===== test/bayer-format.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/byte-stream-buffer.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/camera/buffer_import.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/camera/camera_reconfigure.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/camera/capture.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/camera/configuration_default.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/camera/configuration_set.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/camera/statemachine.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/camera-sensor.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/color-space.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/controls/control_info.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/controls/control_info_map.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/controls/control_list.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/controls/control_value.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/delayed_controls.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/event-dispatcher.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/event-thread.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/event.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/fence.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/file.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/flags.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/geometry.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/gstreamer/gstreamer_device_provider_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/gstreamer/gstreamer_memory_lifetime_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/gstreamer/gstreamer_multi_stream_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/gstreamer/gstreamer_single_stream_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/gstreamer/gstreamer_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/gstreamer/gstreamer_test.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/hotplug-cameras.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/ipa/ipa_interface_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/ipa/ipa_module_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/ipa/libipa/fixedpoint.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/ipa/libipa/histogram.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/ipa/libipa/interpolator.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/ipa/libipa/pwl.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/ipa/libipa/quantized.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/ipc/unixsocket.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/ipc/unixsocket_ipc.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/libtest/buffer_source.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/libtest/buffer_source.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/libtest/camera_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/libtest/camera_test.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/libtest/test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/libtest/test.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/log/log_api.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/log/log_process.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/mapped-buffer.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/matrix.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/media_device/media_device_acquire.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/media_device/media_device_link_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/media_device/media_device_print_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/media_device/media_device_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/media_device/media_device_test.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/message.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/object-delete.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/object-invoke.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/object.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/pixel-format.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/process/process_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/public-api.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/serialization/control_serialization.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/serialization/generated_serializer/generated_serializer_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/serialization/ipa_data_serializer_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/serialization/serialization_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/serialization/serialization_test.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/shared-fd.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/signal-threads.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/signal.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/span.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/stream/stream_colorspace.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/stream/stream_formats.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/threads.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/timer-fail.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/timer-thread.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/timer.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/transform.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/unique-fd.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/utils.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_subdevice/list_formats.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_subdevice/test_formats.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_subdevice/v4l2_subdevice_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_subdevice/v4l2_subdevice_test.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_videodevice/buffer_cache.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_videodevice/buffer_sharing.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_videodevice/capture_async.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_videodevice/controls.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_videodevice/dequeue_watchdog.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_videodevice/double_open.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_videodevice/formats.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_videodevice/request_buffers.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_videodevice/stream_on_off.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_videodevice/v4l2_m2mdevice.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_videodevice/v4l2_videodevice_test.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/v4l2_videodevice/v4l2_videodevice_test.h =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/value-node.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/vector.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== test/yaml-parser.cpp =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== utils/ipu3/ipu3-pack.c =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+===== utils/ipu3/ipu3-unpack.c =====
+/* SPDX-License-Identifier: GPL-2.0-or-later */

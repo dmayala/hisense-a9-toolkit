@@ -1,0 +1,17 @@
+{
+  "boot_sha256": "56c0bd8466dbc2ab93d70347c4e1d7b7120216b327a1aa26df990e4c9cc9783f",
+  "kernel_Image_gz_sha256": "c68cebc480916c8869ebd921d24688bd97ed6169db7a239c5a08d7323526010e",
+  "kernel_Image_sha256": "85c4f1ba155ed02b273660568565938afc0721efdebba8143a0b245c60056694",
+  "kernel_Image_bytes": 31607296,
+  "kernel_Image_gz_bytes": 12650190,
+  "ramdisk_sha256": "6c64ab75d9801cd9c242dfd08df4e37077902f0d3662a4412aacc966222cdfde",
+  "ramdisk_entries": 31,
+  "boot_ramdisk_modules": [],
+  "boot_ramdisk_notice_paths": [],
+  "second_stage_bytes": 0,
+  "kernel_release": "7.2.10-a9+",
+  "compiler_from_banner": "aarch64-unknown-linux-gnu-gcc (GCC) 14.3.0",
+  "linker_from_banner": "GNU ld (GNU Binutils) 2.44",
+  "status": "gap",
+  "gap": "R93 retained 2883 native archive members; original source/build/generated input closure and clean rebuild are unproved. Shared version string is insufficient."
+}

@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "kind": "source-generated-configs",
+  "producer": "produce.py",
+  "producer_sha256": "a13a717b7904d761e1ad183b2cf24c59fe12d4510b00f109bee75be862d15358",
+  "source_map": "source-map.json",
+  "source_map_sha256": "ffc1d3922652bc8aca63572a38d36b8b9feb2fadcfe02535d21d5152ddeb7392",
+  "generation": "generation.json",
+  "generation_sha256": "919cc2bdca44029397b89f88a40708f5a7195a700d9ac872ce62eb151406d1b6",
+  "native_build": false,
+  "device_qualification": false,
+  "comparison_is_producer_input": false,
+  "outputs": [
+    {
+      "destination": "vendor/etc/audio_policy_engine_configuration.xml",
+      "source": "../integration/etc/audio_policy_engine_configuration.xml",
+      "sha256": "96fdcb6a1957687d04ccb115eb0dc6ea75219c7a501d38c8df2e196126bb996f",
+      "mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "source_kind": "pinned-public-git-and-exported-toolkit-plus-semantic-transform",
+      "r7_semantic_parity": true,
+      "byte_equal_r7": true
+    },
+    {
+      "destination": "vendor/etc/audio_policy_volumes.xml",
+      "source": "../integration/etc/audio_policy_volumes.xml",
+      "sha256": "f5448e1037f4e77a5de79e2ed67a7307d69038a483d2dbc4a978ae28e6e73d88",
+      "mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "source_kind": "pinned-public-git-and-exported-toolkit-plus-semantic-transform",
+      "r7_semantic_parity": true,
+      "byte_equal_r7": true
+    },
+    {
+      "destination": "vendor/etc/default_volume_tables.xml",
+      "source": "../integration/etc/default_volume_tables.xml",
+      "sha256": "700b3e3979801bc09875e948bfae489d4c488e8b17911e8dcc2eebbfd17bb4ec",
+      "mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "source_kind": "pinned-public-git-and-exported-toolkit-plus-semantic-transform",
+      "r7_semantic_parity": true,
+      "byte_equal_r7": true
+    },
+    {
+      "destination": "vendor/etc/bluetooth_with_le_audio_policy_configuration_7_0.xml",
+      "source": "../integration/etc/bluetooth_with_le_audio_policy_configuration_7_0.xml",
+      "sha256": "2e4922471c01fde5af585caac1e44d574ac3e24a677145e0a42556e2b3ed81d0",
+      "mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "source_kind": "pinned-public-git-and-exported-toolkit-plus-semantic-transform",
+      "r7_semantic_parity": true,
+      "byte_equal_r7": true
+    },
+    {
+      "destination": "vendor/etc/config/emu_camera_back.json",
+      "source": "../integration/etc/config/emu_camera_back.json",
+      "sha256": "21f0003138530b6695961968b2f59dbd6c2927e019ebc34ff74adb512edbf5b9",
+      "mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "source_kind": "pinned-public-git-and-exported-toolkit-plus-semantic-transform",
+      "r7_semantic_parity": true,
+      "byte_equal_r7": false
+    },
+    {
+      "destination": "vendor/etc/config/emu_camera_depth.json",
+      "source": "../integration/etc/config/emu_camera_depth.json",
+      "sha256": "007fbca659dfd737eee71481f86b0355f5b97a239c45abdd91d73f41a912c970",
+      "mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "source_kind": "pinned-public-git-and-exported-toolkit-plus-semantic-transform",
+      "r7_semantic_parity": true,
+      "byte_equal_r7": true
+    },
+    {
+      "destination": "vendor/etc/config/emu_camera_front.json",
+      "source": "../integration/etc/config/emu_camera_front.json",
+      "sha256": "6dcb2dc708512783cba89000f20ea9cba3edb8f8662804849468500d8ab8c911",
+      "mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "source_kind": "pinned-public-git-and-exported-toolkit-plus-semantic-transform",
+      "r7_semantic_parity": true,
+      "byte_equal_r7": false
+    },
+    {
+      "destination": "vendor/etc/init/boringssl_self_test.rc",
+      "source": "../integration/etc/init/boringssl_self_test.rc",
+      "sha256": "a30ca035b49329cd72994ca3a75125990bca7fcfa9ef00c39632cc200d7caa48",
+      "mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "source_kind": "pinned-public-git-and-exported-toolkit-plus-semantic-transform",
+      "r7_semantic_parity": true,
+      "byte_equal_r7": false
+    }
+  ],
+  "notices": [
+    {
+      "source": "notices/Android-Apache-2.0",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "source": "notices/boringssl-LICENSE",
+      "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+    },
+    {
+      "source": "notices/boringssl-NOTICE",
+      "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+    },
+    {
+      "source": "notices/frameworks-av-NOTICE",
+      "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+    },
+    {
+      "source": "license-declarations/audio-license-declaration",
+      "sha256": "88eaec1a5ac9c7ff505e75afb6b54856316fa2800f7764bfd2efab685d246d54"
+    },
+    {
+      "source": "license-declarations/boringssl-license-declaration",
+      "sha256": "c0cd7dc7044f4d9326e5ca0bea26318a1bf5c33907c9ac365ed3067d49476958"
+    },
+    {
+      "source": "license-declarations/camera-license-declaration",
+      "sha256": "4e43867fcf16e4c4474b19fb222394bc9a34023f397c0cb55bd1d92862b24fc8"
+    },
+    {
+      "source": "license-declarations/frameworks-av-license-declaration",
+      "sha256": "8117d146572e33f97314b2dafe5e5c28769a3551800e891a354fa6241258b0a8"
+    },
+    {
+      "source": "MODIFICATIONS.txt",
+      "sha256": "7b5ce489684702fda7498324e5c3e1de7a7829f1fb00e4c710a85e8902731c89"
+    }
+  ],
+  "consumer_contract": [
+    "Consume exactly these eight destination/source/SHA256 rows, without installed LOS out or reference-tree fallback.",
+    "Regeneration requires Python 3 standard library, local git show access to upstream pinned objects, and the two hash-pinned public toolkit files; no toolkit Git history or native producer is required.",
+    "Keep source-map, producer, generation record and notice artifacts with assembled provenance; modification notes apply to altered AOSP configs.",
+    "Use existing main-profile mode/uid/gid/SELinux metadata handling; this recipe supplies config bytes and notices only.",
+    "No native binary/APEX/source acquisition/build receipt is implied. No hardware or assembled-image qualification is claimed."
+  ]
+}

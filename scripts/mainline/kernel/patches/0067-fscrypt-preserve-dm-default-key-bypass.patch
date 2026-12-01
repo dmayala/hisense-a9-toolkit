@@ -1,0 +1,31 @@
+From: A9 mainline integration <dmayala@users.noreply.github.com>
+Subject: [PATCH] fscrypt: preserve Android dm-default-key bio bypass
+
+The retained FIX11 objects already implement these two hooks. Recompiling
+inline_crypt.c from the clean upstream tree must retain them: dm-default-key
+rejects bios with a file key unless skip_dm_default_key is set, and bios with
+different bypass requirements must not be merged. No structure/export change.
+
+--- a/fs/crypto/inline_crypt.c
++++ b/fs/crypto/inline_crypt.c
+@@ -280,6 +280,10 @@
+ 	const struct fscrypt_inode_info *ci;
+ 	u64 dun[BLK_CRYPTO_DUN_ARRAY_SIZE];
+ 
++	/* Preserve the retained Android dm-default-key compatibility hooks. */
++	if (fscrypt_inode_should_skip_dm_default_key(inode))
++		bio_set_skip_dm_default_key(bio);
++
+ 	if (!fscrypt_inode_uses_inline_crypto(inode))
+ 		return;
+ 	ci = fscrypt_get_inode_info_raw(inode);
+@@ -321,6 +325,9 @@
+ 	const struct fscrypt_inode_info *ci;
+ 	u64 next_dun[BLK_CRYPTO_DUN_ARRAY_SIZE];
+ 
++	if (bio_should_skip_dm_default_key(bio) !=
++	    fscrypt_inode_should_skip_dm_default_key(inode))
++		return false;
+ 	if (!!bc != fscrypt_inode_uses_inline_crypto(inode))
+ 		return false;
+ 	if (!bc)

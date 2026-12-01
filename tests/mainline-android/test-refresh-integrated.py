@@ -25,7 +25,7 @@ class Discovery(unittest.TestCase):
                    'etc/a9-wifi/session/tools/coordinator-target.sh',
                    'etc/init/init.a9ml-wifi-session.rc',
                    'etc/wifi/wpa_supplicant_overlay.conf']
-        self.assertEqual(set(refresh.subsystem_sources(REPO, targets)), set(targets[:4]))
+        self.assertEqual(set(refresh.subsystem_sources(REPO, targets)), set(targets[:5]))
         inherited = b'service vendor.a9-bt-setup /vendor/bin/a9ml-bluetooth.sh\n    seclabel u:r:a9ml_bt:s0\n    user root\n'
         source = b'on post-fs-data\n    start vendor.a9-bt-setup\n\nservice vendor.a9-bt-setup /vendor/bin/a9ml-bluetooth.sh\n    user root\n    seclabel u:r:phhsu_daemon:s0\n'
         updated = refresh.keep_service_contexts(source, inherited)

@@ -1,0 +1,2067 @@
+{
+  "schema": 1,
+  "selection_delta": 74,
+  "new_selected_total": 659,
+  "present": 74,
+  "missing": [],
+  "exact_raw_matches": 74,
+  "files": [
+    {
+      "path": "vendor/etc/gpfspath_oem_config.xml",
+      "reference_sha256": "f33b193963bbbee24df9de611384139959aa3080f956b6e908abab4cee616f07",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/gpfspath_oem_config.xml",
+          "sha256": "f33b193963bbbee24df9de611384139959aa3080f956b6e908abab4cee616f07",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/gpfspath_oem_config.xml",
+          "sha256": "f33b193963bbbee24df9de611384139959aa3080f956b6e908abab4cee616f07",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/gpfspath_oem_config.xml",
+        "etc/gpfspath_oem_config.xml"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/seccomp_policy/imsrtp.policy",
+      "reference_sha256": "a7f5fd85f8afc10e2e7f94ff074b5997350dd3becc2f71239cf446db2a203dd5",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/seccomp_policy/imsrtp.policy",
+          "sha256": "a7f5fd85f8afc10e2e7f94ff074b5997350dd3becc2f71239cf446db2a203dd5",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/seccomp_policy/imsrtp.policy",
+          "sha256": "a7f5fd85f8afc10e2e7f94ff074b5997350dd3becc2f71239cf446db2a203dd5",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/seccomp_policy/imsrtp.policy",
+        "etc/seccomp_policy/imsrtp.policy"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/hals.conf",
+      "reference_sha256": "a7059c275de8748d7f386e18220d8a92de9571f1bda17264cc42e0b3c054e5fc",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/hals.conf",
+          "sha256": "a7059c275de8748d7f386e18220d8a92de9571f1bda17264cc42e0b3c054e5fc",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/hals.conf",
+          "sha256": "a7059c275de8748d7f386e18220d8a92de9571f1bda17264cc42e0b3c054e5fc",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/hals.conf",
+        "etc/sensors/hals.conf"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/descriptor.proto",
+      "reference_sha256": "9661c146c02b151d6aa2b152e66b9914d092d16c2de4f4def4d59cc957eadeaf",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/descriptor.proto",
+          "sha256": "9661c146c02b151d6aa2b152e66b9914d092d16c2de4f4def4d59cc957eadeaf",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/descriptor.proto",
+          "sha256": "9661c146c02b151d6aa2b152e66b9914d092d16c2de4f4def4d59cc957eadeaf",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/descriptor.proto",
+        "etc/sensors/proto/descriptor.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/nanopb.proto",
+      "reference_sha256": "64dd4e5d0f45961f86b6a345072d7fe85b3689f388337055ef956e78c6a743fd",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/nanopb.proto",
+          "sha256": "64dd4e5d0f45961f86b6a345072d7fe85b3689f388337055ef956e78c6a743fd",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/nanopb.proto",
+          "sha256": "64dd4e5d0f45961f86b6a345072d7fe85b3689f388337055ef956e78c6a743fd",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/nanopb.proto",
+        "etc/sensors/proto/nanopb.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_accel.proto",
+      "reference_sha256": "bcf06c3d17711f6539a1fbb099fd8b49f40f052f38d5554202c8cb73202f1fd2",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_accel.proto",
+          "sha256": "bcf06c3d17711f6539a1fbb099fd8b49f40f052f38d5554202c8cb73202f1fd2",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_accel.proto",
+          "sha256": "bcf06c3d17711f6539a1fbb099fd8b49f40f052f38d5554202c8cb73202f1fd2",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_accel.proto",
+        "etc/sensors/proto/sns_accel.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_accel_cal.proto",
+      "reference_sha256": "015e7819666459878a202b0a5437fc7d454545760d698bf71285914ec900a92e",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_accel_cal.proto",
+          "sha256": "015e7819666459878a202b0a5437fc7d454545760d698bf71285914ec900a92e",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_accel_cal.proto",
+          "sha256": "015e7819666459878a202b0a5437fc7d454545760d698bf71285914ec900a92e",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_accel_cal.proto",
+        "etc/sensors/proto/sns_accel_cal.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_activity_recognition.proto",
+      "reference_sha256": "07d1352570486287c4ba2f5860ed89ba011352d02ca26d4844ffe18dd65bd97a",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_activity_recognition.proto",
+          "sha256": "07d1352570486287c4ba2f5860ed89ba011352d02ca26d4844ffe18dd65bd97a",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_activity_recognition.proto",
+          "sha256": "07d1352570486287c4ba2f5860ed89ba011352d02ca26d4844ffe18dd65bd97a",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_activity_recognition.proto",
+        "etc/sensors/proto/sns_activity_recognition.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_ambient_light.proto",
+      "reference_sha256": "1f44ba28ac28351c9eee29c0f8c31d2415e40ff99749499ca2eb8f110eef17c8",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_ambient_light.proto",
+          "sha256": "1f44ba28ac28351c9eee29c0f8c31d2415e40ff99749499ca2eb8f110eef17c8",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_ambient_light.proto",
+          "sha256": "1f44ba28ac28351c9eee29c0f8c31d2415e40ff99749499ca2eb8f110eef17c8",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_ambient_light.proto",
+        "etc/sensors/proto/sns_ambient_light.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_ambient_temperature.proto",
+      "reference_sha256": "dc72bcd49d5113b49c3497c448226a004c6f64e3d2c921131db91bd6cf9a7fec",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_ambient_temperature.proto",
+          "sha256": "dc72bcd49d5113b49c3497c448226a004c6f64e3d2c921131db91bd6cf9a7fec",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_ambient_temperature.proto",
+          "sha256": "dc72bcd49d5113b49c3497c448226a004c6f64e3d2c921131db91bd6cf9a7fec",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_ambient_temperature.proto",
+        "etc/sensors/proto/sns_ambient_temperature.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_amd.proto",
+      "reference_sha256": "25f37192cb12af4ee85ff4a57c9fd37eba7fb7d91af4aca0983dc4433eeac128",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_amd.proto",
+          "sha256": "25f37192cb12af4ee85ff4a57c9fd37eba7fb7d91af4aca0983dc4433eeac128",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_amd.proto",
+          "sha256": "25f37192cb12af4ee85ff4a57c9fd37eba7fb7d91af4aca0983dc4433eeac128",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_amd.proto",
+        "etc/sensors/proto/sns_amd.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_aont.proto",
+      "reference_sha256": "192d60888389cf78804c4a16479bcc8cc47a263042c40b4ead2561fd7bc78248",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_aont.proto",
+          "sha256": "192d60888389cf78804c4a16479bcc8cc47a263042c40b4ead2561fd7bc78248",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_aont.proto",
+          "sha256": "192d60888389cf78804c4a16479bcc8cc47a263042c40b4ead2561fd7bc78248",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_aont.proto",
+        "etc/sensors/proto/sns_aont.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_basic_gestures.proto",
+      "reference_sha256": "5efd30cebfbb110df43ff3ffe60a3965e626fb080c73bc6d25bbd28919cce71d",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_basic_gestures.proto",
+          "sha256": "5efd30cebfbb110df43ff3ffe60a3965e626fb080c73bc6d25bbd28919cce71d",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_basic_gestures.proto",
+          "sha256": "5efd30cebfbb110df43ff3ffe60a3965e626fb080c73bc6d25bbd28919cce71d",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_basic_gestures.proto",
+        "etc/sensors/proto/sns_basic_gestures.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_bring_to_ear.proto",
+      "reference_sha256": "fb543dbe81ca6a4e13cf9fc05147025e729fa8f5fc788ed122ddc8d6703cfed8",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_bring_to_ear.proto",
+          "sha256": "fb543dbe81ca6a4e13cf9fc05147025e729fa8f5fc788ed122ddc8d6703cfed8",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_bring_to_ear.proto",
+          "sha256": "fb543dbe81ca6a4e13cf9fc05147025e729fa8f5fc788ed122ddc8d6703cfed8",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_bring_to_ear.proto",
+        "etc/sensors/proto/sns_bring_to_ear.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_cal.proto",
+      "reference_sha256": "7a173cff9b39919859824217f244aa0d05a18c846fd1e104ab62c482a32fcaac",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_cal.proto",
+          "sha256": "7a173cff9b39919859824217f244aa0d05a18c846fd1e104ab62c482a32fcaac",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_cal.proto",
+          "sha256": "7a173cff9b39919859824217f244aa0d05a18c846fd1e104ab62c482a32fcaac",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_cal.proto",
+        "etc/sensors/proto/sns_cal.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_client.proto",
+      "reference_sha256": "d46310e70d4358e9ffa7faac54450fb30aeba393644a4d8a9737237c9f6e3779",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_client.proto",
+          "sha256": "d46310e70d4358e9ffa7faac54450fb30aeba393644a4d8a9737237c9f6e3779",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_client.proto",
+          "sha256": "d46310e70d4358e9ffa7faac54450fb30aeba393644a4d8a9737237c9f6e3779",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_client.proto",
+        "etc/sensors/proto/sns_client.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_cmc.proto",
+      "reference_sha256": "83afa7c54deaab9f7e8c43ff5162daef9edbfdf73bced7557ff571e60fe0f293",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_cmc.proto",
+          "sha256": "83afa7c54deaab9f7e8c43ff5162daef9edbfdf73bced7557ff571e60fe0f293",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_cmc.proto",
+          "sha256": "83afa7c54deaab9f7e8c43ff5162daef9edbfdf73bced7557ff571e60fe0f293",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_cmc.proto",
+        "etc/sensors/proto/sns_cmc.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_da_test.proto",
+      "reference_sha256": "250102c26f10cdcaa07ceafb197a6e90a333ffbbc0b4b400cf1a50b00d01b2fa",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_da_test.proto",
+          "sha256": "250102c26f10cdcaa07ceafb197a6e90a333ffbbc0b4b400cf1a50b00d01b2fa",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_da_test.proto",
+          "sha256": "250102c26f10cdcaa07ceafb197a6e90a333ffbbc0b4b400cf1a50b00d01b2fa",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_da_test.proto",
+        "etc/sensors/proto/sns_da_test.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_device_mode.proto",
+      "reference_sha256": "bf9cce1d98f24118db6d14e468c556a811c69010eb22d19643137fa6c8010407",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_device_mode.proto",
+          "sha256": "bf9cce1d98f24118db6d14e468c556a811c69010eb22d19643137fa6c8010407",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_device_mode.proto",
+          "sha256": "bf9cce1d98f24118db6d14e468c556a811c69010eb22d19643137fa6c8010407",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_device_mode.proto",
+        "etc/sensors/proto/sns_device_mode.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_device_orient.proto",
+      "reference_sha256": "0ac4c352ef7e8b631478449135d80d7a52e946b6bd3963ba19aee3951dce88d4",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_device_orient.proto",
+          "sha256": "0ac4c352ef7e8b631478449135d80d7a52e946b6bd3963ba19aee3951dce88d4",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_device_orient.proto",
+          "sha256": "0ac4c352ef7e8b631478449135d80d7a52e946b6bd3963ba19aee3951dce88d4",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_device_orient.proto",
+        "etc/sensors/proto/sns_device_orient.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_diag.proto",
+      "reference_sha256": "0996fe5f58e3de58361abe3cf93e2cd02a14143c5be7379f11d9939fd37d7c92",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_diag.proto",
+          "sha256": "0996fe5f58e3de58361abe3cf93e2cd02a14143c5be7379f11d9939fd37d7c92",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_diag.proto",
+          "sha256": "0996fe5f58e3de58361abe3cf93e2cd02a14143c5be7379f11d9939fd37d7c92",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_diag.proto",
+        "etc/sensors/proto/sns_diag.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_diag_sensor.proto",
+      "reference_sha256": "848ee427db6fe465e728d0687e862a6236b96f37edd54ca3ce17c29eb2530202",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_diag_sensor.proto",
+          "sha256": "848ee427db6fe465e728d0687e862a6236b96f37edd54ca3ce17c29eb2530202",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_diag_sensor.proto",
+          "sha256": "848ee427db6fe465e728d0687e862a6236b96f37edd54ca3ce17c29eb2530202",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_diag_sensor.proto",
+        "etc/sensors/proto/sns_diag_sensor.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_direct_channel.proto",
+      "reference_sha256": "44918df8622c12715eb9196cb69342aff0088ede154311f4d73791308240af7d",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_direct_channel.proto",
+          "sha256": "44918df8622c12715eb9196cb69342aff0088ede154311f4d73791308240af7d",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_direct_channel.proto",
+          "sha256": "44918df8622c12715eb9196cb69342aff0088ede154311f4d73791308240af7d",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_direct_channel.proto",
+        "etc/sensors/proto/sns_direct_channel.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_dpc.proto",
+      "reference_sha256": "1598812388d64cbe4ccec21778419a7da30bba412fa4aefc7f6d98493b8639a6",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_dpc.proto",
+          "sha256": "1598812388d64cbe4ccec21778419a7da30bba412fa4aefc7f6d98493b8639a6",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_dpc.proto",
+          "sha256": "1598812388d64cbe4ccec21778419a7da30bba412fa4aefc7f6d98493b8639a6",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_dpc.proto",
+        "etc/sensors/proto/sns_dpc.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_ext_svc.proto",
+      "reference_sha256": "96a3dd7d6f62a685d572b0ef7adfeb466a50c2a58b95b567b10840f20192866a",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_ext_svc.proto",
+          "sha256": "96a3dd7d6f62a685d572b0ef7adfeb466a50c2a58b95b567b10840f20192866a",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_ext_svc.proto",
+          "sha256": "96a3dd7d6f62a685d572b0ef7adfeb466a50c2a58b95b567b10840f20192866a",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_ext_svc.proto",
+        "etc/sensors/proto/sns_ext_svc.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_facing.proto",
+      "reference_sha256": "3e5859ef1e790e4c44277f2542af8de0b0ab5e1411b0cc3d7c5856bcc1baa805",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_facing.proto",
+          "sha256": "3e5859ef1e790e4c44277f2542af8de0b0ab5e1411b0cc3d7c5856bcc1baa805",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_facing.proto",
+          "sha256": "3e5859ef1e790e4c44277f2542af8de0b0ab5e1411b0cc3d7c5856bcc1baa805",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_facing.proto",
+        "etc/sensors/proto/sns_facing.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_fmv.proto",
+      "reference_sha256": "b369860ed950b377933ab4abdcb97cddf32406ecae59a0f9c516b7d691d8baa1",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_fmv.proto",
+          "sha256": "b369860ed950b377933ab4abdcb97cddf32406ecae59a0f9c516b7d691d8baa1",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_fmv.proto",
+          "sha256": "b369860ed950b377933ab4abdcb97cddf32406ecae59a0f9c516b7d691d8baa1",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_fmv.proto",
+        "etc/sensors/proto/sns_fmv.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_formatter.proto",
+      "reference_sha256": "4d92a9f65d4c4fa65431b9f1f0e8bfa687601b287c8e8595a19739eebd3aa93e",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_formatter.proto",
+          "sha256": "4d92a9f65d4c4fa65431b9f1f0e8bfa687601b287c8e8595a19739eebd3aa93e",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_formatter.proto",
+          "sha256": "4d92a9f65d4c4fa65431b9f1f0e8bfa687601b287c8e8595a19739eebd3aa93e",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_formatter.proto",
+        "etc/sensors/proto/sns_formatter.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_fw.proto",
+      "reference_sha256": "6388a524135b55a18b1308eb9219aa29a9f0560ffef3006c8dfe232b471070b3",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_fw.proto",
+          "sha256": "6388a524135b55a18b1308eb9219aa29a9f0560ffef3006c8dfe232b471070b3",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_fw.proto",
+          "sha256": "6388a524135b55a18b1308eb9219aa29a9f0560ffef3006c8dfe232b471070b3",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_fw.proto",
+        "etc/sensors/proto/sns_fw.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_game_rv.proto",
+      "reference_sha256": "079984d558466183d2ed3c15c0134685c4528e0c4a866e057cec60d2c2dbc403",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_game_rv.proto",
+          "sha256": "079984d558466183d2ed3c15c0134685c4528e0c4a866e057cec60d2c2dbc403",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_game_rv.proto",
+          "sha256": "079984d558466183d2ed3c15c0134685c4528e0c4a866e057cec60d2c2dbc403",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_game_rv.proto",
+        "etc/sensors/proto/sns_game_rv.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_geomag_rv.proto",
+      "reference_sha256": "4ee6882e4f3651f3c60a58742e7cd3b8c2dc7ec116d5c536dd3317992f3556e4",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_geomag_rv.proto",
+          "sha256": "4ee6882e4f3651f3c60a58742e7cd3b8c2dc7ec116d5c536dd3317992f3556e4",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_geomag_rv.proto",
+          "sha256": "4ee6882e4f3651f3c60a58742e7cd3b8c2dc7ec116d5c536dd3317992f3556e4",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_geomag_rv.proto",
+        "etc/sensors/proto/sns_geomag_rv.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_gravity.proto",
+      "reference_sha256": "d379fe427737d08f70490d984f9e359beb11c6ba0d56c372e02822c463bb6d9d",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_gravity.proto",
+          "sha256": "d379fe427737d08f70490d984f9e359beb11c6ba0d56c372e02822c463bb6d9d",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_gravity.proto",
+          "sha256": "d379fe427737d08f70490d984f9e359beb11c6ba0d56c372e02822c463bb6d9d",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_gravity.proto",
+        "etc/sensors/proto/sns_gravity.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_gyro.proto",
+      "reference_sha256": "dfacf386ec7729eaf6a8d8fb6910f4f14780deaf462b78fb90b1c68745361a52",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_gyro.proto",
+          "sha256": "dfacf386ec7729eaf6a8d8fb6910f4f14780deaf462b78fb90b1c68745361a52",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_gyro.proto",
+          "sha256": "dfacf386ec7729eaf6a8d8fb6910f4f14780deaf462b78fb90b1c68745361a52",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_gyro.proto",
+        "etc/sensors/proto/sns_gyro.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_gyro_cal.proto",
+      "reference_sha256": "0060bd0c6fe487b9671fc051215934fe088f5621a76a013c8befb0fba3fb8d00",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_gyro_cal.proto",
+          "sha256": "0060bd0c6fe487b9671fc051215934fe088f5621a76a013c8befb0fba3fb8d00",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_gyro_cal.proto",
+          "sha256": "0060bd0c6fe487b9671fc051215934fe088f5621a76a013c8befb0fba3fb8d00",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_gyro_cal.proto",
+        "etc/sensors/proto/sns_gyro_cal.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_gyro_rot_matrix.proto",
+      "reference_sha256": "82aec4698912d1baf0de5decc63b596061c703d6c1a9fb5a351784a5edbaaa0a",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_gyro_rot_matrix.proto",
+          "sha256": "82aec4698912d1baf0de5decc63b596061c703d6c1a9fb5a351784a5edbaaa0a",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_gyro_rot_matrix.proto",
+          "sha256": "82aec4698912d1baf0de5decc63b596061c703d6c1a9fb5a351784a5edbaaa0a",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_gyro_rot_matrix.proto",
+        "etc/sensors/proto/sns_gyro_rot_matrix.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_hall.proto",
+      "reference_sha256": "5513f163f723c661b8e08179879f16217b0f528c51dbe78e2666f9c5f5f89b4c",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_hall.proto",
+          "sha256": "5513f163f723c661b8e08179879f16217b0f528c51dbe78e2666f9c5f5f89b4c",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_hall.proto",
+          "sha256": "5513f163f723c661b8e08179879f16217b0f528c51dbe78e2666f9c5f5f89b4c",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_hall.proto",
+        "etc/sensors/proto/sns_hall.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_heart_beat.proto",
+      "reference_sha256": "d84e0d739615a04a7b5e2c0a7f1223981cc24a12258921e18fce356dc5ca38c3",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_heart_beat.proto",
+          "sha256": "d84e0d739615a04a7b5e2c0a7f1223981cc24a12258921e18fce356dc5ca38c3",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_heart_beat.proto",
+          "sha256": "d84e0d739615a04a7b5e2c0a7f1223981cc24a12258921e18fce356dc5ca38c3",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_heart_beat.proto",
+        "etc/sensors/proto/sns_heart_beat.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_heart_rate.proto",
+      "reference_sha256": "7b5fee3a367622e403abb821b4cabe591a277288a622c50f8ee299d3772912b0",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_heart_rate.proto",
+          "sha256": "7b5fee3a367622e403abb821b4cabe591a277288a622c50f8ee299d3772912b0",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_heart_rate.proto",
+          "sha256": "7b5fee3a367622e403abb821b4cabe591a277288a622c50f8ee299d3772912b0",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_heart_rate.proto",
+        "etc/sensors/proto/sns_heart_rate.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_hinge_angle.proto",
+      "reference_sha256": "ec5628e5585301c9c101ce0d955404f63c4dfd04ec247ee088fda7fe8e6d6786",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_hinge_angle.proto",
+          "sha256": "ec5628e5585301c9c101ce0d955404f63c4dfd04ec247ee088fda7fe8e6d6786",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_hinge_angle.proto",
+          "sha256": "ec5628e5585301c9c101ce0d955404f63c4dfd04ec247ee088fda7fe8e6d6786",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_hinge_angle.proto",
+        "etc/sensors/proto/sns_hinge_angle.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_humidity.proto",
+      "reference_sha256": "356d740c709d68bb0b8a8eb1350c562bfce16ed2f3fe6038547f4897ee8270f6",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_humidity.proto",
+          "sha256": "356d740c709d68bb0b8a8eb1350c562bfce16ed2f3fe6038547f4897ee8270f6",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_humidity.proto",
+          "sha256": "356d740c709d68bb0b8a8eb1350c562bfce16ed2f3fe6038547f4897ee8270f6",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_humidity.proto",
+        "etc/sensors/proto/sns_humidity.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_mag.proto",
+      "reference_sha256": "57ab04c94cceaf59e23b3e525b0491a1dfc4ed73fdac869e1945a1492f31492b",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_mag.proto",
+          "sha256": "57ab04c94cceaf59e23b3e525b0491a1dfc4ed73fdac869e1945a1492f31492b",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_mag.proto",
+          "sha256": "57ab04c94cceaf59e23b3e525b0491a1dfc4ed73fdac869e1945a1492f31492b",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_mag.proto",
+        "etc/sensors/proto/sns_mag.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_mag_cal.proto",
+      "reference_sha256": "8a389830410826075290f635927789a3fbdeef60f092cb7e6fab12d35c164826",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_mag_cal.proto",
+          "sha256": "8a389830410826075290f635927789a3fbdeef60f092cb7e6fab12d35c164826",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_mag_cal.proto",
+          "sha256": "8a389830410826075290f635927789a3fbdeef60f092cb7e6fab12d35c164826",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_mag_cal.proto",
+        "etc/sensors/proto/sns_mag_cal.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_oem1.proto",
+      "reference_sha256": "ec743b1799bd295ca2f5e1ce48ddf642e4a8921e1f70b69fcd7109d664daf6e5",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_oem1.proto",
+          "sha256": "ec743b1799bd295ca2f5e1ce48ddf642e4a8921e1f70b69fcd7109d664daf6e5",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_oem1.proto",
+          "sha256": "ec743b1799bd295ca2f5e1ce48ddf642e4a8921e1f70b69fcd7109d664daf6e5",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_oem1.proto",
+        "etc/sensors/proto/sns_oem1.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_offbody_detect.proto",
+      "reference_sha256": "937783c10a8db36c4cae0dc188c5533c7964581c8002c0e018c7c7b7e2b0548c",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_offbody_detect.proto",
+          "sha256": "937783c10a8db36c4cae0dc188c5533c7964581c8002c0e018c7c7b7e2b0548c",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_offbody_detect.proto",
+          "sha256": "937783c10a8db36c4cae0dc188c5533c7964581c8002c0e018c7c7b7e2b0548c",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_offbody_detect.proto",
+        "etc/sensors/proto/sns_offbody_detect.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_pedometer.proto",
+      "reference_sha256": "a1a63f1565f67de75fa583b57b012ce78a31990bd06e2b0a1e05a2ae91080d16",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_pedometer.proto",
+          "sha256": "a1a63f1565f67de75fa583b57b012ce78a31990bd06e2b0a1e05a2ae91080d16",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_pedometer.proto",
+          "sha256": "a1a63f1565f67de75fa583b57b012ce78a31990bd06e2b0a1e05a2ae91080d16",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_pedometer.proto",
+        "etc/sensors/proto/sns_pedometer.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_pedometer_wrist.proto",
+      "reference_sha256": "dc950a8e1d4fd4ca4a5a1d8e9113878dae9afcbb3e93f253d43f4acf841d6e4f",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_pedometer_wrist.proto",
+          "sha256": "dc950a8e1d4fd4ca4a5a1d8e9113878dae9afcbb3e93f253d43f4acf841d6e4f",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_pedometer_wrist.proto",
+          "sha256": "dc950a8e1d4fd4ca4a5a1d8e9113878dae9afcbb3e93f253d43f4acf841d6e4f",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_pedometer_wrist.proto",
+        "etc/sensors/proto/sns_pedometer_wrist.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_physical_sensor_test.proto",
+      "reference_sha256": "4d3e65eb8ef22e281030bbc6d098c62a9f8930729cc22911b149e2eedde759fc",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_physical_sensor_test.proto",
+          "sha256": "4d3e65eb8ef22e281030bbc6d098c62a9f8930729cc22911b149e2eedde759fc",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_physical_sensor_test.proto",
+          "sha256": "4d3e65eb8ef22e281030bbc6d098c62a9f8930729cc22911b149e2eedde759fc",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_physical_sensor_test.proto",
+        "etc/sensors/proto/sns_physical_sensor_test.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_pose_6dof.proto",
+      "reference_sha256": "ea3cf2b7ed8e269acb1538717860cab27597346c77e4f8c652192e29e48807b9",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_pose_6dof.proto",
+          "sha256": "ea3cf2b7ed8e269acb1538717860cab27597346c77e4f8c652192e29e48807b9",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_pose_6dof.proto",
+          "sha256": "ea3cf2b7ed8e269acb1538717860cab27597346c77e4f8c652192e29e48807b9",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_pose_6dof.proto",
+        "etc/sensors/proto/sns_pose_6dof.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_ppg.proto",
+      "reference_sha256": "1f934d510ac7e9f2c487eac0aa83216992baa56b703587b5d10dcabf72e5b7b0",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_ppg.proto",
+          "sha256": "1f934d510ac7e9f2c487eac0aa83216992baa56b703587b5d10dcabf72e5b7b0",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_ppg.proto",
+          "sha256": "1f934d510ac7e9f2c487eac0aa83216992baa56b703587b5d10dcabf72e5b7b0",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_ppg.proto",
+        "etc/sensors/proto/sns_ppg.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_pressure.proto",
+      "reference_sha256": "4ff9365bf11f038eff1f6c2fe3d96aa02d7647c12ae61e43148f4715ed54a4de",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_pressure.proto",
+          "sha256": "4ff9365bf11f038eff1f6c2fe3d96aa02d7647c12ae61e43148f4715ed54a4de",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_pressure.proto",
+          "sha256": "4ff9365bf11f038eff1f6c2fe3d96aa02d7647c12ae61e43148f4715ed54a4de",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_pressure.proto",
+        "etc/sensors/proto/sns_pressure.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_proximity.proto",
+      "reference_sha256": "5df9d3491c4f99f76a7b4d69d06f3678aec9363678c1f5213c6de6cf496b83f3",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_proximity.proto",
+          "sha256": "5df9d3491c4f99f76a7b4d69d06f3678aec9363678c1f5213c6de6cf496b83f3",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_proximity.proto",
+          "sha256": "5df9d3491c4f99f76a7b4d69d06f3678aec9363678c1f5213c6de6cf496b83f3",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_proximity.proto",
+        "etc/sensors/proto/sns_proximity.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_psmd.proto",
+      "reference_sha256": "27ee0d2641de25227fe2375f6d401045b0852adff7da1fee1e26a9044f6b81c3",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_psmd.proto",
+          "sha256": "27ee0d2641de25227fe2375f6d401045b0852adff7da1fee1e26a9044f6b81c3",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_psmd.proto",
+          "sha256": "27ee0d2641de25227fe2375f6d401045b0852adff7da1fee1e26a9044f6b81c3",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_psmd.proto",
+        "etc/sensors/proto/sns_psmd.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_registry.proto",
+      "reference_sha256": "165ea82cb7e394709af81ecdb8995b54c249c2b02fdbdfb7f76c96cc6bf32222",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_registry.proto",
+          "sha256": "165ea82cb7e394709af81ecdb8995b54c249c2b02fdbdfb7f76c96cc6bf32222",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_registry.proto",
+          "sha256": "165ea82cb7e394709af81ecdb8995b54c249c2b02fdbdfb7f76c96cc6bf32222",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_registry.proto",
+        "etc/sensors/proto/sns_registry.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_resampler.proto",
+      "reference_sha256": "1a4b7abb96b532047bdda846702d5cfaaf932ea4f6678a27aeaed2e8b0110176",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_resampler.proto",
+          "sha256": "1a4b7abb96b532047bdda846702d5cfaaf932ea4f6678a27aeaed2e8b0110176",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_resampler.proto",
+          "sha256": "1a4b7abb96b532047bdda846702d5cfaaf932ea4f6678a27aeaed2e8b0110176",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_resampler.proto",
+        "etc/sensors/proto/sns_resampler.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_rgb.proto",
+      "reference_sha256": "3ed7039ef284534ea5144a06c9d662d779cfcb7048bca083ad40c773320c4503",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_rgb.proto",
+          "sha256": "3ed7039ef284534ea5144a06c9d662d779cfcb7048bca083ad40c773320c4503",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_rgb.proto",
+          "sha256": "3ed7039ef284534ea5144a06c9d662d779cfcb7048bca083ad40c773320c4503",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_rgb.proto",
+        "etc/sensors/proto/sns_rgb.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_rmd.proto",
+      "reference_sha256": "13c9c9246338b54115a378ce2ab7a20fc7ce3643ea8972150710d7d09c1164f1",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_rmd.proto",
+          "sha256": "13c9c9246338b54115a378ce2ab7a20fc7ce3643ea8972150710d7d09c1164f1",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_rmd.proto",
+          "sha256": "13c9c9246338b54115a378ce2ab7a20fc7ce3643ea8972150710d7d09c1164f1",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_rmd.proto",
+        "etc/sensors/proto/sns_rmd.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_rotv.proto",
+      "reference_sha256": "4428f8ca2d6de3e789857976aaf48536734ecdd66941a223a54cac979951535d",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_rotv.proto",
+          "sha256": "4428f8ca2d6de3e789857976aaf48536734ecdd66941a223a54cac979951535d",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_rotv.proto",
+          "sha256": "4428f8ca2d6de3e789857976aaf48536734ecdd66941a223a54cac979951535d",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_rotv.proto",
+        "etc/sensors/proto/sns_rotv.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_sar.proto",
+      "reference_sha256": "1479ee58426354da4bab88606d90db934fc98a30a1e7c98be8045521d891459e",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_sar.proto",
+          "sha256": "1479ee58426354da4bab88606d90db934fc98a30a1e7c98be8045521d891459e",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_sar.proto",
+          "sha256": "1479ee58426354da4bab88606d90db934fc98a30a1e7c98be8045521d891459e",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_sar.proto",
+        "etc/sensors/proto/sns_sar.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_sensor_temperature.proto",
+      "reference_sha256": "8083274f224c70cbf1e5e33f142d837e0c803517729f623b0d9c975d2c3bccb1",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_sensor_temperature.proto",
+          "sha256": "8083274f224c70cbf1e5e33f142d837e0c803517729f623b0d9c975d2c3bccb1",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_sensor_temperature.proto",
+          "sha256": "8083274f224c70cbf1e5e33f142d837e0c803517729f623b0d9c975d2c3bccb1",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_sensor_temperature.proto",
+        "etc/sensors/proto/sns_sensor_temperature.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_sig_motion.proto",
+      "reference_sha256": "b3787ab02df39284a609853faef39b949e0062a1ca018953b7a136e3b203df9e",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_sig_motion.proto",
+          "sha256": "b3787ab02df39284a609853faef39b949e0062a1ca018953b7a136e3b203df9e",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_sig_motion.proto",
+          "sha256": "b3787ab02df39284a609853faef39b949e0062a1ca018953b7a136e3b203df9e",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_sig_motion.proto",
+        "etc/sensors/proto/sns_sig_motion.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_std.proto",
+      "reference_sha256": "e95c86d29db9aa45b81ecfb4c0987e4c53f9aed02aac60b0ff07fbaec1f960f5",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_std.proto",
+          "sha256": "e95c86d29db9aa45b81ecfb4c0987e4c53f9aed02aac60b0ff07fbaec1f960f5",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_std.proto",
+          "sha256": "e95c86d29db9aa45b81ecfb4c0987e4c53f9aed02aac60b0ff07fbaec1f960f5",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_std.proto",
+        "etc/sensors/proto/sns_std.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_std_event_gated_sensor.proto",
+      "reference_sha256": "58b761285f78513ad63a79a785021c1ce88b4dfbd627660305dd4138c7d33dbc",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_std_event_gated_sensor.proto",
+          "sha256": "58b761285f78513ad63a79a785021c1ce88b4dfbd627660305dd4138c7d33dbc",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_std_event_gated_sensor.proto",
+          "sha256": "58b761285f78513ad63a79a785021c1ce88b4dfbd627660305dd4138c7d33dbc",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_std_event_gated_sensor.proto",
+        "etc/sensors/proto/sns_std_event_gated_sensor.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_std_sensor.proto",
+      "reference_sha256": "285d54b41ff693bbaeca5197ad26cfacaab6f913c80961c40d49986454e58f6b",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_std_sensor.proto",
+          "sha256": "285d54b41ff693bbaeca5197ad26cfacaab6f913c80961c40d49986454e58f6b",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_std_sensor.proto",
+          "sha256": "285d54b41ff693bbaeca5197ad26cfacaab6f913c80961c40d49986454e58f6b",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_std_sensor.proto",
+        "etc/sensors/proto/sns_std_sensor.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_std_type.proto",
+      "reference_sha256": "cda769979ae94c9a562b71a2d11e414911a11faea05175e26041c9fa43a36f25",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_std_type.proto",
+          "sha256": "cda769979ae94c9a562b71a2d11e414911a11faea05175e26041c9fa43a36f25",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_std_type.proto",
+          "sha256": "cda769979ae94c9a562b71a2d11e414911a11faea05175e26041c9fa43a36f25",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_std_type.proto",
+        "etc/sensors/proto/sns_std_type.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_step_detect.proto",
+      "reference_sha256": "8e82e22c7a8bdf1c334387b8c376badd5a778d4bb28a4629689f9a4ecbc822df",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_step_detect.proto",
+          "sha256": "8e82e22c7a8bdf1c334387b8c376badd5a778d4bb28a4629689f9a4ecbc822df",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_step_detect.proto",
+          "sha256": "8e82e22c7a8bdf1c334387b8c376badd5a778d4bb28a4629689f9a4ecbc822df",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_step_detect.proto",
+        "etc/sensors/proto/sns_step_detect.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_suid.proto",
+      "reference_sha256": "9f62e62078dc7a08055915bfb63ce9eda43474b0170feec35990a437c04f37c9",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_suid.proto",
+          "sha256": "9f62e62078dc7a08055915bfb63ce9eda43474b0170feec35990a437c04f37c9",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_suid.proto",
+          "sha256": "9f62e62078dc7a08055915bfb63ce9eda43474b0170feec35990a437c04f37c9",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_suid.proto",
+        "etc/sensors/proto/sns_suid.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_thermopile.proto",
+      "reference_sha256": "98e39ce81f11a95a61758b74085f9f4a422348f044e05f001cf79d2d449e6655",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_thermopile.proto",
+          "sha256": "98e39ce81f11a95a61758b74085f9f4a422348f044e05f001cf79d2d449e6655",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_thermopile.proto",
+          "sha256": "98e39ce81f11a95a61758b74085f9f4a422348f044e05f001cf79d2d449e6655",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_thermopile.proto",
+        "etc/sensors/proto/sns_thermopile.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_threshold.proto",
+      "reference_sha256": "d46350ceb618325b6df178ade1a293d55f9913929340a10eaf70b12df0cbb6ff",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_threshold.proto",
+          "sha256": "d46350ceb618325b6df178ade1a293d55f9913929340a10eaf70b12df0cbb6ff",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_threshold.proto",
+          "sha256": "d46350ceb618325b6df178ade1a293d55f9913929340a10eaf70b12df0cbb6ff",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_threshold.proto",
+        "etc/sensors/proto/sns_threshold.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_tilt.proto",
+      "reference_sha256": "c1494a80ddeb4ab4503b55591b5f15875bc24f521561b586517b6d36fdccfe61",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_tilt.proto",
+          "sha256": "c1494a80ddeb4ab4503b55591b5f15875bc24f521561b586517b6d36fdccfe61",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_tilt.proto",
+          "sha256": "c1494a80ddeb4ab4503b55591b5f15875bc24f521561b586517b6d36fdccfe61",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_tilt.proto",
+        "etc/sensors/proto/sns_tilt.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_tilt_to_wake.proto",
+      "reference_sha256": "a645514f22e0896df839ed01a3d078a90490ea5536723f7b08952745625f31eb",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_tilt_to_wake.proto",
+          "sha256": "a645514f22e0896df839ed01a3d078a90490ea5536723f7b08952745625f31eb",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_tilt_to_wake.proto",
+          "sha256": "a645514f22e0896df839ed01a3d078a90490ea5536723f7b08952745625f31eb",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_tilt_to_wake.proto",
+        "etc/sensors/proto/sns_tilt_to_wake.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_ultra_violet.proto",
+      "reference_sha256": "46ea2f781d310ed70d40da603348bf0247e2dfb8bd8912464c928fa40ccf572f",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_ultra_violet.proto",
+          "sha256": "46ea2f781d310ed70d40da603348bf0247e2dfb8bd8912464c928fa40ccf572f",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_ultra_violet.proto",
+          "sha256": "46ea2f781d310ed70d40da603348bf0247e2dfb8bd8912464c928fa40ccf572f",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_ultra_violet.proto",
+        "etc/sensors/proto/sns_ultra_violet.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/proto/sns_wrist_tilt_gesture.proto",
+      "reference_sha256": "1406b5d878fd56fdb15bd731c441566960d693430d7c09d306cf74b05ed75cb6",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/proto/sns_wrist_tilt_gesture.proto",
+          "sha256": "1406b5d878fd56fdb15bd731c441566960d693430d7c09d306cf74b05ed75cb6",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/proto/sns_wrist_tilt_gesture.proto",
+          "sha256": "1406b5d878fd56fdb15bd731c441566960d693430d7c09d306cf74b05ed75cb6",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/proto/sns_wrist_tilt_gesture.proto",
+        "etc/sensors/proto/sns_wrist_tilt_gesture.proto"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/etc/sensors/sns_reg_config",
+      "reference_sha256": "c1e09e88fe3df7f7811e55172e26b13d9dd62d936e90b4aa5c6badb288587807",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/etc/sensors/sns_reg_config",
+          "sha256": "c1e09e88fe3df7f7811e55172e26b13d9dd62d936e90b4aa5c6badb288587807",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/etc/sensors/sns_reg_config",
+          "sha256": "c1e09e88fe3df7f7811e55172e26b13d9dd62d936e90b4aa5c6badb288587807",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/etc/sensors/sns_reg_config",
+        "etc/sensors/sns_reg_config"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    },
+    {
+      "path": "vendor/lib64/a9-camera/vendor.qti.hardware.camera.device@1.0.so",
+      "reference_sha256": "a9ab803e75e6393fc964717934c8c1588e57a0e74ce760bef838a59a4c12f548",
+      "previous_kind": "build-from-source",
+      "status": "present",
+      "raw_candidates": [
+        {
+          "source": "stock/vendor/lib64/vendor.qti.hardware.camera.device@1.0.so",
+          "sha256": "a9ab803e75e6393fc964717934c8c1588e57a0e74ce760bef838a59a4c12f548",
+          "installed_match": true,
+          "vendor_image_sha256": "ff97725746919ab95aaadc1c59777486dcc3fb7f2cbb39ff22e845a235f52204",
+          "installed_byte_match": true
+        },
+        {
+          "source": "golden/vendor/lib64/vendor.qti.hardware.camera.device@1.0.so",
+          "sha256": "a9ab803e75e6393fc964717934c8c1588e57a0e74ce760bef838a59a4c12f548",
+          "installed_match": true,
+          "vendor_image_sha256": "2a7d5d8605181615d47ddc9ac992c4b06daec11eadb740d626a9fd0868678e2a",
+          "installed_byte_match": true
+        }
+      ],
+      "source_candidates": [
+        "vendor/lib64/a9-camera/vendor.qti.hardware.camera.device@1.0.so",
+        "lib64/a9-camera/vendor.qti.hardware.camera.device@1.0.so",
+        "vendor/lib64/vendor.qti.hardware.camera.device@1.0.so",
+        "lib64/vendor.qti.hardware.camera.device@1.0.so",
+        "system/apex/com.android.vndk.current/lib64/vendor.qti.hardware.camera.device@1.0.so",
+        "system/apex/com.android.vndk.v30/lib64/vendor.qti.hardware.camera.device@1.0.so",
+        "system/lib64/vendor.qti.hardware.camera.device@1.0.so",
+        "system_ext/lib64/vendor.qti.hardware.camera.device@1.0.so",
+        "system/apex/com.android.art.release/lib64/vendor.qti.hardware.camera.device@1.0.so",
+        "system/apex/com.android.i18n/lib64/vendor.qti.hardware.camera.device@1.0.so"
+      ],
+      "installed_reconstruction": "fresh RC1-D2 exact installed hash"
+    }
+  ],
+  "moved_to_public_linux_firmware": [
+    {
+      "path": "vendor/firmware/a9gpu/qcom/a630_sqe.fw",
+      "sha256": "1c21b527d9183487cc550dabbb3f43e555df5a977a461934fc61f0635a9aa90c"
+    },
+    {
+      "path": "vendor/firmware/ath10k/WCN3990/hw1.0/hisense/hlte556n/firmware-5.bin",
+      "sha256": "80daf4f3a89e6ea8222e45387bb362c854fcd30c02e9da59ca723b39b269cdd2"
+    },
+    {
+      "path": "vendor/firmware/qcom/a630_sqe.fw",
+      "sha256": "1c21b527d9183487cc550dabbb3f43e555df5a977a461934fc61f0635a9aa90c"
+    }
+  ],
+  "accepted_rc1d2": {
+    "status": "PASS",
+    "scope": "74 fresh stock-only delta comparisons +583 accepted prior individual proofs; not full image or runtime qualification",
+    "summary": {
+      "delta_selected": 74,
+      "fresh_stock_exact": 74,
+      "delta_installed_exact": 74,
+      "unclosed": [],
+      "full_selection": 659,
+      "full_selection_missing": 0,
+      "input_audit_rc": 0,
+      "previous_accepted_owner_installed_exact": 583,
+      "combined_individual_installed_exact": 657,
+      "combined_individual_installed_count": 657,
+      "public_firmware_in_owner_selection": false,
+      "stock_only_complete": true,
+      "installed_selection_complete": true,
+      "scope": "74 fresh stock-only delta comparisons +583 accepted prior individual proofs; not full image or runtime qualification",
+      "public_redistribution": false,
+      "cleanup_owner": "coordinator invocation, no mounts/device/active children; scratch retained"
+    },
+    "artifacts": {
+      "summary.json": {
+        "path": "owner-dump-d2-r2/summary.json",
+        "sha256": "4bf5dd710c8c51d6a4a46683cca1c1224feaee5d5fb07ca61d16e8436a26ba22"
+      },
+      "delta-proofs.json": {
+        "path": "owner-dump-d2-r2/delta-proofs.json",
+        "sha256": "07e84bd28a119725eecb32ec17c6f46141462ce506305a48f7cad5b88e550958"
+      },
+      "input-audit.json": {
+        "path": "owner-dump-d2-r2/input-audit.json",
+        "sha256": "59f8c5659a46a336d338f7260435fda4d8975b298436fab8b624a82844cbb2b6"
+      }
+    },
+    "device_source_commit": "973b65493b1d695285a40e207641b623593c4c0a"
+  }
+}

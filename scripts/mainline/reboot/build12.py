@@ -112,7 +112,7 @@ def main():
     for dest in runtime.rglob('*'):
         source = MAIN/dest.relative_to(runtime)
         if dest.is_file() and source.is_file(): shutil.copyfile(source, dest)
-    for name in ('reboot/fbe-public-auth.py', 'reboot/rpmb-evidence.py'):
+    for name in ('reboot/fbe-state.sh', 'reboot/fbe-public-auth.py', 'reboot/rpmb-evidence.py'):
         shutil.copyfile(MAIN/name, runtime/name)
     compiler = runtime/'tools/bin/secilc'
     shutil.copyfile(ROOT/'android/dl/cf_arm64_x/otatools/bin/secilc', compiler); compiler.chmod(0o755)

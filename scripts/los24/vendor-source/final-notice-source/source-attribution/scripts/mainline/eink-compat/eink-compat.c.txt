@@ -1,0 +1,6 @@
+scripts/mainline/eink-compat/eink-compat.c
+/* A9 v7 socket/property compatibility for the mainline E Ink driver.
+ * No vendor blobs, DRM master, waveform generation or raw I2C access.
+ * Contract and provenance: docs/mainline-eink-compat.md.
+ * SPDX-License-Identifier: MIT
+ */

@@ -1,0 +1,5 @@
+scripts/mainline/android/gnss-hal/upstream/g1-loc.c
+/* SPDX-License-Identifier: Apache-2.0
+ * G1 QMI LOC codec and single-session state machine. No I/O except through
+ * struct g1_link and the bounded output stream. See g1-loc.h.
+ */

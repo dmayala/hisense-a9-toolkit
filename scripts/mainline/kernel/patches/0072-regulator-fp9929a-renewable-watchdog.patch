@@ -1,0 +1,172 @@
+From: A9 mainline contributors <dmayala@users.noreply.github.com>
+Date: Thu, 29 Oct 2026 23:50:00 +0000
+Subject: [PATCH 0072] regulator: fp9929a: renew output watchdog and acknowledge timeout
+
+Keep the default 20-second inactivity deadline. Serialize kicks with expiry,
+and expose a narrow off-only timeout acknowledgement for bounded consumer recovery.
+Existing exports and emergency/manual-clear behavior remain unchanged.
+
+--- a/drivers/regulator/fp9929a.c
++++ b/drivers/regulator/fp9929a.c
+@@ -157,7 +157,9 @@
+ 
+ 
+ /*
+- * max_on_ms: the per-power-up HV limit, counted from energize (before PWRUP).
++ * max_on_ms: the per-power-up HV inactivity limit, armed before PWRUP.
++ * Physical output may renew it via fp9929a_watchdog_kick(); without kicks
++ * the original per-power-up deadline applies.
+  * 1..FP9929A_MAX_ON_CEIL ms; 0 (no limit) and larger values are refused, and
+  * so is any change while the rails are energized: a new value only ever
+  * applies to the NEXT power-up. The accepted ceiling is ten minutes; the
+@@ -416,6 +418,45 @@
+ 	       time_after_eq(jiffies, READ_ONCE(fp->deadline));
+ }
+ 
++/* Process context, no I2C or GPIO. The existing PMIC device-node interface
++ * avoids exposing regulator internals. gate_lock pins the singleton until
++ * forget_inst and serializes renewal with both watchdog expiry decisions.
++ * Never take fp->lock here: renewal must not wait behind stalled I2C.
++ */
++int fp9929a_watchdog_kick(struct device_node *np)
++{
++	struct fp9929a *fp;
++	unsigned long delay;
++	int ret = 0;
++
++	mutex_lock(&fp9929a_gate_lock);
++	fp = READ_ONCE(fp9929a_inst);
++	if (!fp || fp->client->dev.of_node != np) {
++		ret = -ENODEV;
++		goto out;
++	}
++	if (!READ_ONCE(fp->energized))
++		goto out;	/* off is a no-op, including an already latched fault */
++	if (READ_ONCE(fp->expired) || READ_ONCE(fp->forced_off) ||
++	    fp9929a_expired(fp)) {
++		ret = -ETIMEDOUT;
++		goto out;	/* a late output cannot revive a due watchdog */
++	}
++	if (!READ_ONCE(allow_power_on) || atomic_read(&fp9929a_emerg) ||
++	    atomic_read(&fp9929a_emerg_busy)) {
++		ret = -EPERM;
++		goto out;
++	}
++	/* Use the interval captured by this power-up, never a new global value. */
++	delay = msecs_to_jiffies(fp->max_on_ms);
++	WRITE_ONCE(fp->deadline, jiffies + delay);
++	mod_delayed_work(system_highpri_wq, &fp->max_on_work, delay);
++out:
++	mutex_unlock(&fp9929a_gate_lock);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(fp9929a_watchdog_kick);
++
+ static void fp9929a_max_on_work(struct work_struct *work)
+ {
+ 	struct fp9929a *fp = container_of(to_delayed_work(work), struct fp9929a,
+@@ -441,7 +482,8 @@
+ 		mutex_unlock(&fp9929a_gate_lock);
+ 		mutex_lock(&fp->lock);
+ 	}
+-	/* the deadline check ignores a stale run from an earlier power-up */
++	/* A stale run after a kick must observe the renewed deadline atomically. */
++	mutex_lock(&fp9929a_gate_lock);
+ 	if ((fp->on || fp->energized) && fp9929a_expired(fp)) {
+ 		fp9929a_power_down(fp);
+ 		fp->forced_off = true;
+@@ -451,6 +493,7 @@
+ 	}
+ 	if (!fp->energized)
+ 		WRITE_ONCE(fp->expired, false);
++	mutex_unlock(&fp9929a_gate_lock);
+ 	mutex_unlock(&fp->lock);
+ }
+ 
+@@ -915,6 +958,56 @@
+ }
+ EXPORT_SYMBOL_GPL(fp9929a_recover_starvation);
+ 
++/* Explicit consumer acknowledgement of a completed watchdog shutdown only.
++ * Unlike clear_fault this never clears an emergency, advances the manual
++ * clear generation, changes a gate, or drives a pin. The consumer must first
++ * stop its transport and enforce its own repeated-dropout limit.
++ */
++int fp9929a_watchdog_recover(struct device_node *np)
++{
++	struct i2c_client *client = of_find_i2c_device_by_node(np);
++	struct fp9929a *fp;
++	int ret = -ENODEV;
++
++	if (!client)
++		return ret;
++	/* A device reference alone does not pin devm state against unbind. */
++	device_lock(&client->dev);
++	if (!client->dev.driver || strcmp(client->dev.driver->name, "fp9929a"))
++		goto put;
++	fp = i2c_get_clientdata(client);
++	if (!fp)
++		goto put;
++	mutex_lock(&fp->lock);
++	mutex_lock(&fp9929a_gate_lock);
++	if (READ_ONCE(fp9929a_inst) != fp || client->dev.of_node != np)
++		goto unlock;
++	if (fp->on || fp->energized) {
++		ret = -EBUSY;
++		goto unlock;
++	}
++	if (atomic_read(&fp9929a_emerg) || atomic_read(&fp9929a_emerg_busy) ||
++	    gpiod_get_value_cansleep(fp->vcom_en) != 0 ||
++	    gpiod_get_value_cansleep(fp->pwrup) != 0) {
++		ret = -EPERM;
++		goto unlock;
++	}
++	ret = -EAGAIN;
++	if (fp->forced_off) {
++		fp->forced_off = false;
++		WRITE_ONCE(fp->expired, false);
++		ret = 0;
++	}
++unlock:
++	mutex_unlock(&fp9929a_gate_lock);
++	mutex_unlock(&fp->lock);
++put:
++	device_unlock(&client->dev);
++	put_device(&client->dev);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(fp9929a_watchdog_recover);
++
+ static void fp9929a_unregister_panic(void *data)
+ {
+ 	struct fp9929a *fp = data;
+--- a/include/linux/regulator/fp9929a.h
++++ b/include/linux/regulator/fp9929a.h
+@@ -50,6 +50,17 @@
+ void fp9929a_starvation_off(const char *why);
+ /* Clears ONLY reason=starvation, never max_on/hard emergency; no power-up. */
+ int fp9929a_recover_starvation(struct device_node *np);
++/* Process context: renew the active max_on_ms interval after physical output.
++ * Off: 0/no-op; due/expired: -ETIMEDOUT; gate/emergency: -EPERM;
++ * unbound or wrong node: -ENODEV. Never powers up or clears a fault.
++ */
++int fp9929a_watchdog_kick(struct device_node *np);
++/* Clear ONLY a completed watchdog latch after orderly consumer shutdown.
++ * 0 only if cleared; -EAGAIN if none; -EBUSY if on/energized;
++ * -EPERM if emergency/busy/pins not confirmed low; -ENODEV if unbound.
++ * No gate, generation, emergency, pin or discharge-interval changes.
++ */
++int fp9929a_watchdog_recover(struct device_node *np);
+ /*
+  * Read-only: VCOM_SETTING (reg 0x02) now, and the code this driver programs.
+  * -EAGAIN when the rails are off, -EPROBE_DEFER while unbound. Never writes;
+@@ -69,6 +80,9 @@
+ static inline void fp9929a_starvation_off(const char *why) {}
+ static inline int fp9929a_recover_starvation(struct device_node *np) { return -ENODEV; }
+ 
++static inline int fp9929a_watchdog_kick(struct device_node *np) { return -ENODEV; }
++static inline int fp9929a_watchdog_recover(struct device_node *np) { return -ENODEV; }
++
+ static inline int fp9929a_read_vcom(struct device_node *np, u8 *now, u8 *programmed)
+ {
+ 	return -ENODEV;

@@ -1,0 +1,50 @@
+From: A9 mainline contributors <dmayala@users.noreply.github.com>
+Date: Thu, 29 Oct 2026 12:01:00 +0000
+Subject: [PATCH] i2c: qcom-geni: snapshot SE state on a GPI CH STOP timeout
+
+Log the serial-engine status registers when a GPI DMA transfer times out
+and the channel stop does not complete, so the next natural bus timeout
+on the A9 touch bus leaves evidence.
+---
+--- a/drivers/i2c/busses/i2c-qcom-geni.c
++++ b/drivers/i2c/busses/i2c-qcom-geni.c
+@@ -793,7 +793,7 @@
+ {
+ 	struct dma_slave_config config = {};
+ 	struct gpi_i2c_config peripheral = {};
+-	int i, ret = 0;
++	int i, ret = 0, rx_ret, tx_ret;
+ 	unsigned long time_left;
+ 	dma_addr_t tx_addr, rx_addr;
+ 	void *tx_buf = NULL, *rx_buf = NULL;
+@@ -878,6 +878,16 @@
+ 			time_left = wait_for_completion_timeout(&gi2c->done, XFER_TIMEOUT);
+ 			if (!time_left) {
+ 				dev_err(gi2c->se.dev, "%s:I2C timeout\n", __func__);
++				/* Capture before terminate/reset changes the SE state. */
++				dev_err_ratelimited(gi2c->se.dev,
++					"GPI_TIMEOUT msg=%d/%d len=%u flags=%x m_cmd=%x m_irq=%x status=%x ios=%x dma=%x if_disable=%x\n",
++					i, num, msgs[i].len, msgs[i].flags,
++					readl_relaxed(gi2c->se.base + SE_GENI_M_CMD0),
++					readl_relaxed(gi2c->se.base + SE_GENI_M_IRQ_STATUS),
++					readl_relaxed(gi2c->se.base + SE_GENI_STATUS),
++					readl_relaxed(gi2c->se.base + SE_GENI_IOS),
++					readl_relaxed(gi2c->se.base + SE_GENI_DMA_MODE_EN),
++					readl_relaxed(gi2c->se.base + GENI_IF_DISABLE_RO));
+ 				gi2c->err = -ETIMEDOUT;
+ 			}
+ 		}
+@@ -897,8 +907,11 @@
+ 
+ err:
+ 	dev_err(gi2c->se.dev, "GPI transfer failed: %d\n", ret);
+-	dmaengine_terminate_sync(gi2c->rx_c);
+-	dmaengine_terminate_sync(gi2c->tx_c);
++	rx_ret = dmaengine_terminate_sync(gi2c->rx_c);
++	tx_ret = dmaengine_terminate_sync(gi2c->tx_c);
++	dev_err_ratelimited(gi2c->se.dev,
++			    "GPI_RECOVERY transfer=%d terminate_rx=%d terminate_tx=%d\n",
++			    ret, rx_ret, tx_ret);
+ 	if (gi2c->is_tx_multi_desc_xfer)
+ 		geni_i2c_gpi_multi_desc_unmap(gi2c, msgs, &peripheral);
+ 	else

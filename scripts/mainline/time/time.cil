@@ -1,0 +1,44 @@
+; RTC-relative ATS persistence. No RTC write, persist write, Binder, QMI,
+; external network, block-device or general application-data permission.
+(type a9_time)
+(roletype r a9_time)
+(typeattributeset domain (a9_time))
+(type a9_time_exec)
+(roletype object_r a9_time_exec)
+(typeattributeset file_type (a9_time_exec))
+(typeattributeset exec_type (a9_time_exec))
+(typeattributeset vendor_file_type (a9_time_exec))
+(type a9_time_data_file)
+(roletype object_r a9_time_data_file)
+(typeattributeset file_type (a9_time_data_file))
+(typeattributeset data_file_type (a9_time_data_file))
+(typetransition init_202504 a9_time_exec process a9_time)
+; The transition does not grant the source domain access to the entrypoint.
+; Match domain_trans's source-side read/execute permission before execve.
+(allow init_202504 a9_time_exec (file (getattr open read execute)))
+(allow init_202504 a9_time (process (transition rlimitinh siginh)))
+; The selected cache is built with -D, so allow rather than dontaudit this
+; harmless transition permission to suppress the observed noatsecure AVC.
+(allow init_202504 a9_time (process (noatsecure)))
+(allow a9_time a9_time_exec (file (entrypoint execute read open getattr map)))
+(allow a9_time vendor_file_202504 (dir (search)))
+(allow a9_time system_file_202504 (dir (search getattr)))
+(allow a9_time system_data_root_file_202504 (dir (search)))
+(allow a9_time vendor_data_file_202504 (dir (search)))
+(allow a9_time device_202504 (dir (search)))
+(allow a9_time rtc_device_202504 (chr_file (open read getattr ioctl)))
+(allowx a9_time rtc_device_202504 (ioctl chr_file (0x7009)))
+(allow a9_time self (capability (sys_time)))
+(allow a9_time self (anon_inode (create getattr read write)))
+(allow a9_time a9_time_data_file (dir (open read search getattr write add_name remove_name)))
+(allow a9_time a9_time_data_file (file (create open read write getattr rename unlink)))
+(allow vendor_init_202504 a9_time_data_file (dir (create open read write search getattr setattr relabelfrom relabelto add_name)))
+(allow vendor_init_202504 a9_time_data_file (file (getattr relabelfrom relabelto)))
+; One main-logcat record per successful ATS update, plus startup/error status.
+(allow a9_time self (unix_dgram_socket (create write getattr)))
+(allow a9_time socket_device_202504 (dir (search getattr)))
+(allow a9_time logdw_socket_202504 (sock_file (write)))
+(allow a9_time logd_202504 (unix_dgram_socket (sendto)))
+; Android init launches the service; inherited stderr remains /dev/null.
+(allow a9_time init_202504 (fd (use)))
+(allow a9_time null_device_202504 (chr_file (open read write getattr)))

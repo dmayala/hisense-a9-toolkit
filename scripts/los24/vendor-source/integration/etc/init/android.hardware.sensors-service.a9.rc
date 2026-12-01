@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+service vendor.sensors-a9 /vendor/bin/hw/android.hardware.sensors-service.a9
+    seclabel u:r:hal_sensors_default:s0
+    class hal
+    disabled
+    user system
+    group system
+
+# Ready means ADSP running, registry listener ready and SNS 400 advertised.
+on property:vendor.a9.sensors.ready=1
+    start vendor.sensors-a9
+
+# Failed setup must release framework startup with the HAL's existing empty
+# list behavior. state=* requires a nonempty setup state, so the initial
+# init.svc=stopped value cannot start the HAL before setup has run.
+on property:init.svc.vendor.a9-sensors=stopped && property:vendor.a9.sensors.state=*
+    start vendor.sensors-a9
+
+# R131 builds sensors in by default. Preserve the HAL's immediate empty list
+# when the boolean kill switch is off or absent (default-off semantics).
+on boot && property:persist.a9.sensors=0
+    start vendor.sensors-a9
+
+on boot && property:persist.a9.sensors=
+    start vendor.sensors-a9

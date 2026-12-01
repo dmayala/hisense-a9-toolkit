@@ -11,8 +11,30 @@ Stock disassembly establishes a concrete raw-layout difference: for a
 320x240 picture, stock linear NV12 uses393216 bytes with UV offset262144;
 mainline originally used147456 bytes with UV offset98304. **The subsequent
 393216-byte padding comparison also reset.** Raw capacity alone is therefore
-less compelling. The next experiment is the bounded packet/stage capture below,
-rather than another allocator or padding substitution.
+less compelling. Capture3 below further weakens layout and prioritizes the
+protected-internals integ30 variant. The bounded packet capture design remains
+documented for a later wire comparison.
+
+## Capture 3 follow-up and integ30 priority
+
+agent's rooted stock-kernel/vendor Capture 3 (`stock-hvenc-capture-20261025/`
+`cap3-21.trace`, `FACTS-cap1.md`) successfully encoded 30/30 tight NV12 frames:
+320×240, filled length115200, capacity393216, 10fps/300kbps. All three OMX
+colors21/0x7f420888/0x7fa30c04 passed, no C2D or reset. This strongly weakens
+input layout/filled length as the discriminator. It does not measure firmware's
+internal read layout.
+
+Exact same-case internal allocations are scratch1175552, scratch1 385024,
+scratch2 299008 and protected persist20480. The latter uses heap_mask0x200,
+SMEMflags5 and IOVA0x257f0000 (Capture1 used0x257f8000). Stock core/core0
+are384MHz before first input. The old broad NS-internals statement is corrected
+below: the allocator forces encoder persist into CP_NON_PIXEL VMID11 despite a
+nonsecure session. Ordinary NS low-IOVA mapping would not match this contract.
+
+[The stock kernel reference](stock-hvenc-kernel.md) gives allocator addresses,
+full startup/properties/capture methods and the one next opt-in integ30 kernel
+variant: protected persist domain/backing, measured internal floors/page rounding,
+and384MHz encoder clock. No on-phone result for that patch is claimed.
 
 ## What the new capture establishes
 
@@ -67,7 +89,7 @@ function extents, missing carrier regions and decompiler warnings apply.
 | Area | Stock behavior and address | Meaning for integ29 |
 | --- | --- | --- |
 | Startup order | `msm_vidc_start_streaming@0xffffff8008ddd750`: properties/requirements, internal registrations, LOAD_RES, START, pending buffers; state transition `0xffffff8008db0cc8` waits for START completion. | Broad ordering matches. Deferred buffers follow list/userspace order; no universal stock ETB-before-FTB rule was established. |
-| Nonsecure CB | `msm_smem_get_context_bank@0xffffff8008e23a10` matches secure state and buffer type. Nonsecure input/output/internal buffers select `venus_ns`; raw pixels use `secure_pixel` only for secure encoding. | Stock NS SIDs0x860/0x880 match mainline. Moving this nonsecure test into the secure pixel bank has no supporting evidence. |
+| Nonsecure CB | `msm_smem_get_context_bank@0xffffff8008e23a10` matches secure state and buffer type. Ordinary nonsecure input/output/scratch select `venus_ns`, but encoder HAL persist0x200 is explicitly promoted to protected CP_NON_PIXEL VMID11 and the secure nonpixel CB. This exception was missed in the initial reading; see [stock reference](stock-hvenc-kernel.md). | Stock NS SIDs0x860/0x880 match ordinary mainline buffers; persist needs the separate nonpixel SID0x804/mask0xe0 and protected backing. Secure pixel SID0x863 is not the persist bank. |
 | IOVA | Stock DT NS pool `[0x70800000,0xe0000000)`; importer `0xffffff8008e204b8` uses the selected bank's mapped address plus offset. | Mainline upper DMA limit0xdfffffff and protection boundary0x70800000 match. Its generic allocator has no explicit stock lower-pool reservation. Actual failed-run input/output/internal IOVAs and hardware CB/TTBR are unlogged, so valid placement is unresolved. |
 | Mapping/cache | The same stock importer maps bidirectionally. Cached-input qbuf calls `msm_smem_cache_operations@0xffffff8008e23478` through `0xffffff8008dcee78`, with partial CPU-access synchronization. | Bidirectional Y is confirmed in this run; changing that flag already failed to discriminate. MMAP uses vb2's allocation/cache path, avoiding the gralloc DMA-BUF exporter/converter contract. Shared mapping defects remain possible. |
 | Pixel format | Stock raw-format setter `0xffffff8008dfee78` sends input color property0x1003 and, for NV12, constraints0x201002. Its initial Q128/UBWC default is a different format. | The probe requests NV12; the matching mainline encoder maps it to HFI color2, distinct from UBWC0x8002. No evidence shows an RGBA or UBWC buffer mislabeled as NV12. |

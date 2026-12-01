@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "repositories": {
+    "device/google/cuttlefish": {
+      "path": "device/google/cuttlefish",
+      "revision": "283645aacf6cdb56cc31a9362f54d412dbc132a1",
+      "name": "device/google/cuttlefish",
+      "url": "https://android.googlesource.com/device/google/cuttlefish",
+      "tree": "4156349bff4677184427409d9f633edb45e4ba84"
+    },
+    "hardware/interfaces": {
+      "path": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "name": "LineageOS/android_hardware_interfaces",
+      "url": "https://github.com/LineageOS/android_hardware_interfaces",
+      "tree": "bdcf4e7ac57e923337c2ff44b21eac2cc773d1eb"
+    },
+    "system/bpf": {
+      "path": "system/bpf",
+      "revision": "1787201ef62581ee5532fdb1e5b0cbc3fb137dab",
+      "name": "LineageOS/android_system_bpf",
+      "url": "https://github.com/LineageOS/android_system_bpf",
+      "tree": "3492dba3e39c3e15ee61454faae2ff385e27622a"
+    },
+    "bionic": {
+      "path": "bionic",
+      "revision": "ff3bb041547924ac1a7504e4b3bd3ea18169ca2f",
+      "name": "LineageOS/android_bionic",
+      "url": "https://github.com/LineageOS/android_bionic",
+      "tree": "2cd0cc579e3f22708348bc20f88c9e74c048ae18"
+    },
+    "system/core": {
+      "path": "system/core",
+      "revision": "65d661b1a536701e8b118be4e9728d7b5ca727c9",
+      "name": "LineageOS/android_system_core",
+      "url": "https://github.com/LineageOS/android_system_core",
+      "tree": "6fa7b04988888f4e9f91a14b9de8019db08850dc"
+    },
+    "build/soong": {
+      "path": "build/soong",
+      "revision": "a528a88bd553d2a449ad9338a3e944b89a164971",
+      "name": "LineageOS/android_build_soong",
+      "url": "https://github.com/LineageOS/android_build_soong",
+      "tree": "6cb3c4e356598a6ff00011ad02fa63c0ac46ca11"
+    },
+    "prebuilts/clang/host/linux-x86": {
+      "path": "prebuilts/clang/host/linux-x86",
+      "revision": "29182889399818f97baa65ea238c80e8117981eb",
+      "name": "platform/prebuilts/clang/host/linux-x86",
+      "url": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86",
+      "tree": "812819ddb61bac3a3c535302f03efd4cc7825be6"
+    },
+    "cuttlefish-history": {
+      "path": "device/google/cuttlefish",
+      "revision": "43c11096d09793b80680ee4483184e7cb399a460",
+      "name": "device/google/cuttlefish",
+      "url": "https://android.googlesource.com/device/google/cuttlefish",
+      "tree": "27da0292ee5ced373ef5edfb0d248a2553a5d773"
+    },
+    "toolkit": {
+      "path": ".",
+      "revision": "ae99a4150cfb5e43414918ac7ab5e99436b18a5d",
+      "url": "A9 repository public export",
+      "tree": "60306fb38af440e89917522f61bd0bb4b70e8b4f"
+    }
+  },
+  "files": [
+    {
+      "repository": "device/google/cuttlefish",
+      "revision": "283645aacf6cdb56cc31a9362f54d412dbc132a1",
+      "path": "guest/hals/health/health-aidl.cpp",
+      "git_blob": "ba50cfb62ccb8e290dabf5766452c626c2009680",
+      "mode": "100644",
+      "bytes": 4957,
+      "sha256": "5b7b8cae5e3849bd77182020f4210d9c661cc0aef361ded8447120dc9693a229",
+      "published_copy": "upstream/health-aidl.cpp",
+      "role": "source"
+    },
+    {
+      "repository": "cuttlefish-history",
+      "revision": "43c11096d09793b80680ee4483184e7cb399a460",
+      "path": "guest/hals/health/storage/Android.bp",
+      "git_blob": "352ab2644c53d493d4bca1c10bcab58666b7615d",
+      "mode": "100644",
+      "bytes": 2089,
+      "sha256": "3aca54d67f5d4d186276a51ab24451e110cb0e7d3c8ac027e91cc9eee30ff60a",
+      "published_copy": "storage/Android.bp",
+      "role": "source",
+      "stage": "storage/Android.bp"
+    },
+    {
+      "repository": "cuttlefish-history",
+      "revision": "43c11096d09793b80680ee4483184e7cb399a460",
+      "path": "guest/hals/health/storage/Storage.cpp",
+      "git_blob": "afaf947c21b2acf9544bf4bbea31d674bb297a16",
+      "mode": "100644",
+      "bytes": 1252,
+      "sha256": "4e0824b5ee44e003093fa3ddc43be5a33f262e2c934d412bd3aaf15b47af31e8",
+      "published_copy": "storage/Storage.cpp",
+      "role": "source",
+      "stage": "storage/Storage.cpp"
+    },
+    {
+      "repository": "cuttlefish-history",
+      "revision": "43c11096d09793b80680ee4483184e7cb399a460",
+      "path": "guest/hals/health/storage/Storage.h",
+      "git_blob": "39496232e6fc553221b4b784d591fcb7e357c55e",
+      "mode": "100644",
+      "bytes": 987,
+      "sha256": "1436fb73ba436a6cc49b24d201e05787071b3df18fec5393352fc961295d02a9",
+      "published_copy": "storage/Storage.h",
+      "role": "source",
+      "stage": "storage/Storage.h"
+    },
+    {
+      "repository": "cuttlefish-history",
+      "revision": "43c11096d09793b80680ee4483184e7cb399a460",
+      "path": "guest/hals/health/storage/android.hardware.health.storage-service.cuttlefish.rc",
+      "git_blob": "3f22dd42551ce29be74ee22c97dfde3edd636125",
+      "mode": "100644",
+      "bytes": 876,
+      "sha256": "83ef711fcced29ecb6e7b8af95de26f86e10a2aacf384cf3dacea69178688142",
+      "published_copy": "storage/android.hardware.health.storage-service.cuttlefish.rc",
+      "role": "source",
+      "stage": "storage/android.hardware.health.storage-service.cuttlefish.rc"
+    },
+    {
+      "repository": "cuttlefish-history",
+      "revision": "43c11096d09793b80680ee4483184e7cb399a460",
+      "path": "guest/hals/health/storage/android.hardware.health.storage-service.cuttlefish.xml",
+      "git_blob": "d044e8aabdab70d353d4748f29b60acdb6144958",
+      "mode": "100644",
+      "bytes": 880,
+      "sha256": "155c527eb96fbeef528449c2c72743b5f9c43c6769b35a4b448c96d9b12ac97b",
+      "published_copy": "storage/android.hardware.health.storage-service.cuttlefish.xml",
+      "role": "source",
+      "stage": "storage/android.hardware.health.storage-service.cuttlefish.xml"
+    },
+    {
+      "repository": "cuttlefish-history",
+      "revision": "43c11096d09793b80680ee4483184e7cb399a460",
+      "path": "guest/hals/health/storage/apex_file_contexts",
+      "git_blob": "0f66bc0e85ef722776656bbc5c2cbf595419465d",
+      "mode": "100644",
+      "bytes": 298,
+      "sha256": "2c619ae1024e80e28f6986e343603fcf633f5f9a348f6d1cb0ceddf4616f7090",
+      "published_copy": "storage/apex_file_contexts",
+      "role": "source",
+      "stage": "storage/apex_file_contexts"
+    },
+    {
+      "repository": "cuttlefish-history",
+      "revision": "43c11096d09793b80680ee4483184e7cb399a460",
+      "path": "guest/hals/health/storage/apex_manifest.json",
+      "git_blob": "a4a37966c7eb727f61c504abe18fe9495967c9ae",
+      "mode": "100644",
+      "bytes": 65,
+      "sha256": "09747df6822485bba8a200fc3c05ed8043000e4ab8d2d7d2f548acaf6af6683d",
+      "published_copy": "storage/apex_manifest.json",
+      "role": "source",
+      "stage": "storage/apex_manifest.json"
+    },
+    {
+      "repository": "cuttlefish-history",
+      "revision": "43c11096d09793b80680ee4483184e7cb399a460",
+      "path": "guest/hals/health/storage/service.cpp",
+      "git_blob": "87adf3eef64b552983175a8c3dd7c943423f9572",
+      "mode": "100644",
+      "bytes": 1290,
+      "sha256": "88044ec01867b71bc18754af9a2adf7ec6c52a9cddd3f744154b32c63d192d22",
+      "published_copy": "storage/service.cpp",
+      "role": "source",
+      "stage": "storage/service.cpp"
+    },
+    {
+      "repository": "device/google/cuttlefish",
+      "revision": "283645aacf6cdb56cc31a9362f54d412dbc132a1",
+      "path": "guest/hals/health/Android.bp",
+      "git_blob": "883ada32bdf58db3c8b6c95e25d5400a2aa0b7bd",
+      "mode": "100644",
+      "bytes": 3619,
+      "sha256": "4bd396417dcf04aed7d7e478b503305ca25e067c8de9dc6772fa1fa48bdf173d",
+      "published_copy": "source-declarations/device_google_cuttlefish__guest_hals_health_Android.bp",
+      "role": "platform-dependency"
+    },
+    {
+      "repository": "device/google/cuttlefish",
+      "revision": "283645aacf6cdb56cc31a9362f54d412dbc132a1",
+      "path": "apex/keys/Android.bp",
+      "git_blob": "85184bc1383eeb5adf9a39e98822ac75e039212d",
+      "mode": "100644",
+      "bytes": 936,
+      "sha256": "a0b3f0e525d732889a74dffbf149b04027c247356f67860d5cdb2a0328ceb397",
+      "published_copy": "source-declarations/device_google_cuttlefish__apex_keys_Android.bp",
+      "role": "platform-dependency"
+    },
+    {
+      "repository": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "path": "health/utils/libhealthloop/Android.bp",
+      "git_blob": "e1b89d14c2b314d7fdb5b66ac92d4ea245725997",
+      "mode": "100644",
+      "bytes": 2807,
+      "sha256": "e9edb97f8ff039534b5a35e5260789d3ef63a54c93ecbd8ecc218c861c86532c",
+      "published_copy": "source-declarations/hardware_interfaces__health_utils_libhealthloop_Android.bp",
+      "role": "platform-dependency"
+    },
+    {
+      "repository": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "path": "health/utils/libhealthloop/filterPowerSupplyEvents.c",
+      "git_blob": "6f295c70983ad9c03d6bad051ada5f9861790a61",
+      "mode": "100644",
+      "bytes": 3371,
+      "sha256": "371ca11052920914dffddccfc1c143f0a4ca253bb51fa3ecd5f2c2c9ebd2df2f",
+      "published_copy": "source-declarations/hardware_interfaces__health_utils_libhealthloop_filterPowerSupplyEvents.c",
+      "role": "platform-dependency"
+    },
+    {
+      "repository": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "path": "health/aidl/default/Health.cpp",
+      "git_blob": "d1c61213817ee17a93f5fcea19ee12af8aa49892",
+      "mode": "100644",
+      "bytes": 17165,
+      "sha256": "9078170dc915bbba6d0be195676b039317a62230ead340807957cd078fcf770e",
+      "published_copy": "source-declarations/hardware_interfaces__health_aidl_default_Health.cpp",
+      "role": "platform-dependency"
+    },
+    {
+      "repository": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "path": "health/aidl/default/Android.bp",
+      "git_blob": "e584e670cfa85b47d0ee8a3833ba8d474a5b0cf7",
+      "mode": "100644",
+      "bytes": 5507,
+      "sha256": "2e6b434350e152fef1c649d3f71bcbf41578f72d03a2305dfa7e1d58cfb03952",
+      "published_copy": "source-declarations/hardware_interfaces__health_aidl_default_Android.bp",
+      "role": "platform-dependency"
+    },
+    {
+      "repository": "build/soong",
+      "revision": "a528a88bd553d2a449ad9338a3e944b89a164971",
+      "path": "bpf/bpf.go",
+      "git_blob": "fd4e07a9a12aeb45f7dcfdccd83722a94a1ab271",
+      "mode": "100644",
+      "bytes": 9387,
+      "sha256": "8dc574efa5656fe77aaa90e0f855a31d108e084d6b04bbbd7119d0a6cf7c208e",
+      "published_copy": "source-declarations/build_soong__bpf_bpf.go",
+      "role": "platform-dependency"
+    },
+    {
+      "repository": "build/soong",
+      "revision": "a528a88bd553d2a449ad9338a3e944b89a164971",
+      "path": "cc/config/global.go",
+      "git_blob": "2188687602d4badafd300dff8c018c70cd5b8245",
+      "mode": "100644",
+      "bytes": 25355,
+      "sha256": "dbfd7e8750584e6ba7183f838cbd4ead78ace22de6e6469b391f8b599d8d3d5a",
+      "published_copy": "source-declarations/build_soong__cc_config_global.go",
+      "role": "platform-dependency"
+    },
+    {
+      "repository": "system/bpf",
+      "revision": "1787201ef62581ee5532fdb1e5b0cbc3fb137dab",
+      "path": "include/defs/android_bpf_defs.h",
+      "git_blob": "db1a0e60a79a53390ac749274cd7c037547c81de",
+      "mode": "100644",
+      "bytes": 5758,
+      "sha256": "86430a1faf339225bb831b45368cb4c37cbef2c48c21d976ad1c06183153379c",
+      "published_copy": "source-declarations/system_bpf__include_defs_android_bpf_defs.h",
+      "role": "platform-dependency"
+    },
+    {
+      "repository": "system/bpf",
+      "revision": "1787201ef62581ee5532fdb1e5b0cbc3fb137dab",
+      "path": "include/bpf/bpf_helpers.h",
+      "git_blob": "b457dee19cb1346a5dd921421e66dc77f93e52ea",
+      "mode": "100644",
+      "bytes": 26755,
+      "sha256": "c4a079e38f7ec63159235d18dcc61d270eb2f35802a3fca5ae35e2b43d4d4dc2",
+      "published_copy": "source-declarations/system_bpf__include_bpf_bpf_helpers.h",
+      "role": "platform-dependency"
+    },
+    {
+      "repository": "system/bpf",
+      "revision": "1787201ef62581ee5532fdb1e5b0cbc3fb137dab",
+      "path": "include/bpf/bpf_map_def.h",
+      "git_blob": "c98f40b4ea912ed55742fdb0d1931938472a8126",
+      "mode": "100644",
+      "bytes": 10673,
+      "sha256": "97ef905e207c765dafa8b62fd258cc9322aa6d784107284240d1877dfdff8c98",
+      "published_copy": "source-declarations/system_bpf__include_bpf_bpf_map_def.h",
+      "role": "platform-dependency"
+    },
+    {
+      "repository": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "path": "NOTICE",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "mode": "100644",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "published_copy": "notices/hardware-interfaces-NOTICE",
+      "role": "license"
+    },
+    {
+      "repository": "build/soong",
+      "revision": "a528a88bd553d2a449ad9338a3e944b89a164971",
+      "path": "licenses/LICENSE",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "mode": "100644",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "published_copy": "notices/Android-Apache-2.0",
+      "role": "license",
+      "stage": "LICENSE"
+    },
+    {
+      "repository": "device/google/cuttlefish",
+      "revision": "283645aacf6cdb56cc31a9362f54d412dbc132a1",
+      "path": "apex/keys/com.google.cf.apex.avbpubkey",
+      "git_blob": "1fc39e1175d9598367bd5520b16064058e7c749d",
+      "bytes": 1032,
+      "sha256": "f5dad6b020e07dbfa97eaddca604767454dcfd936ac5eeb4d6f3294a1976c736",
+      "role": "public-upstream-development-signing-key-not-copied"
+    },
+    {
+      "repository": "device/google/cuttlefish",
+      "revision": "283645aacf6cdb56cc31a9362f54d412dbc132a1",
+      "path": "apex/keys/com.google.cf.apex.pem",
+      "git_blob": "59de332f2a11f266e556f4777b87a9d09bd167e9",
+      "bytes": 3243,
+      "sha256": "075f0d992cffdd14422717dd18bdab72bf66e66cd61ac88e45d929fadac17501",
+      "role": "public-upstream-development-signing-key-not-copied"
+    },
+    {
+      "repository": "device/google/cuttlefish",
+      "revision": "283645aacf6cdb56cc31a9362f54d412dbc132a1",
+      "path": "apex/keys/com.google.cf.apex.pk8",
+      "git_blob": "424387afdef1641e051e5b75b99639304fd172f6",
+      "bytes": 2375,
+      "sha256": "bf1e84a42283de0e311489fd1e1ae85a0cbc2cb701fdfbd290dfe8830abc7f16",
+      "role": "public-upstream-development-signing-key-not-copied"
+    },
+    {
+      "repository": "device/google/cuttlefish",
+      "revision": "283645aacf6cdb56cc31a9362f54d412dbc132a1",
+      "path": "apex/keys/com.google.cf.apex.x509.pem",
+      "git_blob": "db073baedb3d03318835883e55018c905aa436f9",
+      "bytes": 2065,
+      "sha256": "e4a201c9226426684ff722592cb075484b3ed5d772f07cfaf389119e258b7476",
+      "role": "public-upstream-development-signing-key-not-copied"
+    },
+    {
+      "repository": "toolkit",
+      "revision": "ae99a4150cfb5e43414918ac7ab5e99436b18a5d",
+      "path": "scripts/mainline/android/health/patch-health.py",
+      "bytes": 4375,
+      "sha256": "fe8a94de215dad1c56fe48e396e2f8ffedc2da11fd80cd022129218c4e0d334e",
+      "published_copy": "provenance/patch-health.py",
+      "role": "r7-behavior-reference-not-executed"
+    },
+    {
+      "repository": "toolkit",
+      "revision": "ae99a4150cfb5e43414918ac7ab5e99436b18a5d",
+      "path": "scripts/mainline/android/health/android.hardware.health-service.a9.rc",
+      "bytes": 564,
+      "sha256": "ecc08863f8a0083c63d9b49dbcaeca5c2e69354dead0683019b8f0ac4cf3772b",
+      "published_copy": "provenance/android.hardware.health-service.a9.rc",
+      "role": "r7-behavior-reference-not-executed"
+    },
+    {
+      "repository": "toolkit",
+      "revision": "ae99a4150cfb5e43414918ac7ab5e99436b18a5d",
+      "path": "scripts/mainline/android/health/android.hardware.health-service.a9.xml",
+      "bytes": 380,
+      "sha256": "b14c0ad2694d9465c401408db5df8d63d5eef92d98134c073d4c3fbc7600b9a5",
+      "published_copy": "provenance/android.hardware.health-service.a9.xml",
+      "role": "r7-behavior-reference-not-executed"
+    }
+  ],
+  "health_source_sha256": "9b74e2eb2ce1bc83e199c0304e2e6d0db48f83bbb5bd660c4f52a4ad714b8e79",
+  "historical_storage_removal": "252b7f11b394de850fe58a03479583c277739609",
+  "recipe_sha256": {
+    "Android.bp": "5231deb9c7148ed40ae1e9569a283fadd2a1120aa8ec9f1007400ae6b64b7b2f",
+    "0001-health-real-telemetry.patch": "67227f75ca2e74188295ee8269feab76f9f8c3fb5e420a9a5fff063178c07b8f",
+    "0002-restore-historical-storage.patch": "7893c5b0ffecc713857e29fc95cbb93d754bbf93385f7075b052b1493155735a",
+    "native-plan.json": "9bde562d2fe4a4a08d16f81dd867a4d79200da95b1a26483d9a72a59265ddf58",
+    "source-proofs.json": "a91b5fc1a0355584d85f2eb86e262c2ba8b895a3dca6a2cfc0a6b0320bcd1f77"
+  }
+}

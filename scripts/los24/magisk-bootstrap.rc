@@ -1,0 +1,4 @@
+# Magisk appends this action before its own post-fs-data action.
+# overlay.d/sbin is moved into the dynamic Magisk tmpfs before init reads it.
+on post-fs-data
+    exec u:r:magisk:s0 0 0 -- /system/bin/sh ${MAGISKTMP}/a9-magisk-bootstrap.sh ${MAGISKTMP}/a9-magisk

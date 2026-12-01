@@ -1,0 +1,11 @@
+{
+  "apex_sha256": "da35d5bff904b582b7745ff400200e75178a2baca5b18b94c263ea890a658bef",
+  "members": {
+    "lib64/android.hardware.boot@1.0.so": "ac42edab420df7fb3c3883ade45274021395470f0a9c288c333f026d0431fdee",
+    "lib64/android.hardware.boot@1.1.so": "02336934dbf300eb2667bc5d387429e3c71676f762be8a8139dbe2c5a414f8a3"
+  },
+  "private_members": {
+    "lib64/libbase.so": "70f3f1b58a36aba2420882c8b86a58be4b90c50f2e0829ca7c44a998967d76bf",
+    "lib64/libcutils.so": "0031d87c283735ac3ab2241f5d214d6c460ac9881a02660588b6b912d5537295"
+  }
+}

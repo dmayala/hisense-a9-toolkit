@@ -20,7 +20,7 @@ def client_starts(props):
 
 
 class Startup(unittest.TestCase):
-    def fixture(self,mode):
+    def fixture(self,mode,source=None):
         tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup);root=Path(tmp.name)
         for name in ('vendor/etc/a9-stock-radio','vendor/radio/qcril_database','data/vendor','dev/socket','sys/module/ipa','sys/module/rmnet','commands'):
             (root/name).mkdir(parents=True,exist_ok=True)
@@ -54,6 +54,19 @@ class Startup(unittest.TestCase):
             (root/'commands'/command).write_text(body)
         (root/'commands/chown').write_text('#!/bin/sh\nexit 0\n')
         (root/'commands/restorecon').write_text('#!/bin/sh\nexit 0\n')
+        if mode in ('restored_netmgr','relabel_failed'):
+            recovery=root/'data/vendor/netmgr/recovery';recovery.mkdir(parents=True)
+            (recovery/'recovery_info').write_text('retained netmgr recovery fixture\n')
+            # Model the observed enforcing denial until the old label is
+            # repaired. Copies, checksums and helper control flow remain real.
+            stale=root/'stale-netmgr-label';stale.touch()
+            (root/'commands/chown').write_text(
+                '#!/bin/sh\ncase "$*" in *netmgr/recovery*) '
+                'if [ -e "'+str(stale)+'" ]; then exit 1; fi ;; esac\nexit 0\n')
+            (root/'commands/restorecon').write_text(
+                '#!/bin/sh\ncase "$*" in *"-RF '+str(root)+'/data/vendor/netmgr") '
+                + ('exit 1' if mode=='relabel_failed' else 'rm -f "'+str(stale)+'"')
+                + ' ;; esac\nexit 0\n')
         chmod=shutil.which('chmod');assert chmod
         # Model root's ability to populate a protected directory as a normal
         # host user. All real file copies/checksums and remaining modes run.
@@ -63,7 +76,7 @@ class Startup(unittest.TestCase):
             outside=root/'outside';outside.mkdir();(root/'data/vendor/modem_config').symlink_to(outside)
         if mode=='bad_checksum':
             (root/'vendor/firmware/modem_pr/mcfg/configs/mcfg_sw/test/profile0.mbn').write_text('changed')
-        source=(STOCK/'vendor/bin/a9ml-stock-radio-prepare.sh').read_text()
+        if source is None:source=(STOCK/'vendor/bin/a9ml-stock-radio-prepare.sh').read_text()
         source=re.sub(r'(?<![A-Za-z0-9_./-])/(vendor|data|dev|sys)(?=/|\b)',lambda m:str(root)+'/'+m[1],source)
         env=dict(os.environ,PATH=str(root/'commands')+':'+os.environ['PATH'],TEST_PROPS=str(propfile))
         r=sp.run([SH],input=source,text=True,capture_output=True,timeout=20,env=env)
@@ -120,6 +133,25 @@ class Startup(unittest.TestCase):
         self.assertEqual(set(client_starts(props)),{'vendor.qcrild','vendor.qcrild2'})
         self.assertFalse((root/'sys/module/ipa').exists())
         self.assertFalse((root/'sys/module/rmnet').exists())
+
+    def test_restored_netmgr_is_relabelled_before_metadata(self):
+        root,props,r=self.fixture('restored_netmgr')
+        self.assertEqual(r.returncode,0,r.stderr)
+        self.assertEqual(props['vendor.a9ml.cellular.stock.ready'],'1')
+        self.assertEqual(props['vendor.a9ml.cellular.stock.phase'],'complete')
+        self.assertFalse((root/'stale-netmgr-label').exists())
+        self.assertEqual((root/'data/vendor/netmgr/recovery/recovery_info').read_text(),
+                         'retained netmgr recovery fixture\n')
+        self.assertEqual(set(client_starts(props)),{'vendor.qcrild','vendor.qcrild2'})
+
+    def test_failed_netmgr_relabel_never_releases_clients(self):
+        root,props,r=self.fixture('relabel_failed')
+        self.assertNotEqual(r.returncode,0)
+        self.assertEqual(props['vendor.a9ml.cellular.stock.phase'],'database')
+        self.assertEqual(props['vendor.a9ml.cellular.stock.ready'],'0')
+        self.assertEqual(props['vendor.a9ml.cellular.stock.state'],'failed')
+        self.assertTrue((root/'stale-netmgr-label').exists())
+        self.assertEqual(client_starts(props),[])
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

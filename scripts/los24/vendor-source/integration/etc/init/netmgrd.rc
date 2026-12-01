@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+service vendor.netmgrd /vendor/bin/netmgrd
+    class main
+    user root
+    disabled
+    setenv LD_LIBRARY_PATH /vendor/lib64/a9-stock-radio:/vendor/lib64:/system/lib64

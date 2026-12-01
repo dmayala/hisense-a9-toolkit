@@ -1,0 +1,27 @@
+{
+  "toolkit": {
+    "source_commit": "7a9307a91854cf64578fac3aa88636e23911207b",
+    "tree_sha256": "cf9080082776e3837058efbc2e9a70a8e943b829243230e23180ae4b43a78a77",
+    "files": 2903
+  },
+  "device": {
+    "source_commit": "003dad7e316fe455d191e0d739fd4570ee648133",
+    "tree_sha256": "373af20285ead13698a7351b9057c300a187fceef1903b10893eac2eaaa21852",
+    "files": 349
+  },
+  "kernel": {
+    "source_commit": "7a9307a91854cf64578fac3aa88636e23911207b",
+    "tree_sha256": "6fd414e8a5637b51b1b7457579c42c133340ae7737f6c4d9489c2a9d81aa8e43",
+    "files": 2219
+  },
+  "patcher": {
+    "source_commit": "dc41de34e54a0eae6b3574d1ce8737bbb942fa01",
+    "tree_sha256": "2cde258dff22170b2feaa6794c65fc17a5ac448c40b697d380e4e3247d0dfd55",
+    "files": 155
+  },
+  "twrp": {
+    "source_commit": "4df631ac464cab063c1ac465a3e9bde866621425",
+    "tree_sha256": "2e590e2cf2c18cd75ff864cd96aa1cfebabc7ec5792ec9c415fb7d3d066d610c",
+    "files": 191
+  }
+}

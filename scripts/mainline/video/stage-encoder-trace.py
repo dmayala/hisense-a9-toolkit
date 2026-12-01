@@ -60,7 +60,7 @@ def main():
     venus.mkdir(parents=True)
     for name in ('core.c','vdec.c','venc.c','hfi.c','helpers.c','pm_helpers.c','hfi_cmds.c','hfi_helper.h','hfi_venus.c'):
         shutil.copyfile(ROOT/'linux-7.2.10/drivers/media/platform/qcom/venus'/name,venus/name)
-    for patch in ('sm6115-stock-firmware.patch','sm6115-encoder-diag.patch','sm6115-mapped-eos.patch','sm6115-encoder-variants.patch','sm6115-first-frame.patch'):
+    for patch in ('sm6115-stock-firmware.patch','sm6115-encoder-diag.patch','sm6115-mapped-eos.patch','sm6115-encoder-variants.patch','sm6115-first-frame.patch','sm6115-stock-encoder-buffers.patch'):
         run(['patch','--batch','--fuzz=0','-p1','-i',HERE/patch],patch,cwd=replay)
     built=trace/'module/drivers/media/platform/qcom/venus'
     for p in venus.iterdir():assert p.read_bytes()==(built/p.name).read_bytes(),p.name
@@ -99,7 +99,7 @@ def main():
         data=sp.check_output(['debugfs','-R','cat /'+name,a.vendor_image],stderr=sp.DEVNULL)
         assert hashlib.sha256(data).hexdigest()==digest,name
     for name,row in receipt['payload'].items():row['sha256']=sha(out/row['file'])
-    source_names=set(receipt['source_sha256'])|{'video/sm6115-encoder-diag.patch','video/sm6115-mapped-eos.patch','video/sm6115-encoder-variants.patch','video/sm6115-first-frame.patch','video/stage-encoder-trace.py'}
+    source_names=set(receipt['source_sha256'])|{'video/sm6115-encoder-diag.patch','video/sm6115-mapped-eos.patch','video/sm6115-encoder-variants.patch','video/sm6115-first-frame.patch','video/sm6115-stock-encoder-buffers.patch','video/sm6115-secure-nonpixel-iommu.patch','video/build-stock-internals.py','video/stage-encoder-trace.py'}
     source_names.update(str(p.relative_to(MAIN)) for p in (HERE/'codec2/patches').glob('*.patch'))
     source_names.update('video/codec2/tests/'+name for name in ('input-queue.py','input-queue.cpp','input-usage.py','input-usage.cpp'))
     receipt.update(source_sha256={name:sha(MAIN/name) for name in sorted(source_names)},modules=modules,
@@ -109,7 +109,8 @@ def main():
                          mapped_eos_patch_sha256=sha(HERE/'sm6115-mapped-eos.patch'),
                          mapped_eos_default=False,
                          encoder_variants_patch_sha256=sha(HERE/'sm6115-encoder-variants.patch'),
-                         first_frame_patch_sha256=sha(HERE/'sm6115-first-frame.patch'),bidir_buffers_default=False,watchdog_recovery=True,
+                         first_frame_patch_sha256=sha(HERE/'sm6115-first-frame.patch'),
+                         stock_encoder_buffers_patch_sha256=sha(HERE/'sm6115-stock-encoder-buffers.patch'),bidir_buffers_default=False,watchdog_recovery=True,
                          output_size_default=False,stock_work_mode_default=False,
                          codec2_patch_sha256=sha(HERE/'codec2/patches/0012-encoder-stall-boundaries.patch'),
                          predecessor_kernel_evidence_sha256=sha(trace/'kernel-trace-checks.json'),

@@ -1,0 +1,4 @@
+# Unified diff context contains a literal leading space before source tabs,
+# and blank context lines contain one space. Preserve those patch bytes.
+r7-source-parity.patch whitespace=-space-before-tab,-blank-at-eol,-blank-at-eof
+r9-hang-gauge.patch whitespace=-space-before-tab,-blank-at-eol,-blank-at-eof

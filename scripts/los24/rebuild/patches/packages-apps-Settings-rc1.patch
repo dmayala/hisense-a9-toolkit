@@ -1,0 +1,39 @@
+diff --git a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt
+index 9132070..5bfc010 100644
+--- a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt
++++ b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt
+@@ -66,7 +66,8 @@ class LineageVersionDetailPreference :
+     }
+ 
+     override fun getSummary(context: Context): CharSequence =
+-        SystemProperties.get(LINEAGE_VERSION_PROPERTY, context.getString(R.string.unknown));
++        LineageVersionDetailPreferenceController.getVersionSummary(
++            SystemProperties.get(LINEAGE_VERSION_PROPERTY, context.getString(R.string.unknown)))
+ 
+     // return true swallows the click event, while return false will start the intent
+     override fun onPreferenceClick(preference: Preference): Boolean {
+diff --git a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java
+index b98ab96..3c96068 100644
+--- a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java
++++ b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java
+@@ -77,8 +77,18 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
+ 
+     @Override
+     public CharSequence getSummary() {
+-        return SystemProperties.get(KEY_LINEAGE_VERSION_PROP,
+-                mContext.getString(R.string.unknown));
++        return getVersionSummary(SystemProperties.get(KEY_LINEAGE_VERSION_PROP,
++                mContext.getString(R.string.unknown)));
++    }
++
++    // Display branding only: preserve the real ro.lineage.version for OTA and diagnostics.
++    static String getVersionSummary(String version) {
++        final String suffix = "-a9_gsi";
++        if ("Hisense".equals(Build.MANUFACTURER) && "A9".equals(Build.MODEL)
++                && version.endsWith(suffix)) {
++            return version.substring(0, version.length() - suffix.length()) + "-Hisense A9";
++        }
++        return version;
+     }
+ 
+     @Override

@@ -9,3 +9,10 @@ init.svc.vendor.graphics.allocator u:object_r:a9ml_service_status_prop:s0 exact 
 init.svc.vendor.camera-provider-a9 u:object_r:a9ml_service_status_prop:s0 exact string
 init.svc.vendor.a9ml_logd u:object_r:a9ml_service_status_prop:s0 exact string
 init.svc.vendor.a9ml_auditctl u:object_r:a9ml_service_status_prop:s0 exact string
+ro.vendor.a9ml.eink.dyn_refresh u:object_r:a9ml_eink_capability_prop:s0 exact bool
+ro.vendor.a9ml.eink.dyn_fast u:object_r:a9ml_eink_capability_prop:s0 exact string
+
+# Public Mesa option namespaces, split by platform/vendor ownership.
+debug.mesa. u:object_r:a9ml_mesa_system_option_prop:s0 prefix string
+mesa. u:object_r:a9ml_mesa_system_option_prop:s0 prefix string
+vendor.mesa. u:object_r:a9ml_mesa_vendor_option_prop:s0 prefix string

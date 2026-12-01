@@ -1,0 +1,8 @@
+{
+  "bin/hw/android.hardware.boot@1.1-service": "26ba1e7e1e60491e4bbc203187bf6590a5206206ea73fbc88531bb556b02196a",
+  "lib64/hw/android.hardware.boot@1.0-impl-1.1-qti.so": "7782a5008f52e02a888dfdc9d138dd1666f4e73028f48416bfdb618578315330",
+  "lib64/libboot_control_qti.so": "86ad956acb96976f845f485adae34a1de65c630916950aad6268db17f6128256",
+  "lib64/librecovery_updater.so": "281bef03f014cab68aa9818d9608257489513eeb32ff9d348110987e64be3bdd",
+  "etc/init/android.hardware.boot@1.1-service.rc": "1ab43ff7f2db127a3e8df5e6f300034e6fe19f93b1b072132c4ab54e03d5d6e8",
+  "etc/vintf/manifest/android.hardware.boot@1.1.xml": "d42cd4d5e3448ebe865ca20824031d411c7ea9a0600949454959894444c74a90"
+}

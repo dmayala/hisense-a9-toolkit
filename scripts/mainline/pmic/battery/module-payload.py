@@ -54,7 +54,7 @@ def verify(out,kernel):
     assert imported and not bad, 'battery import CRC mismatch: '+', '.join(bad)
     release=re.search(rb'Linux version ([^ ]+)',gzip.decompress((kernel/'Image.gz').read_bytes())).group(1)
     assert b'vermagic='+release+b' ' in module.read_bytes(), 'battery vermagic mismatch'
-    assert all(name in module.read_bytes() for name in (b'drain_snapshot',b'input_suspend',b'drain_capacity'))
+    assert all(name in module.read_bytes() for name in (b'drain_snapshot',b'input_suspend',b'drain_capacity',b'drain_measure'))
     return {'lib/modules/pmi632-battery.ko':module},record
 
 

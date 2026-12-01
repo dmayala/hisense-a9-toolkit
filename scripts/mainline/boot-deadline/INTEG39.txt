@@ -1,0 +1,129 @@
+integ39 return-to-A and hold-lease investigation, 2026-10-26
+
+HOST-ONLY: no real adb/fastboot/edl, phone/USB access, sudo or git push.
+Fresh worktree /home/user/A9-wt/integ39-return-lease, branch
+fix/integ39-return-lease, from main eb74fdf (c5a3347 plus build record).
+Inputs: /home/user/A9-build/mainline/sweep-integ39-f1-20261026 and .out.
+Private host evidence: /home/user/A9-build/mainline/integ39-return-lease-host.
+
+1. Why A requests recovery
+
+return-a-before-format.log now preserves the reason rather than just the
+recovery observation. Its /tmp/recovery.log section reports:
+  lines37,40-48: boot command boot-recovery, Android Rescue Party trigger,
+                --reason=init_user0_failed.
+  line170: successfully decrypted metadata, using the new dm block device.
+  lines171-193: repeated f2fs mount failures, then failure after metadata
+                decryption. This is not failure to open the metadata key.
+Its separately labelled recovery kernel reports at line3196 and repeatedly:
+  Filesystem with casefold feature cannot be mounted without CONFIG_UNICODE
+
+B's delivered vendor hardware RC explicitly sets
+external_storage.casefold.enabled=true. Its delivered kernel.config enables
+CONFIG_UNICODE=y. The retained stock kernel config has CONFIG_UNICODE unset:
+/home/user/A9-build/mainline/stock-hvenc-kernel-20261025/stock-kernel.config,
+line5065; embedded-config provenance is in stock-config-provenance.json.
+The actual recovery refusal independently confirms this stock-kernel limit.
+B's a9ml-wrapped-start.sh formats a fresh trial through vold encryptFstab;
+the booted B filesystem therefore crosses an incompatible feature boundary
+when the runner sends stock A straight into Android with B's shared data.
+
+The BCB first2048 bytes captured after TWRP startup are all zero. The
+bootloader/recovery command was boot-recovery with the explicit Android
+init_user0_failed reason: this is A asking for rescue during user0 setup,
+not merely an unexplained stale recovery command left by b-try. TWRP has
+already processed that command when the later BCB snapshot is taken.
+No manual misc/BCB write is added to repair the problem.
+
+Evidence limits: /proc/last_kmsg is empty, /cache/recovery/last_log and
+last_kmsg unavailable, pstore empty. Thus A's precise unretained vold/fs_mgr
+stack cannot be reconstructed, and casefold is not proved to be its only
+user0 prerequisite failure. What is established is an Android rescue for
+user0 initialization plus a concrete B-created filesystem incompatibility
+with the stock environment. No speculative A fstab/Keymaster change is made.
+The same A TWRP data+metadata format already succeeds in the supplied run,
+followed by a successful Android A retry; resetting before Android covers
+that boundary without depending on which user0 check fails first.
+
+Return-path fix
+
+For a run that successfully formatted shared data AND attempted B, prepare
+that disposable data BEFORE the first Android A boot. Select A in bootloader,
+use reboot fastboot, require a positive is-userspace=yes response, then use
+stock fastbootd's reboot recovery. This avoids relying on B's reboot recovery
+(mainline's PON beacon redirects its resets to bootloader) or on the ABL's
+unreliable direct recovery verb. TWRP slot A must be positively verified.
+Then reuse the existing A-side format and bounded in-use metadata retry,
+require the existing rebootsystem.sh hook to succeed, and boot Android A.
+Preparation status is saved in return-a-prepare.log and the original repair
+and format logs remain. The private pre-format capture is retained.
+
+Only actual formatting spends the one repair allowance. Failure to enter
+fastbootd/TWRP or verify A leaves the original A-return/repair fallback
+available. This avoids repeating integ34's consumed-allowance bug. Neither
+preparation nor formatting repeats after later log collection. An unformatted
+run does not proactively format; its existing A-recovery fallback remains.
+No slot-A image, firmware, fstab or crypto implementation is changed.
+
+2. Why the 28 root lease renewals fail
+
+There are28 PID-named failed scripts, plus onb-root-failed-command.sh, an
+exact copy of the first failure:29 files, not29 independent invocations.
+After replacing only the decreasing remaining-time constant, all28 scripts
+are the same hold-lease.py renew command. None belongs to an acceptance row.
+
+The keeper records one contiguous outage:6 successful renewals before it,
+28 failures with no intervening success, then112 successful renewals after
+it. Failed-script mtimes span16:37:55.107-16:39:18.345 UTC (83.238 seconds).
+Each failure is phase1/push rc1 kind1 (offline, absent or selected device not
+found); no root script was executed on those attempts. The raw client error
+is not retained because keeper stderr was suppressed, so the three transport
+wordings cannot be distinguished retrospectively.
+
+01_restart PASS independently records a changed boot ID,29 offline boot
+probes, successful B completion and restored sensors/audio/camera. Its single
+reboot request timed out (rc124), but observation proves the reboot occurred.
+The matching outage and recovery identify the intentional warm restart's
+unavailable transport, not a root privilege, maxstay-property or remote-script
+failure. The keeper was blindly pushing during that expected interruption.
+
+Lease fix
+
+Before invoking onb-root, use one bounded ordinary-shell query for slot B
+and boot_completed=1 through the existing adb_host recovery helper. Absent
+or offline transport reports HOLD_LEASE waiting=transport; an incomplete B
+boot reports waiting=boot. Neither pushes a root script, produces a failed
+root-script copy, sets maxstay or refreshes the heartbeat. A malformed/wrong
+boot identity, permission failure or probe timeout remains an explicit
+failure. Connected B root/remote-command failures retain the old phase/rc
+diagnostics and failed source. A disconnect racing after readiness may still
+produce a genuine push failure; that is not suppressed.
+
+Recheck the original owner's absolute deadline after readiness and before
+root admission. Keep the existing post-root deadline check,3s retry/60s
+renewal cadence,600s freshness,21600s uptime cap and parent-death cleanup.
+No reboot is resent and no new hold budget is created. Waiting is still
+renewed=0, never counted as a successful lease refresh.
+
+Host validation / remaining device validation
+
+Five production A-return test groups pass: pre-Android ordering/once-only
+reset, preparation-entry failure with retained fallback, unformatted return,
+wrong-slot/format/BCB failures, and bounded metadata retry/slot recheck.
+One complete fake FORMAT lifecycle runs the real launcher/runner through
+fastbootd -> A TWRP -> format -> first Android A boot without a rescue event.
+Five lease groups pass, using the cached Android shell for the real property,
+heartbeat and deadman predicates. The actual Host/onb-root helpers against
+fake transports defer28 absent renewals without adding failed scripts, wait
+for boot completion, reconnect offline, then resume. Real post-readiness push
+and execution failures, owner expiry during readiness/root, wrong slot,
+freshness expiry, uptime cap and parent death retain their failure behavior.
+Shell syntax, Python syntax and diff whitespace pass.
+
+This is a host-tested return-path fix, not a new phone result. The standard
+fastbootd recovery transition and first Android A boot on this revision still
+need observation by the existing coordinator on a later authorized run.
+No jobs, phone locks, admissions, mounts or device cleanup are owned here.
+Coordinator checkpoint remains
+/home/user/A9/local/agent-continuity/checkpoints/claude-0c282d85dd7711d3a8efe7a3.md;
+shared master and coordinator checkpoint were not edited.

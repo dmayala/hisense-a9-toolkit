@@ -1,0 +1,6 @@
+scripts/mainline/cameras/android/import-guard.cpp
+// SPDX-License-Identifier: Apache-2.0
+// Camera-service-only ABI adapter for the stock Android11 HandleImporter.
+// Failed imports can leave borrowed HIDL handles in the session's cache. The
+// stock freeBuffer dereferences a null mapper in that case. Only release handles
+// whose import succeeded, exactly once; mapper import/free still own the FDs.

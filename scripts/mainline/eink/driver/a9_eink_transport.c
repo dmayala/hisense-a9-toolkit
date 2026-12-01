@@ -61,6 +61,10 @@
 #define TX_W A9T_TW
 #define TX_H A9T_TH
 
+/* Supplied by the paired vendor tc358767 module; passive, no I2C. */
+extern int tc358767_a9_stream_status(struct device_node *panel);
+extern int a9_eink_panel_pre_start(struct device_node *panel, bool session);
+
 static int a9x_power_off_locked(struct a9x_transport *t);
 static int a9x_commit_locked(struct a9x_transport *t, int idx, bool null);
 
@@ -220,7 +224,7 @@ static enum hrtimer_restart a9x_stall_fn(struct hrtimer *h)
 	if (t->fault)
 		t->fault(t);
 	raw_spin_unlock_irqrestore(&t->stall_lock, flags);
-	dev_crit(t->dev, "%s: FP9929A emergency off, fault latched (a9_eink.clear_fault)\n",
+	dev_crit_ratelimited(t->dev, "%s: FP9929A emergency off, automatic recovery pending\n",
 		 t->stall_why);
 	return HRTIMER_NORESTART;
 }
@@ -275,7 +279,7 @@ void a9x_emergency_off(struct a9x_transport *t, const char *why)
 	if (t->fault)
 		t->fault(t);
 	raw_spin_unlock_irqrestore(&t->stall_lock, flags);
-	dev_crit(t->dev, "%s: FP9929A emergency off, fault latched (a9_eink.clear_fault)\n", why);
+	dev_crit_ratelimited(t->dev, "%s: FP9929A emergency off, automatic recovery pending\n", why);
 }
 
 void a9x_init(struct a9x_transport *t)
@@ -800,6 +804,16 @@ int a9x_power_on(struct a9x_transport *t)
 	for (i = 0; i < 2; i++)
 		a9x_fill_idle(t, i);
 	t->front_null = true;
+	/* Stock pre_prepare resets/releases the bridge before DSI host startup.
+	 * A reset in the later panel prepare loses the host's HS-entry boundary.
+	 * This prefix enables no HV; the gated panel prepare still owns FP on.
+	 */
+	ret = a9_eink_panel_pre_start(t->panel_np, true);
+	if (ret) {
+		dev_err(t->dev, "pre-host bridge stage failed: %d\n", ret);
+		mutex_unlock(&t->lock);
+		return ret;
+	}
 	/* full modeset with the idle (template) buffer: DSI on, panel prepare
 	 * (lines, FP9929A up), bridge init; video starts before the bridge init */
 	ret = a9x_commit_locked(t, 0, true);
@@ -813,6 +827,16 @@ int a9x_power_on(struct a9x_transport *t)
 	}
 	t->on = true;
 	t->on_since = ktime_get();
+	/* Bridge atomic_enable is void: DRM success alone does not prove start.
+	 * Both scanout buffers are still null. Refuse drive and let the caller
+	 * shut down in order; do not create a timing-fault/re-arm loop.
+	 */
+	ret = tc358767_a9_stream_status(t->panel_np);
+	if (ret) {
+		dev_err(t->dev, "bridge start refused: %d; no drive frames sent\n", ret);
+		mutex_unlock(&t->lock);
+		return ret;
+	}
 	/* one more idle refresh before any drive frame; failure: caller powers off */
 	ret = a9x_commit_locked(t, 1, true);
 	if (ret) {

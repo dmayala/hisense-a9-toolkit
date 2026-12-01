@@ -1,0 +1,12 @@
+--- a/external/tinyalsa_new/src/pcm.c
++++ b/external/tinyalsa_new/src/pcm.c
+@@ -447,6 +447,9 @@
+     } else
+         pcm->config = *config;
+ 
++    /* Use the internal configuration, including negotiated HW parameters. */
++    config = &pcm->config;
++
+     struct snd_pcm_hw_params params;
+     param_init(&params);
+     param_set_mask(&params, SNDRV_PCM_HW_PARAM_FORMAT,

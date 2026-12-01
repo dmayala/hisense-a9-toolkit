@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-/* Optional, volatile QG batch collection. Included after charging policy. */
+/* Optional, volatile QG batch collection, independent of USB input control. */
 static int drain_release_locked(struct battery *b)
 {
 	int ret, first = 0, attempt;
@@ -25,8 +25,17 @@ static int drain_restore_locked(struct battery *b)
 	struct a9_sample fresh = {};
 	int ret = 0, step = 0, attempt;
 
-	if (!b->drain_user_suspend && !b->drain_restore_pending && !b->drain_held)
-		return 0;
+	b->drain_active = false;
+	/* Measurement-only sessions own no charger/USB vote. End collection and
+	 * release only QG master hold; do not apply charging policy here. */
+	if (!b->drain_user_suspend && !b->drain_restore_pending) {
+		ret = drain_release_locked(b);
+		if (b->drain_held)
+			drain_arm_locked(b);
+		else
+			alarm_cancel(&b->drain_alarm);
+		return ret;
+	}
 	b->drain_user_suspend = false;
 	b->drain_restore_pending = true;
 	b->applied_ua = -1;
@@ -77,7 +86,7 @@ static int drain_capacity_locked(struct battery *b)
 	int integrated;
 	s64 uah;
 
-	if (!b->drain_user_suspend)
+	if (!b->drain_active)
 		return fresh;
 	uah = div_s64(-b->drain_raw_ms * b->scale, 3600000000LL);
 	integrated = b->drain_start_soc + div_s64(uah * 100, b->fcc_uah);
@@ -175,7 +184,7 @@ static void drain_work(struct work_struct *work)
 	mutex_lock(&b->lock);
 	if (!READ_ONCE(b->stopped) && (b->drain_restore_pending || b->drain_held))
 		drain_restore_locked(b);
-	if (b->drain_user_suspend && !READ_ONCE(b->stopped)) {
+	if (b->drain_active && !READ_ONCE(b->stopped)) {
 		b->drain_wakeups++;
 		ret = b->fault ? -EIO : sample(b, &s);
 		if (!ret) {
@@ -183,7 +192,7 @@ static void drain_work(struct work_struct *work)
 			b->status = a9_reported_status(&b->s, b->fault);
 			ret = drain_capture_locked(b, false);
 		}
-		if (!ret && (!(s.usb & BIT(4)) || drain_capacity_locked(b) <= 35 ||
+		if (!ret && ((b->drain_user_suspend && !(s.usb & BIT(4))) || drain_capacity_locked(b) <= 35 ||
 			    ktime_to_ms(ktime_get_boottime()) - b->drain_started_ms >= 4200000))
 			ret = -ECANCELED;
 		if (ret) {
@@ -233,6 +242,10 @@ static ssize_t input_suspend_store(struct device *dev,
 		ret = 0;
 		goto out;
 	}
+	if (b->drain_active || b->drain_held || b->drain_restore_pending) {
+		ret = -EBUSY;
+		goto out;
+	}
 	ret = sample(b, &s);
 	if (!ret) {
 		b->s = s;
@@ -249,6 +262,7 @@ static ssize_t input_suspend_store(struct device *dev,
 		ret = update(b, 0x1340, BIT(0), BIT(0));
 	if (!ret) {
 		b->drain_user_suspend = true;
+		b->drain_active = true;
 		b->drain_restore_pending = false;
 		b->drain_raw_ms = 0;
 		b->drain_sample_ms = 0;
@@ -271,6 +285,71 @@ out:
 static DEVICE_ATTR(input_suspend, 0600, input_suspend_show, input_suspend_store);
 static struct attribute *drain_usb_attrs[] = { &dev_attr_input_suspend.attr, NULL };
 ATTRIBUTE_GROUPS(drain_usb);
+
+/* Root explicitly arms this before physical unplug. It never owns USBIN or
+ * charge-enable; the existing alarm keeps FIFO/S3 coverage bounded in sleep. */
+static ssize_t drain_measure_show(struct device *dev,
+				 struct device_attribute *attr, char *buf)
+{
+	struct battery *b = power_supply_get_drvdata(dev_get_drvdata(dev));
+	int active;
+
+	mutex_lock(&b->lock);
+	active = b->drain_active && !b->drain_user_suspend;
+	mutex_unlock(&b->lock);
+	return sysfs_emit(buf, "%d\n", active);
+}
+
+static ssize_t drain_measure_store(struct device *dev,
+				  struct device_attribute *attr, const char *buf, size_t count)
+{
+	struct battery *b = power_supply_get_drvdata(dev_get_drvdata(dev));
+	struct a9_sample s = {};
+	bool enabled;
+	int ret = kstrtobool(buf, &enabled);
+
+	if (ret)
+		return ret;
+	mutex_lock(&b->lock);
+	if (b->drain_user_suspend || b->drain_restore_pending || b->drain_held) {
+		ret = -EBUSY;
+		goto out;
+	}
+	if (!enabled) {
+		ret = drain_restore_locked(b);
+		goto out;
+	}
+	if (b->drain_active) {
+		ret = -EBUSY;
+		goto out;
+	}
+	ret = sample(b, &s);
+	if (!ret) {
+		b->s = s;
+		if (!b->seeded || b->fault || !alarmtimer_get_rtcdev() ||
+		    drain_capacity_locked(b) <= 35)
+			ret = -EAGAIN;
+	}
+	if (!ret) {
+		b->drain_raw_ms = 0;
+		b->drain_sample_ms = 0;
+		b->drain_wakeups = 0;
+		b->drain_start_soc = profile_seed(s.uv, s.temp_dc) / 100;
+		ret = drain_capture_locked(b, true);
+		b->drain_started_ms = b->drain_last_ms;
+	}
+	b->drain_error = ret;
+	if (ret)
+		drain_restore_locked(b);
+	else {
+		b->drain_active = true;
+		drain_arm_locked(b);
+	}
+out:
+	mutex_unlock(&b->lock);
+	return ret ? ret : count;
+}
+static DEVICE_ATTR(drain_measure, 0600, drain_measure_show, drain_measure_store);
 
 static ssize_t drain_counter_supported_show(struct device *dev,
 					   struct device_attribute *attr, char *buf)
@@ -299,12 +378,12 @@ static ssize_t drain_capacity_show(struct device *dev,
 		b->s = fresh;
 		b->status = a9_reported_status(&b->s, b->fault);
 		capacity = drain_capacity_locked(b);
-		if (b->drain_user_suspend && capacity <= 35) {
+		if (b->drain_active && capacity <= 35) {
 			b->drain_error = -ECANCELED;
 			drain_restore_locked(b);
 		}
 		ret = sysfs_emit(buf, "%d\n", capacity);
-	} else if (b->drain_user_suspend) {
+	} else if (b->drain_active) {
 		b->drain_error = ret;
 		drain_restore_locked(b);
 	}
@@ -323,18 +402,18 @@ static ssize_t drain_snapshot_show(struct device *dev,
 	int ret;
 
 	mutex_lock(&b->lock);
-	ret = sample(b, &s);
+	ret = b->drain_active ? sample(b, &s) : (b->drain_error ?: -ENODATA);
 	if (!ret) {
 		b->s = s;
 		b->status = a9_reported_status(&b->s, b->fault);
 	}
-	if (ret && b->drain_user_suspend) {
+	if (ret && b->drain_active) {
 		b->drain_error = ret;
 		drain_restore_locked(b);
 	}
-	if (!ret && b->drain_user_suspend) {
+	if (!ret && b->drain_active) {
 		ret = b->fault ? -EIO : drain_capture_locked(b, false);
-		if (!ret && (!(s.usb & BIT(4)) || drain_capacity_locked(b) <= 35 ||
+		if (!ret && ((b->drain_user_suspend && !(s.usb & BIT(4))) || drain_capacity_locked(b) <= 35 ||
 			    ktime_to_ms(ktime_get_boottime()) - b->drain_started_ms >= 4200000))
 			ret = -ECANCELED;
 		if (ret) {
@@ -357,6 +436,6 @@ static ssize_t drain_snapshot_show(struct device *dev,
 static DEVICE_ATTR(drain_snapshot, 0400, drain_snapshot_show, NULL);
 static struct attribute *drain_bat_attrs[] = {
 	&dev_attr_drain_counter_supported.attr, &dev_attr_drain_snapshot.attr,
-	&dev_attr_drain_capacity.attr, NULL
+	&dev_attr_drain_capacity.attr, &dev_attr_drain_measure.attr, NULL
 };
 ATTRIBUTE_GROUPS(drain_bat);

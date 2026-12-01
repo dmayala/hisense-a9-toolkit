@@ -1,0 +1,13 @@
+A9 project resources: AOD preferences helper, jack input overlay, Wi-Fi scanning overlay.
+Distributed under the Apache License, Version 2.0, pursuant to the existing H3
+project-owner grant. Full text: licenses/LICENSE-APACHE-2.0.
+
+Source files are unmodified copies of the published toolkit source. Existing
+comments and attribution are preserved. The original files carry no separate
+copyright notice. license-authority.json in the producer recipe retains the
+three exact H3 project-apache policy entries and the policy input digest.
+
+The Android SDK, compiler, D8, resource linker and signing tools have their own
+published license metadata. Collect native module meta_lic and propagated
+textnotice/listshare results after the coordinator build. This notice does not
+assert that transitive compliance or a native output build has passed.

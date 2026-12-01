@@ -1,0 +1,336 @@
+{
+  "schema": 1,
+  "files": {
+    "LICENSE": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "LICENSE",
+      "original_sha256": "8610954adbca6c6b85d8b1ae5613b44b0014e437d32fcad6683bb27541411686",
+      "sha256": "8610954adbca6c6b85d8b1ae5613b44b0014e437d32fcad6683bb27541411686"
+    },
+    "amdgpu.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "amdgpu.c",
+      "original_sha256": "4f5aed43517556373e33dd5a00a1ee0598788c4aa9e08c21cb8ee55877b147fd",
+      "sha256": "4f5aed43517556373e33dd5a00a1ee0598788c4aa9e08c21cb8ee55877b147fd"
+    },
+    "backend_mock.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "backend_mock.c",
+      "original_sha256": "6add3e4fea5707b25b4a39e1ef47959ef1b387252199b82311a86fe9cdd428a0",
+      "sha256": "6add3e4fea5707b25b4a39e1ef47959ef1b387252199b82311a86fe9cdd428a0"
+    },
+    "cros_gralloc/cros_gralloc_buffer.cc": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "cros_gralloc/cros_gralloc_buffer.cc",
+      "original_sha256": "f2568fdd84d60ef864dd3a388243bfba10f3ee349b07a2eb2b524dd43c658ffd",
+      "sha256": "f2568fdd84d60ef864dd3a388243bfba10f3ee349b07a2eb2b524dd43c658ffd"
+    },
+    "cros_gralloc/cros_gralloc_buffer.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "cros_gralloc/cros_gralloc_buffer.h",
+      "original_sha256": "ebf046826d3b3080d7a04bc8363f764d43873628d54cb2172fe6086db1c49f64",
+      "sha256": "ebf046826d3b3080d7a04bc8363f764d43873628d54cb2172fe6086db1c49f64"
+    },
+    "cros_gralloc/cros_gralloc_buffer_metadata.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "cros_gralloc/cros_gralloc_buffer_metadata.h",
+      "original_sha256": "57b327f577ee4afb37b2dd75b9a6eb7b99c9ffe896dec691af0e4c5ff7912fa8",
+      "sha256": "57b327f577ee4afb37b2dd75b9a6eb7b99c9ffe896dec691af0e4c5ff7912fa8"
+    },
+    "cros_gralloc/cros_gralloc_driver.cc": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "cros_gralloc/cros_gralloc_driver.cc",
+      "original_sha256": "98e9054d5f98c3d107c25be6ac240c0b4bb858717860657641479595d3ec3103",
+      "sha256": "98e9054d5f98c3d107c25be6ac240c0b4bb858717860657641479595d3ec3103"
+    },
+    "cros_gralloc/cros_gralloc_driver.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "cros_gralloc/cros_gralloc_driver.h",
+      "original_sha256": "96dd6fa83d79613e86f3ab55163b1205d2e91810b8a5498aa11df1d177ce3e9c",
+      "sha256": "96dd6fa83d79613e86f3ab55163b1205d2e91810b8a5498aa11df1d177ce3e9c"
+    },
+    "cros_gralloc/cros_gralloc_handle.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "cros_gralloc/cros_gralloc_handle.h",
+      "original_sha256": "56853aa4a27cef2c49cc10bcdb66c5daf57ffa9d57d34bfc3792cceff2e1bdc9",
+      "sha256": "56853aa4a27cef2c49cc10bcdb66c5daf57ffa9d57d34bfc3792cceff2e1bdc9"
+    },
+    "cros_gralloc/cros_gralloc_helpers.cc": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "cros_gralloc/cros_gralloc_helpers.cc",
+      "original_sha256": "2906c8a076cd24854c4d7be8f88b1345d2f85d3f675cbfe2066fb31749cd3632",
+      "sha256": "2906c8a076cd24854c4d7be8f88b1345d2f85d3f675cbfe2066fb31749cd3632"
+    },
+    "cros_gralloc/cros_gralloc_helpers.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "cros_gralloc/cros_gralloc_helpers.h",
+      "original_sha256": "4dd103d7dc453985b64fd27afcb81985d96cba28b252c4f202d18fc6be7b14a3",
+      "sha256": "4dd103d7dc453985b64fd27afcb81985d96cba28b252c4f202d18fc6be7b14a3"
+    },
+    "dma_heap.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "dma_heap.c",
+      "original_sha256": "1c45b56da5560803914ade0725a4a3e408951ae497c6e90a123c445df993d5c1",
+      "sha256": "1c45b56da5560803914ade0725a4a3e408951ae497c6e90a123c445df993d5c1"
+    },
+    "dri.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "dri.h",
+      "original_sha256": "6cfcd087c687a986f5321dd26a9f2b277f91e7dfa5b049a62ead8a3567fc89ae",
+      "sha256": "6cfcd087c687a986f5321dd26a9f2b277f91e7dfa5b049a62ead8a3567fc89ae"
+    },
+    "drv.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "drv.c",
+      "original_sha256": "0bca874fb74e25fa21b96cf099fb359a4499467006dd59ae59bf38e614fec50e",
+      "sha256": "0bca874fb74e25fa21b96cf099fb359a4499467006dd59ae59bf38e614fec50e"
+    },
+    "drv.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "drv.h",
+      "original_sha256": "f6af4141e0d638e0a62ed0d46d1bf8f74638d233f0847872f4d077afe874eb11",
+      "sha256": "f6af4141e0d638e0a62ed0d46d1bf8f74638d233f0847872f4d077afe874eb11"
+    },
+    "drv_array_helpers.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "drv_array_helpers.c",
+      "original_sha256": "abc56607bbddc138e38c6bc92d208f53826ad68b539cf1383b2115aba980b6bf",
+      "sha256": "abc56607bbddc138e38c6bc92d208f53826ad68b539cf1383b2115aba980b6bf"
+    },
+    "drv_array_helpers.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "drv_array_helpers.h",
+      "original_sha256": "92fc46e7fc0accbec402cee3b11c9a39755eed27ab570a90e672b7a7624d2cf1",
+      "sha256": "92fc46e7fc0accbec402cee3b11c9a39755eed27ab570a90e672b7a7624d2cf1"
+    },
+    "drv_helpers.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "drv_helpers.c",
+      "original_sha256": "72bac2bdefc51034425303ff781dd773190db9416c72756594fa2db2ddc8d86d",
+      "sha256": "72bac2bdefc51034425303ff781dd773190db9416c72756594fa2db2ddc8d86d"
+    },
+    "drv_helpers.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "drv_helpers.h",
+      "original_sha256": "c9029af9d95484cd19f6dc3115c0d8db3dc91cf435d90586b0270928f0097242",
+      "sha256": "c9029af9d95484cd19f6dc3115c0d8db3dc91cf435d90586b0270928f0097242"
+    },
+    "drv_priv.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "drv_priv.h",
+      "original_sha256": "2520d18607c66b1edfefd3709115a1d6781cb9689e053ad4d32e3d080d486310",
+      "sha256": "2520d18607c66b1edfefd3709115a1d6781cb9689e053ad4d32e3d080d486310"
+    },
+    "dumb_driver.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "dumb_driver.c",
+      "original_sha256": "d778e831ef75778ac4e2b3582f6d291807a70d51673cb9e370bc39dabef20b32",
+      "sha256": "59a7de0ec719788c06b38a34360aa647373527c9efd6b09d89400b9c69f6915e"
+    },
+    "external/dma-buf.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "external/dma-buf.h",
+      "original_sha256": "f9e4cff5ae3a9e5d9b0db9a22cb98720d4d9d656544e0088d80c17a436c5b8f2",
+      "sha256": "f9e4cff5ae3a9e5d9b0db9a22cb98720d4d9d656544e0088d80c17a436c5b8f2"
+    },
+    "external/dma-heap.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "external/dma-heap.h",
+      "original_sha256": "e037225265b26062508a8c4b8903f966c548ab5b7123ba3f51ce1aa110833488",
+      "sha256": "e037225265b26062508a8c4b8903f966c548ab5b7123ba3f51ce1aa110833488"
+    },
+    "external/i915_drm.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "external/i915_drm.h",
+      "original_sha256": "134dc60e74d2f2a04cb06de87433521fce860f8fac586ac28c13fd94ddeb894e",
+      "sha256": "134dc60e74d2f2a04cb06de87433521fce860f8fac586ac28c13fd94ddeb894e"
+    },
+    "external/mediatek_drm.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "external/mediatek_drm.h",
+      "original_sha256": "1f80a5a82cbd1ac5a6b691093a583a5ffc0af7126783395a3569408574565b93",
+      "sha256": "1f80a5a82cbd1ac5a6b691093a583a5ffc0af7126783395a3569408574565b93"
+    },
+    "external/virgl_hw.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "external/virgl_hw.h",
+      "original_sha256": "ebc92d3ccb44ddaa2e9e7db012eab8ec53d4da78b7ccf3a84226b31cc7c3fe16",
+      "sha256": "ebc92d3ccb44ddaa2e9e7db012eab8ec53d4da78b7ccf3a84226b31cc7c3fe16"
+    },
+    "external/virgl_protocol.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "external/virgl_protocol.h",
+      "original_sha256": "8ba0a48e74307ef98ee66726893f5199f0bce7a69dd21c91d4bed46e9480681e",
+      "sha256": "8ba0a48e74307ef98ee66726893f5199f0bce7a69dd21c91d4bed46e9480681e"
+    },
+    "external/virtgpu_cross_domain_protocol.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "external/virtgpu_cross_domain_protocol.h",
+      "original_sha256": "947a70044561f7139ae7fa75e0c22f4ea3b0a3ee5ffc3fcb8dfa9499c410a90e",
+      "sha256": "947a70044561f7139ae7fa75e0c22f4ea3b0a3ee5ffc3fcb8dfa9499c410a90e"
+    },
+    "external/virtgpu_drm.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "external/virtgpu_drm.h",
+      "original_sha256": "0bdcd0d8a67d92f8cdf8ed660a30b3e1aeb7e788e62ca0fec19049ac252633cc",
+      "sha256": "0bdcd0d8a67d92f8cdf8ed660a30b3e1aeb7e788e62ca0fec19049ac252633cc"
+    },
+    "external/virtgpu_gfxstream_protocol.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "external/virtgpu_gfxstream_protocol.h",
+      "original_sha256": "9745031a32cb07f68505708e66318f5215e5f4c278513c1dea2a7c79216e4030",
+      "sha256": "9745031a32cb07f68505708e66318f5215e5f4c278513c1dea2a7c79216e4030"
+    },
+    "external/xe_drm.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "external/xe_drm.h",
+      "original_sha256": "1674e08b8ed371366553649db6770dbeac6f99ae5cf5eeca15d5f9a69c1f21de",
+      "sha256": "1674e08b8ed371366553649db6770dbeac6f99ae5cf5eeca15d5f9a69c1f21de"
+    },
+    "i915.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "i915.c",
+      "original_sha256": "ea022760db96f3178178ff9803f7015e15a7ea4c46a897ab59f801b29925849e",
+      "sha256": "ea022760db96f3178178ff9803f7015e15a7ea4c46a897ab59f801b29925849e"
+    },
+    "intel_defines.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "intel_defines.h",
+      "original_sha256": "6048a1331086ebd2c7f6e6efed26865b600bd18c286fd283bcab8a5a70df3131",
+      "sha256": "6048a1331086ebd2c7f6e6efed26865b600bd18c286fd283bcab8a5a70df3131"
+    },
+    "mediatek.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "mediatek.c",
+      "original_sha256": "e7f6012eb435c8ae689d177060acebc7162be1359534d8206e1cd02851b56e5d",
+      "sha256": "e7f6012eb435c8ae689d177060acebc7162be1359534d8206e1cd02851b56e5d"
+    },
+    "msm.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "msm.c",
+      "original_sha256": "0c62535bc940ef69207606c1ffa0326f74fdb6a02248d5c818a34c273a58f080",
+      "sha256": "0c62535bc940ef69207606c1ffa0326f74fdb6a02248d5c818a34c273a58f080"
+    },
+    "rockchip.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "rockchip.c",
+      "original_sha256": "b8c9c201815a906f4dfb0bba32e54d712ce9fd42268a913f5c9d1bb04a7644d5",
+      "sha256": "b8c9c201815a906f4dfb0bba32e54d712ce9fd42268a913f5c9d1bb04a7644d5"
+    },
+    "util.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "util.h",
+      "original_sha256": "7032ba2c5557c31bfc05be21bb14e72c2b7df6eb4b61e5629ccd2d03167fe688",
+      "sha256": "7032ba2c5557c31bfc05be21bb14e72c2b7df6eb4b61e5629ccd2d03167fe688"
+    },
+    "vc4.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "vc4.c",
+      "original_sha256": "b2e3035d1d59af2650178b5148da08cc69e0049d03b683a6528d5c093717f55a",
+      "sha256": "b2e3035d1d59af2650178b5148da08cc69e0049d03b683a6528d5c093717f55a"
+    },
+    "virtgpu.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "virtgpu.c",
+      "original_sha256": "7361c5127f257d7d500f15d5f76d5165ae409a674fc26fde4ff0d7d0dcd66979",
+      "sha256": "7361c5127f257d7d500f15d5f76d5165ae409a674fc26fde4ff0d7d0dcd66979"
+    },
+    "virtgpu.h": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "virtgpu.h",
+      "original_sha256": "a59afc81fe96bdc84072dbacaf019b986ea3961fb8ffff786eea29b4e3cf4b0c",
+      "sha256": "a59afc81fe96bdc84072dbacaf019b986ea3961fb8ffff786eea29b4e3cf4b0c"
+    },
+    "virtgpu_cross_domain.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "virtgpu_cross_domain.c",
+      "original_sha256": "9574970430510226ec3731448044283ce3da7c8c11908bc9b5d4d2788ea98594",
+      "sha256": "9574970430510226ec3731448044283ce3da7c8c11908bc9b5d4d2788ea98594"
+    },
+    "virtgpu_virgl.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "virtgpu_virgl.c",
+      "original_sha256": "fe1f8b118858c4489047cd3b7f055e7d051705827c9b401d24b432b56c8fe594",
+      "sha256": "fe1f8b118858c4489047cd3b7f055e7d051705827c9b401d24b432b56c8fe594"
+    },
+    "xe.c": {
+      "project": "external/minigbm",
+      "revision": "ce79bbee67b3e2ea7abb110e1415e9ceceaa6471",
+      "path": "xe.c",
+      "original_sha256": "6ad2fb255a3070fc0662141003bf93c206654311f605469f09ea005fe1456b08",
+      "sha256": "6ad2fb255a3070fc0662141003bf93c206654311f605469f09ea005fe1456b08"
+    }
+  },
+  "compiled_sources": [
+    "amdgpu.c",
+    "backend_mock.c",
+    "dma_heap.c",
+    "drv.c",
+    "drv_array_helpers.c",
+    "drv_helpers.c",
+    "dumb_driver.c",
+    "i915.c",
+    "mediatek.c",
+    "msm.c",
+    "rockchip.c",
+    "vc4.c",
+    "virtgpu.c",
+    "virtgpu_cross_domain.c",
+    "virtgpu_virgl.c",
+    "xe.c",
+    "cros_gralloc/cros_gralloc_buffer.cc",
+    "cros_gralloc/cros_gralloc_driver.cc",
+    "cros_gralloc/cros_gralloc_helpers.cc"
+  ],
+  "external_quoted_includes": [
+    "drm.h"
+  ],
+  "patches": {
+    "0001-vkms-venus-decoder-surface.patch": "4a5c7084b468107bfb2fc85cf17219cfb338ee6e1f8382e8f364d40180e2bbad",
+    "0002-vkms-camera-rgba-preview.patch": "f782b7274454dab539bccfd3c4cbfbc00192d4b60668abbedce5dea58fd2fccd",
+    "0003-retain-los-prime-export.patch": "755a17635c02d18b65c75c7c4149632406573717184819ac7c232247f72bbaeb"
+  },
+  "adaptation": "Retain the pinned LOS backend bo_export callback added after the historical A9 patch base."
+}

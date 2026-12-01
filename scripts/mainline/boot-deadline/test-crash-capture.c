@@ -33,10 +33,10 @@ int main(void)
     now=7;capture_crashes(dir);assert(!kills && forks==1);
     now=8;capture_crashes(dir);assert(kills==1);
     now=9;completed=true;capture_crashes(dir);assert(forks==1);
-    now=23;capture_crashes(dir);assert(forks==1);
-    now=24;completed=false;capture_crashes(dir);assert(forks==2);
-    now=25;completed=true;capture_crashes(dir);
-    now=40;fork_failure=true;capture_crashes(dir);assert(forks==3);
+    now=308;capture_crashes(dir);assert(forks==1);
+    now=309;completed=false;capture_crashes(dir);assert(forks==2);
+    now=310;completed=true;capture_crashes(dir);
+    now=610;fork_failure=true;capture_crashes(dir);assert(forks==3);
     int fd=open(path,O_RDONLY);assert(fd>=0);assert(read(fd,text,sizeof(text)-1)>0);close(fd);
     assert(strstr(text,"capture_end 124\n") && strstr(text,"capture_end 0\n") && strstr(text,"capture_end 125\n"));
     struct stat st;assert(!stat(path,&st));assert((st.st_mode&0777)==0600);

@@ -1,0 +1,100 @@
+venus-dec.ko: videobuf2-dma-contig.ko videobuf2-memops.ko venus-core.ko mdt_loader.ko v4l2-mem2mem.ko videobuf2-v4l2.ko videodev.ko videobuf2-common.ko mc.ko
+ubwc_config.ko:
+q6afe-clocks.ko: snd-q6dsp-common.ko q6afe.ko q6core.ko apr.ko pdr_interface.ko qcom_pdr_msg.ko qmi_helpers.ko
+v4l2-async.ko: videodev.ko mc.ko
+snd-pcm-dmaengine.ko: snd-pcm.ko snd-timer.ko snd.ko
+ath10k_core.ko: ath.ko
+fastrpc.ko:
+rmtfs_mem.ko:
+venus-core.ko: mdt_loader.ko v4l2-mem2mem.ko videobuf2-v4l2.ko videodev.ko videobuf2-common.ko mc.ko
+drm_exec.ko:
+snd-soc-qcom-sdw.ko: snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko soundwire-bus.ko
+snd-soc-a9-aw87519.ko: snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko
+cec.ko:
+msm.ko: ubwc_config.ko drm_dp_aux_bus.ko llcc-qcom.ko ocmem.ko drm_gpuvm.ko drm_exec.ko gpu-sched.ko drm_display_helper.ko cec.ko mdt_loader.ko
+videobuf2-memops.ko: videobuf2-common.ko mc.ko
+snd-soc-a9-audio.ko: snd-soc-a9-aw87519.ko snd-soc-qcom-common.ko snd-soc-qcom-sdw.ko snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko soundwire-bus.ko
+snd-soc-lpass-va-macro.ko: snd-soc-lpass-macro-common.ko snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko
+snd-soc-wcd-mbhc.ko: snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko
+snd-soc-sm8250.ko: snd-soc-qcom-common.ko snd-soc-qcom-sdw.ko snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko soundwire-bus.ko
+pinctrl-sm6115-lpass-lpi.ko: pinctrl-lpass-lpi.ko
+a9_eink.ko: msm.ko ubwc_config.ko drm_dp_aux_bus.ko llcc-qcom.ko ocmem.ko drm_gpuvm.ko drm_exec.ko gpu-sched.ko drm_display_helper.ko cec.ko mdt_loader.ko tc358767.ko panel-hisense-hlte556n-eink.ko
+qcom_q6v5_pas.ko: qcom_pil_info.ko qcom_common.ko qcom_glink_smem.ko qcom_q6v5.ko qcom_sysmon.ko qmi_helpers.ko mdt_loader.ko
+kpp.ko:
+venus-enc.ko: videobuf2-dma-contig.ko videobuf2-memops.ko venus-core.ko mdt_loader.ko v4l2-mem2mem.ko videobuf2-v4l2.ko videodev.ko videobuf2-common.ko mc.ko
+q6asm-dai.ko: q6routing.ko q6adm.ko q6asm.ko snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko snd-q6dsp-common.ko q6afe.ko q6core.ko apr.ko pdr_interface.ko qcom_pdr_msg.ko qmi_helpers.ko
+snd-compress.ko: snd-pcm.ko snd-timer.ko snd.ko
+drm_gpuvm.ko: drm_exec.ko
+tc358767.ko: drm_display_helper.ko cec.ko panel-hisense-hlte556n-eink.ko
+a9-aw86xx.ko:
+bluetooth.ko: ecdh_generic.ko kpp.ko ecc.ko
+ecdh_generic.ko: kpp.ko ecc.ko
+snd.ko:
+a9-usb-compat.ko:
+qcom_glink_smem.ko:
+snd-soc-wcd937x-sdw.ko: regmap-sdw.ko snd-soc-wcd-common.ko soundwire-bus.ko
+qmi_helpers.ko:
+videobuf2-common.ko: mc.ko
+soundwire-qcom.ko: slimbus.ko snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko soundwire-bus.ko
+mdt_loader.ko:
+snd-pcm.ko: snd-timer.ko snd.ko
+apr.ko: pdr_interface.ko qcom_pdr_msg.ko qmi_helpers.ko
+videodev.ko: mc.ko
+dispcc-sm6115.ko:
+qcom_pdr_msg.ko: qmi_helpers.ko
+snd-timer.ko: snd.ko
+a9-frontlight.ko:
+s5k3l6-a9.ko: v4l2-cci.ko v4l2-fwnode.ko v4l2-async.ko videodev.ko mc.ko
+v4l2-fwnode.ko: v4l2-async.ko videodev.ko mc.ko
+qcom-camss.ko: videobuf2-dma-sg.ko v4l2-fwnode.ko v4l2-async.ko videobuf2-memops.ko videobuf2-v4l2.ko videodev.ko videobuf2-common.ko mc.ko
+q6afe.ko: q6core.ko apr.ko pdr_interface.ko qcom_pdr_msg.ko qmi_helpers.ko
+snd-soc-lpass-macro-common.ko:
+qcom_sysmon.ko: qmi_helpers.ko
+snd-soc-lpass-tx-macro.ko: snd-soc-lpass-macro-common.ko snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko
+v4l2-mem2mem.ko: videobuf2-v4l2.ko videodev.ko videobuf2-common.ko mc.ko
+qrtr.ko:
+v4l2-cci.ko:
+snd-soc-qcom-common.ko: snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko
+videobuf2-dma-contig.ko: videobuf2-memops.ko videobuf2-common.ko mc.ko
+panel-hisense-hlte556n-eink.ko:
+q6afe-dai.ko: snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko snd-q6dsp-common.ko q6afe.ko q6core.ko apr.ko pdr_interface.ko qcom_pdr_msg.ko qmi_helpers.ko
+qcom_pd_mapper.ko: qcom_pdr_msg.ko qmi_helpers.ko
+drm_dp_aux_bus.ko:
+q6core.ko: apr.ko pdr_interface.ko qcom_pdr_msg.ko qmi_helpers.ko
+snd-soc-wcd937x.ko: snd-soc-wcd937x-sdw.ko regmap-sdw.ko snd-soc-wcd-common.ko snd-soc-wcd-classh.ko snd-soc-wcd-mbhc.ko snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko soundwire-bus.ko
+snd-soc-es9218-a9.ko: snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko
+btqca.ko: bluetooth.ko ecdh_generic.ko kpp.ko ecc.ko
+hci_uart.ko: btqca.ko bluetooth.ko ecdh_generic.ko kpp.ko ecc.ko
+ath.ko:
+ocmem.ko:
+q6routing.ko: q6adm.ko snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko snd-q6dsp-common.ko q6afe.ko q6core.ko apr.ko pdr_interface.ko qcom_pdr_msg.ko qmi_helpers.ko
+hi556-a9.ko: v4l2-cci.ko v4l2-fwnode.ko v4l2-async.ko videodev.ko mc.ko
+q6asm.ko: snd-q6dsp-common.ko q6core.ko apr.ko pdr_interface.ko qcom_pdr_msg.ko qmi_helpers.ko
+ipa.ko: qcom_common.ko qcom_glink_smem.ko qmi_helpers.ko mdt_loader.ko
+rmnet.ko:
+snd-soc-lpass-rx-macro.ko: snd-soc-lpass-macro-common.ko snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko
+lpasscc-sm6115.ko:
+snd-soc-core.ko: snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko
+gpu-sched.ko:
+ath10k_snoc.ko: ath10k_core.ko ath.ko qcom_common.ko qcom_glink_smem.ko qmi_helpers.ko
+mc.ko:
+snd-soc-wcd-classh.ko: snd-soc-core.ko snd-compress.ko snd-pcm-dmaengine.ko snd-pcm.ko snd-timer.ko snd.ko
+qcom_pil_info.ko:
+slimbus.ko:
+videobuf2-dma-sg.ko: videobuf2-memops.ko videobuf2-common.ko mc.ko
+videobuf2-v4l2.ko: videodev.ko videobuf2-common.ko mc.ko
+qcom_common.ko: qcom_glink_smem.ko
+qrtr-smd.ko: qrtr.ko
+snd-q6dsp-common.ko:
+snd-soc-wcd-common.ko: soundwire-bus.ko
+q6adm.ko: snd-q6dsp-common.ko q6afe.ko q6core.ko apr.ko pdr_interface.ko qcom_pdr_msg.ko qmi_helpers.ko
+soundwire-bus.ko:
+regmap-sdw.ko: soundwire-bus.ko
+i2c-qcom-cci.ko:
+ecc.ko:
+pinctrl-lpass-lpi.ko:
+llcc-qcom.ko:
+pmi632-battery.ko:
+qcom_q6v5.ko: qcom_sysmon.ko qmi_helpers.ko
+drm_display_helper.ko: cec.ko
+pdr_interface.ko: qcom_pdr_msg.ko qmi_helpers.ko

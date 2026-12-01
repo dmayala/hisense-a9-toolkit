@@ -1,0 +1,2 @@
+# Preserve literal unified-diff context, including its blank-line prefix.
+runner-from-r8.diff whitespace=-space-before-tab,-blank-at-eol,-blank-at-eof

@@ -1,0 +1,16 @@
+# Preserve exact upstream/H3 source text, including existing whitespace.
+integration/bin/a9ml-wifi-session.sh -whitespace
+integration/etc/a9-wifi/session/tools/coordinator-target.sh -whitespace
+integration/etc/init/init.a9-bluetooth.rc -whitespace
+integration/etc/init/init.a9ml-debug.rc -whitespace
+
+# Preserve complete pinned upstream source and license text.
+codec2-source/notices/** -whitespace
+codec2-source/patches/** -whitespace
+health-source/storage/** -whitespace
+health-source/notices/** -whitespace
+legacy-source/recipes/** -whitespace
+libcamera-base-source/texts/** -whitespace
+libcamera-base-source/public-recipe/** -whitespace
+final-notice-source/** -whitespace
+health-source/0001-health-real-telemetry.patch -whitespace

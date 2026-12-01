@@ -1,0 +1,427 @@
+{
+  "schema": 1,
+  "scope": "Standalone compile/link phases only; no legacy cache/image stages, no target execution. Sources/behavior unchanged. musl 14.3.0 selected from existing immutable toolchain; bytes may differ and require offline/runtime qualification.",
+  "files": {
+    "vendor/bin/a9-audio-ctl": {
+      "compiler": "c30",
+      "sources": [
+        "scripts/mainline/audio/a9-audio-ctl.c"
+      ],
+      "flags": [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "link": [],
+      "static": true,
+      "strip": false
+    },
+    "vendor/bin/a9-audio-pcm": {
+      "compiler": "c30",
+      "sources": [
+        "scripts/mainline/audio/a9-audio-pcm.c"
+      ],
+      "flags": [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "link": [],
+      "static": true,
+      "strip": false
+    },
+    "vendor/bin/a9-bt-identity": {
+      "compiler": "c30",
+      "sources": [
+        "scripts/mainline/bluetooth/a9-bt-identity.c"
+      ],
+      "flags": [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "link": [],
+      "static": true,
+      "strip": false
+    },
+    "vendor/bin/a9-camcap": {
+      "compiler": "c30",
+      "sources": [
+        "scripts/mainline/cameras/a9-camcap.c"
+      ],
+      "flags": [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "link": [],
+      "static": true,
+      "strip": false
+    },
+    "vendor/bin/a9-eink-compat": {
+      "compiler": "c28",
+      "sources": [
+        "scripts/mainline/eink-compat/eink-compat.c"
+      ],
+      "flags": [
+        "-O2",
+        "-g",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wformat=2",
+        "-Wconversion",
+        "-fPIE",
+        "-pie"
+      ],
+      "link": [
+        "-pthread"
+      ],
+      "static": false,
+      "strip": false
+    },
+    "vendor/bin/a9-gnss-loc": {
+      "compiler": "c30",
+      "sources": [
+        "scripts/mainline/android/gnss-hal/upstream/g1-loc.c",
+        "scripts/mainline/android/gnss-hal/loc-main.c"
+      ],
+      "flags": [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fstack-protector-strong",
+        "-D_FORTIFY_SOURCE=2",
+        "-D_GNU_SOURCE"
+      ],
+      "link": [
+        "-lm"
+      ],
+      "static": true,
+      "strip": false
+    },
+    "vendor/bin/a9-gpu-probe": {
+      "compiler": "c30",
+      "sources": [
+        "scripts/mainline/android/gpu/a9-gpu-probe.c"
+      ],
+      "flags": [
+        "-O2",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fPIE",
+        "-pie"
+      ],
+      "link": [
+        "-ldl"
+      ],
+      "static": false,
+      "strip": false
+    },
+    "vendor/bin/a9-time": {
+      "compiler": "musl",
+      "sources": [
+        "scripts/mainline/time/a9-time.c",
+        "scripts/mainline/time/time-log.c"
+      ],
+      "flags": [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fstack-protector-strong"
+      ],
+      "link": [],
+      "static": true,
+      "strip": false
+    },
+    "vendor/bin/a9-wifi-lifetime": {
+      "compiler": "c34",
+      "sources": [
+        "scripts/mainline/wifi/lifetime.c"
+      ],
+      "flags": [
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fstack-protector-strong",
+        "-D_FORTIFY_SOURCE=2"
+      ],
+      "link": [],
+      "static": true,
+      "strip": false
+    },
+    "vendor/bin/a9-wifi-sandbox": {
+      "compiler": "c30",
+      "sources": [
+        "scripts/mainline/wifi/sandbox.c"
+      ],
+      "flags": [
+        "-O2",
+        "-D_GNU_SOURCE",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-Wall",
+        "-Wextra"
+      ],
+      "link": [],
+      "static": true,
+      "strip": false
+    },
+    "vendor/bin/a9ml-suspend": {
+      "compiler": "c30",
+      "sources": [
+        "scripts/mainline/suspend/a9ml-suspend.c"
+      ],
+      "flags": [
+        "-std=c11",
+        "-Os",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "link": [],
+      "static": true,
+      "strip": false
+    },
+    "vendor/bin/a9ml-usb-state": {
+      "compiler": "c34",
+      "sources": [
+        "scripts/mainline/usb/udc-state-monitor.c"
+      ],
+      "flags": [
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fPIE",
+        "-pie",
+        "-fstack-protector-strong",
+        "-D_FORTIFY_SOURCE=2",
+        "-Wl,-z,relro,-z,now",
+        "-Wl,--build-id=sha1"
+      ],
+      "link": [],
+      "static": false,
+      "strip": true
+    },
+    "vendor/bin/codec2-one-frame": {
+      "compiler": "c34",
+      "sources": [
+        "scripts/mainline/video/codec2/codec2-one-frame.c"
+      ],
+      "flags": [
+        "-std=gnu11",
+        "-Os",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "link": [
+        "-lmediandk"
+      ],
+      "static": false,
+      "strip": false
+    },
+    "vendor/bin/s1-listener": {
+      "compiler": "musl",
+      "sources": [
+        "scripts/mainline/sensors/s1-listener-main.c",
+        "scripts/mainline/sensors/s1-rpc.c",
+        "scripts/mainline/sensors/s1-registry-fs.c",
+        "scripts/mainline/sensors/s1-registry-sandbox.c"
+      ],
+      "flags": [
+        "-std=c11",
+        "-pthread",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DS1_LISTENER_ROOT=\"/mnt/vendor/a9-sensors/s1-listener-root\""
+      ],
+      "link": [],
+      "static": true,
+      "strip": false
+    },
+    "vendor/bin/s2-sns-probe": {
+      "compiler": "musl",
+      "sources": [
+        "scripts/mainline/sensors/s2-sns.c",
+        "scripts/mainline/sensors/s2-client.c",
+        "scripts/mainline/sensors/s2-qrtr.c",
+        "scripts/mainline/sensors/s2-sns-probe.c"
+      ],
+      "flags": [
+        "-std=c11",
+        "-pthread",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "link": [
+        "-lm"
+      ],
+      "static": true,
+      "strip": false
+    },
+    "vendor/bin/venus-one-frame": {
+      "compiler": "c30",
+      "sources": [
+        "scripts/mainline/video/venus-one-frame.c"
+      ],
+      "flags": [
+        "-std=gnu11",
+        "-Os",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "link": [],
+      "static": true,
+      "strip": false
+    },
+    "vendor/lib64/a9-audio/liba9audioroute.so": {
+      "compiler": "c30",
+      "sources": [
+        "scripts/mainline/audio/output/a9-audio-route.c",
+        "scripts/mainline/audio/output/a9-audio-memfd.c"
+      ],
+      "flags": [
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-function",
+        "-fPIC",
+        "-shared",
+        "-Wl,-z,defs",
+        "-Wl,-soname,liba9audioroute.so"
+      ],
+      "link": [
+        "-ldl",
+        "-llog"
+      ],
+      "static": false,
+      "strip": false,
+      "routes": "scripts/mainline/audio/output/mixer_paths_a9.xml"
+    },
+    "vendor/lib64/a9-camera/liba9-camera-import.so": {
+      "compiler": "cpp30",
+      "sources": [
+        "scripts/mainline/cameras/android/import-guard.cpp"
+      ],
+      "flags": [
+        "-std=c++17",
+        "-O2",
+        "-fPIC",
+        "-shared",
+        "-fvisibility=hidden",
+        "-static-libstdc++",
+        "-Wl,--exclude-libs,ALL",
+        "-Wl,--no-undefined"
+      ],
+      "link": [
+        "-ldl",
+        "-llog"
+      ],
+      "static": false,
+      "strip": false
+    },
+    "vendor/lib64/a9-stock-radio/liba9-rtp-getline.so": {
+      "compiler": "c29",
+      "sources": [
+        "scripts/mainline/cellular/stock/compat/rtp-getline.c"
+      ],
+      "flags": [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fPIC",
+        "-shared",
+        "-Wl,-z,defs",
+        "-Wl,-soname,liba9-rtp-getline.so",
+        "@version:scripts/mainline/cellular/stock/compat/exports.map"
+      ],
+      "link": [],
+      "static": false,
+      "strip": false
+    },
+    "vendor/lib64/a9-wrapped-stock/liba9-attest-fs.so": {
+      "compiler": "c30",
+      "sources": [
+        "scripts/mainline/qseecom/diagnostics/attest-fs.c",
+        "scripts/mainline/qseecom/diagnostics/backend-fs.c"
+      ],
+      "flags": [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fPIC",
+        "-shared",
+        "-Wl,-z,defs",
+        "-Wl,-soname,liba9-attest-fs.so",
+        "@version:scripts/mainline/qseecom/diagnostics/attest-fs.map"
+      ],
+      "link": [
+        "-ldl",
+        "-llog"
+      ],
+      "static": false,
+      "strip": false
+    },
+    "vendor/lib64/a9-wrapped-stock/liba9-fbe-trace.so": {
+      "compiler": "c30",
+      "sources": [
+        "scripts/mainline/reboot/fbe-trace.c"
+      ],
+      "flags": [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fPIC",
+        "-shared",
+        "-Wl,-z,defs",
+        "-Wl,-soname,liba9-fbe-trace.so"
+      ],
+      "link": [
+        "-ldl",
+        "-llog"
+      ],
+      "static": false,
+      "strip": false
+    },
+    "vendor/bin/a9-owner-mount": {
+      "compiler": "c30",
+      "sources": [
+        "scripts/los24/runtime-identity/a9-owner-mount.c"
+      ],
+      "flags": [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "link": [],
+      "static": true,
+      "strip": false
+    }
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "scope": "cumulative source correction after the historical overlays and current battery/camera inputs, before compiled-zero release transform; no native input objects",
+  "files": {
+    "drivers/a9-fix11/a9-audio-card.c": {
+      "before_sha256": "188b5947a12b85629c80340a44c11ea48e7989070344bd6325006487771c8ecd",
+      "after_sha256": "92d09c283ff43893d3365d1a2a18e04ae99425cb0523fffd6423e816488d60a4",
+      "bindings_before": [
+        [
+          "of",
+          "{.compatible=\"hisense,a9-audio-card\"},{}"
+        ]
+      ],
+      "bindings_after": [
+        [
+          "of",
+          "{.compatible=\"hisense,a9-audio-card\"},{}"
+        ]
+      ]
+    },
+    "drivers/a9-fix11/a9-aw87519.c": {
+      "before_sha256": "370c756cd009b08d7bfecf655af3b2a3893f2cf4ef571e3af6dc620162b86194",
+      "after_sha256": "6abb2a73d5c42fd5652c4fc8ecf1ef10a26f9614a3c12aea49028fcdf605797e",
+      "bindings_before": [
+        [
+          "of",
+          "{.compatible=\"hisense,a9-aw87519\"},{}"
+        ]
+      ],
+      "bindings_after": [
+        [
+          "of",
+          "{.compatible=\"hisense,a9-aw87519\"},{}"
+        ]
+      ]
+    },
+    "drivers/gpu/drm/drm_crtc.c": {
+      "before_sha256": "eebac1754ca910c3558d7cdbab20efbfcd5db94d74735e83849adf30a3a8634a",
+      "after_sha256": "fba8c3eb7311d496cabfab848c86b418d2f94b70caff9edaeb98f870469e06c9",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/a9-enc-diag.h": {
+      "before_sha256": null,
+      "after_sha256": "14425d84afc5991528028914e1b1243ceb90bee14075dc578875910f25644155",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/a9-stock-hvenc.h": {
+      "before_sha256": null,
+      "after_sha256": "95c5e95e0fec32740c741778cee463ca55b83cdd72fc59b0ba5792cfb9f50bbc",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/core.c": {
+      "before_sha256": "c9d568f5474aff33fc9841b688b7a7b51fca0a920ac0d37cefa52395029db117",
+      "after_sha256": "609f4b625fa921d5c4af31f141b92b614f698f42b2f517e43e4ee067b26a5c7b",
+      "bindings_before": [
+        [
+          "of",
+          "{.compatible=\"qcom,msm8916-venus\",.data=&msm8916_res,},{.compatible=\"qcom,msm8939-venus\",.data=&msm8939_res,},{.compatible=\"qcom,msm8996-venus\",.data=&msm8996_res,},{.compatible=\"qcom,msm8998-venus\",.data=&msm8998_res,},{.compatible=\"qcom,qcm2290-venus\",.data=&qcm2290_res,},{.compatible=\"qcom,sc7180-venus\",.data=&sc7180_res,},{.compatible=\"qcom,sdm660-venus\",.data=&sdm660_res,},{.compatible=\"qcom,sdm845-venus\",.data=&sdm845_res,},{.compatible=\"qcom,sdm845-venus-v2\",.data=&sdm845_res_v2,},#if(!IS_ENABLED(CONFIG_VIDEO_QCOM_IRIS)){.compatible=\"qcom,sc7280-venus\",.data=&sc7280_res,},{.compatible=\"qcom,sm8250-venus\",.data=&sm8250_res,},#endif{}"
+        ]
+      ],
+      "bindings_after": [
+        [
+          "of",
+          "{.compatible=\"qcom,msm8916-venus\",.data=&msm8916_res,},{.compatible=\"qcom,msm8939-venus\",.data=&msm8939_res,},{.compatible=\"qcom,msm8996-venus\",.data=&msm8996_res,},{.compatible=\"qcom,msm8998-venus\",.data=&msm8998_res,},{.compatible=\"qcom,qcm2290-venus\",.data=&qcm2290_res,},{.compatible=\"qcom,sc7180-venus\",.data=&sc7180_res,},{.compatible=\"qcom,sdm660-venus\",.data=&sdm660_res,},{.compatible=\"qcom,sdm845-venus\",.data=&sdm845_res,},{.compatible=\"qcom,sdm845-venus-v2\",.data=&sdm845_res_v2,},{.compatible=\"qcom,sm6115-venus\",.data=&sm6115_res,},#if(!IS_ENABLED(CONFIG_VIDEO_QCOM_IRIS)){.compatible=\"qcom,sc7280-venus\",.data=&sc7280_res,},{.compatible=\"qcom,sm8250-venus\",.data=&sm8250_res,},#endif{}"
+        ]
+      ]
+    },
+    "drivers/media/platform/qcom/venus/helpers.c": {
+      "before_sha256": "e66c1f4b67c497e6e715cdaf34eabcfb207ffa99faaa1d27a8a4c8f9f4f9a321",
+      "after_sha256": "a6f6f9e02ff0ab0ca0c920d60cfc4eeaff600e015a76233034b1f9c1ac0929b7",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/hfi.c": {
+      "before_sha256": "3891bfb46aae5a99833e06958f7f77050d973807769a28df8202ff5d07b7dbfa",
+      "after_sha256": "90d2ee3c3fa8f74d92751890b1445e0df34d08ae552996458ee97d38f248bd88",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/hfi_cmds.c": {
+      "before_sha256": "6189fd20ba8a1d61ef9020623cf443e286fe46ba86df02c96bbe75681f80a053",
+      "after_sha256": "20dd03d49e1cab7f0dd3ce957c30f99f5eb67fa2ebb8961876ae3568db609215",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/hfi_helper.h": {
+      "before_sha256": "61baed4108425e6524670478686bb1ab52f0669b7fda48bce2891b437d4775da",
+      "after_sha256": "966be6e80547b1e81701ee0694d8cfeaf5b87c0c5b0e9a0a7b82e999441f6c2f",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/hfi_venus.c": {
+      "before_sha256": "8a3e0f50b0894063e91c4f7040f22f2bd443be45525521eed6e5877cab1df486",
+      "after_sha256": "a7cfc22f60f36f1b105d0bad7f70c719616be9d7faaa560c85d52b721a15bff8",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/pm_helpers.c": {
+      "before_sha256": "a499986943e253397e9064a3c1feba6ba868bd2f4636013839f0cae503e84715",
+      "after_sha256": "04f0d387061f5c9bce5e6ba8be37075fcc9092dec4128998dd26f184dcf36fc4",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/vdec.c": {
+      "before_sha256": "6e402d6a3d6462c44291ca1839ae5bb314beefa01f731f551f0d889a23255b4f",
+      "after_sha256": "3f19001c407c0f6499486c79a1e99545dd407457462c96024aa65ec4d46eed61",
+      "bindings_before": [
+        [
+          "of",
+          "{.compatible=\"venus-decoder\"},{}"
+        ]
+      ],
+      "bindings_after": [
+        [
+          "of",
+          "{.compatible=\"venus-decoder\"},{}"
+        ]
+      ]
+    },
+    "drivers/media/platform/qcom/venus/venc.c": {
+      "before_sha256": "316df6d1d5ac56a78f4276cb4fe9038c3444ce6d5af49de86b07cf6c168d2c55",
+      "after_sha256": "4ff80bbc40f1027dafa9fbe04b1bd370275473b4c0768e928207abdc35f44fa8",
+      "bindings_before": [
+        [
+          "of",
+          "{.compatible=\"venus-encoder\"},{}"
+        ]
+      ],
+      "bindings_after": [
+        [
+          "of",
+          "{.compatible=\"venus-encoder\"},{}"
+        ]
+      ]
+    },
+    "drivers/remoteproc/qcom_q6v5_pas.c": {
+      "before_sha256": "3e86748e9429516b63b981bed69401e7297c66bda344cfe1e6f22c2290986b1e",
+      "after_sha256": "9516738fa89e85f066494f50f344ace251f117f5af4fd73e08719f404be35a54",
+      "bindings_before": [
+        [
+          "of",
+          "{.compatible=\"qcom,eliza-adsp-pas\",.data=&sm8550_adsp_resource},{.compatible=\"qcom,milos-adsp-pas\",.data=&sm8550_adsp_resource},{.compatible=\"qcom,milos-cdsp-pas\",.data=&milos_cdsp_resource},{.compatible=\"qcom,milos-mpss-pas\",.data=&sm8450_mpss_resource},{.compatible=\"qcom,milos-wpss-pas\",.data=&sc7280_wpss_resource},{.compatible=\"qcom,msm8226-adsp-pil\",.data=&msm8996_adsp_resource},{.compatible=\"qcom,msm8953-adsp-pil\",.data=&msm8996_adsp_resource},{.compatible=\"qcom,msm8974-adsp-pil\",.data=&msm8996_adsp_resource},{.compatible=\"qcom,msm8996-adsp-pil\",.data=&msm8996_adsp_resource},{.compatible=\"qcom,msm8996-slpi-pil\",.data=&msm8996_slpi_resource_init},{.compatible=\"qcom,msm8998-adsp-pas\",.data=&msm8996_adsp_resource},{.compatible=\"qcom,msm8998-slpi-pas\",.data=&msm8996_slpi_resource_init},{.compatible=\"qcom,qcs404-adsp-pas\",.data=&adsp_resource_init},{.compatible=\"qcom,qcs404-cdsp-pas\",.data=&cdsp_resource_init},{.compatible=\"qcom,qcs404-wcss-pas\",.data=&wcss_resource_init},{.compatible=\"qcom,sa8775p-adsp-pas\",.data=&sa8775p_adsp_resource},{.compatible=\"qcom,sa8775p-cdsp0-pas\",.data=&sa8775p_cdsp0_resource},{.compatible=\"qcom,sa8775p-cdsp1-pas\",.data=&sa8775p_cdsp1_resource},{.compatible=\"qcom,sa8775p-gpdsp0-pas\",.data=&sa8775p_gpdsp0_resource},{.compatible=\"qcom,sa8775p-gpdsp1-pas\",.data=&sa8775p_gpdsp1_resource},{.compatible=\"qcom,sar2130p-adsp-pas\",.data=&sm8350_adsp_resource},{.compatible=\"qcom,sc7180-adsp-pas\",.data=&sm8250_adsp_resource},{.compatible=\"qcom,sc7180-mpss-pas\",.data=&mpss_resource_init},{.compatible=\"qcom,sc7280-adsp-pas\",.data=&sm8350_adsp_resource},{.compatible=\"qcom,sc7280-cdsp-pas\",.data=&sm6350_cdsp_resource},{.compatible=\"qcom,sc7280-mpss-pas\",.data=&mpss_resource_init},{.compatible=\"qcom,sc7280-wpss-pas\",.data=&sc7280_wpss_resource},{.compatible=\"qcom,sc8180x-adsp-pas\",.data=&sm8150_adsp_resource},{.compatible=\"qcom,sc8180x-cdsp-pas\",.data=&sm8150_cdsp_resource},{.compatible=\"qcom,sc8180x-mpss-pas\",.data=&sc8180x_mpss_resource},{.compatible=\"qcom,sc8280xp-adsp-pas\",.data=&sm8250_adsp_resource},{.compatible=\"qcom,sc8280xp-nsp0-pas\",.data=&sc8280xp_nsp0_resource},{.compatible=\"qcom,sc8280xp-nsp1-pas\",.data=&sc8280xp_nsp1_resource},{.compatible=\"qcom,sdm660-adsp-pas\",.data=&adsp_resource_init},{.compatible=\"qcom,sdm660-cdsp-pas\",.data=&cdsp_resource_init},{.compatible=\"qcom,sdm845-adsp-pas\",.data=&sdm845_adsp_resource_init},{.compatible=\"qcom,sdm845-cdsp-pas\",.data=&sdm845_cdsp_resource_init},{.compatible=\"qcom,sdm845-slpi-pas\",.data=&sdm845_slpi_resource_init},{.compatible=\"qcom,sdx55-mpss-pas\",.data=&sdx55_mpss_resource},{.compatible=\"qcom,sdx75-mpss-pas\",.data=&sm8650_mpss_resource},{.compatible=\"qcom,shikra-cdsp-pas\",.data=&shikra_cdsp_resource},{.compatible=\"qcom,shikra-lpaicp-pas\",.data=&shikra_lpaicp_resource},{.compatible=\"qcom,shikra-mpss-pas\",.data=&shikra_mpss_resource},{.compatible=\"qcom,sm6115-adsp-pas\",.data=&adsp_resource_init},{.compatible=\"qcom,sm6115-cdsp-pas\",.data=&cdsp_resource_init},{.compatible=\"qcom,sm6115-mpss-pas\",.data=&sc8180x_mpss_resource},{.compatible=\"qcom,sm6350-adsp-pas\",.data=&sm6350_adsp_resource},{.compatible=\"qcom,sm6350-cdsp-pas\",.data=&sm6350_cdsp_resource},{.compatible=\"qcom,sm6350-mpss-pas\",.data=&mpss_resource_init},{.compatible=\"qcom,sm6375-adsp-pas\",.data=&sm6350_adsp_resource},{.compatible=\"qcom,sm6375-cdsp-pas\",.data=&sm8150_cdsp_resource},{.compatible=\"qcom,sm6375-mpss-pas\",.data=&sm6375_mpss_resource},{.compatible=\"qcom,sm8150-adsp-pas\",.data=&sm8150_adsp_resource},{.compatible=\"qcom,sm8150-cdsp-pas\",.data=&sm8150_cdsp_resource},{.compatible=\"qcom,sm8150-mpss-pas\",.data=&mpss_resource_init},{.compatible=\"qcom,sm8150-slpi-pas\",.data=&sdm845_slpi_resource_init},{.compatible=\"qcom,sm8250-adsp-pas\",.data=&sm8250_adsp_resource},{.compatible=\"qcom,sm8250-cdsp-pas\",.data=&sm8250_cdsp_resource},{.compatible=\"qcom,sm8250-slpi-pas\",.data=&sdm845_slpi_resource_init},{.compatible=\"qcom,sm8350-adsp-pas\",.data=&sm8350_adsp_resource},{.compatible=\"qcom,sm8350-cdsp-pas\",.data=&sm8350_cdsp_resource},{.compatible=\"qcom,sm8350-slpi-pas\",.data=&sdm845_slpi_resource_init},{.compatible=\"qcom,sm8350-mpss-pas\",.data=&mpss_resource_init},{.compatible=\"qcom,sm8450-adsp-pas\",.data=&sm8350_adsp_resource},{.compatible=\"qcom,sm8450-cdsp-pas\",.data=&sm8350_cdsp_resource},{.compatible=\"qcom,sm8450-slpi-pas\",.data=&sdm845_slpi_resource_init},{.compatible=\"qcom,sm8450-mpss-pas\",.data=&sm8450_mpss_resource},{.compatible=\"qcom,sm8550-adsp-pas\",.data=&sm8550_adsp_resource},{.compatible=\"qcom,sm8550-cdsp-pas\",.data=&sm8550_cdsp_resource},{.compatible=\"qcom,sm8550-mpss-pas\",.data=&sm8550_mpss_resource},{.compatible=\"qcom,sm8650-adsp-pas\",.data=&sm8550_adsp_resource},{.compatible=\"qcom,sm8650-cdsp-pas\",.data=&sm8650_cdsp_resource},{.compatible=\"qcom,sm8650-mpss-pas\",.data=&sm8650_mpss_resource},{.compatible=\"qcom,sm8750-mpss-pas\",.data=&sm8750_mpss_resource},{.compatible=\"qcom,x1e80100-adsp-pas\",.data=&x1e80100_adsp_resource},{.compatible=\"qcom,x1e80100-cdsp-pas\",.data=&x1e80100_cdsp_resource},{},"
+        ]
+      ],
+      "bindings_after": [
+        [
+          "of",
+          "{.compatible=\"qcom,eliza-adsp-pas\",.data=&sm8550_adsp_resource},{.compatible=\"qcom,milos-adsp-pas\",.data=&sm8550_adsp_resource},{.compatible=\"qcom,milos-cdsp-pas\",.data=&milos_cdsp_resource},{.compatible=\"qcom,milos-mpss-pas\",.data=&sm8450_mpss_resource},{.compatible=\"qcom,milos-wpss-pas\",.data=&sc7280_wpss_resource},{.compatible=\"qcom,msm8226-adsp-pil\",.data=&msm8996_adsp_resource},{.compatible=\"qcom,msm8953-adsp-pil\",.data=&msm8996_adsp_resource},{.compatible=\"qcom,msm8974-adsp-pil\",.data=&msm8996_adsp_resource},{.compatible=\"qcom,msm8996-adsp-pil\",.data=&msm8996_adsp_resource},{.compatible=\"qcom,msm8996-slpi-pil\",.data=&msm8996_slpi_resource_init},{.compatible=\"qcom,msm8998-adsp-pas\",.data=&msm8996_adsp_resource},{.compatible=\"qcom,msm8998-slpi-pas\",.data=&msm8996_slpi_resource_init},{.compatible=\"qcom,qcs404-adsp-pas\",.data=&adsp_resource_init},{.compatible=\"qcom,qcs404-cdsp-pas\",.data=&cdsp_resource_init},{.compatible=\"qcom,qcs404-wcss-pas\",.data=&wcss_resource_init},{.compatible=\"qcom,sa8775p-adsp-pas\",.data=&sa8775p_adsp_resource},{.compatible=\"qcom,sa8775p-cdsp0-pas\",.data=&sa8775p_cdsp0_resource},{.compatible=\"qcom,sa8775p-cdsp1-pas\",.data=&sa8775p_cdsp1_resource},{.compatible=\"qcom,sa8775p-gpdsp0-pas\",.data=&sa8775p_gpdsp0_resource},{.compatible=\"qcom,sa8775p-gpdsp1-pas\",.data=&sa8775p_gpdsp1_resource},{.compatible=\"qcom,sar2130p-adsp-pas\",.data=&sm8350_adsp_resource},{.compatible=\"qcom,sc7180-adsp-pas\",.data=&sm8250_adsp_resource},{.compatible=\"qcom,sc7180-mpss-pas\",.data=&mpss_resource_init},{.compatible=\"qcom,sc7280-adsp-pas\",.data=&sm8350_adsp_resource},{.compatible=\"qcom,sc7280-cdsp-pas\",.data=&sm6350_cdsp_resource},{.compatible=\"qcom,sc7280-mpss-pas\",.data=&mpss_resource_init},{.compatible=\"qcom,sc7280-wpss-pas\",.data=&sc7280_wpss_resource},{.compatible=\"qcom,sc8180x-adsp-pas\",.data=&sm8150_adsp_resource},{.compatible=\"qcom,sc8180x-cdsp-pas\",.data=&sm8150_cdsp_resource},{.compatible=\"qcom,sc8180x-mpss-pas\",.data=&sc8180x_mpss_resource},{.compatible=\"qcom,sc8280xp-adsp-pas\",.data=&sm8250_adsp_resource},{.compatible=\"qcom,sc8280xp-nsp0-pas\",.data=&sc8280xp_nsp0_resource},{.compatible=\"qcom,sc8280xp-nsp1-pas\",.data=&sc8280xp_nsp1_resource},{.compatible=\"qcom,sdm660-adsp-pas\",.data=&adsp_resource_init},{.compatible=\"qcom,sdm660-cdsp-pas\",.data=&cdsp_resource_init},{.compatible=\"qcom,sdm845-adsp-pas\",.data=&sdm845_adsp_resource_init},{.compatible=\"qcom,sdm845-cdsp-pas\",.data=&sdm845_cdsp_resource_init},{.compatible=\"qcom,sdm845-slpi-pas\",.data=&sdm845_slpi_resource_init},{.compatible=\"qcom,sdx55-mpss-pas\",.data=&sdx55_mpss_resource},{.compatible=\"qcom,sdx75-mpss-pas\",.data=&sm8650_mpss_resource},{.compatible=\"qcom,shikra-cdsp-pas\",.data=&shikra_cdsp_resource},{.compatible=\"qcom,shikra-lpaicp-pas\",.data=&shikra_lpaicp_resource},{.compatible=\"qcom,shikra-mpss-pas\",.data=&shikra_mpss_resource},{.compatible=\"qcom,sm6115-adsp-pas\",.data=&adsp_resource_init},{.compatible=\"qcom,sm6115-cdsp-pas\",.data=&cdsp_resource_init},{.compatible=\"qcom,sm6115-mpss-pas\",.data=&sc8180x_mpss_resource},{.compatible=\"qcom,sm6350-adsp-pas\",.data=&sm6350_adsp_resource},{.compatible=\"qcom,sm6350-cdsp-pas\",.data=&sm6350_cdsp_resource},{.compatible=\"qcom,sm6350-mpss-pas\",.data=&mpss_resource_init},{.compatible=\"qcom,sm6375-adsp-pas\",.data=&sm6350_adsp_resource},{.compatible=\"qcom,sm6375-cdsp-pas\",.data=&sm8150_cdsp_resource},{.compatible=\"qcom,sm6375-mpss-pas\",.data=&sm6375_mpss_resource},{.compatible=\"qcom,sm8150-adsp-pas\",.data=&sm8150_adsp_resource},{.compatible=\"qcom,sm8150-cdsp-pas\",.data=&sm8150_cdsp_resource},{.compatible=\"qcom,sm8150-mpss-pas\",.data=&mpss_resource_init},{.compatible=\"qcom,sm8150-slpi-pas\",.data=&sdm845_slpi_resource_init},{.compatible=\"qcom,sm8250-adsp-pas\",.data=&sm8250_adsp_resource},{.compatible=\"qcom,sm8250-cdsp-pas\",.data=&sm8250_cdsp_resource},{.compatible=\"qcom,sm8250-slpi-pas\",.data=&sdm845_slpi_resource_init},{.compatible=\"qcom,sm8350-adsp-pas\",.data=&sm8350_adsp_resource},{.compatible=\"qcom,sm8350-cdsp-pas\",.data=&sm8350_cdsp_resource},{.compatible=\"qcom,sm8350-slpi-pas\",.data=&sdm845_slpi_resource_init},{.compatible=\"qcom,sm8350-mpss-pas\",.data=&mpss_resource_init},{.compatible=\"qcom,sm8450-adsp-pas\",.data=&sm8350_adsp_resource},{.compatible=\"qcom,sm8450-cdsp-pas\",.data=&sm8350_cdsp_resource},{.compatible=\"qcom,sm8450-slpi-pas\",.data=&sdm845_slpi_resource_init},{.compatible=\"qcom,sm8450-mpss-pas\",.data=&sm8450_mpss_resource},{.compatible=\"qcom,sm8550-adsp-pas\",.data=&sm8550_adsp_resource},{.compatible=\"qcom,sm8550-cdsp-pas\",.data=&sm8550_cdsp_resource},{.compatible=\"qcom,sm8550-mpss-pas\",.data=&sm8550_mpss_resource},{.compatible=\"qcom,sm8650-adsp-pas\",.data=&sm8550_adsp_resource},{.compatible=\"qcom,sm8650-cdsp-pas\",.data=&sm8650_cdsp_resource},{.compatible=\"qcom,sm8650-mpss-pas\",.data=&sm8650_mpss_resource},{.compatible=\"qcom,sm8750-mpss-pas\",.data=&sm8750_mpss_resource},{.compatible=\"qcom,x1e80100-adsp-pas\",.data=&x1e80100_adsp_resource},{.compatible=\"qcom,x1e80100-cdsp-pas\",.data=&x1e80100_cdsp_resource},{},"
+        ]
+      ]
+    },
+    "drivers/usb/dwc3/dwc3-qcom-legacy.c": {
+      "before_sha256": "155d7937357339bf4dc1bcf36f8cf7b47b13c268946412a6f2c077066baa0e41",
+      "after_sha256": "683f921afc1a9886368785805a7429a27b3ce91b11d7a1040459085a194e8db3",
+      "bindings_before": [
+        [
+          "of",
+          "{.compatible=\"qcom,dwc3\"},{}"
+        ]
+      ],
+      "bindings_after": [
+        [
+          "of",
+          "{.compatible=\"qcom,dwc3\"},{}"
+        ]
+      ]
+    },
+    "fs/crypto/bio.c": {
+      "before_sha256": "5d405723cf94b82b2e2a3a363276a9c84076ecb0f6e93c1a5b9d5f6eebd3637f",
+      "after_sha256": "d1a040502202cfd17379defd8461fe9ef0251236a1b78b9520c2b1f72f10e9b0",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/clk/qcom/gcc-sm6115.c": {
+      "before_sha256": "59c6ac7413ace1eeae50e31955b9ea9f8ebd965ef21e5202ebed3f8af62e8b86",
+      "after_sha256": "66f1932ddc85602094131a06c568c612fdda34903cc53e636f8afa97ec1b5998",
+      "bindings_before": [
+        [
+          "explicit",
+          "platform:gcc-sm6115"
+        ],
+        [
+          "of",
+          "{.compatible=\"qcom,gcc-sm6115\"},{}"
+        ]
+      ],
+      "bindings_after": [
+        [
+          "explicit",
+          "platform:gcc-sm6115"
+        ],
+        [
+          "of",
+          "{.compatible=\"qcom,gcc-sm6115\"},{}"
+        ]
+      ]
+    },
+    "drivers/input/touchscreen/atmel_mxt_ts.c": {
+      "before_sha256": "610bd342ab48fd940e7aef264ce28dca2a53c09e05426dc5cac8f109a8f87c3b",
+      "after_sha256": "5d12fe6e3e3dc427a89811f2fb33c47098de0f7c28f300b791f9396dae66230a",
+      "bindings_before": [
+        [
+          "acpi",
+          "{\"ATML0000\",0},/*Touchpad*/{\"ATML0001\",0},/*Touchscreen*/{}"
+        ],
+        [
+          "i2c",
+          "{.name=\"qt602240_ts\"},{.name=\"atmel_mxt_ts\"},{.name=\"atmel_mxt_tp\"},{.name=\"maxtouch\"},{.name=\"mXT224\"},{}"
+        ],
+        [
+          "of",
+          "{.compatible=\"atmel,maxtouch\",},/*Compatibleslistedbelowaredeprecated*/{.compatible=\"atmel,qt602240_ts\",},{.compatible=\"atmel,atmel_mxt_ts\",},{.compatible=\"atmel,atmel_mxt_tp\",},{.compatible=\"atmel,mXT224\",},{},"
+        ]
+      ],
+      "bindings_after": [
+        [
+          "acpi",
+          "{\"ATML0000\",0},/*Touchpad*/{\"ATML0001\",0},/*Touchscreen*/{}"
+        ],
+        [
+          "i2c",
+          "{.name=\"qt602240_ts\"},{.name=\"atmel_mxt_ts\"},{.name=\"atmel_mxt_tp\"},{.name=\"maxtouch\"},{.name=\"mXT224\"},{}"
+        ],
+        [
+          "of",
+          "{.compatible=\"atmel,maxtouch\",},/*Compatibleslistedbelowaredeprecated*/{.compatible=\"atmel,qt602240_ts\",},{.compatible=\"atmel,atmel_mxt_ts\",},{.compatible=\"atmel,atmel_mxt_tp\",},{.compatible=\"atmel,mXT224\",},{},"
+        ]
+      ]
+    },
+    "drivers/media/platform/qcom/camss/camss.c": {
+      "before_sha256": "258c4a14678d1695fbfc56e4a391d2dd145ce4f3d3d9f57634ea973a64c729f7",
+      "after_sha256": "f14f9208f57f575911f2456ef59eb8d74dd9cbbdbf3b05bd10137b4635b697d7",
+      "bindings_before": [
+        [
+          "of",
+          "{.compatible=\"qcom,msm8916-camss\",.data=&msm8916_resources},{.compatible=\"qcom,msm8939-camss\",.data=&msm8939_resources},{.compatible=\"qcom,msm8953-camss\",.data=&msm8953_resources},{.compatible=\"qcom,msm8996-camss\",.data=&msm8996_resources},{.compatible=\"qcom,qcm2290-camss\",.data=&qcm2290_resources},{.compatible=\"qcom,sm6115-camss\",.data=&sm6115_resources},{.compatible=\"qcom,qcs8300-camss\",.data=&qcs8300_resources},{.compatible=\"qcom,sa8775p-camss\",.data=&sa8775p_resources},{.compatible=\"qcom,sc7280-camss\",.data=&sc7280_resources},{.compatible=\"qcom,sc8280xp-camss\",.data=&sc8280xp_resources},{.compatible=\"qcom,sdm660-camss\",.data=&sdm660_resources},{.compatible=\"qcom,sdm670-camss\",.data=&sdm670_resources},{.compatible=\"qcom,sdm845-camss\",.data=&sdm845_resources},{.compatible=\"qcom,sm6150-camss\",.data=&sm6150_resources},{.compatible=\"qcom,sm6350-camss\",.data=&sm6350_resources},{.compatible=\"qcom,sm8250-camss\",.data=&sm8250_resources},{.compatible=\"qcom,sm8550-camss\",.data=&sm8550_resources},{.compatible=\"qcom,sm8650-camss\",.data=&sm8650_resources},{.compatible=\"qcom,x1e80100-camss\",.data=&x1e80100_resources},{}"
+        ]
+      ],
+      "bindings_after": [
+        [
+          "of",
+          "{.compatible=\"qcom,msm8916-camss\",.data=&msm8916_resources},{.compatible=\"qcom,msm8939-camss\",.data=&msm8939_resources},{.compatible=\"qcom,msm8953-camss\",.data=&msm8953_resources},{.compatible=\"qcom,msm8996-camss\",.data=&msm8996_resources},{.compatible=\"qcom,qcm2290-camss\",.data=&qcm2290_resources},{.compatible=\"qcom,sm6115-camss\",.data=&sm6115_resources},{.compatible=\"qcom,qcs8300-camss\",.data=&qcs8300_resources},{.compatible=\"qcom,sa8775p-camss\",.data=&sa8775p_resources},{.compatible=\"qcom,sc7280-camss\",.data=&sc7280_resources},{.compatible=\"qcom,sc8280xp-camss\",.data=&sc8280xp_resources},{.compatible=\"qcom,sdm660-camss\",.data=&sdm660_resources},{.compatible=\"qcom,sdm670-camss\",.data=&sdm670_resources},{.compatible=\"qcom,sdm845-camss\",.data=&sdm845_resources},{.compatible=\"qcom,sm6150-camss\",.data=&sm6150_resources},{.compatible=\"qcom,sm6350-camss\",.data=&sm6350_resources},{.compatible=\"qcom,sm8250-camss\",.data=&sm8250_resources},{.compatible=\"qcom,sm8550-camss\",.data=&sm8550_resources},{.compatible=\"qcom,sm8650-camss\",.data=&sm8650_resources},{.compatible=\"qcom,x1e80100-camss\",.data=&x1e80100_resources},{}"
+        ]
+      ]
+    }
+  },
+  "source_patch_sha256": "59837bbe04586df8243d43ba1cdb2c00f8dec463abecfbf217017cd2187a3a94",
+  "patch_families": [
+    "six SM6115 Venus stock/encoder compatibility patches in documented order",
+    "SM6115 USB QSCRATCH save/restore",
+    "ADSP opt-in manual-start",
+    "DRM CRTC detached-fence RCU teardown",
+    "fscrypt zeroout dm-default-key bypass",
+    "later shipped audio card/amp mixer-control pair",
+    "SM6115 VCODEC0 GDSC HW_CTRL_TRIGGER from the shipped built-in clock provider",
+    "Atmel maXTouch stock HSYNC recovery and release slots on read error (0068,0069)",
+    "CAMSS CSID1 register/IRQ resource names for 2290/6115/8x53/8x96"
+  ],
+  "venus_patch_order": [
+    {
+      "path": "scripts/mainline/video/sm6115-stock-firmware.patch",
+      "sha256": "e5cce467f3f3aa93042b5b30cc3ffcbb4baa76791d36c8e0854973a84701a687"
+    },
+    {
+      "path": "scripts/mainline/video/sm6115-encoder-diag.patch",
+      "sha256": "10cc006c977cb2b79990b7123d501daed694c07d3100acd188844bf2c323e4ef"
+    },
+    {
+      "path": "scripts/mainline/video/sm6115-mapped-eos.patch",
+      "sha256": "d914a041b60e65d928fe4e4252f6e365bda20b372aca2014c1ffa849bde38636"
+    },
+    {
+      "path": "scripts/mainline/video/sm6115-encoder-variants.patch",
+      "sha256": "c5c08110e4a79da418149a86e95157b8d7eed0027b6462db5a796c67de25f85f"
+    },
+    {
+      "path": "scripts/mainline/video/sm6115-first-frame.patch",
+      "sha256": "708b1c57d66b0af2b0317671a922efb801e5d79b72cabc841af4d0690c802110"
+    },
+    {
+      "path": "scripts/mainline/video/sm6115-stock-encoder-buffers.patch",
+      "sha256": "bb65a91879c4b448d16008bf3be9763df76dc359dcfc37719b1bd240fe103852"
+    }
+  ]
+}

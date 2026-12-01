@@ -23,6 +23,7 @@ if [[ -n $onb ]]; then
 fi
 hvenc_qualify=${A9_SWEEP_HVENC_QUALIFY:-0}
 case "$hvenc_qualify" in 0|1) ;; *) echo "A9_SWEEP_HVENC_QUALIFY must be 0 or 1" >&2; exit 2;; esac
+[[ ${A9_SWEEP_SKIP_ENCODER:-0} != 1 ]] || hvenc_qualify=0
 . "${A9_HOME:-/home/user/A9}/scripts/a9-env.sh"
 edl_count() {
   local listing rc=0
@@ -57,7 +58,7 @@ PY
 )
 a9_usb_lock_inherit
 result=NOUSB detail=setup_failed attempted=0 restored=0 collecting=0 b_completed=0 hook_pid= lease_pid= edl_seen=0 edl_reset_attempted=0
-formatted=0 a_repair_attempted=0 a_return_recovery=0
+formatted=0 a_repair_attempted=0 a_return_recovery=0 a_prepare_attempted=0
 saved_system_server_loop=0
 saved_crash_extract_failed=0
 saved_hvenc_ok=0
@@ -94,11 +95,17 @@ probe_boot() {
 }
 mode() {
   if timeout 3 "$FB" getvar current-slot >/dev/null 2>&1; then echo fastboot; return; fi
-  local n
+  local n state
   n=$(edl_count) || n=unknown
   if [[ $n == 1 ]]; then echo edl; return; fi
   if [[ $n != 0 ]]; then echo edl_ambiguous; return; fi
-  timeout 3 "$ADB" get-state 2>/dev/null | tr -d '\r\n' || true
+  state=$(timeout 3 "$ADB" get-state 2>/dev/null | tr -d '\r\n' || true)
+  if [[ $state != device && $state != recovery ]]; then
+    # A wedged HOST adb server can leave a healthy phone offline (integ30).
+    timeout --kill-after=1 3 "$ADB" reconnect offline >/dev/null 2>&1 || true
+    state=$(timeout 3 "$ADB" get-state 2>/dev/null | tr -d '\r\n' || true)
+  fi
+  printf '%s\n' "$state"
 }
 reset_edl() {
   local loader="$A9_FW/prog_firehose_ddr_001360E1.elf" n rc=0
@@ -158,9 +165,13 @@ repair_a_data() {
   local m s log="$out/return-a-repair.log"
   local format_log="$out/return-a-format.log" format_rc=0
   ((a_repair_attempted==0 && (formatted || a_return_recovery))) || return 1
-  a_repair_attempted=1
-  echo 'Return A: one TWRP data-format repair, then one Android A retry' >&2
-  printf 'formatted=%s A_entered_recovery=%s\n' "$formatted" "$a_return_recovery" >>"$log"
+  if ((a_prepare_attempted && !a_return_recovery)); then
+    echo 'Return A: prepare disposable data in A TWRP before first Android A boot' >&2
+  else
+    echo 'Return A: one TWRP data-format repair, then one Android A retry' >&2
+  fi
+  printf 'formatted=%s A_entered_recovery=%s prepared_before_A=%s\n' \
+    "$formatted" "$a_return_recovery" "$((a_prepare_attempted && !a_return_recovery))" >>"$log"
   m=$(mode)
   case "$m" in
     recovery) ;;
@@ -173,8 +184,31 @@ repair_a_data() {
   sleep 6
   s=$(adb_cmd shell getprop ro.boot.slot_suffix 2>/dev/null | tr -d '\r\n') || s=
   [[ $s == _a ]] || { echo 'Return A repair refused: recovery is not on slot A' >&2; return 1; }
+  # Preserve available return evidence BEFORE format/reboot can destroy it.
+  # On a fallback this includes any failed A boot evidence. Recovery's own
+  # kernel/bootloader logs are labelled separately. Raw output stays private.
+  ( umask 077
+    timeout --kill-after=1 20 "$ADB" shell '
+      printf "A9_RETURN_A_DIAGNOSTICS\n"
+      for prop in ro.boot.slot_suffix ro.boot.bootreason sys.boot.reason ro.crypto.state; do
+        printf "PROPERTY %s=" "$prop"; getprop "$prop"
+      done
+      printf "BCB_FIRST_2048_HEX\n"
+      dd if=/dev/block/by-name/misc bs=2048 count=1 2>/dev/null | od -An -tx1
+      for file in /proc/last_kmsg /sys/fs/pstore/console-ramoops-0 /cache/recovery/last_log /cache/recovery/last_kmsg /tmp/recovery.log /proc/debug_control/bootloader_log /proc/cmdline /proc/mounts /etc/recovery.fstab; do
+        printf "SOURCE %s\n" "$file"
+        if [ -r "$file" ]; then head -c 1048576 "$file"; else printf "UNAVAILABLE\n"; fi
+        printf "\nEND_SOURCE\n"
+      done
+      printf "RECOVERY_KERNEL_CURRENT\n"
+      dmesg | head -c 1048576
+    ' >"$out/return-a-before-format.log" 2>&1
+  ) || true
   # Authorized for a run that formatted data, or A's fallback into recovery.
   # This does not touch kdebuginfo; retain its independent boot evidence.
+  # Reaching recovery and verifying its slot must not spend this allowance:
+  # integ34 lost the real A fallback when B-recovery entry failed first.
+  a_repair_attempted=1
   timeout 300 "$ADB" shell twrp format data >"$format_log" 2>&1 || format_rc=$?
   cat "$format_log" >>"$log"
   if grep -qiE 'Unable to wipe|In use' "$format_log"; then
@@ -193,13 +227,45 @@ repair_a_data() {
     cat "$format_log" >>"$log"
   fi
   ((format_rc==0)) && ! grep -qiE 'Unable to wipe|In use' "$format_log" || return 1
-  adb_cmd shell 'sh /system/bin/rebootsystem.sh' >>"$log" 2>&1 || true
+  adb_cmd shell 'sh /system/bin/rebootsystem.sh' >>"$log" 2>&1 || return 1
   adb_cmd reboot >>"$log" 2>&1 || true
   android_a
+}
+prepare_a_recovery() {
+  local end=$((SECONDS+180)) status log="$out/return-a-prepare.log"
+  # The mainline PON beacon routes B resets to bootloader, and this ABL's
+  # direct reboot-recovery is unreliable. Use the existing fastbootd route;
+  # userspace fastboot implements the recovery transition. No Android A boot
+  # occurs before the disposable B-created filesystem is reset by A TWRP.
+  fb_cmd reboot fastboot >>"$log" 2>&1 || return 1
+  while ((SECONDS<end)); do
+    status=$(timeout --kill-after=1 3 "$FB" getvar is-userspace 2>&1) || status=
+    if printf '%s\n' "$status" | tr -d '\r' | grep -qE '^(\(bootloader\) )?is-userspace: yes$'; then
+      echo 'phase=fastbootd_ready' >>"$log"
+      fb_cmd reboot recovery >>"$log" 2>&1 || return 1
+      if wait_mode recovery 180; then
+        echo 'phase=recovery_ready' >>"$log"
+        return 0
+      fi
+      echo 'phase=recovery_wait_failed' >>"$log"
+      return 1
+    fi
+    sleep 2
+  done
+  echo 'phase=fastbootd_wait_failed' >>"$log"
+  return 1
 }
 return_a() {
   bootloader "$((deadline+120))" || return 1
   fb_cmd set_active a >&2 || return 1
+  if ((formatted && attempted && !a_prepare_attempted && !a_repair_attempted)); then
+    a_prepare_attempted=1
+    if prepare_a_recovery && repair_a_data; then return 0; fi
+    # An entry failure spends no format allowance. Still try normal A return
+    # and its original slot-checked fallback; never duplicate a real format.
+    bootloader "$((deadline+120))" || return 1
+    fb_cmd set_active a >&2 || return 1
+  fi
   fb_cmd reboot >&2 || return 1
   if android_a; then return 0; fi
   if ((a_repair_attempted==0 && (formatted || a_return_recovery))); then
@@ -325,18 +391,22 @@ pull_logs() {
     done
   else saved_crash_extract_failed=1; echo 'STABILITY_SUMMARY capture_extractor_missing=1'; fi
   local hvenc_extract="$(dirname -- "${BASH_SOURCE[0]}")/../video/qualification/extract.py"
-  local hvenc_args=()
+  local hvenc_args=() hvenc_boots=() hvenc_extract_ok=1
   if [[ -f $hvenc_extract ]]; then
     for saved in $boot_dirs; do
-      hvenc_args=()
-      if [[ $saved == "$latest" ]]; then
-        hvenc_args=(--host-stage "$out/hvenc-qualification.json" --media "$out/hvenc-output.mp4")
-      fi
+      hvenc_boots+=(--boot "$out/$saved")
+      # The acceptance restart can follow qualification. The extractor binds
+      # host results/media only when this boot actually contains a probe.
+      hvenc_args=(--host-stage "$out/hvenc-qualification.json" --media "$out/hvenc-output.mp4")
       if python3 -B "$hvenc_extract" --saved-boot "$out/$saved" "${hvenc_args[@]}" >"$out/$saved/hvenc-extract.log" 2>&1; then
         cat "$out/$saved/hvenc-extract.log"
-        if [[ $saved == "$latest" ]] && grep -q 'probe_seen=1 native_pass=1 .*diagnostics_ok=1' "$out/$saved/hvenc-extract.log"; then saved_hvenc_ok=1; fi
-      else echo "HVENC_DIAGNOSTICS extract_failed=1"; fi
+      else hvenc_extract_ok=0; echo "HVENC_DIAGNOSTICS extract_failed=1"; fi
     done
+    saved_hvenc_ok=0
+    if ((hvenc_extract_ok)) && python3 -B "${hvenc_extract%extract.py}verdict.py" \
+        --run "$out" "${hvenc_boots[@]}" >"$out/hvenc-verdict.log" 2>&1; then
+      saved_hvenc_ok=1
+    fi
   fi
   echo "mainline logs: $out/$latest" >&2
   # Raw kernel/TA/daemon logs stay in the private log directory. They may
@@ -360,7 +430,16 @@ pull_pstore() {
   # during reset; an empty archive is evidence of absence, not no panic.
 }
 hold_b() {
-  local until=$((SECONDS+hold)) last= m s hook_rc=0
+  local until=$((SECONDS+hold)) last= m s hook_rc=0 unplug_announced=0 replug_announced=0
+  if [[ ${A9_DRAIN_ARM:-0} == 1 ]]; then
+    local uptime
+    uptime=$(adb_cmd shell 'cut -d. -f1 /proc/uptime' 2>/dev/null | tr -d '\r\n') || uptime=
+    if [[ ! $uptime =~ ^[0-9]{1,5}$ ]] || ((10#$uptime>=21600)); then
+      result=HANG; detail=drain_arm_uptime_unavailable; return
+    fi
+    ((hold<=21600-10#$uptime)) || hold=$((21600-10#$uptime))
+    until=$((SECONDS+hold))
+  fi
   echo "B boot_completed=1; holding ${hold}s to verify deadline disarm" >&2
   export A9_BTRY_OWNER_END
   A9_BTRY_OWNER_END=$(python3 -c 'import sys,time;print(time.monotonic()+int(sys.argv[1]))' "$hold")
@@ -377,6 +456,27 @@ hold_b() {
     # timeout owns the child group, including adb and Python descendants.
     timeout --signal=TERM --kill-after=10 "$hold" "$onb" >"$out/onb.log" 2>&1 &
     hook_pid=$!
+    # Forward the human unplug prompt while the hook runs. This loop reads
+    # only the host log; intentional USB absence is owned by the drain hook.
+    forward_drain_prompts() {
+      if (( !unplug_announced )) && grep -qx 'A9_DRAIN_UNPLUG_NOW' "$out/onb.log"; then
+        echo 'A9_DRAIN_UNPLUG_NOW' >&2
+        if [[ ${A9_DRAIN_ARM:-0} == 1 ]]; then
+          echo "Armed for up to ${A9_DRAIN_UNPLUG_WINDOW_S:-21000}s within the existing device cap; unplug whenever convenient." >&2
+        else echo "Unplug USB within ${A9_DRAIN_UNPLUG_WINDOW_S:-600}s; wait for the replug prompt." >&2; fi
+        unplug_announced=1
+      fi
+      if (( !replug_announced )) && grep -qx 'A9_DRAIN_REPLUG_NOW' "$out/onb.log"; then
+        echo 'A9_DRAIN_REPLUG_NOW' >&2
+        echo 'Replug USB now for log collection and return to Android A.' >&2
+        replug_announced=1
+      fi
+    }
+    while kill -0 "$hook_pid" 2>/dev/null; do
+      forward_drain_prompts
+      sleep 2
+    done
+    forward_drain_prompts  # Flush a prompt written just before hook exit.
     wait "$hook_pid" || hook_rc=$?
     hook_pid=
     printf '%s\n' "$hook_rc" >"$out/onb.rc"
@@ -392,13 +492,16 @@ hold_b() {
       if [[ $boot_slot == _a && $boot_completed == 1 ]]; then result=HANG; detail=A_fallback_during_hold; return; fi
       if [[ $boot_slot == _b && $boot_completed == 1 ]]; then last=$SECONDS; fi
     fi
+    [[ ${A9_SWEEP_DRAIN_ONLY:-0} != 1 ]] || break
     ((SECONDS<until && hook_rc==0)) || break
     sleep 2
   done
   if ((hook_rc!=0)); then
     result=HANG; detail=onb_failed_rc_${hook_rc}
   elif [[ -n $last ]] && ((SECONDS-last<=15)); then
-    result=PASS; detail=B_boot_completed_hold_${hold}s
+    result=PASS
+    if [[ ${A9_SWEEP_DRAIN_ONLY:-0} == 1 ]]; then detail=B_drain_only_completed
+    else detail=B_boot_completed_hold_${hold}s; fi
   else
     result=NOUSB; detail=B_hold_transport_lost
   fi

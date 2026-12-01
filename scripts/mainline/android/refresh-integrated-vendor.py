@@ -176,6 +176,7 @@ def main():
         sources['bin/a9ml-eink.sh'] = HERE / 'vendor/bin/a9ml-eink.sh'
         sources['bin/a9ml-key-aod.sh'] = HERE / 'vendor/bin/a9ml-key-aod.sh'
         sources['usr/keylayout/gpio-keys.kl'] = HERE / 'vendor/usr/keylayout/gpio-keys.kl'
+        sources['etc/init/init.a9ml-eink.rc'] = HERE / 'vendor/etc/init/init.a9ml-eink.rc'
         sources['etc/init/init.a9ml-gpu.rc'] = HERE / 'vendor/etc/init/init.a9ml-gpu.rc'
         sources['etc/init/init.a9ml-debug.rc'] = HERE / 'vendor/etc/init/init.a9ml-debug.rc'
         sources['bin/a9ml-gles-version.sh'] = HERE / 'vendor/bin/a9ml-gles-version.sh'
@@ -217,7 +218,7 @@ def main():
     # R4/k retain the old static GLES 3.1 claim. GPU init now sets this once
     # after app EGL selection, before system_server queries PackageManager.
     props = payload.get('build.prop', read('build.prop'))
-    if re.search(rb'^ro\.vendor\.a9ml\.gpu=1$', props, re.M):
+    if not args.overlay_only and re.search(rb'^ro\.vendor\.a9ml\.gpu=1$', props, re.M):
         payload['build.prop'] = re.sub(rb'^ro\.opengles\.version=[^\n]*\n?', b'', props, flags=re.M)
         spec = importlib.util.spec_from_file_location('a9_vulkan', HERE/'gpu/vulkan.py')
         vulkan = importlib.util.module_from_spec(spec); spec.loader.exec_module(vulkan)
@@ -337,12 +338,18 @@ def main():
             info = metadata(base, template).copy()
             info.update(mode='0755' if executable else '0644', uid='0', gid='0')
             info['label'] = ('u:object_r:same_process_hal_file:s0' if path == 'lib64/hw/vulkan.adreno.so'
+                             else 'u:object_r:hal_bootctl_default_exec:s0' if path == 'bin/hw/android.hardware.boot@1.1-service'
                              else 'u:object_r:mediacodec_exec:s0' if path == video_service
                              else 'u:object_r:hal_radio_default_exec:s0' if path == 'bin/hw/android.hardware.radio-service.a9'
                              else 'u:object_r:hal_gnss_default_exec:s0' if path in ('bin/hw/android.hardware.gnss-service.a9', 'bin/a9-gnss-loc')
+                             else 'u:object_r:hal_drm_widevine_exec:s0' if path == 'bin/hw/android.hardware.drm@1.3-service.widevine'
+                             else 'u:object_r:vendor_apex_file:s0' if path == 'apex/com.android.hardware.drm.clearkey.apex'
+                             else 'u:object_r:vendor_overlay_file:s0' if path.startswith('overlay/')
                              else 'u:object_r:vendor_file:s0' if path.startswith(('bin/', 'libexec/', 'lib/', 'lib64/', 'firmware/'))
                              else 'u:object_r:vendor_configs_file:s0')
             parents(path)
+        if path == 'bin/a9-time':
+            info['label'] = 'u:object_r:a9_time_exec:s0'
         if path == allocator_service:
             info['label'] = 'u:object_r:hal_graphics_allocator_default_exec:s0'
         if path == usb_service:

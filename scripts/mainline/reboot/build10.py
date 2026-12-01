@@ -110,7 +110,7 @@ def main():
     names = ['acceptance/onb.py','acceptance/run.sh','play/onb.py',
              'boot-deadline/b-try.sh','boot-deadline/prepare-vendor.py','boot-deadline/onb-root.py',
              'boot-deadline/init.a9-boot-deadline.rc','android/refresh-integrated-vendor.py',
-             'android/sepolicy/rootsh-enforcing.cil','reboot/fbe-onb.py','fingerprint/onb.py']
+             'android/sepolicy/rootsh-enforcing.cil','reboot/fbe-onb.py','reboot/fbe-state.sh','fingerprint/onb.py']
     names += list(assets['sources'])
     for name in names:
         dest = runtime/name; dest.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(MAIN/name,dest)

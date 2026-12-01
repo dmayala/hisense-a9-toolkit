@@ -54,3 +54,5 @@
 		};
 	};
 };
+
+#include "a9-stock-hvenc.dtsi"

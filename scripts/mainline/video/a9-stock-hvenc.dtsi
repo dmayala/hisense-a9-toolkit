@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+/* INTEG30 diagnostic variant. Omit this fragment for ordinary behavior. */
+&venus {
+	qcom,a9-stock-hvenc;
+	nonpixel {
+		compatible = "qcom,sm6115-venus-nonpixel";
+		iommus = <&apps_smmu 0x804 0xe0>;
+		qcom,secure-vmid = <11>;
+	};
+};

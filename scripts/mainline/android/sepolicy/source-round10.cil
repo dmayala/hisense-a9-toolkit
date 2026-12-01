@@ -14,3 +14,9 @@
 ; and context as a9ml_compat's existing writer; preserve the framework label.
 (allow a9ml_key_aod system_prop_202504 (file (read open getattr map)))
 (allow a9ml_key_aod system_prop_202504 (property_service (set)))
+
+; Boot8-r3 SRC hostapd uses the same explicit init SID + shell wrapper as STA.
+; Allow only its own native exec and traversal of /data/vendor/wifi to the
+; already-labelled hostapd subtree. No parent enumeration, file read or write.
+(allow hal_wifi_hostapd_default hal_wifi_hostapd_default_exec (file (execute_no_trans)))
+(allow hal_wifi_hostapd_default wifi_data_file_202504 (dir (search)))

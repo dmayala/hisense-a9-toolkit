@@ -9,8 +9,10 @@ The [integ26 analysis](../../../runs/integ26-hvenc-20261025.md) records the exac
 kernel/logcat boundary and the default-off allocation fix prepared for integ27.
 
 Enable the new stage for the owning coordinator's next freshly built image:
-`A9_SWEEP_HVENC_QUALIFY=1 /path/to/new-integrated-image/run.sh`. Default is 0;
-invalid values refuse before transport. Do not inject this into a live sweep or
+`A9_SWEEP_HVENC_QUALIFY=1 /path/to/new-integrated-image/run.sh`. Default is 1 on fresh acceptance builds after integ30;
+`A9_SWEEP_HVENC_QUALIFY=0` keeps only the ordinary encoder probes, and
+`A9_SWEEP_SKIP_ENCODER=1` skips both encoder paths.
+Invalid values refuse before transport. Do not inject this into a live sweep or
 modify an existing frozen image. build14 (and its later-generation wrappers)
 builds `hvenc-qualification/` and includes its complete source/hash closure in
 the frozen runtime. The bundle binds the encoder receipt, Venus modules,

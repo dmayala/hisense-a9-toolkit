@@ -1,0 +1,16 @@
+dispcc-sm6115.ko
+cec.ko
+drm_display_helper.ko
+gpu-sched.ko
+drm_exec.ko
+drm_gpuvm.ko
+ocmem.ko
+llcc-qcom.ko
+drm_dp_aux_bus.ko
+mdt_loader.ko
+ubwc_config.ko
+msm.ko
+panel-hisense-hlte556n-eink.ko
+tc358767.ko
+a9_eink.ko
+a9-frontlight.ko

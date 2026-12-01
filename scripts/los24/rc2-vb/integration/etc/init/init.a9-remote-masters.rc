@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+# Early-boot action is in init.a9-owner-inputs.rc, before the sensor owner wait.
+service vendor.a9-remote-masters /system/bin/sh /vendor/bin/a9-remote-masters.sh
+    seclabel u:r:a9ml_sensors:s0
+    user root
+    group root system
+    disabled
+    oneshot
+    timeout_period 180

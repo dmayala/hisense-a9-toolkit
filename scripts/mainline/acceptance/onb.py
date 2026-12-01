@@ -2,7 +2,7 @@
 """One owning b-try acceptance sweep. Import/self-tests never access a device.
 
 Raw subprocess output, UI, account labels and Wi-Fi credentials stay in memory.
-Only numeric measurements reach the result. No host camera, audio playback,
+Only numeric measurements and fixed failure reasons reach the result. No host camera, audio playback,
 credential argv, screen/audio/photo export, or independent lifecycle owner.
 """
 import base64
@@ -25,6 +25,10 @@ HERE = Path(__file__).resolve().parent
 MAINLINE = HERE.parent
 spec = importlib.util.spec_from_file_location('sweep_play', MAINLINE/'play/onb.py')
 play = importlib.util.module_from_spec(spec); spec.loader.exec_module(play)
+spec = importlib.util.spec_from_file_location('adb_host', MAINLINE/'boot-deadline/adb_host.py')
+adb_host = importlib.util.module_from_spec(spec); spec.loader.exec_module(adb_host)
+spec = importlib.util.spec_from_file_location('drain_config', HERE/'unplugged.py')
+drain_config = importlib.util.module_from_spec(spec); spec.loader.exec_module(drain_config)
 PKG = 'org.a9.acceptance'
 ASSETS = Path(os.environ.get('A9_SWEEP_IMAGE', os.environ.get('A9_INTEG_IMAGE', '.')))/'acceptance-assets'
 # These are measurement labels, not a renumbering of the parity matrix.
@@ -37,6 +41,7 @@ CHECKS = ('00_image_context', '00_assets', '01_boot', '01_restart', '02_03_displ
           '28_play_install_launch', '29_wrapped_fbe', 'A_stability', '29_pin_lifecycle', '30_fp_no_dumps', 'cleanup')
 
 FP_NO_DUMPS = (HERE/'fp-no-dumps.sh').read_text()
+FBE_STATE = (MAINLINE/'reboot/fbe-state.sh').read_text()
 
 VULKAN_KERNEL = r'''set -o pipefail
 dmesg 2>/dev/null | awk '
@@ -165,19 +170,31 @@ for file in /data/anr/* /data/tombstones/tombstone_*; do
     esac
     size=$(stat -c %s "$file" 2>/dev/null) || { errors=$((errors+1)); continue; }
     case "$size" in ''|*[!0-9]*) errors=$((errors+1)); continue;; esac
-    cut=0; [ "$size" -le 262144 ] || cut=1
+    cut=0; [ "$size" -le 1048576 ] || cut=1
     printf 'trace_begin %d %d %s %d\n' "$files" "$kind" "$size" "$cut"
-    if head -c 262144 "$file" 2>/dev/null | awk '
+    if head -c 1048576 "$file" 2>/dev/null | awk '
       function valid(s) {return s ~ /^[A-Za-z_][A-Za-z0-9_.:$<>-]*$/ && length(s)<=192}
       # HIDL executables contain @version. Keep this process-name allowance
       # separate from the Java/native symbol alphabet; never export argv.
       function process_name(s) {return s ~ /^[A-Za-z_][A-Za-z0-9_.:@$<>-]*$/ && length(s)<=192}
+      function flush_waits( i,owner) {
+        for(i=1;i<=waits;i++) {
+          owner=thread_ids[wait_owner[i]]+0
+          if(owner>0 && owner<=512) print "trace_wait",wait_thread[i],owner
+          else missing++
+        }
+        if(missing) print "trace_owner_missing",missing
+        missing=0
+        delete wait_thread; delete wait_owner; delete thread_ids; waits=0; ordinal=0
+      }
       /^Cmd ?line:/ {
+        flush_waits()
         name=$0; sub(/^Cmd ?line:[[:space:]]*/,"",name); sub(/[[:space:]].*$/,"",name); sub(/^.*\//,"",name)
         if(process_name(name)) {print "trace_section",name; if(primary=="") primary=name}
         thread=0
       }
       /^pid: .*>>> .* <<</ {
+        flush_waits()
         name=$0; sub(/^.*>>> /,"",name); sub(/ <<<.*$/,"",name); sub(/[[:space:]].*$/,"",name); sub(/^.*\//,"",name)
         if(process_name(name)) {print "trace_section",name; if(primary=="") primary=name}
       }
@@ -190,14 +207,28 @@ for file in /data/anr/* /data/tombstones/tombstone_*; do
         else if(/^"android.display"/) thread=4
         else if(/^"Binder:/) thread=5
         else if(/^"watchdog"/) thread=6
+        ordinal++
+        tid=$0; sub(/^.* tid=/,"",tid); sub(/[^0-9].*$/,"",tid)
+        if(tid ~ /^[0-9]+$/) thread_ids[tid]=ordinal
+        # Only per-section ordinals and fixed categories leave the reader.
+        # Raw JVM thread IDs, OS tids and arbitrary names remain private.
+        print "trace_thread",(ordinal<=512 ? ordinal : 0),thread
       }
-      /^[[:space:]]+at / && frames<128 {
+      /- waiting to lock .* held by thread [0-9]+/ && waits<512 && ordinal<=512 {
+        owner=$0; sub(/^.* held by thread /,"",owner); sub(/[^0-9].*$/,"",owner)
+        wait_thread[++waits]=ordinal; wait_owner[waits]=owner
+      }
+      /^[[:space:]]+at / && frames<4096 {
         method=$0; sub(/^[[:space:]]+at /,"",method); sub(/[(].*$/,"",method)
         if(process_name(name) && valid(method)) {print "trace_frame",thread,method; frames++}
       }
-      /^[[:space:]]*#[0-9][0-9] pc / && frames<128 {
-        lib=$4; sub(/^.*\//,"",lib)
-        method=$5; sub(/^[(]/,"",method); sub(/[+)].*$/,"",method)
+      /^[[:space:]]*(native:[[:space:]]*)?#[0-9][0-9] pc / && frames<4096 {
+        native_line=$0; sub(/^[[:space:]]*(native:[[:space:]]*)?/,"",native_line)
+        split(native_line,parts,/[[:space:]]+/)
+        lib=parts[4]; sub(/^.*\//,"",lib)
+        method=native_line; sub(/^[^(]*[(]/,"",method)
+        # Strip signatures/offsets; no arguments or addresses leave the reader.
+        sub(/[(+)].*$/,"",method)
         if(process_name(name) && valid(lib) && valid(method)) {print "trace_native",lib,method; frames++}
       }
       /getRadioProxy|IRadio.*getService|HidlServiceManagement|waitForHwService/ {radio=1}
@@ -205,9 +236,10 @@ for file in /data/anr/* /data/tombstones/tombstone_*; do
       /IPowerStats|PowerStatsHALWrapper/ {powerstats=1}
       /Cannot access credential-protected data from direct boot/ {directboot=1}
       END {
+        flush_waits()
         if(process_name(primary)) print "trace_process",primary,radio+0,startup+0
         print "trace_flags",radio+0,startup+0,powerstats+0,directboot+0
-        print "trace_frame_limit",(frames>=128)+0
+        print "trace_frame_limit",(frames>=4096)+0
       }'
     then :; else errors=$((errors+1)); fi
     printf 'trace_end\n'
@@ -224,11 +256,7 @@ for z in /sys/class/thermal/thermal_zone*; do
     printf 'thermal_%s_mc %s\n' "$n" "$t"; n=$((n+1))
 done
 printf 'thermal_zones %s\n' "$n"
-current_kernel | awk '
-/ICE.*wrapped keys selected/ {ice++}
-/Android wrappedkey_v0 add raw_size=68/ {wrapped++}
-/AES-256-XTS using blk-crypto [(]native[)]/ {native++}
-END {print "ice_wrapped",ice+0; print "wrapped_68",wrapped+0; print "native_crypto",native+0}'
+''' + FBE_STATE + r'''
 awk '$2=="/data" {mounts++; if ($3=="f2fs") f2fs++; if ($3=="tmpfs") ram++}
 END {print "data_mounts",mounts+0; print "data_f2fs",f2fs+0; print "data_tmpfs",ram+0}' /proc/mounts
 printf 'real_data_required %s\n' "$([ "$(getprop ro.vendor.a9.data.mode)" = real-wrapped ] && echo 1 || echo 0)"
@@ -298,9 +326,22 @@ def numbers(text):
     return result
 
 
+DRAIN_FAILURE_REASONS = frozenset('''budget boot_deadline_handoff deadman_cap
+ui_state clock_install logger_directory logger_push screen_prepare lease_path lease_bound
+framework_logger_start root_logger_start replug_deadline journal_pull journal_validation
+framework_slot framework_lease_path framework_lease_touch framework_ready
+root_identity root_deadline root_alarm root_usb root_suspend_contract root_measure_arm root_ready
+unplug_timeout device_budget usb_reconnected framework_sample_timeout device_deadline_or_stop
+battery_margin qg_measurement qg_stop incomplete_journal wakeup_sources_before
+watchdog_arm input_pause initial_sample standby_sampling sample_validation
+clock_interval charge_counter qg_coverage test_wakelock_release test_wakelock_restore'''.split())
+
+
 def numeric_tree(value):
     if type(value) in (int, float): return value
-    if isinstance(value, dict): return {k: numeric_tree(v) for k, v in value.items()}
+    if isinstance(value, dict):
+        return {k: v if k == 'failed_reason' and isinstance(v, str) and v in DRAIN_FAILURE_REASONS
+                else numeric_tree(v) for k, v in value.items()}
     if isinstance(value, list): return [numeric_tree(v) for v in value]
     raise ValueError('non-numeric evidence')
 
@@ -335,24 +376,31 @@ class Sweep:
         self.assets = Path(os.environ.get('A9_SWEEP_ASSETS', str(ASSETS)))
         self.end = time.monotonic() + int(os.environ.get('A9_SWEEP_SECONDS', str(int(os.environ.get('A9_BTRY_HOLD', '3600'))-30)))
         self.skip_encoder = os.environ.get('A9_SWEEP_SKIP_ENCODER','0') == '1'
-        self.hvenc_qualify = not self.skip_encoder and os.environ.get('A9_SWEEP_HVENC_QUALIFY','0') == '1'
+        self.drain_arm = drain_config.armed()
+        self.drain_only = self.drain_arm or os.environ.get('A9_SWEEP_DRAIN_ONLY','0') == '1'
+        self.hvenc_qualify = not (self.skip_encoder or self.drain_only) and os.environ.get('A9_SWEEP_HVENC_QUALIFY','1') == '1'
         self.hvenc_variants = self.hvenc_qualify and os.environ.get('A9_SWEEP_HVENC_VARIANTS','0') == '1'
         self.hvenc_extra_reserve = 480 if self.hvenc_variants else 0
-        self.drain_requested = os.environ.get('A9_SWEEP_DRAIN','0') == '1'
+        self.drain_requested = self.drain_only or os.environ.get('A9_SWEEP_DRAIN','0') == '1'
+        self.drain_first = self.drain_requested and (self.drain_only or os.environ.get('A9_SWEEP_DRAIN_FIRST','1') == '1')
+        self.drain_preparing = False
+        self.drain_mode = drain_config.configured_mode()
         self.drain_cleanup_ok = True
         self.hvenc_owner_end = os.environ.get('A9_BTRY_OWNER_END')
         if (self.hvenc_qualify or self.drain_requested) and self.hvenc_owner_end:
             self.end = min(self.end, float(self.hvenc_owner_end)-15)
         # Reserve a final PIN window; other measurements and optional codec
         # qualification must finish before a credential can be installed.
-        self.pin_requested = os.environ.get('A9_SWEEP_PIN_LIFECYCLE') == 'fresh-disposable-formatted-b'
+        self.pin_requested = not self.drain_only and os.environ.get('A9_SWEEP_PIN_LIFECYCLE') == 'fresh-disposable-formatted-b'
         self.pin_end = self.end
         if self.pin_requested: self.end -= min(240, max(0, self.end-time.monotonic()-300))
         self.qualification_end = self.end
         # A short existing hold still runs its ordinary rows. Only a long,
         # owner-bounded hold reserves the hour plus setup/restoration margin.
-        self.drain_reserved = 3900 if (self.drain_requested and self.hvenc_owner_end
-                                      and self.end-time.monotonic() >= 4800) else 0
+        drain_reserve = drain_config.reserve() if self.drain_mode == 'unplugged' else 3900
+        self.drain_reserved = drain_reserve if (self.drain_requested and self.hvenc_owner_end
+                                      and self.end-time.monotonic() >= drain_reserve+900) else 0
+        self.drain_first = self.drain_first and (self.drain_reserved > 0 or self.drain_only)
         self.end -= self.drain_reserved
         self.hvenc_qualification_attempted = False
         self.hvenc_finalizing = False
@@ -363,14 +411,19 @@ class Sweep:
         self.baseline = None; self.dialogs = 0; self.probes = 0; self.lost = 0; self.crashes = 0
         self.previous_snapshot = None
         self.signature_changes = {k: 0 for k in ('tombstones', 'anrs', 'crash_events')}
+        self.reboot_artifact_changes = 0
+        self.boot_diagnostic_only_observations = 0
         self.losses = dict(native=0, events=0, window=0, incomplete=0, usb=0, diagnostic=0)
         self.event_seen = set(); self.event_records = 0; self.event_unparsed = 0
+        self.anr_events = {}; self.crash_events = {}; self.anr_dump_subjects = set()
         self.system_server_fatals = 0
         self.trace_seen = set(); self.trace_records = 0
+        self.trace_inventory = []; self.trace_inventory_boot = None; self.trace_inventory_ok = False
         self.evidence_boot = 0; self.last_anr_evidence = -1e30
         self.anr_evidence = dict(samples=0, processes={}, event_records=0)
         self.started = time.monotonic(); self.last_sample = -1e9
         self.bt_start = None; self.bt_crash = False; self.bt_seen = False; self.bt_dropped = False
+        self.bt_evidence_losses = 0; self.bt_count_changes = 0; self.bt_signature_changes = 0
         self.bt_probes = 0; self.assets_ok = False
         self.restart_attempted = False; self.cleaned = False; self.touched = False
         self.cleanup_ok = False; self.native_failures = 0; self.app_stage = 0
@@ -390,11 +443,16 @@ class Sweep:
         try:
             left = self.operation_end() - time.monotonic()
             if left <= 0: return 124, ''
-            r = sp.run(list(map(str, argv)), input=data, stdout=sp.PIPE, stderr=sp.STDOUT if capture_stderr else sp.DEVNULL,
+            argv = list(map(str, argv))
+            runner = sp.run
+            if argv[0] == self.adb:
+                if not hasattr(self, 'adb_host'): self.adb_host = adb_host.Host(self.adb)
+                runner = self.adb_host.run
+            r = runner(argv, input=data, stdout=sp.PIPE, stderr=sp.STDOUT if capture_stderr else sp.DEVNULL,
                        timeout=max(.1, min(timeout, left)), env=env)
             return r.returncode, r.stdout.decode(errors='replace')
         except sp.TimeoutExpired as error:
-            # Only the public synthetic encoder opts into partial stdout.
+            # The public synthetic encoder and reboot diagnostics opt in.
             # Keep the existing discard behavior for credential/UI commands.
             if not capture_partial: return 1, ''
             output = error.stdout or b''
@@ -431,14 +489,15 @@ class Sweep:
     def not_run(self, check, reason=None, **evidence):
         self.results[check] = {'status': 'NOT_RUN', 'evidence': numeric_tree(evidence)}
         if reason is not None:
-            if reason != 'needs_account': raise ValueError('unknown prerequisite reason')
+            if reason not in ('needs_account', 'not_unplugged', 'insufficient_time', 'wifi_prerequisite'):
+                raise ValueError('unknown prerequisite reason')
             self.results[check]['reason'] = reason
         self.persist()
 
     def wait(self, seconds, predicate=None):
         stop = min(self.wait_limit, self.operation_end(), time.monotonic() + seconds)
         while time.monotonic() < stop:
-            self.monitor()
+            if not self.drain_preparing: self.monitor()
             if predicate is not None and predicate(): return True
             time.sleep(min(3, max(0, stop-time.monotonic())))
         return False
@@ -495,6 +554,11 @@ class Sweep:
             elif 'Cannot access credential-protected data from direct boot' in line: cause = 3
             additions.append(dict(event=match[1], process=name, boot=self.evidence_boot, cause_code=cause))
         if additions:
+            for record in additions:
+                if record['event'] in ('am_anr', 'am_crash'):
+                    counts = self.anr_events if record['event'] == 'am_anr' else self.crash_events
+                    key = (record['boot'], record['process'], record['cause_code'])
+                    counts[key] = counts.get(key, 0) + 1
             dest = self.out/'stability-events.jsonl'
             with dest.open('a') as f:
                 for record in additions: f.write(json.dumps(record, sort_keys=True)+'\n')
@@ -506,11 +570,12 @@ class Sweep:
         Ordinals describe files in a sample, not unique incidents. A changing
         file produces updated evidence; identical summaries are deduplicated.
         """
-        record = None; section = None; additions = []
+        record = None; section = None; additions = []; inventory = []; thread_index = None
         symbol = r'[A-Za-z_][A-Za-z0-9_.:$<>-]{0,191}'
         def keep(complete):
             if record is None: return
             record.update(complete=int(complete), reader_rc=rc, boot=self.evidence_boot)
+            inventory.append(record)
             identity = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).digest()
             if identity not in self.trace_seen and len(self.trace_seen) < 8192:
                 self.trace_seen.add(identity)
@@ -521,22 +586,36 @@ class Sweep:
                 keep(False)
                 record = dict(slot=int(begin[1]), kind=int(begin[2]), bytes=int(begin[3]),
                               prefix_truncated=int(begin[4]), sections=[])
-                section = None
+                section = None; thread_index = None
             elif line == 'trace_end':
                 keep(True); record = None; section = None
             elif record is not None:
                 match = re.fullmatch(r'trace_section (\S+)', line)
-                if line.startswith('trace_section '): section = None
+                if line.startswith('trace_section '): section = None; thread_index = None
                 name = self.process_name(match[1]) if match else None
                 if name:
                     section = dict(process=name, frames=[], native=[])
                     record['sections'].append(section)
                 frame = re.fullmatch(r'trace_frame ([0-6]) ('+symbol+')', line)
                 native = re.fullmatch(r'trace_native ('+symbol+') ('+symbol+')', line)
+                thread = re.fullmatch(r'trace_thread ([0-9]+) ([0-6])', line)
+                wait = re.fullmatch(r'trace_wait ([0-9]+) ([0-9]+)', line)
+                missing = re.fullmatch(r'trace_owner_missing ([0-9]+)', line)
+                if line.startswith('trace_thread '): thread_index = None
+                if section is not None and thread and 1 <= int(thread[1]) <= 512:
+                    thread_index = int(thread[1])
+                if section is not None and missing:
+                    section['unresolved_monitor_owners'] = int(missing[1])
+                if section is not None and wait and all(1 <= int(x) <= 512 for x in wait.groups()):
+                    section.setdefault('monitor_waits', []).append(dict(thread_index=int(wait[1]), owner_index=int(wait[2])))
                 if section is not None and frame:
-                    section['frames'].append(dict(thread=int(frame[1]), method=frame[2]))
+                    value = dict(thread=int(frame[1]), method=frame[2])
+                    if thread_index is not None: value['thread_index'] = thread_index
+                    section['frames'].append(value)
                 if section is not None and native:
-                    section['native'].append(dict(library=native[1], method=native[2]))
+                    value = dict(library=native[1], method=native[2])
+                    if thread_index is not None: value['thread_index'] = thread_index
+                    section['native'].append(value)
                 flags = re.fullmatch(r'trace_flags ([01]) ([01]) ([01]) ([01])', line)
                 if flags:
                     record['hints'] = dict(zip(('radio_wait','startup_timeout','powerstats_wait','direct_boot'),map(int,flags.groups())))
@@ -544,10 +623,18 @@ class Sweep:
                 if limit: record['frame_limit_reached'] = int(limit[1])
         keep(False)
         if additions:
+            for record in additions:
+                # Only the primary dump subject, not every supporting service
+                # section. A dump is evidence, not an additional ANR event.
+                if record['kind'] != 5 and record['sections']:
+                    self.anr_dump_subjects.add(record['sections'][0]['process'])
             dest = self.out/'stability-traces.jsonl'
             with dest.open('a') as f:
                 for record in additions: f.write(json.dumps(record, sort_keys=True)+'\n')
             dest.chmod(0o600); self.trace_records += len(additions)
+        # Classification needs this entire read, including summaries already
+        # saved in earlier samples. Deduplicated additions are not an inventory.
+        return inventory
 
     def collect_anr_evidence(self, force=False):
         if not force and time.monotonic()-self.last_anr_evidence < 60: return
@@ -556,10 +643,16 @@ class Sweep:
         # sanitized methods/diagnostic categories, before transport.
         ar, activity = self.shell('set -o pipefail; timeout 5 dumpsys activity lastanr 2>/dev/null | head -c 131072', timeout=8)
         nr, traces = self.native(ANR_TRACES, timeout=18)
-        self.record_trace_details(traces, nr)
+        inventory = self.record_trace_details(traces, nr)
         counts = numbers('\n'.join(line for line in traces.splitlines()
                                   if re.fullmatch(r'trace_(files|errors|truncated) [0-9]+', line)))
         sample = dict(boot=self.evidence_boot, activity_rc=ar, trace_rc=nr, **counts)
+        self.trace_inventory = inventory
+        self.trace_inventory_boot = self.evidence_boot
+        self.trace_inventory_ok = (ar == nr == 0 and counts.get('trace_errors') == 0
+                                  and counts.get('trace_truncated') == 0
+                                  and counts.get('trace_files') == len(inventory)
+                                  and [r['slot'] for r in inventory] == list(range(1, len(inventory)+1)))
         if ar or nr or counts.get('trace_errors', 1) or counts.get('trace_truncated', 1):
             self.lost += 1; self.losses['diagnostic'] += 1
             print('STABILITY_LOSS', json.dumps(dict(diagnostic=1, activity_rc=ar, trace_rc=nr)), flush=True)
@@ -586,10 +679,31 @@ class Sweep:
         dest.write_text(json.dumps(self.anr_evidence, indent=2, sort_keys=True)+'\n')
         dest.chmod(0o600); dest.replace(self.out/'stability-evidence.json')
 
-    def monitor(self, force=False):
-        if not force and time.monotonic()-self.last_sample < 12: return
-        self.last_sample = time.monotonic()
-        d = self.snapshot()
+    def bootstrap_dump_files(self, snapshot):
+        """Recognize only a complete initial inventory of bootstrap diagnostics.
+
+        Being in /data/anr, or naming system_server, alone says nothing about
+        an incident. The primary main-thread stack must establish bootstrap.
+        This never exempts events, tombstones, or later within-boot changes.
+        """
+        if not self.trace_inventory_ok or self.trace_inventory_boot != self.evidence_boot: return 0
+        anrs = [r for r in self.trace_inventory if r['kind'] != 5]
+        if (not anrs or len(anrs) != snapshot.get('anrs')
+                or len(self.trace_inventory)-len(anrs) != snapshot.get('tombstones')): return 0
+        required = {'com.android.server.SystemServer.startBootstrapServices',
+                    'com.android.server.SystemServer.run', 'com.android.server.SystemServer.main'}
+        recognized = 0
+        for record in anrs:
+            if (record['kind'] != 4 or not record['complete'] or record['reader_rc']
+                    or record['prefix_truncated'] or not record['sections']): continue
+            primary = record['sections'][0]
+            methods = {f['method'] for f in primary['frames'] if f['thread'] == 1}
+            recognized += int(primary['process'] == 'system_server' and required <= methods)
+        return recognized
+
+    def observe_stability_snapshot(self, d, count_existing=True, force_evidence=False):
+        if force_evidence or any(d.get(k, 0) > 0 for k in ('anrs', 'crash_events', 'tombstones')):
+            self.collect_anr_evidence(force=force_evidence or self.baseline is None)
         if not d.get('snapshot_ok'):
             self.lost += 1
             loss = dict(native=int(d.get('native_rc', 0) != 0), events=int(d.get('events_rc', 0) != 0),
@@ -597,11 +711,16 @@ class Sweep:
             for k,v in loss.items(): self.losses[k] += v
             print('STABILITY_LOSS', json.dumps(loss, sort_keys=True), flush=True)
         elif self.baseline is None:
+            d['bootstrap_dump_files'] = self.bootstrap_dump_files(d)
             self.baseline = d
-            # Existing events from this boot are failures too; do not baseline
-            # away startup ANRs that happened before the first sampling point.
-            if any(d.get(k, 0) > 0 for k in ('crash_events', 'anrs', 'tombstones')): self.crashes += 1
+            if count_existing and any(d.get(k, 0) > 0 for k in ('crash_events', 'anrs', 'tombstones')):
+                self.crashes += 1
+                if (d.get('crash_events') == d.get('tombstones') == 0
+                        and d.get('anrs', 0) > 0 and d['bootstrap_dump_files'] == d['anrs']):
+                    self.boot_diagnostic_only_observations += 1
         elif self.previous_snapshot is not None:
+            d['bootstrap_dump_files'] = (self.previous_snapshot.get('bootstrap_dump_files', 0)
+                                        if d['anrs_signature'] == self.previous_snapshot['anrs_signature'] else 0)
             changed = {name: int(d[key] != self.previous_snapshot[key]) for name,key in
                        [('tombstones','tombstones_signature'), ('anrs','anrs_signature'), ('crash_events','crash_signature')]}
             if any(changed.values()):
@@ -609,7 +728,11 @@ class Sweep:
                 for name,n in changed.items(): self.signature_changes[name] += n
                 print('STABILITY_CHANGE', json.dumps(changed, sort_keys=True), flush=True)
         if d.get('snapshot_ok'): self.previous_snapshot = d
-        if any(d.get(k, 0) > 0 for k in ('anrs', 'crash_events', 'tombstones')): self.collect_anr_evidence()
+
+    def monitor(self, force=False, count_existing=True):
+        if not force and time.monotonic()-self.last_sample < 12: return
+        self.last_sample = time.monotonic()
+        self.observe_stability_snapshot(self.snapshot(), count_existing=count_existing)
         rc, window = self.shell('dumpsys window windows 2>/dev/null', timeout=10)
         if rc:
             self.lost += 1; self.losses['window'] += 1
@@ -620,10 +743,14 @@ class Sweep:
         if self.bt_start is not None:
             rc, text = self.shell(play.BLUETOOTH_STATE, timeout=12)
             match = re.fullmatch(r'BT_STATE ([01])\s+BT_FRAMEWORK_CRASHES (-1|[0-9]+)\s+BT_LOG_SIGNATURE ([a-f0-9]{64})\s*', text)
-            if rc or not match: self.bt_crash = True
+            if rc or not match:
+                self.bt_crash = True; self.bt_evidence_losses += 1
             else:
                 state = (int(match[1]), int(match[2]), match[3]); self.bt_probes += 1
-                if self.bt_before is not None and state[1:] != self.bt_before[1:]: self.bt_crash = True
+                if self.bt_before is not None:
+                    self.bt_count_changes += int(state[1] != self.bt_before[1])
+                    self.bt_signature_changes += int(state[2] != self.bt_before[2])
+                    if state[1:] != self.bt_before[1:]: self.bt_crash = True
                 if self.bt_seen and not state[0]: self.bt_dropped = True
                 self.bt_seen |= bool(state[0]); self.bt_before = state
 
@@ -658,6 +785,7 @@ class Sweep:
     def prepare_assets(self):
         try:
             manifest = json.loads((self.assets/'assets.json').read_text())
+            if not all('acceptance/'+name in manifest['sources'] for name in ('drain-suspend.sh', 'drain-suspend.rc')): return False
             if 'mtp-session' not in manifest['assets'] or 'acceptance/mtp-session.c' not in manifest['sources']: return False
             if not all('firmware/'+name in manifest['assets'] for name in ('a9-waveform.bin', 'a9-ctrl-template.bin')): return False
             for p, h in manifest['assets'].items():
@@ -882,7 +1010,7 @@ class Sweep:
         self.put('25_thermal', rc == 0 and len(zones) > 0 and len(zones) == d.get('thermal_zones') and all(-40000 <= v <= 150000 for v in zones.values()), zones=len(zones), **zones)
         rc2, props = self.shell('getprop ro.crypto.state; getprop ro.crypto.type')
         fbe = int(rc2 == 0 and props.strip().splitlines() == ['encrypted', 'file'])
-        evidence = {k: d.get(k, -1) for k in ('ice_wrapped', 'wrapped_68', 'native_crypto', 'data_f2fs')}
+        evidence = {k: d.get(k, -1) for k in ('crypto_state_read', 'wrapped_key_68', 'native_wrapped_xts', 'data_f2fs')}
         storage = dict(encrypted_file=fbe, data_mounts=d.get('data_mounts', -1), data_tmpfs=d.get('data_tmpfs', -1), **evidence)
         if rc == 0 and d.get('real_data_required') == 0 and d.get('data_mounts') == 1 and d.get('data_tmpfs') == 1:
             self.not_run('29_wrapped_fbe', not_applicable=1, **storage)
@@ -1051,7 +1179,7 @@ class Sweep:
 
     def hardware_encoder(self):
         if self.skip_encoder:
-            self.not_run('18_hardware_encoder', attempted=0, skipped_known_reset=1)
+            self.not_run('18_hardware_encoder', attempted=0, skipped_by_request=1)
             return
         # Exact-name synthetic probes use the ordinary framework shell. Stage
         # into shell-owned data; vendor_file execution is deliberately denied.
@@ -1340,6 +1468,7 @@ class Sweep:
         m = re.fullmatch(r'BT_STATE ([01])\s+BT_FRAMEWORK_CRASHES (-1|[0-9]+)\s+BT_LOG_SIGNATURE ([a-f0-9]{64})\s*', text)
         self.bt_before = (int(m[1]), int(m[2]), m[3]) if rc == 0 and m else None
         self.bt_crash = self.bt_before is None
+        self.bt_evidence_losses += int(self.bt_before is None)
         self.bt_start = time.monotonic()
         self.shell('cmd bluetooth_manager enable >/dev/null 2>&1')
         self.wait(60, lambda: self.bt_seen)
@@ -1355,7 +1484,11 @@ class Sweep:
             r, s = self.shell(play.BLUETOOTH_STATE, timeout=12)
             return r == 0 and s.startswith('BT_STATE 0\n')
         disabled = self.wait(25, off)
-        self.put('13_bluetooth', self.bt_seen and not self.bt_crash and not self.bt_dropped and disabled and seconds >= 60, seen_on=int(self.bt_seen), disabled=int(disabled), crash_or_evidence_loss=int(self.bt_crash), dropped=int(self.bt_dropped), window_s=seconds, probes=self.bt_probes)
+        self.put('13_bluetooth', self.bt_seen and not self.bt_crash and not self.bt_dropped and disabled and seconds >= 60,
+                 seen_on=int(self.bt_seen), disabled=int(disabled), crash_or_evidence_loss=int(self.bt_crash),
+                 evidence_losses=self.bt_evidence_losses, framework_crash_count_changes=self.bt_count_changes,
+                 log_signature_changes=self.bt_signature_changes, dropped=int(self.bt_dropped),
+                 window_s=seconds, probes=self.bt_probes)
 
     def policy(self):
         rc, enforcing = self.shell('getenforce')
@@ -1392,26 +1525,55 @@ class Sweep:
             self.put('01_restart', False, baseline=0, request_count=0); return False
         # Exactly one Android warm reboot; no bootloader/slot/flash/recovery commands.
         self.cleaned = False
-        self.run([self.adb, 'reboot'], timeout=12)
+        request_rc, request_output = self.run([self.adb, 'reboot'], timeout=12,
+                                            capture_stderr=True, capture_partial=True)
+        request_error = adb_host.error_kind(request_output)
         observed = False
+        probes = dict(boot_probe_reads=0, boot_probe_successes=0,
+                      boot_probe_last_rc=-1, boot_probe_offline=0)
         def booted():
             nonlocal observed
-            rc, after = self.shell('cat /proc/sys/kernel/random/boot_id; getprop ro.boot.slot_suffix; getprop sys.boot_completed')
+            rc, after = self.shell('cat /proc/sys/kernel/random/boot_id; getprop ro.boot.slot_suffix; getprop sys.boot_completed',
+                                   capture_stderr=True)
+            probes['boot_probe_reads'] += 1
+            probes['boot_probe_last_rc'] = rc
+            probes['boot_probe_successes'] += int(rc == 0)
+            probes['boot_probe_offline'] += int(rc != 0 and bool(re.search(
+                r'offline|no devices|device .*not found', after, re.I)))
             p = after.strip().splitlines()
             if rc == 0 and len(p) == 3 and p[0] != before.splitlines()[0]: observed = True
             return observed and p[1:] == ['_b', '1'] if rc == 0 and len(p) == 3 else False
         ok = self.wait_restart(180, booted)
         # Transport boot is provisional. Post-reinstall health must complete it.
-        self.put('01_restart', False, request_count=1, boot_id_changed=int(observed), slot_b_completed=int(ok), health_verified=0)
+        # An unreadable boot ID is absence of observation, not proof that the
+        # reboot did not happen. Keep request and getter failures separate.
+        recovery = getattr(getattr(self, 'adb_host', None), 'evidence', {})
+        evidence = dict(request_count=1, request_rc=request_rc, request_error_kind=request_error,
+                        request_output_bytes=len(request_output.encode()), request_timeout=int(request_rc == 124),
+                        **{'host_adb_'+k: v for k, v in recovery.items()}, boot_id_changed=int(observed),
+                        boot_observation_missing=int(not observed), slot_b_completed=int(ok),
+                        health_verified=0, **probes)
+        if ok:
+            self.not_run('01_restart', health_pending=1, **evidence)
+            print('RESTART_PENDING', json.dumps(evidence, sort_keys=True), flush=True)
+        else:
+            self.put('01_restart', False, **evidence)
         # Ring buffers reset; persistent tombstones/ANRs must still match across reboot.
-        previous = self.baseline
+        previous = self.previous_snapshot or self.baseline
         self.baseline = None
         self.previous_snapshot = None
         self.evidence_boot += 1; self.event_seen.clear()
-        self.monitor(force=True)
+        # /data survives warm reboot. Compare persistent files below instead
+        # of counting their nonempty baseline a second time as a new failure.
+        self.monitor(force=True, count_existing=previous is None)
         if previous and self.baseline and any(previous[k] != self.baseline[k] for k in ('tombstones_signature', 'anrs_signature')):
             self.crashes += 1
-        if self.baseline and self.baseline['crash_events'] > 0:
+            self.reboot_artifact_changes += 1
+            if (previous['tombstones_signature'] == self.baseline['tombstones_signature']
+                    and previous.get('anrs', -1) == previous.get('bootstrap_dump_files', 0)
+                    and self.baseline.get('anrs', -1) == self.baseline.get('bootstrap_dump_files', 0)):
+                self.boot_diagnostic_only_observations += 1
+        if previous and self.baseline and self.baseline['crash_events'] > 0:
             self.crashes += 1
         return ok
 
@@ -1424,6 +1586,7 @@ class Sweep:
 
     def restart_health(self, ready, mute_ok):
         evidence = self.results['01_restart']['evidence']
+        evidence.pop('health_pending', None)
         evidence.update(probes_reinstalled=int(ready), mute_verified=int(mute_ok))
         if mute_ok:
             rc, text = self.native(HEALTH)
@@ -1481,6 +1644,35 @@ class Sweep:
         drain=importlib.util.module_from_spec(spec); spec.loader.exec_module(drain)
         drain.run(self)
 
+    def first_drain(self):
+        # Bound prerequisites from hook entry; cameras, Play and stability
+        # collection cannot delay the human prompt. All transports retain the
+        # original owner deadline, and the ordinary cleanup still owns Wi-Fi.
+        if not self.drain_reserved:
+            self.put('10_hourly_drain', False, attempted=0, insufficient_time=1)
+            return False
+        command_end, wait_limit = self.command_end, self.wait_limit
+        self.command_end = min(command_end, time.monotonic()+120)
+        self.wait_limit = self.command_end
+        self.drain_preparing = True
+        ready = False
+        try:
+            self._basic_boot()
+            if self.results['01_boot']['status'] != 'PASS': return False
+            ready = self.prepare_assets()
+            self.put('00_assets', ready, installed_verified=int(ready))
+            if not ready: return False
+            ready = self.muted()
+            if not ready: return False
+            self.independent(('12_wifi',), self.wifi)
+        finally:
+            self.command_end, self.wait_limit = command_end, wait_limit
+            self.drain_preparing = False
+            if not ready:
+                self.put('10_hourly_drain', False, attempted=0, early_setup_failed=1)
+        self.independent(('10_hourly_drain',), self.standby_drain)
+        return True
+
     def image_context(self):
         try:
             image = Path(os.environ.get('A9_SWEEP_IMAGE', os.environ.get('A9_INTEG_IMAGE', Path(os.environ['A9_BTRY_BOOT']).parent)))
@@ -1495,9 +1687,11 @@ class Sweep:
     def execute(self):
         if not self.image_context(): return
         self.touched = True
+        if self.drain_first:
+            if not self.first_drain() or self.drain_only: return
         self.independent(('30_fp_no_dumps',), self.fingerprint_privacy)
         self.independent(('A_stability',), self.monitor, force=True)
-        ready = self.prepare_assets()
+        ready = self.assets_ok or self.prepare_assets()
         self.put('00_assets', ready, installed_verified=int(ready))
         if not ready: return
         if not self.muted():
@@ -1509,13 +1703,15 @@ class Sweep:
         self.independent(('04_gpu_vulkan',), self.vulkan)
         self.independent(('13_bluetooth',), self.bluetooth_start)
         self.sensors_media()
-        if self.independent(('12_wifi',), self.wifi):
+        wifi_ready = (self.results['12_wifi']['status'] == 'PASS' if self.drain_first
+                      else self.independent(('12_wifi',), self.wifi))
+        if wifi_ready:
             self.independent(('28_checkin',), self.checkin)
             self.independent(('28_play_install_launch',), self.play_install)
         self.independent(('13_bluetooth',), self.bluetooth_end)
         self.independent(('26_selinux',), self.policy)
         self.independent(('A_stability',), self.monitor, force=True)
-        if self.drain_requested:
+        if self.drain_requested and not self.drain_first:
             self.independent(('10_hourly_drain',), self.standby_drain)
         # Close E Ink admission and remove credentials before restarting.
         self.independent(('cleanup',), self.cleanup)
@@ -1537,15 +1733,30 @@ class Sweep:
 
     def finish_stability(self):
         final = self.independent(('A_stability',), self.snapshot) or {}
-        self.independent(('A_stability',), self.collect_anr_evidence, force=True)
+        self.independent(('A_stability',), self.observe_stability_snapshot, final, force_evidence=True)
+        failures = self.crashes - self.boot_diagnostic_only_observations
         evidence = dict(window_s=int(time.monotonic()-self.started), probes=self.probes, lost=self.lost,
                         crash_or_rotation_observations=self.crashes, dialogs=self.dialogs,
+                        boot_diagnostic_only_observations=self.boot_diagnostic_only_observations,
+                        failure_observations=failures,
                         signature_changes=self.signature_changes,
+                        reboot_artifact_changes=self.reboot_artifact_changes,
                         loss_reasons=self.losses, saved_event_records=self.event_records,
                         system_server_fatals=self.system_server_fatals,
                         system_server_crash_loop=int(self.system_server_fatals>=2),
-                        tombstones=final.get('tombstones', -1), anrs=final.get('anrs', -1))
-        self.put('A_stability', bool(final.get('snapshot_ok')) and self.probes > 1 and self.lost == 0 and self.crashes == 0 and self.dialogs == 0 and self.system_server_fatals == 0, **evidence)
+                        tombstones=final.get('tombstones', -1), anr_files=final.get('anrs', -1),
+                        bootstrap_dump_files=final.get('bootstrap_dump_files', 0),
+                        anr_events=sum(self.anr_events.values()),
+                        anr_event_details={p: [dict(boot=b, cause_code=c, count=n)
+                                              for (b,name,c),n in sorted(self.anr_events.items()) if name == p]
+                                           for p in sorted({key[1] for key in self.anr_events})},
+                        crash_events=sum(self.crash_events.values()),
+                        crash_event_details={p: [dict(boot=b, cause_code=c, count=n)
+                                                for (b,name,c),n in sorted(self.crash_events.items()) if name == p]
+                                             for p in sorted({key[1] for key in self.crash_events})},
+                        anr_dump_subjects={p: 1 for p in sorted(self.anr_dump_subjects)},
+                        unparsed_event_records=self.event_unparsed)
+        self.put('A_stability', bool(final.get('snapshot_ok')) and self.probes > 1 and self.lost == 0 and failures == 0 and not self.anr_events and not self.crash_events and self.dialogs == 0 and self.system_server_fatals == 0, **evidence)
 
     def usb_restart(self):
         self.command_end = self.end
@@ -1582,12 +1793,21 @@ def main():
     # Guard before credentials, USB, executable lookup, assets or output writes.
     if os.environ.get('A9_BTRY_IN_HOOK') != '1' or not os.environ.get('ADB') or not os.environ.get('A9_BTRY_LOGS'):
         print('CONTEXT FAIL {"owning_hook":0}'); return 2
-    if os.environ.get('A9_SWEEP_HVENC_QUALIFY','0') not in ('0','1'):
+    if os.environ.get('A9_SWEEP_HVENC_QUALIFY','1') not in ('0','1'):
         print('CONTEXT FAIL {"hvenc_option":0}'); return 2
     if os.environ.get('A9_SWEEP_HVENC_VARIANTS','0') not in ('0','1'):
         print('CONTEXT FAIL {"hvenc_variants_option":0}'); return 2
     if os.environ.get('A9_SWEEP_DRAIN','0') not in ('0','1'):
         print('CONTEXT FAIL {"drain_option":0}'); return 2
+    try: drain_config.configured_mode()
+    except ValueError:
+        print('CONTEXT FAIL {"drain_mode":0}'); return 2
+    if any(os.environ.get(key, default) not in ('0', '1') for key, default in
+           (('A9_SWEEP_DRAIN_ONLY', '0'), ('A9_SWEEP_DRAIN_FIRST', '1'), ('A9_DRAIN_ARM', '0'))):
+        print('CONTEXT FAIL {"drain_order":0}'); return 2
+    try: drain_config.unplug_window()
+    except ValueError:
+        print('CONTEXT FAIL {"unplug_window":0}'); return 2
     if os.environ.get('A9_SWEEP_SKIP_ENCODER','0') not in ('0','1'):
         print('CONTEXT FAIL {"skip_encoder_option":0}'); return 2
     s = Sweep()
@@ -1633,6 +1853,10 @@ def main():
         s.save()
     # Qualification FAIL is data; b-try should still own its full hold/return.
     qualified = not s.hvenc_qualify or s.results['18_hardware_encoder']['status']=='PASS'
-    return 0 if rows_complete and s.results['cleanup']['status'] == 'PASS' and qualified else 1
+    row = s.results['10_hourly_drain']
+    expected_skip = s.drain_arm and row['status'] == 'NOT_RUN' and row.get('reason') in (
+        'not_unplugged', 'insufficient_time', 'wifi_prerequisite')
+    drain_ok = not s.drain_only or row['status'] == 'PASS' or expected_skip
+    return 0 if rows_complete and s.results['cleanup']['status'] == 'PASS' and qualified and drain_ok else 1
 
 if __name__ == '__main__': sys.exit(main())

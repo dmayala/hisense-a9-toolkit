@@ -7,6 +7,8 @@
 (typetransition hal_audio_default tmpfs_202504 file a9ml_audio_memfd_file)
 (allow hal_audio_default a9ml_audio_memfd_file (file (create open read write getattr setattr map)))
 (allow audioserver_202504 a9ml_audio_memfd_file (file (open read write getattr map)))
+; HFP/A2DP/LE software FMQs originate in this same hal_audio_default service.
+(allow bluetooth_202504 a9ml_audio_memfd_file (file (read write getattr map)))
 (allow a9ml_audio_memfd_file tmpfs_202504 (filesystem (associate)))
 ; The client can also originate shared buffers. It already uses the platform
 ; audioserver_tmpfs type; let only this HAL map/use those received buffers too.

@@ -18,6 +18,15 @@ int main(int argc, char **argv)
         mknod("/a9-log-kmsg", S_IFCHR|0600, makedev(1,11));
         log=open("/a9-log-kmsg",O_WRONLY|O_NONBLOCK|O_CLOEXEC);
         dprintf(log,"<5>A9_RAMDISK_INIT start argc=%d\n",argc);
+#ifdef A9_TRIAL
+        /* Independent of logger startup and Android/Magisk policy progress.
+         * It can request cancellation only from the real completion property. */
+        if (fork()==0) {
+            setsid();
+            execl("/a9-trial-complete","a9-trial-complete",NULL);
+            _exit(127);
+        }
+#endif
         int p[2];
         if (!pipe(p)) {
             if (fork() == 0) {

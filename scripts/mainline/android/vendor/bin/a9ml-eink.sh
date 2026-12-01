@@ -7,9 +7,9 @@
 #           vendor.hwc.drm.device for drm_hwcomposer. Gates stay closed.
 #   open    E5c-style session. Refused unless: the waveform exists under
 #           /data/local/tmp/a9fw (firmware_class.path); the kernel has the
-#           safety params (patches 0021-0026); fp9929a.max_on_ms is its 20000
-#           default (not changed here); vendor.a9ml.eink.bins names the bins
-#           E5c admitted. Sets hv_max_ms 15000, bin_min/bin_max, hv_hold_ms 3000
+#           required drive params. Sets fp9929a.max_on_ms 20000,
+#           hv_session_max_ms 0 and hv_max_ms 0 (kernel recovery),
+#           bin_min/bin_max, hv_hold_ms 3000
 #           (stock-like idle hold; explicit vendor.a9ml.eink.hv_hold=0 opts out),
 #           prefill_frames 12 (or vendor.a9ml.eink.prefill_frames, 2..32),
 #           verified by readback, init_flash 1, then panel gate, FP9929A gate,
@@ -96,11 +96,11 @@ card_kind() {
 eink_status() { cat $SYS/class/drm/$(getprop vendor.a9ml.eink.card)-*/eink/status 2>/dev/null; }
 sfield() { eink_status | tr ' \n' '\n\n' | awk -v k="$1" 'p==k {print; exit} {p=$0}'; }
 # Kernel monotonic timestamps survive ring-buffer wrap; line offsets do not.
-# Only a successful kernel starvation grant advances this floor.
+# Historical log floors affect diagnostics only, never gate permission.
 kmsg_window() {
 	floor=$(getprop vendor.a9ml.eink.recovered_at); [ -n "$floor" ] || floor=0
 	# Generic severity checks apply only after this session's admission.
-	# Literal fault strings retain the whole-boot floor until a kernel grant.
+	# Literal fault strings retain the diagnostic whole-boot floor.
 	if [ "${1:-}" = -r ]; then
 		session_floor=$(getprop vendor.a9ml.eink.session_at)
 		[ -n "$session_floor" ] && floor=$session_floor
@@ -115,7 +115,7 @@ recovery_field() {
 	cat $SYS/class/drm/$(getprop vendor.a9ml.eink.card)-*/eink/stall_recovery 2>/dev/null |
 	awk -v k="$1" '{for(i=1;i<NF;i++) if($i==k) {print $(i+1); exit}}'
 }
-# fault_now [kmsg_start_line]: print the first fault found and return 0, else 1.
+# fault_now [session]: diagnostic only; print first observed fault, else return 1.
 #  - a9_eink stall_fault != 0 (patch 0026), rail_fault != 0 (patch 0039:
 #    FP9929A device/API/hard-off failure with the pipeline on; the kernel already latched it),
 #    commit_fail / aborts != 0
@@ -131,17 +131,24 @@ fault_now() {
 	rf=$(sfield rail_fault); [ -n "$rf" ] && [ "$rf" != 0 ] && { echo "a9_eink rail_fault $rf (pg_raw $(sfield rail_pg_raw) getter $(sfield rail_getter))"; return 0; }
 	cf=$(sfield commit_fail); cb=$(getprop vendor.a9ml.eink.commit_base); [ -n "$cf" ] && [ "$cf" != "${cb:-0}" ] && { echo "a9_eink commit_fail $cf"; return 0; }
 	ab=$(sfield aborts); ab0=$(getprop vendor.a9ml.eink.aborts_base); [ -n "$ab" ] && [ "$ab" != "${ab0:-0}" ] && { echo "a9_eink aborts $ab"; return 0; }
-	l=$(kmsg_window | grep -E 'max_on_ms [0-9]+ expired|emergency off|fault latched|frame-progress fault|dropped out while the pipeline|update refused|power-up aborted|control template .*rejected|waveform.bin rejected' | tail -n1)
+	l=$(kmsg_window | grep -vF 'a9ml-eink:' | grep -E 'max_on_ms [0-9]+ expired|emergency off|fault latched|frame-progress fault|dropped out while the pipeline|update refused|power-up aborted|control template .*rejected|waveform.bin rejected' | tail -n1)
 	[ -n "$l" ] && { echo "kmsg: ${l#*] }" | cut -c1-200; return 0; }
 	if [ -n "${1:-}" ]; then
-		l=$(kmsg_window -r | grep -E '^<[0-3]>' | grep -iE 'fp9929a|a9[-_]eink|eink-display|FP9929A' | tail -n1)
+		l=$(kmsg_window -r | grep -vF 'a9ml-eink:' | grep -E '^<[0-3]>' | grep -iE 'fp9929a|a9[-_]eink|eink-display|FP9929A' | tail -n1)
 		[ -n "$l" ] && { echo "kmsg: ${l#*] }" | cut -c1-200; return 0; }
 	fi
 	return 1
 }
 P=${A9ML_SYS:-/sys}/module
-FW=${A9ML_FWDIR:-/data/local/tmp/a9fw}/hisense/a9-waveform.bin
-CT=${A9ML_FWDIR:-/data/local/tmp/a9fw}/hisense/a9-ctrl-template.bin   # patch 0028: no template, no drive
+# Retaining images bake the user's private blobs like GPU/Wi-Fi firmware.
+# Qualification images retain the harness-installed Data firmware path.
+if [ "$(getprop ro.vendor.a9ml.retain)" = 1 ]; then
+    FWD=${A9ML_VENDOR_FWDIR:-/vendor/firmware}
+else
+    FWD=${A9ML_FWDIR:-/data/local/tmp/a9fw}
+fi
+FW=$FWD/hisense/a9-waveform.bin
+CT=$FWD/hisense/a9-ctrl-template.bin   # patch 0028: no template, no drive
 # Numeric context only. Never copy arbitrary sysfs/property strings to kmsg.
 fault_number() {
 	context_number=$(cat "$1" 2>/dev/null)
@@ -179,8 +186,8 @@ fault_context() {
 	# Service liveness is NOT association or traffic/RF power evidence.
 	log "fault snapshot $seq/3 wifi_services:$context_wifi"
 }
-# Capture a fault before any retry/backoff. Full dmesg and FULL status, private
-# files, at most three bundles per boot. Kernel snapshot preserves the original
+# Capture an observed fault without changing permission gates. Full dmesg and
+# FULL status, private files, at most three bundles per boot. Kernel snapshot preserves the original
 # phase even after a neutral commit overwrites the live profile.
 snapshot_fault() {
 	base=${A9ML_FAULT_DIR:-/data/local/tmp/a9ml-eink-faults}
@@ -232,81 +239,12 @@ snapshot_fault() {
 	done
 	log "fault snapshot saved ($seq/3)"
 }
-# Recover only a typed starvation shutdown. No writes to either clear_fault.
-# All gates stay closed until the kernel acknowledges quiescence and budget.
-recovery_error() {
-	# Property values have a small Android limit; keep the full reason in kmsg.
-	setprop vendor.a9ml.eink.open_error "$(printf '%s' "$*" | cut -c1-80)"
-	log "recovery failed stage=$(getprop vendor.a9ml.eink.recovery_stage): $*"
-	return 1
-}
-recover_starvation() {
-	setprop vendor.a9ml.eink.open_error ""
-	setprop vendor.a9ml.eink.recovery_stage checking
-	case "$(recovery_field kind)" in 1|3) ;; *) recovery_error "no pending typed starvation"; return 1 ;; esac
-	retry_before=$(recovery_field retries)
-	grant_before=$(recovery_field grants)
-	case "$grant_before" in ''|*[!0-9]*) recovery_error "missing kernel grant receipt"; return 1 ;; esac
-	case "$retry_before" in 0|1) ;; *) recovery_error "retry budget unavailable"; return 1 ;; esac
-	wait_ms=$(recovery_field backoff_ms)
-	case "$wait_ms" in 5000) delay=5 ;; 30000) delay=30 ;; *) recovery_error "invalid backoff"; return 1 ;; esac
-	setprop vendor.a9ml.eink.gate recovering
-	sh "$0" close || return 1
-	setprop vendor.a9ml.eink.recovery_stage backoff
-	sleep "$delay"
-	[ "$(getprop vendor.a9ml.eink.gate)" = recovering ] || return 1
-	RS=$(ls $SYS/class/drm/$(getprop vendor.a9ml.eink.card)-*/eink/recover_stall 2>/dev/null | head -n1)
-	# Advance the old-log floor only after the grant, but save its timestamp
-	# BEFORE the write so a new error after the grant cannot be hidden by it.
-	stamp=$(dmesg | sed -n 's/.*\[ *\([0-9]*\.[0-9]*\)\].*/\1/p' | tail -n1)
-	case "$stamp" in ''|*[!0-9.]*) recovery_error "no monotonic log floor"; return 1 ;; esac
-	setprop vendor.a9ml.eink.recovery_stage kernel-request
-	[ -n "$RS" ] && echo 1 > "$RS" || { recovery_error "kernel grant write failed"; return 1; }
-	# The successful synchronous request RESETS kind to0. Check its receipt,
-	# not the pre-grant kind; never spend a second grant to authorize admission.
-	[ "$(recovery_field kind)" = 0 ] &&
-	[ "$(recovery_field result)" = 0 ] &&
-	[ "$(recovery_field grants)" = "$((grant_before+1))" ] || { recovery_error "kernel grant readback mismatch"; return 1; }
-	[ "$(getprop vendor.a9ml.eink.gate)" = recovering ] || return 1
-	setprop vendor.a9ml.eink.recovered_at "$stamp"
-	setprop vendor.a9ml.eink.commit_base "$(sfield commit_fail)"
-	setprop vendor.a9ml.eink.aborts_base "$(sfield aborts)"
-	setprop vendor.a9ml.eink.fault ""
-	setprop vendor.a9ml.eink.recovery_stage admission
-	log "starvation recovery grant $((retry_before+1))/2; reopening with normal temperature/bin admission"
-	[ "$(getprop vendor.a9ml.eink.gate)" = recovering ] || return 1
-	sh "$0" open recovery || { recovery_error "open: $(getprop vendor.a9ml.eink.open_error)"; return 1; }
-	# updates includes dry runs. Require real transport frames AND a completed
-	# non-dry update; a dry computation alone never establishes glass progress.
-	progress_updates=$(sfield updates); progress_frames=$(sfield frames)
-	case "$progress_updates:$progress_frames" in *[!0-9:]*|:*|*:) recovery_error "missing progress counters"; return 1 ;; esac
-	setprop vendor.a9ml.eink.recovery_stage driven-update
-	FC=$(ls $SYS/class/drm/$(getprop vendor.a9ml.eink.card)-*/eink/force_clear 2>/dev/null | head -n1)
-	[ -n "$FC" ] && echo 1 > "$FC" || { recovery_error "post-open clear request failed"; return 1; }
-	j=0
-	while [ "$j" -lt 40 ]; do
-		[ "$(getprop vendor.a9ml.eink.gate)" = open ] || return 1
-		[ "$(pbool $P/a9_eink/parameters/enable)$(pbool $P/fp9929a/parameters/allow_power_on)$(pbool $P/panel_hisense_hlte556n_eink/parameters/enable)" = 111 ] || { recovery_error "gates closed before driven progress"; return 1; }
-		progress_fault=$(fault_now "$(getprop vendor.a9ml.eink.kmsg_start)") && { recovery_error "$progress_fault"; return 1; }
-		if [ "$(sfield dry)" = 0 ] && [ "$(sfield aborted)" = 0 ] &&
-		   [ "$(sfield updates)" -gt "$progress_updates" ] && [ "$(sfield frames)" -gt "$progress_frames" ]; then
-			setprop vendor.a9ml.eink.recovery_stage complete
-			log "recovery driven progress: updates $progress_updates -> $(sfield updates), frames $progress_frames -> $(sfield frames), dry 0 aborted 0"
-			return 0
-		fi
-		sleep 0.5; j=$((j+1))
-	done
-	recovery_error "no completed driven update after 40 polls"
-}
-
 case "$1" in
 recover)
-	if recover_starvation; then exit 0; fi
-	sh "$0" close
-	[ "$(getprop vendor.a9ml.eink.gate)" = closed ] && exit 1
-	setprop vendor.a9ml.eink.fault "$(getprop vendor.a9ml.eink.open_error | cut -c1-80)"
-	setprop vendor.a9ml.eink.gate faulted
-	exit 1
+	# Compatibility command: recovery always belongs to the driver. A failed
+	# capability/sysfs read must never turn this into a gate cycle or latch.
+	log "automatic recovery owned by kernel (pending $(recovery_field recovery_pending))"
+	exit 0
 	;;
 setup)
 	[ "$(getprop ro.boot.a9ml.eink)" = 1 ] || exit 0
@@ -394,52 +332,32 @@ setup)
 	log "a9_eink = /dev/dri/$card ($C); drm_hwcomposer pointed at it; gates closed"
 	;;
 open)
-	refuse() { setprop vendor.a9ml.eink.open_error "$(printf '%s' "$*" | cut -c1-80)"; log "open refused: $*"; [ "$(getprop vendor.a9ml.eink.gate)" = faulted ] || setprop vendor.a9ml.eink.gate refused; exit 1; }
-	# A property trigger may arrive after recover opened the gates directly.
+	refuse() { setprop vendor.a9ml.eink.open_error "$(printf '%s' "$*" | cut -c1-80)"; log "open refused: $*"; setprop vendor.a9ml.eink.gate refused; exit 1; }
+	# Repeated open requests keep an already open session running.
 	if [ "$(getprop vendor.a9ml.eink.gate)" = open ] &&
 	   [ "$(pbool $P/a9_eink/parameters/enable)$(pbool $P/fp9929a/parameters/allow_power_on)$(pbool $P/panel_hisense_hlte556n_eink/parameters/enable)" = 111 ]; then
-		f=$(fault_now) && refuse "$f"
 		setprop vendor.a9ml.eink.watch 1
 		exit 0
 	fi
-	# Hard faults require explicit intervention, never a clear_fault here.
-	[ -z "$(getprop vendor.a9ml.eink.fault)" ] || refuse "fault latched this boot: $(getprop vendor.a9ml.eink.fault)"
-	f=$(fault_now) && refuse "fault present before opening: $f"
+	# Fault history and transient/unreadable recovery telemetry are diagnostic
+	# only. A fresh explicit open may retry without a userspace fault latch.
 	[ -s "$FW" ] || refuse "no waveform at $FW"
 	[ -s "$CT" ] || refuse "no control template at $CT"
-	# the status must carry the 0028-0030 fields, then a dry-run update (enable
-	# is 0: computed and hashed, nothing committed, no HV) makes the driver load
-	# both blobs; both must be accepted before any gate opens
-	for k in template stall_fault late_drive max_gap_drive_us commit_fail rail_fault; do
-		[ -n "$(sfield $k)" ] || refuse "a9_eink status has no '$k' (kernel lacks patches 0026-0030 / 0039)"
-	done
-	for g in a9_eink/enable panel_hisense_hlte556n_eink/enable fp9929a/allow_power_on; do
-		v=$(pbool $P/${g%%/*}/parameters/${g#*/})
-		[ "$v" = 0 ] || refuse "gate $g is '${v:-unreadable}' before opening (want closed)"
-	done
-	# Review 19: select and verify admission credit while every gate is closed.
-	# The optional property is for future qualification; accept canonical decimal.
-	K=$(getprop vendor.a9ml.eink.prefill_frames) || refuse "cannot read prefill_frames property"
+	# The dry-run below verifies the waveform and template before driving.
+	# Configure the optional prefill count, falling back to the normal default.
+	K=$(getprop vendor.a9ml.eink.prefill_frames)
 	[ -n "$K" ] || K=12
 	case "$K" in
 		[2-9]|[12][0-9]|3[0-2]) ;;
-		*) refuse "bad vendor.a9ml.eink.prefill_frames '$K' (want 2..32)" ;;
+		*) log "invalid prefill_frames; using default 12"; K=12 ;;
 	esac
 	PF=$P/a9_eink/parameters/prefill_frames
 	[ -e "$PF" ] || refuse "kernel lacks a9_eink/prefill_frames (patch 0038 missing)"
 	echo "$K" > "$PF" || refuse "prefill_frames write failed"
 	actual=$(cat "$PF" 2>/dev/null) || refuse "prefill_frames readback failed"
 	[ "$actual" = "$K" ] || refuse "prefill_frames readback '$actual', expected $K"
-	log "prefill_frames $K (read back, gates closed)"
-	quiet_drm_debug || refuse "cannot disable DRM debug before opening drive gates"
-	# Camera comparison boot52: six ordinary waveform-end PG dips recovered
-	# in 27-28ms, then the seventh hit the six-token HV-time bucket. PG was
-	# high again before ordered shutdown; this was not a 100ms settle timeout.
-	# Both pieces must implement stock PG telemetry before gates open.
-	[ "$(cat "$P/a9_eink/parameters/pg_dip_policy" 2>/dev/null)" = 1 ] &&
-	[ "$(cat "$P/fp9929a/parameters/pg_dip_policy" 2>/dev/null)" = 1 ] || refuse "stock PG policy missing: refresh kernel and E Ink module"
-	log "PG dips: stock telemetry only; no qualification, quota or storm latch"
-
+	log "prefill_frames $K (read back)"
+	quiet_drm_debug || log "WARNING cannot disable DRM debug before opening drive gates"
 	# dry run: one forced update makes the worker (re)load the waveform and the
 	# template (a9_load_waveform runs at every kicked update until both load)
 	FC=$(ls $SYS/class/drm/$(getprop vendor.a9ml.eink.card)-*/eink/force_clear 2>/dev/null | head -n1)
@@ -449,7 +367,7 @@ open)
 	[ "$(sfield waveform)" = 1 ] || refuse "waveform not loaded after a dry-run update"
 	[ "$(sfield template)" = 1 ] || refuse "control template not loaded after a dry-run update"
 	# Loaded status is authoritative. Its historical printk can have rotated
-	# out of dmesg; absence of that old line cannot veto a granted recovery.
+	# out of dmesg; absence of that old line cannot veto an explicit open.
 	log "pre-open: waveform 1 template 1, counters: $(eink_status | head -n1)"
 	# the session's kmsg window starts here, before the first gate opens
 	setprop vendor.a9ml.eink.kmsg_start $(( $(dmesg -r 2>/dev/null | wc -l) + 1 ))
@@ -458,28 +376,32 @@ open)
 	# diskless sequencer relies on (0021-0026: gate interlock,
 	# per-session max_on_ms, min_off_ms, frame-progress interlock + bins)
 	for q in fp9929a/max_on_ms fp9929a/min_off_ms \
-	         a9_eink/bin_min a9_eink/bin_max a9_eink/hv_max_ms a9_eink/hv_hold_ms a9_eink/init_flash a9_eink/enable; do
+	         a9_eink/bin_min a9_eink/bin_max a9_eink/hv_max_ms a9_eink/hv_session_max_ms a9_eink/hv_hold_ms a9_eink/init_flash a9_eink/enable; do
 		[ -e $P/${q%%/*}/parameters/${q#*/} ] || refuse "kernel lacks $q (safety patch missing)"
 	done
-	# HV caps: the kernel's fp9929a.max_on_ms (default 20000) is the binding
-	# per-session limit and is NOT changed here; a9_eink.hv_max_ms must stay
-	# below it (sequencer: 15000)
-	FPMAX=$(cat $P/fp9929a/parameters/max_on_ms)
-	[ "$FPMAX" = 20000 ] || refuse "fp9929a.max_on_ms is $FPMAX, expected the 20000 default"
-	echo 15000 > $P/a9_eink/parameters/hv_max_ms
-	[ "$(cat $P/a9_eink/parameters/hv_max_ms)" = 15000 ] || refuse "a9_eink.hv_max_ms not set"
-	# bin admission: only the temperature bins the E5c run admitted
-	# (vendor.a9ml.eink.bins=lo-hi, set by android-boot.sh --bins)
+	# The kernel owns shutdown/retry and the renewable PMIC watchdog. Never
+	# restore legacy HV/session caps based on an unreadable capability flag.
+	FP_TARGET=20000
+	echo "$FP_TARGET" > $P/fp9929a/parameters/max_on_ms || refuse "cannot set fp9929a.max_on_ms"
+	[ "$(cat $P/fp9929a/parameters/max_on_ms)" = "$FP_TARGET" ] || refuse "fp9929a.max_on_ms readback mismatch"
+	echo 0 > $P/a9_eink/parameters/hv_max_ms || refuse "cannot set a9_eink.hv_max_ms"
+	[ "$(cat $P/a9_eink/parameters/hv_max_ms)" = 0 ] || refuse "a9_eink.hv_max_ms not set"
+	echo 0 > $P/a9_eink/parameters/hv_session_max_ms || refuse "cannot set a9_eink.hv_session_max_ms"
+	[ "$(cat $P/a9_eink/parameters/hv_session_max_ms)" = 0 ] || refuse "a9_eink.hv_session_max_ms not set"
+	# Keep an explicit valid bin range; otherwise use the stock full table.
 	B=$(getprop vendor.a9ml.eink.bins); lo=${B%-*}; hi=${B#*-}
-	case "$lo$hi" in ''|*[!0-9]*) refuse "no vendor.a9ml.eink.bins (lo-hi)" ;; esac
-	[ "$lo" -le "$hi" ] && [ "$hi" -le 13 ] || refuse "bad bins $B"
+	case "$lo:$hi" in
+		[0-9]:[0-9]|[0-9]:1[0-3]|1[0-3]:1[0-3]) ;;
+		*) lo=0; hi=13 ;;
+	esac
+	if [ "$lo" -gt "$hi" ]; then lo=0; hi=13; fi
 	echo "$lo" > $P/a9_eink/parameters/bin_min; echo "$hi" > $P/a9_eink/parameters/bin_max
 	[ "$(cat $P/a9_eink/parameters/bin_min)-$(cat $P/a9_eink/parameters/bin_max)" = "$lo-$hi" ] || refuse "bins not set"
 	# Stock keeps the pipeline open for roughly 2-3s after its queue empties.
 	# mainline3 with hold=0 repeatedly cold-started the bridge; shared-bus NACKs
 	# and arbitration loss then made FP9929A VCOM programming fail (-EAGAIN).
 	# Reuse the existing kernel idle hold, measured from real transport output.
-	# The 15s/20s absolute HV limits and independent fault checks still apply.
+	# The 15s output-idle budget, selected watchdog and fault checks still apply.
 	# Keep an explicit opt-out for short diagnostics; "default" also resets a
 	# stale zero rather than assuming the kernel parameter is still at boot's value.
 	case "$(getprop vendor.a9ml.eink.hv_hold)" in
@@ -490,12 +412,6 @@ open)
 	[ "$(cat "$P/a9_eink/parameters/hv_hold_ms")" = "$idle_hold" ] || refuse "idle hold readback mismatch"
 	echo 1 > $P/a9_eink/parameters/init_flash
 	[ "$(pbool $P/a9_eink/parameters/init_flash)" = 1 ] || refuse "init_flash not set"
-	# Admission can wait for a dry-run job. A close during that wait cancels
-	# automatic recovery too; do not turn a user's close into a later reopen.
-	if [ "${2:-}" = recovery ] && [ "$(getprop vendor.a9ml.eink.gate)" != recovering ]; then
-		log "starvation recovery cancelled during admission"
-		exit 1
-	fi
 	echo 1 > $P/panel_hisense_hlte556n_eink/parameters/enable &&
 	[ "$(pbool $P/panel_hisense_hlte556n_eink/parameters/enable)" = 1 ] &&
 	{ echo 1 > $P/fp9929a/parameters/allow_power_on; } &&
@@ -503,7 +419,7 @@ open)
 	{ echo 1 > $P/a9_eink/parameters/enable; } &&
 	[ "$(pbool $P/a9_eink/parameters/enable)" = 1 ] &&
 	{ log "gates OPEN (panel, fp9929a, a9_eink.enable), hv_hold_ms $(cat $P/a9_eink/parameters/hv_hold_ms)"; setprop vendor.a9ml.eink.gate open; setprop vendor.a9ml.eink.watch 1; exit 0; }
-	log "open failed part-way: closing"; "$0" close; exit 1
+	log "open failed part-way; explicit open can retry (no fault latch)"; exit 1
 	;;
 drmdebug-off)
 	# Run shell expansion here, not inside an init.rc service command: Android
@@ -517,31 +433,35 @@ drmdebug-off)
 	quiet_drm_debug || { log "WARNING cannot disable boot DRM debug"; exit 1; }
 	;;
 watch)
-	# runs while the gates are open: any fault -> close at once, latch the
-	# reason in vendor.a9ml.eink.fault, gate=faulted. Faults: a9_eink
-	# stall_fault (patch 0026 frame-progress interlock), rail_fault (0039), fp9929a max_on_ms /
-	# emergency-off latch or a refused power-up (kmsg), a9_eink worker stop.
+	# Observe only. No capability read, fault counter, or printk may revoke
+	# the user's permission. Driver recovery continues during pending/backoff.
+	# Daily recovery is entirely in the kernel. This boot-debug observer used
+	# to fork dmesg/grep/awk pipelines every second even while dozing.
+	if [ "$(getprop ro.vendor.a9ml.retain)" = 1 ]; then
+		log "daily fault observer retired; kernel recovery remains active"
+		exit 0
+	fi
 	start=$(getprop vendor.a9ml.eink.kmsg_start); [ -n "$start" ] || start=1
 	log "fault watch armed (kmsg from line $start)"
+	watch_delegated_aborts=$(getprop vendor.a9ml.eink.aborts_base)
+	watch_delegated_aborts=${watch_delegated_aborts:-0}
+	watch_last_fault=""
 	while [ "$(getprop vendor.a9ml.eink.gate)" = open ]; do
-		if watch_fault=$(fault_now "$start"); then
-			sh "$0" close
-			snapshot_fault "$watch_fault"
-			[ "$(getprop vendor.a9ml.eink.gate)" = closed ] && exit 0
-			case "$(recovery_field kind)" in
-			1|3) if recover_starvation; then
-				start=$(getprop vendor.a9ml.eink.kmsg_start)
-				continue
+		watch_aborts=$(sfield aborts)
+		case "$watch_aborts" in ''|*[!0-9]*) ;; *)
+			if [ "$watch_aborts" != "$watch_delegated_aborts" ]; then
+				log "AUTO_RECOVERY kernel owns aborts=$watch_aborts; skipping gate close/latch"
+				watch_delegated_aborts=$watch_aborts
 			fi ;;
-			esac
-			sh "$0" close
-			[ "$(getprop vendor.a9ml.eink.gate)" = closed ] && exit 0
-			admission_fault=$(getprop vendor.a9ml.eink.open_error)
-			[ -n "$admission_fault" ] && watch_fault="$watch_fault; $admission_fault"
-			setprop vendor.a9ml.eink.fault "$(printf '%s' "$watch_fault" | cut -c1-80)"
-			setprop vendor.a9ml.eink.gate faulted
-			log "FAULT: $watch_fault -> gates closed, latched for this boot (no clear_fault)"
-			exit 1
+		esac
+		if watch_fault=$(fault_now "$start"); then
+			if [ "$watch_fault" != "$watch_last_fault" ]; then
+				log "FAULT observed: $watch_fault; recovery owned by kernel, gates unchanged"
+				snapshot_fault "$watch_fault"
+				watch_last_fault=$watch_fault
+			fi
+		else
+			watch_last_fault=""
 		fi
 		sleep 1
 	done

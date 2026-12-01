@@ -89,6 +89,8 @@ class ReleaseTests(unittest.TestCase):
         remote = b.release_rc(b.read(ARGS.system, 'system/etc/init/phh-remotectl.rc').decode())
         self.assertNotIn('service phh-remotectl', remote)
         self.assertNotIn('persist.adb.tcp.port', remote)
+        alternate = b.release_rc(b.read(ARGS.system, 'system/etc/init/adbd.rc').decode())
+        self.assertNotIn('adbd_system', alternate)
         self.assertEqual(new, b.release_rc(new, True, True))
 
     def test_3_boot_requires_actual_primary_enforcing(self):
@@ -107,6 +109,14 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(p.read_bytes(), data)
         b.check_boot(ARGS.boot)
 
+    def test_3b_actual_adbd_authentication_patch_and_init_order(self):
+        data = b.read(ARGS.vendor, 'bin/a9ml-adbd'); fixed = b.secure_adbd(data)
+        self.assertEqual(data[:0xb0608],fixed[:0xb0608])
+        self.assertEqual(data[0xb060c:],fixed[0xb060c:])
+        self.assertEqual(fixed[0xb0608:0xb060c],bytes.fromhex('1f2003d5'))
+        self.assertEqual(fixed[0x218198],1)
+        with self.assertRaises(ValueError): b.secure_adbd(data[:-1]+b'changed')
+
     def test_4_ext4_readback_metadata_removal_immutable_source(self):
         with tempfile.TemporaryDirectory(dir=ARGS.out) as d:
             d = Path(d)
@@ -118,6 +128,18 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(b.sha(src), digest)
             self.assertEqual(b.read(d/'output.img', 'build.prop'), changed['build.prop'])
             with self.assertRaises(ValueError): b.install(src, src, changed, set(), work)
+            # Actual GSI build.prop has no label and nonzero nanosecond fields.
+            batch = d/'gsi-metadata.debugfs'
+            batch.write_text('ea_rm /build.prop security.selinux\n'+''.join(
+                f'sif /build.prop {field}_extra 0x6eb3e3ac\n'
+                for field in ('atime', 'mtime', 'ctime', 'crtime')))
+            sp.run(['debugfs', '-w', '-f', str(batch), str(src)], check=True,
+                   stdout=sp.DEVNULL, stderr=sp.DEVNULL)
+            mt = b.metadata(src, 'build.prop')
+            self.assertIsNone(mt['label']); self.assertEqual(mt['mtime_extra'], '6eb3e3ac')
+            gsi_work = d/'gsi-work'; gsi_work.mkdir()
+            b.install(src, d/'gsi-output.img', changed, set(), gsi_work)
+            self.assertEqual(mt, b.metadata(d/'gsi-output.img', 'build.prop'))
 
     def test_5_real_policy_zero_permissives_logger_domain_retained(self):
         directory = ARGS.out/'policy'; directory.mkdir(exist_ok=True)
@@ -153,6 +175,15 @@ class ReleaseTests(unittest.TestCase):
                 self.assertNotEqual(hashlib.sha256(b.read(image,path)).hexdigest(), receipt['signed_sha256'])
                 key.chmod(0o644)
                 with self.assertRaises(ValueError): b.sign_apex(image, path, out, keys, ARGS.ota, ARGS.java, env)
+            overlay = d/'overlay'; overlay.mkdir()
+            data, receipt = b.sign_vendor_apk(ARGS.vendor, 'overlay/A9Jack.apk', overlay,
+                                             keys, ARGS.ota, ARGS.java, env)
+            self.assertTrue(receipt['resources_unchanged'])
+            self.assertNotEqual(receipt['input_sha256'], receipt['signed_sha256'])
+            with patch.object(b, 'read', return_value=b'changed overlay'):
+                with self.assertRaisesRegex(ValueError, 'differs from audited input'):
+                    b.sign_vendor_apk(ARGS.vendor, 'overlay/A9Jack.apk', overlay,
+                                      keys, ARGS.ota, ARGS.java, env)
 
     def test_7_release_dispatch_and_dev_noop(self):
         from types import SimpleNamespace
@@ -204,7 +235,8 @@ class ReleaseTests(unittest.TestCase):
             system=fixture(d/'system',sf)
             vendor_paths=['etc/selinux/plat_sepolicy_vers.txt','etc/selinux/plat_pub_versioned.cil',
                           'etc/selinux/vendor_sepolicy.cil','etc/selinux/precompiled_sepolicy',
-                          'etc/init/hw/init.hlte556n.rc','bin/a9ml-usb.sh','build.prop']
+                          'etc/init/hw/init.hlte556n.rc','bin/a9ml-usb.sh','build.prop',
+                          'bin/a9ml-adbd','etc/init/init.a9ml-debug.rc']
             vf={p:b.read(ARGS.vendor,p) for p in vendor_paths}
             for prefix in ('plat','system_ext','product'):
                 p='etc/selinux/precompiled_sepolicy.'+prefix+'_sepolicy_and_mapping.sha256'
@@ -225,6 +257,9 @@ class ReleaseTests(unittest.TestCase):
             receipt=json.loads((d/'output/release-build.json').read_text())
             self.assertTrue(receipt['boot_bytes_unchanged'])
             self.assertEqual(receipt['policy']['permissive_domains'],0)
+            self.assertTrue(receipt['adbd_authentication']['late_apex_executable_overlay'])
+            rc=b.read(d/'output/vendor.img','etc/init/init.a9ml-debug.rc')
+            self.assertIn(b'mount none /vendor/bin/a9ml-adbd /apex/com.android.adbd/bin/adbd bind ro\n    restart adbd',rc)
             self.assertEqual(before,(b.sha(system),b.sha(vendor),b.sha(ARGS.boot)))
             for part in ('system','vendor'):
                 p='system/build.prop' if part=='system' else 'build.prop'

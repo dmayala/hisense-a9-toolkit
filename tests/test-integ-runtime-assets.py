@@ -53,8 +53,9 @@ class Tests(unittest.TestCase):
                 exec(compile(ast.Module(body=[assignment], type_ignores=[]), '<asset manifest>', 'exec'), context)
                 (assets/'assets.json').write_text(json.dumps(context['manifest']))
             manifest = json.loads((assets/'assets.json').read_text())
-            # Reproduce the older runtime: everything except the new Vulkan sources.
-            missing = {'acceptance/vulkan-probe.c', 'acceptance/vulkan.comp', 'acceptance/build.py'}
+            # Reproduce an older runtime missing the Vulkan sources and host helper.
+            missing = {'acceptance/vulkan-probe.c', 'acceptance/vulkan.comp', 'acceptance/build.py',
+                       'boot-deadline/adb_host.py'}
             self.assertTrue(missing <= manifest['sources'].keys())
             for name in manifest['sources'].keys() - missing:
                 dest = runtime/name

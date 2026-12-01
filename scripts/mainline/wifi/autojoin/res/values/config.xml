@@ -1,0 +1,5 @@
+<resources>
+    <!-- Mainline has no hardware PNO. Use Android's single-scan scheduler when
+         disconnected with the screen off; retain its default scan intervals. -->
+    <bool name="config_wifiSwPnoEnabled">true</bool>
+</resources>

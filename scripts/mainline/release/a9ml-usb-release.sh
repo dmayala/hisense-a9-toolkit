@@ -20,6 +20,7 @@ while :; do
         configured) android_state=CONFIGURED ;;
         "not attached") android_state=DISCONNECTED ;;
         attached|powered|default|addressed) android_state=CONNECTED ;;
+        suspended) android_state=SUSPENDED ;;
         *) android_state= ;;
     esac
     # HAL switches can leave the property/bind/FFS values unchanged between polls.

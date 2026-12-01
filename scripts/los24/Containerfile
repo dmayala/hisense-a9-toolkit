@@ -1,0 +1,18 @@
+# LineageOS 24 build environment (Ubuntu 24.04). Source, out/ and ccache live
+# on /share/build (NFS, case-sensitive); run as the host uid (rootful podman, --user) so files
+# stay owned by the host user (the export squashes root).
+FROM docker.io/library/ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      bc bison build-essential ca-certificates ccache curl flex g++-multilib gcc-multilib \
+      git git-lfs gnupg gperf imagemagick lib32readline-dev lib32z1-dev libelf-dev \
+      liblz4-tool lz4 libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush \
+      python3 python-is-python3 rsync schedtool squashfs-tools xsltproc zip unzip \
+      zlib1g-dev openjdk-21-jdk-headless locales procps file less vim-tiny \
+ && locale-gen en_US.UTF-8 \
+ && curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo \
+ && chmod 755 /usr/local/bin/repo \
+ && rm -rf /var/lib/apt/lists/*
+ENV LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 USE_CCACHE=1 CCACHE_EXEC=/usr/bin/ccache \
+    CCACHE_DIR=/share/build/ccache
+WORKDIR /share/build/los24

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Uri.parse("") has no content scheme: ContentResolver returns before provider IPC. -->
+    <string name="config_nearby_devices_slice_uri" translatable="false"></string>
+</resources>

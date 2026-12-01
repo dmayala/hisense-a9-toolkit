@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "source": {
+    "project": "external/v4l2_codec2",
+    "repository": "https://android.googlesource.com/platform/external/v4l2_codec2",
+    "revision": "ab5dc8dd3e29a932d65c3eda1aefc5a29e0660b3",
+    "archive_url": "https://android.googlesource.com/platform/external/v4l2_codec2/+archive/ab5dc8dd3e29a932d65c3eda1aefc5a29e0660b3.tar.gz",
+    "tree_sha256": "62eea438d8a7a2999b7d944dd7ef8bbbe1bfae9af289a2599becca1dce346086",
+    "original_lock": {
+      "url": "https://android.googlesource.com/platform/external/v4l2_codec2/+archive/refs/heads/android16-release.tar.gz",
+      "sha256": "464126a5ce8b0a3681854da94dcc3c861af8bafb0097cbfb7758c5d14dd166de",
+      "tree_sha256": "62eea438d8a7a2999b7d944dd7ef8bbbe1bfae9af289a2599becca1dce346086"
+    },
+    "license": "BSD-3-Clause",
+    "notice": "NOTICE"
+  },
+  "patches": [
+    {
+      "path": "patches/0001-venus-sysfs-discovery.patch",
+      "sha256": "b4b22d3932d781db2a299fb595c676d9e72d4a00ae93259ffe95a1e876a0828c"
+    },
+    {
+      "path": "patches/0002-advertise-enabled-device-backed-decoders.patch",
+      "sha256": "6b3683b9c9306b252247b6b4fe8fae16f33038ae9e2ca38eb5c787b6866c3af5"
+    },
+    {
+      "path": "patches/0003-sps-visible-crop.patch",
+      "sha256": "3aeb96aded72fdf827f789f4feacd34843bbe77a8b87fde3b36bde62eb9b9a2b"
+    },
+    {
+      "path": "patches/0004-capture-after-stream-headers.patch",
+      "sha256": "25c3100a3db90faef98cd1dc29d959ef87bf9d29b9ec3a4eec02eb33beba7e1c"
+    },
+    {
+      "path": "patches/0005-mmap-input-merge-csd.patch",
+      "sha256": "b9f7833312516f12b9d6a05fe8bf29e6e0b3e439aa5667e80f181f85c1ea2e7b"
+    },
+    {
+      "path": "patches/0006-hidl-bytebuffer-pool-recycling.patch",
+      "sha256": "5c884994c220c1cb10675eaae3af16ea15624bc0eafe02efa7503f7c66896bbb"
+    },
+    {
+      "path": "patches/0007-per-pool-fetch-retries.patch",
+      "sha256": "325e78a47928cffc1452678faf3ce4315cdd093375edf9d06ce3ec12fd968cd9"
+    },
+    {
+      "path": "patches/0008-android16-build-and-link-check.patch",
+      "sha256": "fbcb216e417b4de1e52c53607cda1a4ee20919a4652e2c45eb7c6ec8fc0acc40"
+    },
+    {
+      "path": "patches/0009-venus-capture-allocation-stride.patch",
+      "sha256": "d460203248a6fe04f2c35367cbddda3eb153c793da228b3050a723f8994d969c"
+    },
+    {
+      "path": "patches/0010-surface-rgba-output.patch",
+      "sha256": "d8f58eaae5bde822ec9410843780cefb969dcd38f62615a17e40cdcd3ad1c937"
+    },
+    {
+      "path": "patches/0011-venus-encoder-avc-hevc.patch",
+      "sha256": "4ad03449ea40c7d3917465fdf2771110f77cd4b92465183e89edf3deb655d48c"
+    },
+    {
+      "path": "patches/0012-encoder-stall-boundaries.patch",
+      "sha256": "7c9f87994a8cdf42960c01c1db23dc8103a0ec69caff065539003762fe298841"
+    },
+    {
+      "path": "patches/0013-encoder-input-sizeimage.patch",
+      "sha256": "5c1d2fc7a43c5dd962d0600797512c72780dd98f44406cf39b6aefb8f0c26dce"
+    },
+    {
+      "path": "patches/0014-encoder-cpu-readable-input.patch",
+      "sha256": "1028cb23be06a3fd45e1803ea671673e7e424a2349d306d71ced5f5bd24e663d"
+    }
+  ],
+  "original_lock_sha256": "f83ebeaf0469e61a5c5b5eeeacb9fc6c5c23fa043661e29912fa787de3dd6e87"
+}

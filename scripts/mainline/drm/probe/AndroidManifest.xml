@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.a9.drmprobe" android:versionCode="1" android:versionName="1.0">
+  <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <application android:label="a9drmprobe" android:debuggable="true"
+      android:allowBackup="false" android:usesCleartextTraffic="false"
+      android:theme="@android:style/Theme.Translucent.NoTitleBar">
+    <activity android:name=".Main" android:exported="true"
+        android:excludeFromRecents="true" android:noHistory="true" />
+  </application>
+  <instrumentation android:name=".ProbeInstrumentation"
+      android:targetPackage="org.a9.drmprobe" android:label="A9 DRM probe" />
+</manifest>

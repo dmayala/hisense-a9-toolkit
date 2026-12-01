@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "require_bootctrl": true,
+  "reason": "Generic BSG/fs/scsi UAPI remains supplied by pinned bionic; BootControl implementation and BSG flags remain unchanged. No Lineage kernel build or header extraction.",
+  "uapi_headers": [
+    {
+      "project": "bionic",
+      "revision": "ff3bb041547924ac1a7504e4b3bd3ea18169ca2f",
+      "path": "bionic/libc/kernel/uapi/linux/fs.h",
+      "sha256": "3d8e97d71c402a5b9dc490a17fa5c2be2b2ae3eb975b25bd07e014ef1162edf6"
+    },
+    {
+      "project": "bionic",
+      "revision": "ff3bb041547924ac1a7504e4b3bd3ea18169ca2f",
+      "path": "bionic/libc/kernel/uapi/linux/kernel.h",
+      "sha256": "58c54cbf7b087fddb8411f7e0ec42730545001ed9863663a701c2e68e5553c20"
+    },
+    {
+      "project": "bionic",
+      "revision": "ff3bb041547924ac1a7504e4b3bd3ea18169ca2f",
+      "path": "bionic/libc/kernel/uapi/linux/bsg.h",
+      "sha256": "ecc8c3485ff034e9ae23d990acd7c17d5a2a47934d114ca0d3a7e2a678a6c7a1"
+    },
+    {
+      "project": "bionic",
+      "revision": "ff3bb041547924ac1a7504e4b3bd3ea18169ca2f",
+      "path": "bionic/libc/kernel/uapi/scsi/scsi_bsg_ufs.h",
+      "sha256": "537d52a6d388ad94e1873fea58d2d82ba7f0edca1b6ad9650a7c45040dcf54b8"
+    }
+  ],
+  "scripts": {
+    "external/libchrome/libchrome_tools/include_generator.py": {
+      "project": "external/libchrome",
+      "revision": "0aba0dccfcd93d8303678a4beb61594f7582c73c",
+      "path": "external/libchrome/libchrome_tools/include_generator.py",
+      "sha256": "10b9fca963e00c3efa2e05e11105f52631712e531a0dfad6177d414b90b5c729",
+      "review": "Python sys only; reads the declared input and writes the declared wrapper header."
+    },
+    "external/libchrome/libchrome_tools/jni_generator_helper.sh": {
+      "project": "external/libchrome",
+      "revision": "0aba0dccfcd93d8303678a4beb61594f7582c73c",
+      "path": "external/libchrome/libchrome_tools/jni_generator_helper.sh",
+      "sha256": "1d00dc527839ddec67454284fe49d3059bf58a748574dccedb4a6214cdec44d5",
+      "review": "Invokes only the --jni_generator executable supplied as a declared sandbox tool; arguments name declared Java inputs."
+    },
+    "external/libchrome/libchrome_tools/jni_registration_generator_helper.sh": {
+      "project": "external/libchrome",
+      "revision": "0aba0dccfcd93d8303678a4beb61594f7582c73c",
+      "path": "external/libchrome/libchrome_tools/jni_registration_generator_helper.sh",
+      "sha256": "efd42244e793b88b409c78d2a122c7f3157d9684b68c00a20bf4e7532b59d3fc",
+      "review": "Invokes the declared --jni_generator tool, passing a shell process substitution listing declared Java inputs."
+    },
+    "external/minijail/gen_constants.sh": {
+      "project": "external/minijail",
+      "revision": "26ff82bac9c77ef25d0a913ee09ed11ccdfdab78",
+      "path": "external/minijail/gen_constants.sh",
+      "sha256": "b0709dde1599352c10a6858c2a258a366b2ea51b4385712c17fe85d9679a725e",
+      "review": "This closure uses the two-argument preprocessed-input mode; no CC invocation or undeclared gen_constants.c read."
+    },
+    "external/minijail/gen_syscalls.sh": {
+      "project": "external/minijail",
+      "revision": "26ff82bac9c77ef25d0a913ee09ed11ccdfdab78",
+      "path": "external/minijail/gen_syscalls.sh",
+      "sha256": "8abc83844d7968137e81b151306d2b8c6389f7493136d5ebb4fd5c0f6a5079fd",
+      "review": "This closure uses the two-argument preprocessed-input mode; no CC invocation or undeclared gen_syscalls.c read."
+    },
+    "build/soong/scripts/toc.sh": {
+      "project": "build/soong",
+      "revision": "a528a88bd553d2a449ad9338a3e944b89a164971",
+      "path": "build/soong/scripts/toc.sh",
+      "sha256": "8026dc142df730d74d5974f0aaf6a77cdcea4b885cb0f3f926caf76e5d545439",
+      "review": "Standard Soong TOC script; LLVM tool paths supplied by the pinned build environment; no nested source script."
+    },
+    "build/soong/scripts/strip.sh": {
+      "project": "build/soong",
+      "revision": "a528a88bd553d2a449ad9338a3e944b89a164971",
+      "path": "build/soong/scripts/strip.sh",
+      "sha256": "934890f3475ac4dc18a7f076987ea355b362961a6984b4f2540119fe8c105584",
+      "review": "Standard Soong strip script; LLVM/XZ tools supplied by the pinned environment; no nested source script."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+scripts/mainline/android/gnss-hal/loc-main.c
+/* SPDX-License-Identifier: Apache-2.0
+ * a9-gnss-g1-loc: G1 standalone LOC session over QRTR.
+ *
+ *   a9-gnss-loc --discover --seconds S
+ *   a9-gnss-loc --node N --port P --seconds S [--no-master] [--no-set-mode]
+ *                  [--post-fix-seconds N | --stop-after-fix] [--fix-fd 4]
+ *                  [--inject-time | --time-fd 5]
+ *
+ * --fix-fd 4: a root-owned 0600 regular file opened O_WRONLY|O_APPEND on fd 4 by
+ * the controller; the ONLY place fix coordinates and private SV records are written. Checked before
+ * confinement; kept open (fd 4) across it; never echoed to stdout.
+ *
+ * Order: argument check; create the lookup and data sockets (root, nonblocking,
+ * CLOEXEC); one bounded service-16 namespace lookup selecting a unique LOC endpoint, or exactly the
+ * supplied (16, v2, instance 0, node, port) row; close every other descriptor;
+ * drop to uid/gid 65534 with no groups, no capabilities, an empty bounding set,
+ * no dumps, NO_NEW_PRIVS and the shared radio seccomp filter (no path opens, no
+ * exec, QRTR datagram sockets only); then the session (g1-loc.c). No files,
+ * no INET sockets, no retries, no reconnect. Exit 0 only for a clean session.
+ */

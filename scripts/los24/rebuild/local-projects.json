@@ -1,0 +1,79 @@
+[
+  {
+    "path": "frameworks/av",
+    "recorded": "bf04f19d4512beee3c846535f1ef1b05268c41f4",
+    "public_base": "937eb9047ec2f88620f1f6a4d9e407f6c869d91a",
+    "project": "LineageOS/android_frameworks_av",
+    "decision": "publish complete source delta; separately bind licensed binary font",
+    "patch": "recipe:patches/frameworks-av-rc1.patch",
+    "sha256": "90948696e5700255ad890deff9d439c03ab878573f65e4e9afc563cdd7dae9b2",
+    "expected_tree": "9727544ef2f56802a49bd57c13ad73bd07ba45e2"
+  },
+  {
+    "path": "frameworks/base",
+    "recorded": "d26fc8d4b80e7fbfa2a854687796928e7795d280",
+    "public_base": "0b34e53c69506f609a4495f1a18e2a3c1d2d2256",
+    "project": "LineageOS/android_frameworks_base",
+    "decision": "publish complete source delta; separately bind licensed binary font",
+    "patch": "recipe:patches/frameworks-base-rc1.patch",
+    "sha256": "bf819b6dbf68d62eda43c7abe44bf8896045a5edfbef2e1b8089b3c5cfa8d3ab",
+    "r5_source_tree": "46a4974ab30dc4cdbd0dfcc05c823c8f3d2763b4",
+    "expected_tree": "e84dcd6ba7cca51d901480852b4450834b5cef17"
+  },
+  {
+    "path": "packages/apps/Launcher3",
+    "recorded": "9c003e9fc1972643829d8eac73361b5ef2992302",
+    "public_base": "5f26fe66475643ec08fe71a4021946aa57307192",
+    "project": "LineageOS/android_packages_apps_Launcher3",
+    "decision": "omit local cosmetic series; use public upstream plain look"
+  },
+  {
+    "path": "packages/apps/Settings",
+    "recorded": "e0fe69890b412df3615e740c6742d15ebf178e93",
+    "public_base": "599c7eb9502474b3035fc599d3e028d6905e705c",
+    "project": "LineageOS/android_packages_apps_Settings",
+    "decision": "publish complete source delta; separately bind licensed binary font",
+    "patch": "recipe:patches/packages-apps-Settings-rc1.patch",
+    "sha256": "f15e2483f7fe4bfcbdfe648f370202db7125ff1e1d1aecb3ebb38059057d8bd3",
+    "expected_tree": "7c703cfc8e77b73c9fcf7269a7cc0a686be2d7e2"
+  },
+  {
+    "path": "packages/modules/Permission",
+    "recorded": "a367905b0e8b33884470e1092d80e4241eaf11fb",
+    "public_base": "cdbbb94284627e3876c1c5a5591c619d3687de7b",
+    "project": "LineageOS/android_packages_modules_Permission",
+    "decision": "publish complete source delta; separately bind licensed binary font",
+    "patch": "recipe:patches/packages-modules-Permission-rc1.patch",
+    "sha256": "a800d13c9b4ee8bc350f11c4ccec663c724d99f98ce5ccdf2438b5671b5263ba",
+    "expected_tree": "e37c894fe881b0dc5d83a041f4d08572ec46f8c4"
+  },
+  {
+    "path": "packages/overlays/Lineage",
+    "recorded": "f333ac67e55fa381dff6003b90cf36012f73e9f0",
+    "public_base": "9e5784b30e406feca0b424ce2adda39adacc1612",
+    "project": "LineageOS/android_packages_overlays_Lineage",
+    "decision": "omit local cosmetic series; use public upstream plain look"
+  },
+  {
+    "path": "packages/modules/HealthFitness",
+    "recorded": "e793a539cb2e62dc5131b9364a3702a65d9442c2",
+    "public_base": "a292a16a8ac82667b65d763c00fa935cc44e9925",
+    "project": "platform/packages/modules/HealthFitness",
+    "decision": "publish exact local resource-visibility delta on public AOSP tag; Permission companion already covered by its complete delta",
+    "patch": "recipe:patches/packages-modules-HealthFitness-rc1.patch",
+    "sha256": "0a04fad8a15dbbfd25fe1558d117889bfcb65a86d05c1f77122c9721efefd2ca",
+    "expected_tree": "7c6a41cd8664655270c6e16842d69040fc9da2f6",
+    "device_companion": "device:overlay-eink/settingslib/consumer-resource-visibility.patch (HealthFitness section only)"
+  },
+  {
+    "path": "frameworks/native",
+    "recorded": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+    "public_base": "46018f54b42489de960c62c3db9de131abce43ea",
+    "project": "LineageOS/android_frameworks_native",
+    "decision": "publish complete coupled R86/R108/R110 source delta",
+    "patch": "recipe:patches/frameworks-native-rc1.patch",
+    "sha256": "ba2cf94a0e5237e06dae3bca468cbe309556d5e2cd5403ecdfe7176a130fa8d0",
+    "r5_source_tree": "b9452adee3e48cbc0528313bb535fdef41634f2d",
+    "expected_tree": "b9452adee3e48cbc0528313bb535fdef41634f2d"
+  }
+]

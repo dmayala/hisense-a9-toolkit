@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "project": "build/soong",
+      "revision": "a528a88bd553d2a449ad9338a3e944b89a164971",
+      "path": "android/license_metadata.go",
+      "sha256": "4e281c7d4da8764a77c4acc6e966975b591a4be128fb36554625a0cd42811cea"
+    },
+    {
+      "project": "build/make",
+      "revision": "90d006387398ae6899145e6531a304500cfa0f70",
+      "path": "tools/compliance/policy_policy.go",
+      "sha256": "d6b0356accbd03b296b6a6f036ebc06fa6e7f5e938e0fc7a80ce6a23e1f1c01d"
+    }
+  ],
+  "meaning": "Soong defines dynamic and toolchain annotations; AOSP compliance treats unannotated edges as derivation, dynamic edges as runtime linking and toolchain edges as build tools. All original metadata and annotations are retained. Unknown annotations and missing full source license texts continue to refuse.",
+  "kernel_dependency_policy": "modinfo reports direct prerequisites; modules.dep contains their transitive closure. Preserve the exact existing snd-soc-a9-audio -> snd-soc-a9-aw87519 loader prerequisite; require equality for every original row and generate all103 from the paired clean tuple."
+}

@@ -7,6 +7,7 @@ Licensed under the Apache License, Version 2.0 (LICENSE), except:
 - scripts/mainline/boot-deadline/policy-platform/*.cil.gz are AOSP SELinux policy
   (Apache-2.0, The Android Open Source Project);
 - tools/mkbootimg.py and tools/gki/ are from AOSP (Apache-2.0).
+See docs/release-third-party.md for RC package notices and separate inputs.
 
 This repository contains no Hisense or Qualcomm firmware unless listed above.
 Device firmware, vendor binaries and the E Ink waveform are extracted by the

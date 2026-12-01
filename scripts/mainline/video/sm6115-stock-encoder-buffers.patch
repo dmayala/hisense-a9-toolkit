@@ -1,0 +1,608 @@
+--- a/drivers/media/platform/qcom/venus/helpers.c
++++ b/drivers/media/platform/qcom/venus/helpers.c
+@@ -3,7 +3,19 @@
+  * Copyright (c) 2012-2016, The Linux Foundation. All rights reserved.
+  * Copyright (C) 2017 Linaro Ltd.
+  */
++#include <linux/arm-smmu-qcom-nonpixel.h>
++#include <linux/firmware/qcom/qcom_scm.h>
++#include <linux/genalloc.h>
+ #include <linux/idr.h>
++#include <linux/io.h>
++/* Keep existing exported IOMMU pointer types opaque to genksyms. */
++#ifndef __GENKSYMS__
++#include <linux/iommu.h>
++#endif
++#include <linux/mm.h>
++#include <linux/module.h>
++#include <linux/of_device.h>
++#include <linux/of_platform.h>
+ #include <linux/list.h>
+ #include <linux/mutex.h>
+ #include <linux/slab.h>
+@@ -13,6 +25,7 @@
+ #include <asm/div64.h>
+ 
+ #include "core.h"
++#include "a9-stock-hvenc.h"
+ #include "a9-enc-diag.h"
+ #include "helpers.h"
+ #include "hfi_helper.h"
+@@ -27,6 +40,8 @@
+ 	DRIVER,
+ 	FIRMWARE,
+ };
++
++struct a9_stock_buffer;
+ 
+ struct intbuf {
+ 	struct list_head list;
+@@ -37,7 +52,366 @@
+ 	unsigned long attrs;
+ 	enum dpb_buf_owner owned_by;
+ 	u32 dpb_out_tag;
++	struct a9_stock_buffer *stock;
+ };
++
++/* A9_STOCK_HVENC_BEGIN: process-context protected persist ownership. */
++static bool a9_stock_hvenc;
++module_param(a9_stock_hvenc, bool, 0444);
++MODULE_PARM_DESC(a9_stock_hvenc, "Stock SM6115 encoder internal buffers (load-time opt-in)");
++
++#define A9_NONPIXEL_START 0x01000000UL
++#define A9_NONPIXEL_END   0x25800000UL
++
++struct a9_stock_ctx {
++	struct list_head list;
++	struct device *core_dev;
++	struct device_node *node;
++	struct platform_device *client;
++	struct iommu_group *group;
++	struct iommu_domain *domain;
++	struct gen_pool *pool;
++	unsigned int refs;
++	bool created, claimed, attached, poisoned;
++};
++
++struct a9_stock_buffer {
++	struct list_head quarantine;
++	struct a9_stock_ctx *ctx;
++	void *cpu;
++	phys_addr_t phys;
++	unsigned long pool_addr;
++	dma_addr_t iova;
++	size_t size;
++	bool assigned, mapped, published;
++};
++
++static DEFINE_MUTEX(a9_stock_lock);
++static LIST_HEAD(a9_stock_contexts);
++static LIST_HEAD(a9_stock_quarantined);
++
++static bool a9_stock_supported(struct venus_inst *inst)
++{
++	struct venus_core *core = inst->core;
++
++	return (a9_stock_hvenc || of_property_read_bool(core->dev->of_node,
++						     "qcom,a9-stock-hvenc")) &&
++		inst->session_type == VIDC_SESSION_TYPE_ENC &&
++		IS_V4(core) && IS_AR50_LITE(core) &&
++		of_device_is_compatible(core->dev->of_node, "qcom,sm6115-venus") &&
++		core->venus_ver.major == 6 && core->venus_ver.minor == 0 &&
++		core->venus_ver.rev == 39;
++}
++
++static int a9_stock_buffer_size(struct venus_inst *inst, u32 type,
++				u32 requested, size_t *size)
++{
++	size_t floor = 0, rounded;
++
++	*size = requested;
++	if (!a9_stock_supported(inst))
++		return 0;
++	if (type == HFI_BUFFER_INTERNAL_PERSIST)
++		floor = 20480;
++	if (inst->width == 320 && inst->height == 240) {
++		if (type == HFI_BUFFER_INTERNAL_SCRATCH(HFI_VERSION_4XX))
++			floor = 1175552;
++		else if (type == HFI_BUFFER_INTERNAL_SCRATCH_1(HFI_VERSION_4XX))
++			floor = 385024;
++		else if (type == HFI_BUFFER_INTERNAL_SCRATCH_2(HFI_VERSION_4XX))
++			floor = 299008;
++	}
++	rounded = ALIGN(max_t(size_t, requested, floor), PAGE_SIZE);
++	if (rounded > U32_MAX)
++		return -EOVERFLOW;
++	*size = rounded;
++	return 0;
++}
++
++static int a9_stock_count_device(struct device *dev, void *data)
++{
++	unsigned int *count = data;
++
++	(*count)++;
++	return 0;
++}
++
++/* The caller holds a9_stock_lock. No protected data survives this path. */
++static void a9_stock_ctx_destroy(struct a9_stock_ctx *ctx)
++{
++	if (ctx->attached)
++		iommu_detach_device(ctx->domain, &ctx->client->dev);
++	if (ctx->domain)
++		iommu_domain_free(ctx->domain);
++	if (ctx->claimed)
++		iommu_group_release_dma_owner(ctx->group);
++	if (ctx->group)
++		iommu_group_put(ctx->group);
++	if (ctx->pool)
++		gen_pool_destroy(ctx->pool);
++	if (ctx->client) {
++		if (ctx->created)
++			platform_device_unregister(ctx->client);
++		put_device(&ctx->client->dev);
++	}
++	of_node_put(ctx->node);
++	put_device(ctx->core_dev);
++	kfree(ctx);
++	module_put(THIS_MODULE);
++}
++
++static struct a9_stock_ctx *a9_stock_ctx_get(struct venus_core *core)
++{
++	struct a9_stock_ctx *ctx;
++	struct device_node *node;
++	unsigned int count = 0;
++	u32 vmid;
++	int ret;
++
++	list_for_each_entry(ctx, &a9_stock_contexts, list) {
++		if (ctx->core_dev != core->dev)
++			continue;
++		if (ctx->poisoned)
++			return ERR_PTR(-EIO);
++		ctx->refs++;
++		return ctx;
++	}
++	ctx = kzalloc(sizeof(*ctx), GFP_KERNEL);
++	if (!ctx)
++		return ERR_PTR(-ENOMEM);
++	__module_get(THIS_MODULE);
++	ctx->core_dev = get_device(core->dev);
++	for_each_available_child_of_node(core->dev->of_node, node) {
++		if (of_device_is_compatible(node, "qcom,sm6115-venus-nonpixel")) {
++			ctx->node = node; /* retain the iterator reference */
++			break;
++		}
++	}
++	ret = -ENODEV;
++	if (!ctx->node)
++		goto fail;
++	ret = of_property_read_u32(ctx->node, "qcom,secure-vmid", &vmid);
++	if (ret || vmid != QCOM_SCM_VMID_CP_NON_PIXEL) {
++		ret = -EINVAL;
++		goto fail;
++	}
++	ctx->client = of_find_device_by_node(ctx->node);
++	if (!ctx->client) {
++		ctx->client = of_platform_device_create(ctx->node, NULL, core->dev);
++		if (!ctx->client) {
++			ret = -ENODEV;
++			goto fail;
++		}
++		ctx->created = true;
++		get_device(&ctx->client->dev);
++	}
++	/* This auxiliary client is owned here, never by another platform driver. */
++	if (ctx->client->dev.driver) {
++		ret = -EBUSY;
++		goto fail;
++	}
++	ret = of_dma_configure(&ctx->client->dev, ctx->node, true);
++	if (ret)
++		goto fail;
++	ctx->group = iommu_group_get(&ctx->client->dev);
++	if (!ctx->group) {
++		ret = -ENODEV;
++		goto fail;
++	}
++	ret = iommu_group_for_each_dev(ctx->group, &count, a9_stock_count_device);
++	if (ret || count != 1) {
++		ret = -EBUSY;
++		goto fail;
++	}
++	/* Group API supports the intentionally unbound auxiliary platform device. */
++	ret = iommu_group_claim_dma_owner(ctx->group, ctx);
++	if (ret)
++		goto fail;
++	ctx->claimed = true;
++	ctx->domain = iommu_paging_domain_alloc(&ctx->client->dev);
++	if (IS_ERR(ctx->domain)) {
++		ret = PTR_ERR(ctx->domain);
++		ctx->domain = NULL;
++		goto fail;
++	}
++	ret = iommu_attach_device(ctx->domain, &ctx->client->dev);
++	if (ret)
++		goto fail;
++	ctx->attached = true;
++	/* DT alone is not proof that the CP11 page-table backend was applied. */
++	if (!qcom_smmu_nonpixel_domain_ready(ctx->domain)) {
++		ret = -EOPNOTSUPP;
++		goto fail;
++	}
++	ctx->pool = gen_pool_create(PAGE_SHIFT, -1);
++	if (!ctx->pool) {
++		ret = -ENOMEM;
++		goto fail;
++	}
++	ret = gen_pool_add(ctx->pool, A9_NONPIXEL_START,
++			   A9_NONPIXEL_END - A9_NONPIXEL_START, -1);
++	if (ret)
++		goto fail;
++	ctx->refs = 1;
++	list_add_tail(&ctx->list, &a9_stock_contexts);
++	dev_info(core->dev, "stock HVENC enabled: CP11 persist, NS scratch, 384 MHz floor\n");
++	return ctx;
++fail:
++	a9_stock_ctx_destroy(ctx);
++	return ERR_PTR(ret);
++}
++
++static void a9_stock_ctx_put(struct a9_stock_ctx *ctx)
++{
++	if (--ctx->refs)
++		return;
++	list_del(&ctx->list);
++	a9_stock_ctx_destroy(ctx);
++}
++
++static void a9_stock_quarantine(struct a9_stock_buffer *buf, const char *phase)
++{
++	buf->ctx->poisoned = true;
++	list_add_tail(&buf->quarantine, &a9_stock_quarantined);
++	dev_err(buf->ctx->core_dev,
++		"stock persist quarantined at %s; ownership retained until reboot\n", phase);
++}
++
++static int a9_stock_prepare_pages(struct a9_stock_buffer *buf)
++{
++	struct device *dev = buf->ctx->core_dev;
++	dma_addr_t dma;
++
++	/* Finish CPU zeroing/cache ownership before exclusive CP11 assignment. */
++	dma = dma_map_single(dev, buf->cpu, buf->size, DMA_BIDIRECTIONAL);
++	if (dma_mapping_error(dev, dma))
++		return -ENOMEM;
++	dma_unmap_single(dev, dma, buf->size, DMA_BIDIRECTIONAL);
++	return 0;
++}
++
++static int a9_stock_persist_alloc(struct venus_inst *inst, struct intbuf *intbuf)
++{
++	struct qcom_scm_vmperm dest = {
++		.vmid = QCOM_SCM_VMID_CP_NON_PIXEL, .perm = QCOM_SCM_PERM_RW,
++	};
++	struct a9_stock_buffer *buf;
++	u64 src = BIT_ULL(QCOM_SCM_VMID_HLOS);
++	int ret;
++
++	might_sleep();
++	buf = kzalloc(sizeof(*buf), GFP_KERNEL);
++	if (!buf)
++		return -ENOMEM;
++	INIT_LIST_HEAD(&buf->quarantine);
++	buf->size = intbuf->size;
++	mutex_lock(&a9_stock_lock);
++	buf->ctx = a9_stock_ctx_get(inst->core);
++	if (IS_ERR(buf->ctx)) {
++		ret = PTR_ERR(buf->ctx);
++		goto free_record;
++	}
++	buf->pool_addr = gen_pool_alloc(buf->ctx->pool, buf->size);
++	if (!buf->pool_addr) {
++		ret = -ENOMEM;
++		goto put_ctx;
++	}
++	/* Reflect pool intervals for stock-like top-down IOVA allocation. */
++	buf->iova = A9_NONPIXEL_END - (buf->pool_addr - A9_NONPIXEL_START) - buf->size;
++	buf->cpu = alloc_pages_exact(buf->size, GFP_KERNEL | __GFP_ZERO);
++	if (!buf->cpu) {
++		ret = -ENOMEM;
++		goto free_iova;
++	}
++	buf->phys = virt_to_phys(buf->cpu);
++	ret = a9_stock_prepare_pages(buf);
++	if (ret)
++		goto free_pages;
++	ret = qcom_scm_assign_mem(buf->phys, buf->size, &src, &dest, 1);
++	if (ret) {
++		a9_stock_quarantine(buf, "assign");
++		goto unlock;
++	}
++	buf->assigned = true;
++	ret = iommu_map(buf->ctx->domain, buf->iova, buf->phys, buf->size,
++			IOMMU_READ | IOMMU_WRITE, GFP_KERNEL);
++	if (ret) {
++		/* A failed map may have installed/removed a partial translation. */
++		a9_stock_quarantine(buf, "map");
++		goto unlock;
++	}
++	buf->mapped = true;
++	intbuf->da = buf->iova;
++	intbuf->stock = buf;
++	mutex_unlock(&a9_stock_lock);
++	return 0;
++free_pages:
++	free_pages_exact(buf->cpu, buf->size);
++free_iova:
++	gen_pool_free(buf->ctx->pool, buf->pool_addr, buf->size);
++put_ctx:
++	a9_stock_ctx_put(buf->ctx);
++free_record:
++	kfree(buf);
++unlock:
++	mutex_unlock(&a9_stock_lock);
++	return ret;
++}
++
++static int a9_stock_persist_release(struct a9_stock_buffer *buf, int unregister_ret)
++{
++	struct qcom_scm_vmperm dest = {
++		.vmid = QCOM_SCM_VMID_HLOS, .perm = QCOM_SCM_PERM_RWX,
++	};
++	u64 src = BIT_ULL(QCOM_SCM_VMID_CP_NON_PIXEL);
++	int ret = unregister_ret;
++
++	might_sleep();
++	mutex_lock(&a9_stock_lock);
++	if (ret || buf->ctx->poisoned) {
++		ret = ret ?: -EIO;
++		a9_stock_quarantine(buf, "unregister/poisoned");
++		goto out;
++	}
++	/* iommu_unmap performs the driver's IOTLB sync before returning. */
++	if (iommu_unmap(buf->ctx->domain, buf->iova, buf->size) != buf->size) {
++		ret = -EIO;
++		a9_stock_quarantine(buf, "unmap");
++		goto out;
++	}
++	buf->mapped = false;
++	ret = qcom_scm_assign_mem(buf->phys, buf->size, &src, &dest, 1);
++	if (ret) {
++		a9_stock_quarantine(buf, "reclaim");
++		goto out;
++	}
++	buf->assigned = false;
++	memzero_explicit(buf->cpu, buf->size);
++	free_pages_exact(buf->cpu, buf->size);
++	gen_pool_free(buf->ctx->pool, buf->pool_addr, buf->size);
++	a9_stock_ctx_put(buf->ctx);
++	kfree(buf);
++out:
++	mutex_unlock(&a9_stock_lock);
++	return ret;
++}
++
++bool a9_stock_hvenc_active(struct venus_core *core)
++{
++	struct a9_stock_ctx *ctx;
++	bool active = false;
++
++	mutex_lock(&a9_stock_lock);
++	list_for_each_entry(ctx, &a9_stock_contexts, list) {
++		if (ctx->core_dev == core->dev && ctx->refs) {
++			active = true;
++			break;
++		}
++	}
++	mutex_unlock(&a9_stock_lock);
++	return active;
++}
++/* A9_STOCK_HVENC_END */
+ 
+ bool venus_helper_check_codec(struct venus_inst *inst, u32 v4l2_pixfmt)
+ {
+@@ -238,15 +612,23 @@
+ 	struct hfi_buffer_requirements bufreq;
+ 	struct hfi_buffer_desc bd;
+ 	struct intbuf *buf;
++	size_t size;
+ 	unsigned int i;
+ 	int ret;
+ 
+ 	ret = venus_helper_get_bufreq(inst, type, &bufreq);
+ 	if (ret)
+-		return 0;
++		return a9_stock_supported(inst) && type == HFI_BUFFER_INTERNAL_PERSIST ?
++			ret : 0;
+ 
+ 	if (!bufreq.size)
+-		return 0;
++		return a9_stock_supported(inst) && type == HFI_BUFFER_INTERNAL_PERSIST ?
++			-ENOBUFS : 0;
++	if (a9_stock_supported(inst) && bufreq.type != type)
++		return -EINVAL;
++	ret = a9_stock_buffer_size(inst, type, bufreq.size, &size);
++	if (ret)
++		return ret;
+ 
+ 	for (i = 0; i < bufreq.count_actual; i++) {
+ 		buf = kzalloc_obj(*buf);
+@@ -256,14 +638,19 @@
+ 		}
+ 
+ 		buf->type = bufreq.type;
+-		buf->size = bufreq.size;
+-		buf->attrs = DMA_ATTR_WRITE_COMBINE |
+-			     DMA_ATTR_NO_KERNEL_MAPPING;
+-		buf->va = dma_alloc_attrs(dev, buf->size, &buf->da, GFP_KERNEL,
++		buf->size = size;
++		if (a9_stock_supported(inst) && type == HFI_BUFFER_INTERNAL_PERSIST) {
++			ret = a9_stock_persist_alloc(inst, buf);
++			if (ret)
++				goto fail;
++		} else {
++			buf->attrs = DMA_ATTR_WRITE_COMBINE | DMA_ATTR_NO_KERNEL_MAPPING;
++			buf->va = dma_alloc_attrs(dev, buf->size, &buf->da, GFP_KERNEL,
+ 					  buf->attrs);
+-		if (!buf->va) {
+-			ret = -ENOMEM;
+-			goto fail;
++			if (!buf->va) {
++				ret = -ENOMEM;
++				goto fail;
++			}
+ 		}
+ 
+ 		memset(&bd, 0, sizeof(bd));
+@@ -271,20 +658,20 @@
+ 		bd.buffer_type = buf->type;
+ 		bd.num_buffers = 1;
+ 		bd.device_addr = buf->da;
+-
++		if (buf->stock)
++			buf->stock->published = true;
+ 		ret = hfi_session_set_buffers(inst, &bd);
+ 		if (ret) {
+ 			dev_err(dev, "set session buffers failed\n");
+-			goto dma_free;
++			if (buf->stock)
++				a9_stock_persist_release(buf->stock, ret);
++			else
++				dma_free_attrs(dev, buf->size, buf->va, buf->da, buf->attrs);
++			goto fail;
+ 		}
+-
+ 		list_add_tail(&buf->list, &inst->internalbufs);
+ 	}
+-
+ 	return 0;
+-
+-dma_free:
+-	dma_free_attrs(dev, buf->size, buf->va, buf->da, buf->attrs);
+ fail:
+ 	kfree(buf);
+ 	return ret;
+@@ -294,7 +681,7 @@
+ {
+ 	struct hfi_buffer_desc bd = {0};
+ 	struct intbuf *buf, *n;
+-	int ret = 0;
++	int ret = 0, first_err = 0;
+ 
+ 	list_for_each_entry_safe(buf, n, &inst->internalbufs, list) {
+ 		bd.buffer_size = buf->size;
+@@ -302,16 +689,19 @@
+ 		bd.num_buffers = 1;
+ 		bd.device_addr = buf->da;
+ 		bd.response_required = true;
+-
+ 		ret = hfi_session_unset_buffers(inst, &bd);
+-
+ 		list_del_init(&buf->list);
+-		dma_free_attrs(inst->core->dev, buf->size, buf->va, buf->da,
+-			       buf->attrs);
++		if (buf->stock) {
++			ret = a9_stock_persist_release(buf->stock, ret);
++			if (ret && !first_err)
++				first_err = ret;
++		} else {
++			dma_free_attrs(inst->core->dev, buf->size, buf->va, buf->da,
++				       buf->attrs);
++		}
+ 		kfree(buf);
+ 	}
+-
+-	return ret;
++	return first_err ?: ret;
+ }
+ 
+ static const unsigned int intbuf_types_1xx[] = {
+@@ -361,6 +751,17 @@
+ 			goto error;
+ 	}
+ 
++	if (a9_stock_supported(inst)) {
++		struct intbuf *buf;
++		bool protected = false;
++
++		list_for_each_entry(buf, &inst->internalbufs, list)
++			protected |= buf->stock != NULL;
++		if (!protected) {
++			ret = -ENOBUFS;
++			goto error;
++		}
++	}
+ 	return 0;
+ 
+ error:
+@@ -503,6 +904,7 @@
+ 	struct vb2_buffer *vb = &vbuf->vb2_buf;
+ 	unsigned int type = vb->type;
+ 	struct hfi_frame_data fdata;
++	int ret;
+ 
+ 	memset(&fdata, 0, sizeof(fdata));
+ 	fdata.alloc_len = buf->size;
+@@ -523,7 +925,9 @@
+ 		if (inst->session_type == VIDC_SESSION_TYPE_DEC)
+ 			put_ts_metadata(inst, vbuf);
+ 
+-		venus_pm_load_scale(inst);
++		ret = venus_pm_load_scale(inst);
++		if (ret && a9_stock_supported(inst))
++			return ret;
+ 	} else if (type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
+ 		if (inst->session_type == VIDC_SESSION_TYPE_ENC)
+ 			fdata.buffer_type = HFI_BUFFER_OUTPUT;
+@@ -1653,7 +2057,9 @@
+ 	if (ret)
+ 		goto err_bufs_free;
+ 
+-	venus_pm_load_scale(inst);
++	ret = venus_pm_load_scale(inst);
++	if (ret && a9_stock_supported(inst))
++		goto err_unreg_bufs;
+ 
+ 	ret = hfi_session_load_res(inst);
+ 	if (ret)
+--- a/drivers/media/platform/qcom/venus/pm_helpers.c
++++ b/drivers/media/platform/qcom/venus/pm_helpers.c
+@@ -16,6 +16,7 @@
+ #include <media/v4l2-mem2mem.h>
+ 
+ #include "core.h"
++#include "a9-stock-hvenc.h"
+ #include "hfi_parser.h"
+ #include "hfi_venus_io.h"
+ #include "pm_helpers.h"
+@@ -1273,6 +1274,14 @@
+ 	if (!IS_ERR(opp))
+ 		dev_pm_opp_put(opp);
+ 
++	if (a9_stock_hvenc_active(core)) {
++		if (max_freq < 384000000UL) {
++			ret = -ERANGE;
++			goto exit;
++		}
++		freq = max(freq, 384000000UL);
++	}
++
+ 	if (freq > max_freq) {
+ 		dev_dbg(dev, VDBGL "requested clock rate: %lu scaling clock rate : %lu\n",
+ 			freq, max_freq);
+--- /dev/null
++++ b/drivers/media/platform/qcom/venus/a9-stock-hvenc.h
+@@ -0,0 +1,10 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef __A9_STOCK_HVENC_H__
++#define __A9_STOCK_HVENC_H__
++
++#include <linux/types.h>
++
++struct venus_core;
++bool a9_stock_hvenc_active(struct venus_core *core);
++
++#endif

@@ -1,0 +1,24 @@
+Source modifications and notices
+
+AOSP configuration sources retain their copyright/license headers where present.
+Frameworks AV and BoringSSL notices and regular BoringSSL src/LICENSE are included verbatim
+from pinned Git blobs. Camera configs use Android-Apache-2.0 as declared by their
+pinned Android.bp; the corresponding full license is included. Original license
+declarations are retained under generated/license-declarations for traceability.
+
+A9 source reconstruction, 2026-11-15: restore four legacy Assistant aliases and
+remove two unused Assistant references; apply pinned volume-policy.py to generate
+14 stream volume groups and restrained MUSIC speaker points; remove only BLE
+broadcast mix/device/route as the published build.py does; restore legacy camera
+metadata keys, back dynamic-range tuple, and front output sizes/durations while
+preserving public source parameters otherwise. Canonical JSON fixes legacy front
+trailing commas. BoringSSL init source is unchanged. All eight output files have
+r7-equivalent parsed values/directives; five are byte-identical.
+
+The published A9 scripts have no per-file license declaration in their pinned
+headers; this recipe does not invent a license for them. Keep source attribution
+and the repository's applicable distribution policy with their reuse.
+
+License correction: top-level BoringSSL LICENSE is a mode120000 Git symlink.
+Use only regular src/LICENSE (mode100644), never the symlink target-name text.
+Upstream source reads now require regular Git mode100644/100755 and exact blob.

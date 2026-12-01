@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "projects": {
+    "external/protobuf": {
+      "revision": "db06feae31e2a10ffc7ddaccd9e285ff7c13c0ab",
+      "name": "platform/external/protobuf",
+      "remote": "aosp",
+      "files": {
+        "Android.bp": "a5aede464c285f926dde28230d94ff8b3e71b4bee891b77767fc2b45c565d4d9",
+        "version.json": "a3a77fdeeb7fcff5e54715b6de9818919e9ce87514587522adc8efa4845f2f7b",
+        "LICENSE": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+      }
+    },
+    "frameworks/av": {
+      "revision": "bf04f19d4512beee3c846535f1ef1b05268c41f4",
+      "name": "LineageOS/android_frameworks_av",
+      "remote": "github",
+      "files": {
+        "drm/mediacas/plugins/clearkey/Android.bp": "18d415f35c68e88ee657f71b11c2d65b28dec86fc9d67393814c89a1500951a5"
+      }
+    }
+  },
+  "clear_key_module": "libclearkeycasplugin",
+  "clear_key_partition": "vendor",
+  "runtime_version": "6.33.5",
+  "runtime_modules": [
+    "libprotobuf-cpp-full",
+    "libprotobuf-cpp-lite"
+  ],
+  "availability": {
+    "full_defaults": [
+      "protobuf-full-availability-defaults",
+      "protobuf-lite-availability-defaults"
+    ],
+    "lite_defaults": [
+      "protobuf-lite-availability-defaults"
+    ],
+    "vendor_available": true,
+    "common_defaults": "libprotobuf-cpp-lite-tlsagnostic-defaults"
+  },
+  "policy": "Rebuild public ClearKey CAS and its versioned vendor runtimes from current pinned LOS; remove only obsolete 4.25.8 full/lite runtimes. Preserve libion and configstore source/ABI for closed consumers. Native receipts, actual consumer ABI, and full native license closure remain mandatory."
+}

@@ -1,0 +1,41 @@
+{
+  "authority": "Existing H3 project-owner Apache-2.0 grant; not inferred from publication",
+  "source": "scripts/los24/release/notices/distribution-policy.json",
+  "source_sha256": "953b7beff770a3b222ec24503c5273eb26c9064cdf483b085f6e05f7fcc4d210",
+  "report": "runs/los24/rc1h3-policy-notices.md",
+  "rows": [
+    {
+      "path": "/vendor/etc/a9-aod/prefs.jar",
+      "sha256": "45f76206bd66e8e56fdeac5fe665afbf0f47369806fb373988bef9847b834e8e",
+      "bucket": "project-apache",
+      "reason": "our release integration, configuration, helper or overlay; project Apache-2.0 grant",
+      "status": "covered",
+      "spdx": "Apache-2.0",
+      "texts": [
+        "kernel/dual/Apache-2.0"
+      ]
+    },
+    {
+      "path": "/vendor/overlay/A9Jack.apk",
+      "sha256": "5355102b97bd22498fbacd55105c7c9d4908c869f655926517738e6333629fe9",
+      "bucket": "project-apache",
+      "reason": "our release integration, configuration, helper or overlay; project Apache-2.0 grant",
+      "status": "covered",
+      "spdx": "Apache-2.0",
+      "texts": [
+        "kernel/dual/Apache-2.0"
+      ]
+    },
+    {
+      "path": "/vendor/overlay/A9Wifi.apk",
+      "sha256": "fd33756f985ca805eeb191cdd7635d82b35f57a268d5f2f2a85efbe708b0fea6",
+      "bucket": "project-apache",
+      "reason": "our release integration, configuration, helper or overlay; project Apache-2.0 grant",
+      "status": "covered",
+      "spdx": "Apache-2.0",
+      "texts": [
+        "kernel/dual/Apache-2.0"
+      ]
+    }
+  ]
+}

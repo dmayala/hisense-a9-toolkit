@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: Apache-2.0
+package { default_applicable_licenses: ["a9_rc1m_wifi_license"] }
+license {
+    name: "a9_rc1m_wifi_license",
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["LICENSE"],
+}
+// Build a private payload, never install a second global libwifi-hal.so.
+cc_library_shared {
+    name: "a9_rc1m_wifi_hal",
+    stem: "libwifi-hal",
+    vendor: true,
+    installable: false,
+    compile_multilib: "64",
+    defaults: ["libwifi_hal_cflags_defaults"],
+    srcs: [
+        "driver_tool.cpp", "hal_tool.cpp", "wifi_hal_common.cpp",
+        "halstate.cpp", "info.cpp", "interface.cpp",
+        "netlink.cpp", "netlinkmessage.cpp", "wifi_hal.cpp",
+    ],
+    local_include_dirs: ["include"],
+    header_libs: ["wifi_legacy_headers", "libhardware_legacy_headers", "libcutils_headers"],
+    shared_libs: ["libbase", "libcutils", "liblog", "libnl", "libutils"],
+    sanitize: { cfi: true, integer_overflow: true },
+}
+// Pure table initialization only. No callback invokes a controller or socket.
+cc_binary {
+    name: "a9_rc1m_wifi_table_smoke",
+    vendor: true,
+    installable: false,
+    compile_multilib: "64",
+    srcs: ["table_smoke.cpp"],
+    header_libs: ["wifi_legacy_headers"],
+    shared_libs: ["a9_rc1m_wifi_hal"],
+    sanitize: { cfi: false },
+}

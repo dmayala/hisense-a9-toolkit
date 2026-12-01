@@ -1,4 +1,4 @@
-"""Matching camera core/IPA/worker for incremental images; host files only."""
+"""Matching camera core/HAL/IPA/tuning for incremental images; host files only."""
 import hashlib
 from pathlib import Path
 
@@ -12,10 +12,11 @@ def verify(built):
     assert (built/'.patched').read_text().strip()==patchset, 'rebuild the camera HAL from the current patchset'
     library=built/'overlay/lib64/a9-camera/libcamera.so'
     assert library.is_file() and b'android_fdsan_set_error_level' in library.read_bytes()
-    # The lens-map fix changes configure's IPA wire data. Ship core, module
-    # and worker together so an incremental image cannot inherit an old peer.
+    # Ship the Android metadata/torch implementation and AF tuning too. Integ31
+    # updated the core/IPA but inherited an old HAL and a profile without AF.
     names = ('lib64/a9-camera/libcamera.so', 'lib64/libcamera/ipa/ipa_soft_simple.so',
-             'libexec/libcamera/soft_ipa_proxy')
+             'libexec/libcamera/soft_ipa_proxy', 'lib64/hw/camera.default.so',
+             'share/libcamera/ipa/simple/s5k3l6.yaml')
     payload = {name:built/'overlay'/name for name in names}
     assert all(path.is_file() for path in payload.values())
     return payload

@@ -45,6 +45,12 @@ if [ -n "$A9_SERIAL" ]; then export ANDROID_SERIAL="$A9_SERIAL"; fi
 
 export A9_HOME A9_DATA A9_FW A9_BACKUPS ADB FB EDL LOADER
 
+# Host adb's libusb backend keeps ~24 bulk-OUT URBs in flight; the mainline
+# kernel's dwc3 stalls on that after ~10 MB. The native usbfs backend keeps one
+# and pushes 256 MiB cleanly (measured 2026-10-28). Only takes effect when the
+# adb server is (re)started under this environment.
+export ADB_LIBUSB="${ADB_LIBUSB:-0}"
+
 # adb state with no trailing whitespace. Native adb does not emit CR, but the
 # strip is kept: it costs nothing and the compare is load-bearing.
 a9_adb_state() { "$ADB" get-state 2>/dev/null | tr -d '\r\n'; }

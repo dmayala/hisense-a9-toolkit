@@ -1,0 +1,74 @@
+{
+  "files": [
+    {
+      "bucket": "project-apache",
+      "path": "/vendor/bin/hw/android.hardware.gnss-service.a9",
+      "reason": "our release integration, configuration, helper or overlay; project Apache-2.0 grant",
+      "sha256": "10917f80fb3535e22a7f4659fe9d0ceab50620643eb8ec13d1750481c26bcd74",
+      "spdx": "Apache-2.0",
+      "status": "covered",
+      "texts": [
+        "kernel/dual/Apache-2.0"
+      ]
+    },
+    {
+      "bucket": "project-apache",
+      "path": "/vendor/bin/hw/android.hardware.radio-service.a9",
+      "reason": "our release integration, configuration, helper or overlay; project Apache-2.0 grant",
+      "sha256": "ed20b9e9a7d4fd89e0b673545497d74ed018492c9309efefa726efb8616725d2",
+      "spdx": "Apache-2.0",
+      "status": "covered",
+      "texts": [
+        "kernel/dual/Apache-2.0"
+      ]
+    },
+    {
+      "bucket": "project-apache",
+      "path": "/vendor/bin/hw/android.hardware.sensors-service.a9",
+      "reason": "our release integration, configuration, helper or overlay; project Apache-2.0 grant",
+      "sha256": "ea05827a5ad52e090e05301c44ab45fe95b8fb7d4290a4c7a52b83376f5e4908",
+      "spdx": "Apache-2.0",
+      "status": "covered",
+      "texts": [
+        "kernel/dual/Apache-2.0"
+      ]
+    },
+    {
+      "bucket": "project-apache",
+      "path": "/vendor/bin/hw/android.hardware.thermal-service.a9",
+      "reason": "our release integration, configuration, helper or overlay; project Apache-2.0 grant",
+      "sha256": "14c53d19d0accb2be77c4de08e60033fe2eb30380da92bb7ca990e2e85199933",
+      "spdx": "Apache-2.0",
+      "status": "covered",
+      "texts": [
+        "kernel/dual/Apache-2.0"
+      ]
+    },
+    {
+      "bucket": "project-apache",
+      "path": "/vendor/bin/hw/android.hardware.usb.gadget-service.a9",
+      "reason": "our release integration, configuration, helper or overlay; project Apache-2.0 grant",
+      "sha256": "2aeb2a6380d6588e2713da24705799f5a2b89844b12509da0017ca7890f8d67e",
+      "spdx": "Apache-2.0",
+      "status": "covered",
+      "texts": [
+        "kernel/dual/Apache-2.0"
+      ]
+    },
+    {
+      "bucket": "project-apache",
+      "path": "/vendor/bin/hw/android.hardware.vibrator-service.a9",
+      "reason": "our release integration, configuration, helper or overlay; project Apache-2.0 grant",
+      "sha256": "29cbf1a1b0057b0085e2c3b68c0511f345d3709a0a66c7bc1088bfb1e2f86182",
+      "spdx": "Apache-2.0",
+      "status": "covered",
+      "texts": [
+        "kernel/dual/Apache-2.0"
+      ]
+    }
+  ],
+  "path": "scripts/los24/release/notices/distribution-policy.json",
+  "repository": "h3-toolkit",
+  "revision": "b50e4c4ab1d0520643293706db0868d8bae2cc39",
+  "whole_file_sha256": "953b7beff770a3b222ec24503c5273eb26c9064cdf483b085f6e05f7fcc4d210"
+}

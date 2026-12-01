@@ -74,6 +74,17 @@
 #   the waveform; required with --open-gates. Kernel caps
 #   (fp9929a.max_on_ms 20000, min_off_ms) are the driver defaults, checked only.
 set -uo pipefail
+# Explicit daily-use route: retain B after writing the exact supplied images.
+# The historical modes below keep their original test/return behavior.
+for a9_arg in "$@"; do
+  if [[ $a9_arg == --retain ]]; then
+    a9_retain_args=()
+    for a9_arg in "$@"; do
+      [[ $a9_arg == --retain ]] || a9_retain_args+=("$a9_arg")
+    done
+    exec bash "$(dirname -- "${BASH_SOURCE[0]}")/../release/flash-retaining-b.sh" "${a9_retain_args[@]}"
+  fi
+done
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../../.." && pwd)"
 

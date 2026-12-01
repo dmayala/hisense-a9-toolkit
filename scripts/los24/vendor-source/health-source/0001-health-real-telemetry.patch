@@ -1,0 +1,91 @@
+--- a/guest/hals/health/health-aidl.cpp
++++ b/guest/hals/health/health-aidl.cpp
+@@ -36,86 +36,13 @@
+ 
+ namespace aidl::android::hardware::health {
+ 
+-// Health HAL implementation for cuttlefish. Note that in this implementation,
+-// cuttlefish pretends to be a device with a battery being charged.
+-// Implementations on real devices should not insert these fake values. For
+-// example, a battery-less device should report batteryPresent = false and
+-// batteryStatus = UNKNOWN.
+-
++// Source equivalent of A9 patch-health.py: retain BatteryMonitor telemetry.
++// Base Health has an empty UpdateHealthInfo hook and implements every getter.
+ class HealthImpl : public Health {
+  public:
+-  // Inherit constructor.
+   using Health::Health;
+   virtual ~HealthImpl() {}
+-
+-  ScopedAStatus getChargeCounterUah(int32_t* out) override;
+-  ScopedAStatus getCurrentNowMicroamps(int32_t* out) override;
+-  ScopedAStatus getCurrentAverageMicroamps(int32_t* out) override;
+-  ScopedAStatus getCapacity(int32_t* out) override;
+-  ScopedAStatus getChargeStatus(BatteryStatus* out) override;
+-  ScopedAStatus getBatteryHealthData(BatteryHealthData* out) override;
+-
+- protected:
+-  void UpdateHealthInfo(HealthInfo* health_info) override;
+ };
+-
+-void HealthImpl::UpdateHealthInfo(HealthInfo* health_info) {
+-  health_info->chargerAcOnline = true;
+-  health_info->chargerUsbOnline = true;
+-  health_info->chargerWirelessOnline = false;
+-  health_info->maxChargingCurrentMicroamps = 500000;
+-  health_info->maxChargingVoltageMicrovolts = 5000000;
+-  health_info->batteryStatus = BatteryStatus::CHARGING;
+-  health_info->batteryHealth = BatteryHealth::GOOD;
+-  health_info->batteryPresent = true;
+-  health_info->batteryLevel = 85;
+-  health_info->batteryVoltageMillivolts = 3600;
+-  health_info->batteryTemperatureTenthsCelsius = 250;
+-  health_info->batteryCurrentMicroamps = 400000;
+-  health_info->batteryCycleCount = 32;
+-  health_info->batteryFullChargeUah = 4000000;
+-  health_info->batteryChargeCounterUah = 1900000;
+-  health_info->batteryTechnology = "Li-ion";
+-}
+-
+-ScopedAStatus HealthImpl::getChargeCounterUah(int32_t* out) {
+-  *out = 1900000;
+-  return ScopedAStatus::ok();
+-}
+-
+-ScopedAStatus HealthImpl::getCurrentNowMicroamps(int32_t* out) {
+-  *out = 400000;
+-  return ScopedAStatus::ok();
+-}
+-
+-ScopedAStatus HealthImpl::getCurrentAverageMicroamps(int32_t*) {
+-  return ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+-}
+-
+-ScopedAStatus HealthImpl::getCapacity(int32_t* out) {
+-  *out = 85;
+-  return ScopedAStatus::ok();
+-}
+-
+-ScopedAStatus HealthImpl::getChargeStatus(BatteryStatus* out) {
+-  *out = BatteryStatus::CHARGING;
+-  return ScopedAStatus::ok();
+-}
+-
+-ScopedAStatus HealthImpl::getBatteryHealthData(BatteryHealthData* out) {
+-  out->batteryManufacturingDateSeconds =
+-      1689787603;  // Wednesday, 19 July 2023 17:26:43
+-  out->batteryFirstUsageSeconds =
+-      1691256403;  // Saturday, 5 August 2023 17:26:43
+-  out->batteryStateOfHealth = 99;
+-  out->batterySerialNumber =
+-      "d1f92fe7591ff096ca3a29c450a5a3d1";  // MD5("battery serial")
+-  out->batteryPartStatus = BatteryPartStatus::UNSUPPORTED;
+-  out->batteryManufacturer = "Google";
+-  out->batteryModelName = "Cuttlefish fake battery";
+-  out->batteryVoltageMinDesignUv = 4321000;
+-  return ScopedAStatus::ok();
+-}
+ 
+ }  // namespace aidl::android::hardware::health
+ 

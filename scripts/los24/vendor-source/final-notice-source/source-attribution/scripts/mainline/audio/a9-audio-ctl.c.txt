@@ -1,0 +1,6 @@
+scripts/mainline/audio/a9-audio-ctl.c
+// SPDX-License-Identifier: GPL-2.0-only
+/* Small ALSA control utility for explicit attended bring-up. No PCM opens,
+ * automatic routing, register pokes, firmware loading, or background service.
+ * Writes require exact card-name identity and are immediately read back.
+ */

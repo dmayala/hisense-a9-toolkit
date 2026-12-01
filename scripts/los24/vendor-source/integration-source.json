@@ -1,0 +1,1214 @@
+{
+  "schema": 1,
+  "scope": "Published textual integration source/configuration. Initial text recovered from measured RC1-A r7 project integration and transformed by the existing H3 public pure release renderer. Assembler reads these committed sources, never the reference tree or image. No owner payloads, ELF/APK binaries or generated filesystem blocks included. Additional entries explicitly identify original HAL declarations and pure public-source config generation, with their own provenance and notices.",
+  "reference_image_sha256": "f1ed101dabb9438e1303c20d32893e1c3efc741cd426010b55d5d18dbb3f8be1",
+  "H3_renderer_sha256": "aa01fbc656b7e11d02a7f85e2f990da2c0eebcb8542628da2b954bc081e22f1e",
+  "files": {
+    "vendor/bin/a9-audio-load.sh": {
+      "sha256": "459cd9436de314336476aeea29428341d901f805b6686827ef4df43acdf8fade",
+      "reference_sha256": "ea1b62225dd5f3dd9fae310122798a7bb9d3cb69b18c451cde5084fd0186eadb",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9-camera-load": {
+      "sha256": "14c14fcb9dbf49aaaf2db9490cd008620c38c3389f57e747c13b61a5bc012c80",
+      "reference_sha256": "4de5494be1a1be571aef0bc6de464ad8f951243024c4d4d52fca96305d57ed80",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9-mark-successful.sh": {
+      "sha256": "00229babd41eb43ff760d1f7c8e8547ba2a6bacfb0990afa24d2a76d820a1676",
+      "reference_sha256": "587caa2ea89495cf773a6397ae67603671d5e095921ab458473659c4939957cf",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9-owner-inputs.sh": {
+      "sha256": "0da6130082f4ba79cead7a4b7910aeb2fbdd29adc035fbf6596e8c0bffb02746",
+      "reference_sha256": "55e4b9bcf3eed1e9ea29b87af3d90e00125c30258a7d093493a9eb5614a5530b",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9-sensors.sh": {
+      "sha256": "9a6a2ee6ac5c24d84e84ed9df6ffe4b549c20aa0ccb978ac57143f38abb54823",
+      "reference_sha256": "0ac846283dff66cf8bafb9414ae2b202fddd69c350c1381aa808513219e3ae8f",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9-video-load": {
+      "sha256": "964ab6866c2c62a93fe431eabfcbad0ed4233dfafec00de74a604c513e826667",
+      "reference_sha256": "ce9111eda1c09d7e1c1bc690e4f7e15320b019b6f68264a3cdfd6b4b1a9357e1",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9-video-start": {
+      "sha256": "7bede78625df457999f4613aaac07d410b6b575666322f83bc82e684197b3afd",
+      "reference_sha256": "b222045217cd721f16f6acd5f5417829a74c37d4100d9f4592aa2752e9ab9d16",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-audio.sh": {
+      "sha256": "7a9acefcff3f6e0bb26118a3b48770edd9300649dbf4eb0073f5897d7aeb121a",
+      "reference_sha256": "ba7e0d34b4e08fcb73dfb236942f76e0b97c898ad73eff9c6fd66bb61910b1c3",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-bluetooth.sh": {
+      "sha256": "c9a574224d080d579c058be97b81cc0b82240e6f4dd00b240e171c89b061bebd",
+      "reference_sha256": "9027019c0fd8c03429b9b9b4f6e243b43dea7c7c6a39dace0c3e143866e5bb8a",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-cellular-prepare.sh": {
+      "sha256": "8608fc04e510f7a1ba0e46d15d5f35300859e855d16089aba873bac4fbb38aa9",
+      "reference_sha256": "053c4236e05580dadf986db7d62ef5426310ce5973a4d78a7f8a962523140049",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-eink.sh": {
+      "sha256": "a90ee5f9b5a14ea898e8877d909ce42b79a47a0f4150c866956f5b4d66a4476a",
+      "reference_sha256": "8fd6e3b39839526ae51059db26bc8d4f4faebb7927907153d9010b52d046e676",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-gles-version.sh": {
+      "sha256": "3b3a0d40768f51ecb9f7ded0525fa9aa85910f74e0309f12424dbb7ab79449c4",
+      "reference_sha256": "da4d5db2a2f5010d20fb8931fb40087434c1a5ff3dd8fb6ed295fce3074a514a",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-gpu.sh": {
+      "sha256": "f8a6394b658af79ebb8dbb625f2027d09e8fd9cf5285de81581272fe4c8355c4",
+      "reference_sha256": "9ae698eff9ba134da346d0b902594fa5165f7d4566863cd03e733cdfa5b89f2d",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-key-aod.sh": {
+      "sha256": "ad26b93a569919b9e1bbba4fb68e3b24d78b933014fd5600265e7d86e114785e",
+      "reference_sha256": "5f4fc891786ca6f94f6e838f19932f27df9e18e30e6f01ee46917af81cc69e52",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-module-load.sh": {
+      "sha256": "2177ff364ff499023cd2e507d5ed17af25831a7a8f7cd7684e7f6b6bf26945fc",
+      "reference_sha256": "ed1d5f4a83599751eb0f723aea47eba35e9e160915c7a48279c9904f3904cd03",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-stock-radio-prepare.sh": {
+      "sha256": "decd6922b0e3c41fff2f2207f014a13d88f5e75fba43f6a6431bccd288f70886",
+      "reference_sha256": "b22766857c74c5b9ea403e30e7a9578ef359a90cdd8b0f0d22999063ec43d07e",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-test-data.sh": {
+      "sha256": "47b0ee5af3ddad27850521fb9e1d20d6ddf382d4327989ba699b32b5856d2612",
+      "reference_sha256": "2036f76484b489d9a28bd4945b853b419fff9ac60f5285cd6e4fe078b3e34208",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-usb.sh": {
+      "sha256": "1538bf067bd4541faf6adfeec9443eb6f3cadf4ff3824c0e56a4c0f9cc0884b6",
+      "reference_sha256": "44507ab01054da55abe1a09425b9359364ebfd650c1d0763c90e8ddc29a65322",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-wifi-android-start.sh": {
+      "sha256": "96647915dc329cd92b25e739ebff64c20162cb92be27fac40b760644ff947212",
+      "reference_sha256": "256af2dc1a97f2e24f99cf91de542960ddbdd0e69c52ae6dcfedd76c960d029e",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-wifi-firmware.sh": {
+      "sha256": "b14ad0413cc04975f158ccdf3bea93d29b034993e2d7a72081e43d781bd7b5a2",
+      "reference_sha256": "b691eb0e22cce58721ca387355d2e0afe167b68bc1c09e50c4e7113c2171f346",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-wifi-modules.sh": {
+      "sha256": "0bfacc343cde21d36fbf0bca5d46f0d4d9232b8353b12237dadf72b6c3f3e301",
+      "reference_sha256": "e5f9036b8e7ae824cc6cff5f30888921ed1b9803ab29748ecb965fba7641f72d",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-wifi-scan-config.sh": {
+      "sha256": "895d86d713fee9a5dd8b8453dd0873111468f58c044986baa2a48774ce5b35f7",
+      "reference_sha256": "bf87373ab7ca23feb07300608e2d57f069f3879a6a50082587a4a323816458ac",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-wifi-session.sh": {
+      "sha256": "65c149bdbb836a9c54b189b5312fce0a3393b6e4777804d20922676821b2dfb8",
+      "reference_sha256": "d1f87e651d6aa406588e1fd360162aee0225585a6f7967431d0bc9a4d431155a",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/bin/a9ml-wrapped-start.sh": {
+      "sha256": "d96caabe3a81f88d42b918220d7f4cfd53a46f9e656baf0d2872f5e5c6440c8b",
+      "reference_sha256": "e1f2e9b54f4627de0dfe238b46a1a4314f959d42371ce08f6f4d70ba27db20d4",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/a9-identity/identity-lib.sh": {
+      "sha256": "8362546b05f868c5398eee34253533339bd2656bd0dbd11181ad3e44120eb01c",
+      "reference_sha256": "0af48e95530c7086c52562995b72ba9394d100db7700d17e803b7d68178ef614",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/a9-stock-radio/mcfg-files.sha256": {
+      "sha256": "4887c30456e05249a29773f33d543735857493f0c643906833f1fceb954544e4",
+      "reference_sha256": "4887c30456e05249a29773f33d543735857493f0c643906833f1fceb954544e4",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/a9-stock-radio/qcril-db.sha256": {
+      "sha256": "61c17e66fed363dff54376ed37cc8c167f6e1307de8fc8638e6ebe15d224935b",
+      "reference_sha256": "61c17e66fed363dff54376ed37cc8c167f6e1307de8fc8638e6ebe15d224935b",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/a9-wifi/android-bundle.json": {
+      "sha256": "db7511f27c5cf9c2533788a38f4590983b66708f5d41dfc50ad02d0d44006bd1",
+      "reference_sha256": "db7511f27c5cf9c2533788a38f4590983b66708f5d41dfc50ad02d0d44006bd1",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/a9-wifi/assets.sha256": {
+      "sha256": "fc9d9dca062d44ab1b4e6b0f18076158d6e99de419c51e7d0ea9f0f0a993d37d",
+      "reference_sha256": "fc9d9dca062d44ab1b4e6b0f18076158d6e99de419c51e7d0ea9f0f0a993d37d",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/a9-wifi/build-manifest.json": {
+      "sha256": "30a8d4ceb3c029f65ca6ce298ab774710480610cb112e58bc3399027ed72c4a3",
+      "reference_sha256": "30a8d4ceb3c029f65ca6ce298ab774710480610cb112e58bc3399027ed72c4a3",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/a9-wifi/session/country": {
+      "sha256": "f85238153cb86e182385eb3ce867fa7fd7d54edae68c4f6a4f0dc9defdc210fe",
+      "reference_sha256": "f85238153cb86e182385eb3ce867fa7fd7d54edae68c4f6a4f0dc9defdc210fe",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/a9-wifi/session/manifest.json": {
+      "sha256": "bae2e19600fe11e15c81e13814c6cbde22fb54477a695c5af2606d444c90a376",
+      "reference_sha256": "de83a982c63a900b0ff64f7e54a8f5c7166bc060d8cf6ac5f901a3233f4ed7f8",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/a9-wifi/session/session.conf": {
+      "sha256": "7d52e1dcd0ef294ca049c3817c9403fa3b725a1447f87c35862a9106d411a916",
+      "reference_sha256": "7d52e1dcd0ef294ca049c3817c9403fa3b725a1447f87c35862a9106d411a916",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/a9-wifi/session/tools/SHA256SUMS": {
+      "sha256": "8045f3b20a0c2e955c8d95edd27c48b0c7222232607f6e7a4ecadc6d753fc497",
+      "reference_sha256": "0bb161b0f59124170e55181186a4b31c5af1ce20f8b0fc195834198cde3e5df2",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/a9-wifi/session/tools/audit-opens.awk": {
+      "sha256": "8ddc8b5a584f64f77f0c6f535ecb2be5cd1fce38f99587c24ca06fb48f488cd1",
+      "reference_sha256": "3913277707a88fb14b9769e0f6450abcb98f1d3cb129b63bdc0563124a1d09ea",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/a9-wifi/session/tools/coordinator-target.sh": {
+      "sha256": "60ee06d218778bdc0899dfe671af64e6a37625f3f96d5e222c37446ed4186bec",
+      "reference_sha256": "5c3cd602c442104f18d67f6c644feb1b5b7b80bbf0f23e9414c406c84f435377",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/a9-wifi/session/tools/coordinator-tools.lock.json": {
+      "sha256": "b389b3a1903d0bb7372ba79ee36b05f4e5316589dd1120aea054d1620a54fe15",
+      "reference_sha256": "0ee77226c6ec54cb9ee146ba77072745b3449ea990b0702ce13a2ed7e58ab272",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/bluetooth/firmware.sha256": {
+      "sha256": "d689353ba03e9e16a6ed489b7cff1f4235b109084286b185edbf542a9ee1bd1a",
+      "reference_sha256": "d689353ba03e9e16a6ed489b7cff1f4235b109084286b185edbf542a9ee1bd1a",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/fstab.default": {
+      "sha256": "582df8e2b16356be4a4747b880aba377c073d7867a780faed85f1de536bd6aab",
+      "reference_sha256": "582df8e2b16356be4a4747b880aba377c073d7867a780faed85f1de536bd6aab",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/fstab.hlte556n": {
+      "sha256": "582df8e2b16356be4a4747b880aba377c073d7867a780faed85f1de536bd6aab",
+      "reference_sha256": "582df8e2b16356be4a4747b880aba377c073d7867a780faed85f1de536bd6aab",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/a9-eink-compat.rc": {
+      "sha256": "c3ece900913c98c949cc09d99270c0f1cca1d6574e084a9e35bb035d31032290",
+      "reference_sha256": "151faf18a0e6196ba1b78a387bb3107e3f5166eba96b0482a002b34f9810657f",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/android.hardware.boot-service.qti.rc": {
+      "sha256": "063123eb0656753eabb5ccf3bad1bb3956dad4c43cdf50b662dbcf118cf2aa4a",
+      "reference_sha256": "c0ef851a384ab0aecefcd8fe8f1ec599b4408f8ef5614071cd120b6d4ff386ef",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/android.hardware.drm@1.3-service.widevine.rc": {
+      "sha256": "8e5a7e854d8ccead42aea2deaeb886276a6f133e3c4d40628fef191cf88d07a7",
+      "reference_sha256": "d9ef39d8deee32c913b2cc0b701a0b1a77f9fe1d01920526ade02a1bcee4faa4",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/android.hardware.gnss-service.a9.rc": {
+      "sha256": "465733cee187d5ab98916a482f81ef4d384f370920488d15ec7bbc21d7f9c062",
+      "reference_sha256": "f4f3e0e43aea6652519f5232991255c2cc5393e2dbf6b4dc039caa9b37d5a4f0",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/android.hardware.health-service.a9.rc": {
+      "sha256": "2dfa647e68efdbbb41176f2e5a96da9aa1d91af6ab53911394135757a2573267",
+      "reference_sha256": "9af9aaa769a5b15ca3da7d4844bbcb7808ac844e11ee81642da80aeacf67875c",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/android.hardware.sensors-service.a9.rc": {
+      "sha256": "110e59995a0c56c4317b67f5e9fe7dcad50e9f55a29c54d687752e07f3de1c96",
+      "reference_sha256": "b32221b21f98ebba1992feeb73241f56e3d8608fc3e666240c27ccd59be0d874",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/android.hardware.thermal-service.a9.rc": {
+      "sha256": "03dd028de3289adc223bb7553f75f2fe6ce466efe4cd9e9869baf4a34900ab04",
+      "reference_sha256": "40a40b3d815e3130cfe2b4966bbd1a1baeb7cca2f912f7010c71efdd31b580f9",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/android.hardware.usb.gadget-service.a9.rc": {
+      "sha256": "a7737091f2f3fc5b90e5323e3586424453eb54ee2d7d1be0be04adbb027de593",
+      "reference_sha256": "a13f80d7a51c56c8122aeecb44e49670f48318f4ce7518508e63a02b0a291e56",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/android.hardware.vibrator-service.a9.rc": {
+      "sha256": "29449f5729792d39b4504171b72986376072166c6681f5f7df9e25039d2c4e69",
+      "reference_sha256": "48e0f95815aae6f9a7eaa43f1e6740e87b7e94999ff341e529fd651df109e3bf",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/hw/init.a9.usb.rc": {
+      "sha256": "772ba79dfc4a6b933694acec31523c61a2415fd9e8db43de02b926dc173f085a",
+      "reference_sha256": "b0e7c4b4cc4f3d30a5c42784e357188246770074268f6ccda3fc5029a9011fbb",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/hw/init.hlte556n.rc": {
+      "sha256": "bb672999b2ebbee06b21adadbe590354596661f5271afbe9f92ceca4cd29f664",
+      "reference_sha256": "64a7168b0d7121ab34a73f378063e7649de0ed8cfeeb9c21e0d50a9928ecc0d8",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/ims_rtp_daemon.rc": {
+      "sha256": "fbff9b58606ace591db83d901bb9a2410d50c9eea7d014a250f12d15ba8616a5",
+      "reference_sha256": "e8066ea5a19a985167a01b9a0dc01afb762d5616f29aa590cd1a8ebb68b327e6",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/imsdatadaemon.rc": {
+      "sha256": "b3cfc936af58e5d8006d0001346c0ac58ac233e1945890b8a1e9c5f45358efd9",
+      "reference_sha256": "3029b9f35b95f5fb79b1276ee19a9e9249358946a0efdfda94e4ce1203a78b3f",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/imsqmidaemon.rc": {
+      "sha256": "1cd8d80f491dbbaad74d6d52ddccaa460147a6ec868979f31a18d331b70c0b76",
+      "reference_sha256": "fe7d948bf1c0c34dadb5a93ff3aaf97eb8147fde963209342fc3cbb4b439ff33",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/imsrcsd.rc": {
+      "sha256": "7bb31591af8e340a7f048c4224fd3edf4be2af9acd6c482a25d8e0951a97ac40",
+      "reference_sha256": "6dbd79ddf47351b7ca29534923628311a8698afe78657e881607b86f18739cb2",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9-audio-output.rc": {
+      "sha256": "d27035c0033a50bd0338a617189cb56abf4ce289e6fed2678418d131c8391a72",
+      "reference_sha256": "ef2ad98ad5015ede75bc7aeeb27183d362fd7fb5d36e31d87dbf5f9c5dbe8f1d",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9-bluetooth.rc": {
+      "sha256": "e6438e63649b4bcfc8bedf7bf18530f0f8fc623b6c5498efb4188f3399a70bba",
+      "reference_sha256": "93fa407f689495bc5440d684ee37749922682f175766939d7d2e9a3a4904018a",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9-bt-hal.rc": {
+      "sha256": "1d0321fb0968f9d7dcba7f5cc669b6f486cb78180d96e8f1e6517a28adccabfe",
+      "reference_sha256": "ad3b5de65aeed16c38eb3bd54e5ed7d16b7b390e385c26ddd24f183b01d3108c",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9-camera.rc": {
+      "sha256": "fec7ac8b5eb19c0c572b6a66edfa09b99976f9e1594e4aa24ecd938d89453369",
+      "reference_sha256": "8216c43a5bd0860da1118d63d98e0de70ea4b295f021f2e5dbbd290f7ac432d8",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9-fingerprint.rc": {
+      "sha256": "5a4dd68aec178ef39ad0a41517d0f6797e0238f49e38b588a762e20bdfcb8315",
+      "reference_sha256": "3ab89e4a87ea8d1252e81713c2ec5a4d427db2c9fd463acf622faf6e10124259",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9-mark-successful.rc": {
+      "sha256": "e688f82b8c13dbad0d827f96134577fb6e8b80226224b2327461e5ad5fe77267",
+      "reference_sha256": "36e6e3b858a4583252bf430ced145bd739f40026a7dda65857634f5a4f037347",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9-owner-inputs.rc": {
+      "sha256": "84c86e1bde90fda431f0abbacde94d4bb0555edd4d2e217a2229f67ea5857d55",
+      "reference_sha256": "43cb469932ffb2bcbffd150083b23a1fe66058f598a82c2093e0ac4a6e4ab381",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9-persist-ro.rc": {
+      "sha256": "58720af7409fbe8949fcfac79f893fe7f2aa8c26245b051b685a88773ec4bbf0",
+      "reference_sha256": "63186d1d08de9b4db26cfed9b38c9717f8655449b74a3b40acc3776bebad8934",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9-sensors.rc": {
+      "sha256": "dfeb41a8dbfe9da97c1f89de9de7b3495a5a863302e09c70ef86a2682a6b8df6",
+      "reference_sha256": "fcf5044f4c02a46fcf82af842bd204410226def4b597279f34f12b47eabaf7e9",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9-stock-gatekeeper.rc": {
+      "sha256": "0670f33da58fe5bd4ad0915c21c28c9445bf1320d3fc4e5134ef6c3620937fdf",
+      "reference_sha256": "8e4b4f34f12b8291f76cf68a07cbd43a5d0c1c76f0a30f9bb7478c429eee44b3",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9-time.rc": {
+      "sha256": "ae7f76e3f8b0d71e60f0acf91c540731663a96076e2703a1c8e3e80122d4c058",
+      "reference_sha256": "82453526687e5ea504af043a922a22ebbb47ca273ab9122e1f7b78b3721e488e",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9-wrapped-keymaster.rc": {
+      "sha256": "b3a9c3685a3f9a80b71ca50aa7cf7343e4dc88de736a39a66456942b56d28a90",
+      "reference_sha256": "997e8ec91304d87988dffccfc566586bece313c7f02009e723294f82fe2d883e",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9ml-battery.rc": {
+      "sha256": "6a39114d6b2a0a177a7a9dd87bf13929f925da49f2e57395a41a015a35126481",
+      "reference_sha256": "7cad1fd771b3f8cdd2dbb637e864a45f98dd81442e59be6519b92dab0b67929f",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9ml-debug.rc": {
+      "sha256": "ad4a2d38c7c0bbeb106e61d3cfc0e2e6c713ca6d39aae83b46db3a1745aade6b",
+      "reference_sha256": "ce5461e463bcd9f337d7ff47e6c15e0091fbe4569d4bcb598d1043bf8473934b",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9ml-eink.rc": {
+      "sha256": "fc9d5913a4b26597156e8d4b0090b39bb333025493da5fa91b6f24520a83a07d",
+      "reference_sha256": "00cb42cec7a1a2357eb62c995bae4dda9e0af34619d5f459bcc5416e048d5f0e",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9ml-gpu.rc": {
+      "sha256": "ce617f7e4c529e336d2736caad35b79c315e3da6497708e55dd02cb92922ac84",
+      "reference_sha256": "0890deb0d141284c614b83df7be49d698bce8a40b158519b114898a37b2cf906",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9ml-minigbm.rc": {
+      "sha256": "1f98becbbf98537896804b796512fb1ddd35e88891c252611c3bec074c939751",
+      "reference_sha256": "fd241739fe29a9f8de15c13026489b18163455e865139d573658ebe91b321021",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9ml-stock-radio.rc": {
+      "sha256": "a69f122af3b67bc63790bd7262bd80edae097726050aec7747701648a7137801",
+      "reference_sha256": "88fb8305a203a44bc0ab87b97edc85e4b37d2209a9fc0a4f816140fa278285e1",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9ml-usb-compat.rc": {
+      "sha256": "65898f42c0612e481eaac3a4b76c9c649fd72f2fc8cda3287d640e0907bf0018",
+      "reference_sha256": "408661a6a27f84e0e16cd73557d5bec91b94ea7b4dbcd2e042d5da44c525bb47",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9ml-video.rc": {
+      "sha256": "c161be355876a2a773b4274762a82f686dbb2eebc158964c0aa0dbedabf76831",
+      "reference_sha256": "c89ee26a0eb2a427546869f80e458ad641654785cad4d078487e3a3d23b1d22e",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9ml-vold-diagnostic.rc": {
+      "sha256": "ddc0c574aae4a1ec40177a5c3f419c9fc51126efca5984e853bfb10d571af2fb",
+      "reference_sha256": "acb7b9ce7265c138869afd02f3f808ad35112ab8425a0dfeb4e3f7cde749843d",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9ml-wifi-android.rc": {
+      "sha256": "594b3ea1bda00fbefd0e19597fe2cfc0d8e4c5bc46946ea70a194fc3a9df391a",
+      "reference_sha256": "3fb599239c09a62f90780023621a122005f8293168a13ad50a656a72652181e5",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9ml-wifi-scan.rc": {
+      "sha256": "7abf66fe36798bf9e6157ae85a6052ca06ed1d74583de404929dd2553ade75cf",
+      "reference_sha256": "26e1de93ec3b1a4eb704b0f81b9a3374e4f3bdf5ea3a567b3fa3fada29933819",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9ml-wifi-session.rc": {
+      "sha256": "e14b32cbc1eb55a34fb234972bedb294eb9f08283408e193d4b298c89d6003d2",
+      "reference_sha256": "d88198cac4ec4e959a690e4a44ac5a1cb224ec8d2359775e037a22a2cadcde24",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/init.a9ml-wifi.rc": {
+      "sha256": "025aa5940ed22945638c155d4a473f461160ad6ea1ed9855083f96b0c96f374f",
+      "reference_sha256": "b55e2759de73c20d1f97f3e890d856335fc236729b01f21143fbcaa077756f81",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/netmgrd.rc": {
+      "sha256": "240459357c92ab1f0f9809c4abe611e3a1576c6d3137fc981a9d25ae00327648",
+      "reference_sha256": "dea702bfa062e7518546ea9c274ed81050387f98a052e08f9ee939bebaab7b04",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/init/qcrild.rc": {
+      "sha256": "837f2f751318c9260ad40e3f20018246804b012d277bf9cfa78b36bd24a63d0e",
+      "reference_sha256": "7e540c02a235cc35031eff5f1fad08d3de977c1ef2014c094c9b583c92e1567e",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/libcamera/camera_hal.yaml": {
+      "sha256": "a47c89a679f7cfe5bfdf390e81bba28362ab1125a7ebebd33cd73dc5fc7c5e06",
+      "reference_sha256": "a47c89a679f7cfe5bfdf390e81bba28362ab1125a7ebebd33cd73dc5fc7c5e06",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/libcamera/ueventd.camera.rc": {
+      "sha256": "d375180ef314d90ad232199b5196b185c05925bd4d0f625e07d4256362c7e988",
+      "reference_sha256": "d9c210de63f7ebc23053447eb0f19b47ada1650118b2c0c16374d5f52f95aecb",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/mixer_paths_a9.xml": {
+      "sha256": "fbbe80121377eb2b9798286d3b3a9cd6b9c8af5a24752403b607bf7dbcf3c776",
+      "reference_sha256": "e042b0904ceceffc72f7e57410d5985e296e97fbc4b80dcc5e38269716168d03",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/permissions/a9-bluetooth.xml": {
+      "sha256": "9760cc92f551da0818c2b9a096c806d2de334cbdd689a0054d5ed0b55999bbc1",
+      "reference_sha256": "15f7f3c7bb628492b4462b0a02a637b0380ea48f7d7fba857a738c6bb1f0b3d5",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/permissions/a9-camera.xml": {
+      "sha256": "199273dc56044a4588e140497ecf1664f856f2db9c65647af0c3f8b22f8dee70",
+      "reference_sha256": "3509a5d9fc98ee040b254619a3849035ab9dac07722562e2e51e8c9631905f94",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/permissions/a9-cellular.xml": {
+      "sha256": "27e7a691d6bde32571ee37b21a68c62791d23a1e3fcebfa7451ab51c772052bd",
+      "reference_sha256": "9344879fbb969abd985491727051502a962cc9ec2974dbd17de40c3269504067",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/primary_audio_policy_configuration.xml": {
+      "sha256": "fdc2f1e31f43d5d82d7f013f3004949faf7af0843eb55b8ddc77931f236635cf",
+      "reference_sha256": "f03b941c72267d9bb221d18972707f4b90dda5ab983cc481638494e7b3d60a09",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/selinux/vendor_file_contexts": {
+      "sha256": "ad92bbd90ea79d41ac75231f3537fb3e616d7d540bbf36a5f4df3290d92eb43a",
+      "reference_sha256": "ad92bbd90ea79d41ac75231f3537fb3e616d7d540bbf36a5f4df3290d92eb43a",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/selinux/vendor_hwservice_contexts": {
+      "sha256": "1af71598e18af7c763caa04b1f763ff61d26b68a0ebac636d823c14d801d060c",
+      "reference_sha256": "1af71598e18af7c763caa04b1f763ff61d26b68a0ebac636d823c14d801d060c",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/selinux/vendor_property_contexts": {
+      "sha256": "a75e8a75df9e57f39bede7e4db5764a4b8f04130c048d0e80413ec0cd76401db",
+      "reference_sha256": "1dc1eae123f3ee7c75306742cb0975c1213bb9f22287935196672facf4391550",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution",
+      "source_change": "Post-boot7 queued policy cleanup: camera may use composer-owned sync fences; exact optional public Mesa HUD property is readable without a new setter. Not built or hardware-tested."
+    },
+    "vendor/etc/selinux/vendor_sepolicy.cil": {
+      "sha256": "b2178a07e39ad183a495a23b153f1b7bbbf97348292ff0c34088e85f343dddc5",
+      "reference_sha256": "abfe4b42c94ca380f14a5ae4288f627ad353766caf607e34e1c15e978c45f7f2",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution",
+      "source_change": "Post-boot7 queued policy cleanup: camera may use composer-owned sync fences; exact optional public Mesa HUD property is readable without a new setter. Not built or hardware-tested."
+    },
+    "vendor/etc/thermal-a9.conf": {
+      "sha256": "fbbefa962777da3d7e715451a0c1328bce69c865a0f2b5b06ac90c7860526603",
+      "reference_sha256": "fbbefa962777da3d7e715451a0c1328bce69c865a0f2b5b06ac90c7860526603",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/ueventd.rc": {
+      "sha256": "cfc574f56a72688be3cd42b764132c686a1b502031bad5b76be5373f9ee9e2f5",
+      "reference_sha256": "35cacf48402baf58db12e7a2157f197fd254907e61c53b8942e469b39528ec98",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/vintf/manifest/a9-bluetooth.xml": {
+      "sha256": "492b132e435106939087db3f6187fe2a3c10d7ab58692bf585dc981e4e99413f",
+      "reference_sha256": "7d67228386cc1a1cbe4685b9f1585adca6c3507912865c149735ed5029898594",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/vintf/manifest/a9-stock-radio.xml": {
+      "sha256": "29bf54b19bd84d68c01f43078974a14371f7fbab970df2cb39380d05801aafda",
+      "reference_sha256": "eb0c798c24a5b9825f4bd1858609b46c5439bc3336216ad2d19a6389fd5e77ee",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/vintf/manifest/android.hardware.camera.provider-a9.xml": {
+      "sha256": "28166fa2e708e74ba4684c72e379bcb8ea3385c854a949259d01e9e6be544ad2",
+      "reference_sha256": "274007fd01bec616fbc6e8eff8ee460853750667e24610091135841e7acc93b6",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/vintf/manifest/android.hardware.gnss-service.a9.xml": {
+      "sha256": "7d7a5eae020414e73b408b0fe44a2545c62a81135609cba03aacae6342829a71",
+      "reference_sha256": "73547c5c21bad2f8ebffdff71549a666785ec9d2ecc4d22437cb76d1bdf7ab56",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/vintf/manifest/android.hardware.graphics.mapper-a9-camera.xml": {
+      "sha256": "9d5004517c450d986a5b7ecd3124f758a27f78ea06081f7cccd5d8ed0ec8c536",
+      "reference_sha256": "05f5531eaa3c45502ce7dc9c6b9006bb9e2706f7685ee3a70ab3368ebc2276d1",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/vintf/manifest/android.hardware.health-service.a9.xml": {
+      "sha256": "8e6aa55808a25f6f3ddfb052e5f29f8e83599f016cf2caf78f5a443a87cafe71",
+      "reference_sha256": "b14c0ad2694d9465c401408db5df8d63d5eef92d98134c073d4c3fbc7600b9a5",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/vintf/manifest/android.hardware.radio-service.a9.xml": {
+      "sha256": "0eceeb07f1a69242c175fc0226b72bdc2474e425321742ae5d144710c977dd84",
+      "reference_sha256": "d90b309650130f32d46cdc9e33db66df41825554ee52eca79e6074a4b2400fd2",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/vintf/manifest/android.hardware.sensors-service.a9.xml": {
+      "sha256": "02de9a0739288daab6af36d8a9f16054f417e26c52649bd8249a8fd77ee3de07",
+      "reference_sha256": "5145200d14fc3a8e5701d06ab3a1db85a55300e77ea4397b987935236de4846d",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/vintf/manifest/android.hardware.thermal-service.a9.xml": {
+      "sha256": "898a80c70d8d71335c904c7dbda316090bde9a240619c83304f037d7ea037e6a",
+      "reference_sha256": "fd4781d213fd6f19cbfedd1f78c600c321129a251ef7b5f7242231d76a9d52e8",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/vintf/manifest/android.hardware.usb.gadget-service.a9.xml": {
+      "sha256": "0754266d15e42b4b4f77b1738446a734160769d561ebd12d997361b5b203ace2",
+      "reference_sha256": "2a57dd397f352146117c4e39528485710cf9da335dba69bf0c88e140a8724269",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/vintf/manifest/android.hardware.vibrator-service.a9.xml": {
+      "sha256": "9472f5c80c5bcfad315626fdc2d3b876aceaacfbcbc5eede370d97b7032f0389",
+      "reference_sha256": "c59fc99e8f739c993e5f3b1efa5ff3fa3f39489cd646d2070b50e6260d76addf",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/vintf/manifest/fingerprint-a9.xml": {
+      "sha256": "196d4a0358aa1f4cbb6bbba9d2ea3a366bc9943b1e98eaf1cc16c4d257a84094",
+      "reference_sha256": "cbb0e78d7ecf23058fe28c0d4b4837d8560eb05ce3c7ae3d1764ae32d7c3e32a",
+      "H3_transform_applied": true,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/wifi/hostapd.conf": {
+      "sha256": "47e0c8435031043772d7515ceac12285c7a95e0cd430df31652790659527fddb",
+      "reference_sha256": "208eaf4b000bda5b42104d79ae20a783d854968564e4ed7b76665805eca51923",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/wifi/p2p_supplicant.conf": {
+      "sha256": "c020c61f5d2cce54a0daa7597f709188ad18769f76cb35f654f934526176ddbf",
+      "reference_sha256": "c020c61f5d2cce54a0daa7597f709188ad18769f76cb35f654f934526176ddbf",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/wifi/p2p_supplicant_overlay.conf": {
+      "sha256": "66c4f45bac646fa3ce4e19b46e9044f456230a9e80ae5f3ab53fda96139ea39c",
+      "reference_sha256": "66c4f45bac646fa3ce4e19b46e9044f456230a9e80ae5f3ab53fda96139ea39c",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/wifi/wpa_supplicant.conf": {
+      "sha256": "bc67e49647bd198e89c7ed98b6beb76fcb8685d697318ca03bca9a89a49dc06d",
+      "reference_sha256": "bc67e49647bd198e89c7ed98b6beb76fcb8685d697318ca03bca9a89a49dc06d",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/wifi/wpa_supplicant_overlay.conf": {
+      "sha256": "218e7e98defa37a121ffc31f5f0b5c4c676ba875ddb969d26d6fb1bf3d6dbf33",
+      "reference_sha256": "218e7e98defa37a121ffc31f5f0b5c4c676ba875ddb969d26d6fb1bf3d6dbf33",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/firmware/a9adsp.SHA256SUMS": {
+      "sha256": "d097c0da87b6974fd8639a3fdd98ee70e4f37f1a47502b86486f580d200f4445",
+      "reference_sha256": "d097c0da87b6974fd8639a3fdd98ee70e4f37f1a47502b86486f580d200f4445",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/firmware/a9gpu.SHA256SUMS": {
+      "sha256": "e398b993fcde251b7b361a31ffc0ac5139578c5fa2f0513a30d687348d089761",
+      "reference_sha256": "e398b993fcde251b7b361a31ffc0ac5139578c5fa2f0513a30d687348d089761",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/usr/keylayout/gpio-keys.kl": {
+      "sha256": "37023fab6ce287c17e3813ab9eb8e9e8e482c488060f1f6c0da46279eddc5ef3",
+      "reference_sha256": "37023fab6ce287c17e3813ab9eb8e9e8e482c488060f1f6c0da46279eddc5ef3",
+      "H3_transform_applied": false,
+      "authorization": "H3 project-owner integration/configuration grant; preserve existing upstream attribution"
+    },
+    "vendor/etc/vintf/manifest/android.hardware.keymaster-qti.xml": {
+      "sha256": "e3e88012f7307e533eae5aa504bf83def7177ecbd909926945a8b55a8c3694e2",
+      "reference_sha256": "d52704e45c0ee1a0cd007fb822cb4ad1c3d902016209d7efb663cb7563cbb636",
+      "H3_transform_applied": false,
+      "authorization": "Coordinator decision: author original declarative equivalents from served HAL contracts; no stock text copied and no owner policy expansion.",
+      "contract_evidence": "integration/etc/init/init.a9-wrapped-keymaster.rc",
+      "contract_evidence_sha256": "b3a9c3685a3f9a80b71ca50aa7cf7343e4dc88de736a39a66456942b56d28a90",
+      "notices": [
+        {
+          "path": "config-source/notices/Android-Apache-2.0",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    "vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.3-service.widevine.xml": {
+      "sha256": "10288d012c19950b36961bc08be2af281048eaf2ed80ef70ffb55fbf8687825b",
+      "reference_sha256": "61cee1f6a061cf5348ca82f5326bd09cedda6bf2eea016c9ad3374f2cd03df7a",
+      "H3_transform_applied": false,
+      "authorization": "Coordinator decision: author original declarative equivalents from served HAL contracts; no stock text copied and no owner policy expansion.",
+      "contract_evidence": "integration/etc/init/android.hardware.drm@1.3-service.widevine.rc",
+      "contract_evidence_sha256": "8e5a7e854d8ccead42aea2deaeb886276a6f133e3c4d40628fef191cf88d07a7",
+      "notices": [
+        {
+          "path": "config-source/notices/Android-Apache-2.0",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    "vendor/etc/audio_policy_engine_configuration.xml": {
+      "sha256": "96fdcb6a1957687d04ccb115eb0dc6ea75219c7a501d38c8df2e196126bb996f",
+      "reference_sha256": "96fdcb6a1957687d04ccb115eb0dc6ea75219c7a501d38c8df2e196126bb996f",
+      "H3_transform_applied": false,
+      "authorization": "Public upstream configuration with published original transforms; existing r7 functional-parity decision",
+      "recipe": "config-source/produce.py",
+      "source_map": "config-source/source-map.json",
+      "notices": [
+        {
+          "path": "config-source/notices/Android-Apache-2.0",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "config-source/notices/boringssl-LICENSE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/boringssl-NOTICE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/frameworks-av-NOTICE",
+          "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+        },
+        {
+          "path": "config-source/license-declarations/audio-license-declaration",
+          "sha256": "88eaec1a5ac9c7ff505e75afb6b54856316fa2800f7764bfd2efab685d246d54"
+        },
+        {
+          "path": "config-source/license-declarations/boringssl-license-declaration",
+          "sha256": "c0cd7dc7044f4d9326e5ca0bea26318a1bf5c33907c9ac365ed3067d49476958"
+        },
+        {
+          "path": "config-source/license-declarations/camera-license-declaration",
+          "sha256": "4e43867fcf16e4c4474b19fb222394bc9a34023f397c0cb55bd1d92862b24fc8"
+        },
+        {
+          "path": "config-source/license-declarations/frameworks-av-license-declaration",
+          "sha256": "8117d146572e33f97314b2dafe5e5c28769a3551800e891a354fa6241258b0a8"
+        },
+        {
+          "path": "config-source/MODIFICATIONS.txt",
+          "sha256": "7b5ce489684702fda7498324e5c3e1de7a7829f1fb00e4c710a85e8902731c89"
+        }
+      ],
+      "comparison": {
+        "semantic_parity": true,
+        "byte_equal_r7": true
+      }
+    },
+    "vendor/etc/audio_policy_volumes.xml": {
+      "sha256": "f5448e1037f4e77a5de79e2ed67a7307d69038a483d2dbc4a978ae28e6e73d88",
+      "reference_sha256": "f5448e1037f4e77a5de79e2ed67a7307d69038a483d2dbc4a978ae28e6e73d88",
+      "H3_transform_applied": false,
+      "authorization": "Public upstream configuration with published original transforms; existing r7 functional-parity decision",
+      "recipe": "config-source/produce.py",
+      "source_map": "config-source/source-map.json",
+      "notices": [
+        {
+          "path": "config-source/notices/Android-Apache-2.0",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "config-source/notices/boringssl-LICENSE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/boringssl-NOTICE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/frameworks-av-NOTICE",
+          "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+        },
+        {
+          "path": "config-source/license-declarations/audio-license-declaration",
+          "sha256": "88eaec1a5ac9c7ff505e75afb6b54856316fa2800f7764bfd2efab685d246d54"
+        },
+        {
+          "path": "config-source/license-declarations/boringssl-license-declaration",
+          "sha256": "c0cd7dc7044f4d9326e5ca0bea26318a1bf5c33907c9ac365ed3067d49476958"
+        },
+        {
+          "path": "config-source/license-declarations/camera-license-declaration",
+          "sha256": "4e43867fcf16e4c4474b19fb222394bc9a34023f397c0cb55bd1d92862b24fc8"
+        },
+        {
+          "path": "config-source/license-declarations/frameworks-av-license-declaration",
+          "sha256": "8117d146572e33f97314b2dafe5e5c28769a3551800e891a354fa6241258b0a8"
+        },
+        {
+          "path": "config-source/MODIFICATIONS.txt",
+          "sha256": "7b5ce489684702fda7498324e5c3e1de7a7829f1fb00e4c710a85e8902731c89"
+        }
+      ],
+      "comparison": {
+        "semantic_parity": true,
+        "byte_equal_r7": true
+      }
+    },
+    "vendor/etc/default_volume_tables.xml": {
+      "sha256": "700b3e3979801bc09875e948bfae489d4c488e8b17911e8dcc2eebbfd17bb4ec",
+      "reference_sha256": "700b3e3979801bc09875e948bfae489d4c488e8b17911e8dcc2eebbfd17bb4ec",
+      "H3_transform_applied": false,
+      "authorization": "Public upstream configuration with published original transforms; existing r7 functional-parity decision",
+      "recipe": "config-source/produce.py",
+      "source_map": "config-source/source-map.json",
+      "notices": [
+        {
+          "path": "config-source/notices/Android-Apache-2.0",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "config-source/notices/boringssl-LICENSE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/boringssl-NOTICE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/frameworks-av-NOTICE",
+          "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+        },
+        {
+          "path": "config-source/license-declarations/audio-license-declaration",
+          "sha256": "88eaec1a5ac9c7ff505e75afb6b54856316fa2800f7764bfd2efab685d246d54"
+        },
+        {
+          "path": "config-source/license-declarations/boringssl-license-declaration",
+          "sha256": "c0cd7dc7044f4d9326e5ca0bea26318a1bf5c33907c9ac365ed3067d49476958"
+        },
+        {
+          "path": "config-source/license-declarations/camera-license-declaration",
+          "sha256": "4e43867fcf16e4c4474b19fb222394bc9a34023f397c0cb55bd1d92862b24fc8"
+        },
+        {
+          "path": "config-source/license-declarations/frameworks-av-license-declaration",
+          "sha256": "8117d146572e33f97314b2dafe5e5c28769a3551800e891a354fa6241258b0a8"
+        },
+        {
+          "path": "config-source/MODIFICATIONS.txt",
+          "sha256": "7b5ce489684702fda7498324e5c3e1de7a7829f1fb00e4c710a85e8902731c89"
+        }
+      ],
+      "comparison": {
+        "semantic_parity": true,
+        "byte_equal_r7": true
+      }
+    },
+    "vendor/etc/bluetooth_with_le_audio_policy_configuration_7_0.xml": {
+      "sha256": "2e4922471c01fde5af585caac1e44d574ac3e24a677145e0a42556e2b3ed81d0",
+      "reference_sha256": "2e4922471c01fde5af585caac1e44d574ac3e24a677145e0a42556e2b3ed81d0",
+      "H3_transform_applied": false,
+      "authorization": "Public upstream configuration with published original transforms; existing r7 functional-parity decision",
+      "recipe": "config-source/produce.py",
+      "source_map": "config-source/source-map.json",
+      "notices": [
+        {
+          "path": "config-source/notices/Android-Apache-2.0",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "config-source/notices/boringssl-LICENSE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/boringssl-NOTICE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/frameworks-av-NOTICE",
+          "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+        },
+        {
+          "path": "config-source/license-declarations/audio-license-declaration",
+          "sha256": "88eaec1a5ac9c7ff505e75afb6b54856316fa2800f7764bfd2efab685d246d54"
+        },
+        {
+          "path": "config-source/license-declarations/boringssl-license-declaration",
+          "sha256": "c0cd7dc7044f4d9326e5ca0bea26318a1bf5c33907c9ac365ed3067d49476958"
+        },
+        {
+          "path": "config-source/license-declarations/camera-license-declaration",
+          "sha256": "4e43867fcf16e4c4474b19fb222394bc9a34023f397c0cb55bd1d92862b24fc8"
+        },
+        {
+          "path": "config-source/license-declarations/frameworks-av-license-declaration",
+          "sha256": "8117d146572e33f97314b2dafe5e5c28769a3551800e891a354fa6241258b0a8"
+        },
+        {
+          "path": "config-source/MODIFICATIONS.txt",
+          "sha256": "7b5ce489684702fda7498324e5c3e1de7a7829f1fb00e4c710a85e8902731c89"
+        }
+      ],
+      "comparison": {
+        "semantic_parity": true,
+        "byte_equal_r7": true
+      }
+    },
+    "vendor/etc/config/emu_camera_back.json": {
+      "sha256": "21f0003138530b6695961968b2f59dbd6c2927e019ebc34ff74adb512edbf5b9",
+      "reference_sha256": "6b49f98f12800a1fecc1079e8ff4d5ef5749ae2164f56ccf40590ae9cbc90027",
+      "H3_transform_applied": false,
+      "authorization": "Public upstream configuration with published original transforms; existing r7 functional-parity decision",
+      "recipe": "config-source/produce.py",
+      "source_map": "config-source/source-map.json",
+      "notices": [
+        {
+          "path": "config-source/notices/Android-Apache-2.0",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "config-source/notices/boringssl-LICENSE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/boringssl-NOTICE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/frameworks-av-NOTICE",
+          "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+        },
+        {
+          "path": "config-source/license-declarations/audio-license-declaration",
+          "sha256": "88eaec1a5ac9c7ff505e75afb6b54856316fa2800f7764bfd2efab685d246d54"
+        },
+        {
+          "path": "config-source/license-declarations/boringssl-license-declaration",
+          "sha256": "c0cd7dc7044f4d9326e5ca0bea26318a1bf5c33907c9ac365ed3067d49476958"
+        },
+        {
+          "path": "config-source/license-declarations/camera-license-declaration",
+          "sha256": "4e43867fcf16e4c4474b19fb222394bc9a34023f397c0cb55bd1d92862b24fc8"
+        },
+        {
+          "path": "config-source/license-declarations/frameworks-av-license-declaration",
+          "sha256": "8117d146572e33f97314b2dafe5e5c28769a3551800e891a354fa6241258b0a8"
+        },
+        {
+          "path": "config-source/MODIFICATIONS.txt",
+          "sha256": "7b5ce489684702fda7498324e5c3e1de7a7829f1fb00e4c710a85e8902731c89"
+        }
+      ],
+      "comparison": {
+        "semantic_parity": true,
+        "byte_equal_r7": false
+      }
+    },
+    "vendor/etc/config/emu_camera_depth.json": {
+      "sha256": "007fbca659dfd737eee71481f86b0355f5b97a239c45abdd91d73f41a912c970",
+      "reference_sha256": "007fbca659dfd737eee71481f86b0355f5b97a239c45abdd91d73f41a912c970",
+      "H3_transform_applied": false,
+      "authorization": "Public upstream configuration with published original transforms; existing r7 functional-parity decision",
+      "recipe": "config-source/produce.py",
+      "source_map": "config-source/source-map.json",
+      "notices": [
+        {
+          "path": "config-source/notices/Android-Apache-2.0",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "config-source/notices/boringssl-LICENSE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/boringssl-NOTICE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/frameworks-av-NOTICE",
+          "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+        },
+        {
+          "path": "config-source/license-declarations/audio-license-declaration",
+          "sha256": "88eaec1a5ac9c7ff505e75afb6b54856316fa2800f7764bfd2efab685d246d54"
+        },
+        {
+          "path": "config-source/license-declarations/boringssl-license-declaration",
+          "sha256": "c0cd7dc7044f4d9326e5ca0bea26318a1bf5c33907c9ac365ed3067d49476958"
+        },
+        {
+          "path": "config-source/license-declarations/camera-license-declaration",
+          "sha256": "4e43867fcf16e4c4474b19fb222394bc9a34023f397c0cb55bd1d92862b24fc8"
+        },
+        {
+          "path": "config-source/license-declarations/frameworks-av-license-declaration",
+          "sha256": "8117d146572e33f97314b2dafe5e5c28769a3551800e891a354fa6241258b0a8"
+        },
+        {
+          "path": "config-source/MODIFICATIONS.txt",
+          "sha256": "7b5ce489684702fda7498324e5c3e1de7a7829f1fb00e4c710a85e8902731c89"
+        }
+      ],
+      "comparison": {
+        "semantic_parity": true,
+        "byte_equal_r7": true
+      }
+    },
+    "vendor/etc/config/emu_camera_front.json": {
+      "sha256": "6dcb2dc708512783cba89000f20ea9cba3edb8f8662804849468500d8ab8c911",
+      "reference_sha256": "2b6d362f6072117d263b185d448393bebe36539b7c648fb3a517629f6d33cdfb",
+      "H3_transform_applied": false,
+      "authorization": "Public upstream configuration with published original transforms; existing r7 functional-parity decision",
+      "recipe": "config-source/produce.py",
+      "source_map": "config-source/source-map.json",
+      "notices": [
+        {
+          "path": "config-source/notices/Android-Apache-2.0",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "config-source/notices/boringssl-LICENSE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/boringssl-NOTICE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/frameworks-av-NOTICE",
+          "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+        },
+        {
+          "path": "config-source/license-declarations/audio-license-declaration",
+          "sha256": "88eaec1a5ac9c7ff505e75afb6b54856316fa2800f7764bfd2efab685d246d54"
+        },
+        {
+          "path": "config-source/license-declarations/boringssl-license-declaration",
+          "sha256": "c0cd7dc7044f4d9326e5ca0bea26318a1bf5c33907c9ac365ed3067d49476958"
+        },
+        {
+          "path": "config-source/license-declarations/camera-license-declaration",
+          "sha256": "4e43867fcf16e4c4474b19fb222394bc9a34023f397c0cb55bd1d92862b24fc8"
+        },
+        {
+          "path": "config-source/license-declarations/frameworks-av-license-declaration",
+          "sha256": "8117d146572e33f97314b2dafe5e5c28769a3551800e891a354fa6241258b0a8"
+        },
+        {
+          "path": "config-source/MODIFICATIONS.txt",
+          "sha256": "7b5ce489684702fda7498324e5c3e1de7a7829f1fb00e4c710a85e8902731c89"
+        }
+      ],
+      "comparison": {
+        "semantic_parity": true,
+        "byte_equal_r7": false
+      }
+    },
+    "vendor/etc/init/boringssl_self_test.rc": {
+      "sha256": "a30ca035b49329cd72994ca3a75125990bca7fcfa9ef00c39632cc200d7caa48",
+      "reference_sha256": "d19774b8e812b94508b594a53388d793fdf46e9f066acf3ff5cb62bf539830cc",
+      "H3_transform_applied": false,
+      "authorization": "Public upstream configuration with published original transforms; existing r7 functional-parity decision",
+      "recipe": "config-source/produce.py",
+      "source_map": "config-source/source-map.json",
+      "notices": [
+        {
+          "path": "config-source/notices/Android-Apache-2.0",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "config-source/notices/boringssl-LICENSE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/boringssl-NOTICE",
+          "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+        },
+        {
+          "path": "config-source/notices/frameworks-av-NOTICE",
+          "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+        },
+        {
+          "path": "config-source/license-declarations/audio-license-declaration",
+          "sha256": "88eaec1a5ac9c7ff505e75afb6b54856316fa2800f7764bfd2efab685d246d54"
+        },
+        {
+          "path": "config-source/license-declarations/boringssl-license-declaration",
+          "sha256": "c0cd7dc7044f4d9326e5ca0bea26318a1bf5c33907c9ac365ed3067d49476958"
+        },
+        {
+          "path": "config-source/license-declarations/camera-license-declaration",
+          "sha256": "4e43867fcf16e4c4474b19fb222394bc9a34023f397c0cb55bd1d92862b24fc8"
+        },
+        {
+          "path": "config-source/license-declarations/frameworks-av-license-declaration",
+          "sha256": "8117d146572e33f97314b2dafe5e5c28769a3551800e891a354fa6241258b0a8"
+        },
+        {
+          "path": "config-source/MODIFICATIONS.txt",
+          "sha256": "7b5ce489684702fda7498324e5c3e1de7a7829f1fb00e4c710a85e8902731c89"
+        }
+      ],
+      "comparison": {
+        "semantic_parity": true,
+        "byte_equal_r7": false
+      }
+    },
+    "vendor/etc/selinux/plat_pub_versioned.cil": {
+      "sha256": "3a017996a37ac2e7e2a1d913f7e14a91189ecb12173481f82f15fc64b4b85b67",
+      "reference_sha256": "d635d5cc80ea634a65bbec0e14a144e5c7b9b2c131c8cd3330356e2dfb855da0",
+      "H3_transform_applied": false,
+      "authorization": "AOSP Apache-2.0 public policy/configuration source; matching API202504 component of the already published A9 vendor policy."
+    },
+    "vendor/etc/selinux/plat_sepolicy_vers.txt": {
+      "sha256": "ce5b095f33cfad2ece2557566ec55c87dcb81fb1a275fdc6f032369f1ea4fb9d",
+      "reference_sha256": "ce5b095f33cfad2ece2557566ec55c87dcb81fb1a275fdc6f032369f1ea4fb9d",
+      "H3_transform_applied": false,
+      "authorization": "AOSP Apache-2.0 public policy/configuration source; matching API202504 component of the already published A9 vendor policy."
+    },
+    "vendor/etc/selinux/genfs_labels_version.txt": {
+      "sha256": "ce5b095f33cfad2ece2557566ec55c87dcb81fb1a275fdc6f032369f1ea4fb9d",
+      "reference_sha256": "ce5b095f33cfad2ece2557566ec55c87dcb81fb1a275fdc6f032369f1ea4fb9d",
+      "H3_transform_applied": false,
+      "authorization": "AOSP Apache-2.0 public policy/configuration source; matching API202504 component of the already published A9 vendor policy."
+    },
+    "vendor/etc/vintf/manifest.xml": {
+      "sha256": "68826244a341dc2c7ea093e40e3c918d4984bec7cca993e3cbf386d17eee96da",
+      "reference_sha256": "c7fc1131c7a1265661dd018b5a9395470529435c6589e8a6dfcdf71b23bdd255",
+      "H3_transform_applied": false,
+      "authorization": "Original declarative A9 device configuration; public HAL/API/controller/account facts, no stock text or owner input expansion."
+    },
+    "vendor/etc/cgroups.json": {
+      "sha256": "0acc6932aca5b840bb31ae041cc9a46e8654ef54359d66aba32febee12c855ba",
+      "reference_sha256": "0acc6932aca5b840bb31ae041cc9a46e8654ef54359d66aba32febee12c855ba",
+      "H3_transform_applied": false,
+      "authorization": "Original declarative A9 device configuration; public HAL/API/controller/account facts, no stock text or owner input expansion."
+    },
+    "vendor/etc/passwd": {
+      "sha256": "bc5b2737a6d0195cf597173cc6c3cadfdb54ec3ba37f6fc8774645c3f148b754",
+      "reference_sha256": "bc5b2737a6d0195cf597173cc6c3cadfdb54ec3ba37f6fc8774645c3f148b754",
+      "H3_transform_applied": false,
+      "authorization": "Original declarative A9 device configuration; public HAL/API/controller/account facts, no stock text or owner input expansion."
+    },
+    "vendor/etc/group": {
+      "sha256": "b993e636b34a051a72ff7a589ca33a7ce526c87d662ae7c736b2e3c7d46dd763",
+      "reference_sha256": "b993e636b34a051a72ff7a589ca33a7ce526c87d662ae7c736b2e3c7d46dd763",
+      "H3_transform_applied": false,
+      "authorization": "Original declarative A9 device configuration; public HAL/API/controller/account facts, no stock text or owner input expansion."
+    },
+    "vendor/etc/selinux/vendor_service_contexts": {
+      "sha256": "b5bae350108601cbef08be0595d4079aef1dca61b9bb42b99a1cec4786f2562f",
+      "reference_sha256": "c6f7fe939f034343d79469356b3ae20e615e5d4ad6a0aea7233592f1ddb60e4d",
+      "H3_transform_applied": false,
+      "authorization": "Coordinator camera/graphics repair: retain pinned public Lineage service declarations and label mapper/minigbm with its existing public HAL service type.",
+      "baseline_native_sha256": "decb9b9758fc469cc9b3f4f80d673aa15e95f4c18692ff88e8173fe84c8c3d8a",
+      "change": "Append only mapper/minigbm mapping; no SELinux allow changes.",
+      "notices": [
+        {
+          "path": "integration/licenses/lineage-sepolicy-Apache-2.0.txt",
+          "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+          "package": "LineageOS service contexts",
+          "project": "device/lineage/sepolicy",
+          "revision": "a29110ed8d2933c8f0da9c6ff613c4b68b7e4ad8",
+          "upstream_path": "LICENSES/Apache-2.0.txt"
+        },
+        {
+          "path": "integration/licenses/lineage-sepolicy-REUSE.toml",
+          "sha256": "6103b425cab94802456297cb3fc0d2dc51fde1dd6f121fcfecd4c822769a8e18",
+          "package": "LineageOS service contexts",
+          "project": "device/lineage/sepolicy",
+          "revision": "a29110ed8d2933c8f0da9c6ff613c4b68b7e4ad8",
+          "upstream_path": "REUSE.toml"
+        }
+      ],
+      "public_source": {
+        "project": "device/lineage/sepolicy",
+        "revision": "a29110ed8d2933c8f0da9c6ff613c4b68b7e4ad8",
+        "path": "common/dynamic/service_contexts",
+        "sha256": "decb9b9758fc469cc9b3f4f80d673aa15e95f4c18692ff88e8173fe84c8c3d8a"
+      }
+    }
+  },
+  "documented_source_changes": [
+    "Existing H3 pure release transforms and attribution comments applied.",
+    "Private iw build/store paths replaced by a public RC1-J producer reference; runtime tool hash preserved and dependent manifests regenerated.",
+    "No default hotspot SSID/password/PSK is shipped. WPA2 remains selected; owner/framework configuration is required, so the template alone refuses to start an AP. No RF/device test claimed.",
+    "The vendor CIL targets AOSP public API202504. Publish its matching public attribute CIL and both202504 version markers; generic202604/Microdroid native files cannot be mixed with it.",
+    "Replace all five wrongly selected Microdroid inputs: vendor main manifest, public policy, cgroups and passwd/group. Original A9 declarations restore device VINTF metadata, cpu/cpuset/blkio mounts and vendor_qti_diag identity.",
+    "Boot7 preserves all 19 pinned Lineage vendor service contexts and adds only mapper/minigbm -> hal_graphics_mapper_service; no SELinux allow changes.",
+    "Post-boot7 queued cleanup adds only hal_camera_default -> hal_graphics_composer_default fd use, plus an exact public read-only label for vendor.mesa.gallium.hud.toggle.signal. No blanket default property access, setter, Binder or device rule; next batch compilation/hardware pending.",
+    "Boot8-r3 opens MPSS recovery with Toybox dd conv=nocreat,notrunc to avoid the observed cold-lookup O_CREAT add_name AVC; the disabled write and mandatory readback remain, without any SELinux grant.",
+    "Boot8-r3 hotspot add-on: remove the never-set AP property trigger/wrapper gate; keep lazy IHostapd/default service, ready/phy checks and ready=0 stop. Admit only hostapd same-domain native execution and parent wifi directory search, matching STA wrappers; no credential defaults or RF qualification claim.",
+    "Boot8-r4 runtime triage: bounded public Mesa namespace reads, bootanim DRM metadata and USB wakeup statistics; keep default_prop/security/legacy service/test-tree probes denied. Remove rejected core property setters and PHH trigger, camera ls terminal probes, vendor user-root creation; give only EInk setup the readproc group for worker enumeration."
+  ]
+}

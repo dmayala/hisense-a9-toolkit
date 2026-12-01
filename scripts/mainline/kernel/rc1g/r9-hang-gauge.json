@@ -1,0 +1,118 @@
+{
+  "scope": "r9 batched encoder PM, persistent stage diagnostics, A9 bark panic and suspend SOC accounting; apply after r7 correction",
+  "source_patch_sha256": "6018031070f366fc3c5d2d14491de26a91e26b69b4fa7929b21d62baef12d6f3",
+  "files": {
+    "drivers/a9-fix11/pmi632-battery.c": {
+      "before_sha256": "1f668a3aa058bf4984166d897b1ae4f8b65670d009761caa23761157743acd7b",
+      "after_sha256": "f43574320640bc65c517a31b34c648681d7f9c87549679e7cb17e5805fc1d3c0",
+      "bindings_before": [
+        [
+          "of",
+          "{.compatible=\"hisense,hlte556n-pmi632-battery\"},{}"
+        ]
+      ],
+      "bindings_after": [
+        [
+          "of",
+          "{.compatible=\"hisense,hlte556n-pmi632-battery\"},{}"
+        ]
+      ]
+    },
+    "drivers/clk/qcom/gdsc.c": {
+      "before_sha256": "04c66019948835d4b0def6f96d940500a85eb3e9c277f69de06c953f7d6475d2",
+      "after_sha256": "e58370a5fcd31bc54c369d8f120133ebd953689b0ee28eaa8709ad628886dd31",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/a9-enc-diag.h": {
+      "before_sha256": "14425d84afc5991528028914e1b1243ceb90bee14075dc578875910f25644155",
+      "after_sha256": "e2c6a1b534f6d2ce09029c9f3839bacc48a44ad8b447ff2abb23d989fdaaccdf",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/a9-pm-diag.h": {
+      "before_sha256": null,
+      "after_sha256": "9a5221eea3ec34e155e935127f6e2fc0303ac01d3f20616407c018462fed19be",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/core.c": {
+      "before_sha256": "609f4b625fa921d5c4af31f141b92b614f698f42b2f517e43e4ee067b26a5c7b",
+      "after_sha256": "21e6dc5e6754f3b7aac5bb1a6e43cf628e740fccbfd980c6be8ba0e7a345e9d3",
+      "bindings_before": [
+        [
+          "of",
+          "{.compatible=\"qcom,msm8916-venus\",.data=&msm8916_res,},{.compatible=\"qcom,msm8939-venus\",.data=&msm8939_res,},{.compatible=\"qcom,msm8996-venus\",.data=&msm8996_res,},{.compatible=\"qcom,msm8998-venus\",.data=&msm8998_res,},{.compatible=\"qcom,qcm2290-venus\",.data=&qcm2290_res,},{.compatible=\"qcom,sc7180-venus\",.data=&sc7180_res,},{.compatible=\"qcom,sdm660-venus\",.data=&sdm660_res,},{.compatible=\"qcom,sdm845-venus\",.data=&sdm845_res,},{.compatible=\"qcom,sdm845-venus-v2\",.data=&sdm845_res_v2,},{.compatible=\"qcom,sm6115-venus\",.data=&sm6115_res,},#if(!IS_ENABLED(CONFIG_VIDEO_QCOM_IRIS)){.compatible=\"qcom,sc7280-venus\",.data=&sc7280_res,},{.compatible=\"qcom,sm8250-venus\",.data=&sm8250_res,},#endif{}"
+        ]
+      ],
+      "bindings_after": [
+        [
+          "of",
+          "{.compatible=\"qcom,msm8916-venus\",.data=&msm8916_res,},{.compatible=\"qcom,msm8939-venus\",.data=&msm8939_res,},{.compatible=\"qcom,msm8996-venus\",.data=&msm8996_res,},{.compatible=\"qcom,msm8998-venus\",.data=&msm8998_res,},{.compatible=\"qcom,qcm2290-venus\",.data=&qcm2290_res,},{.compatible=\"qcom,sc7180-venus\",.data=&sc7180_res,},{.compatible=\"qcom,sdm660-venus\",.data=&sdm660_res,},{.compatible=\"qcom,sdm845-venus\",.data=&sdm845_res,},{.compatible=\"qcom,sdm845-venus-v2\",.data=&sdm845_res_v2,},{.compatible=\"qcom,sm6115-venus\",.data=&sm6115_res,},#if(!IS_ENABLED(CONFIG_VIDEO_QCOM_IRIS)){.compatible=\"qcom,sc7280-venus\",.data=&sc7280_res,},{.compatible=\"qcom,sm8250-venus\",.data=&sm8250_res,},#endif{}"
+        ]
+      ]
+    },
+    "drivers/media/platform/qcom/venus/firmware.c": {
+      "before_sha256": "38c4f1c283a22855f4809fa6defd927f5528cb8bc8d3a0e64dfcdbcbb55af448",
+      "after_sha256": "75854d197be8497a2b543e039c43e03f66b2bccd3752496e2517fe071e577503",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/helpers.c": {
+      "before_sha256": "a6f6f9e02ff0ab0ca0c920d60cfc4eeaff600e015a76233034b1f9c1ac0929b7",
+      "after_sha256": "581694b7af8557b7f7d2475749c14b464139f6b3d7d8a0867b48900c617b55c7",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/hfi_venus.c": {
+      "before_sha256": "a7cfc22f60f36f1b105d0bad7f70c719616be9d7faaa560c85d52b721a15bff8",
+      "after_sha256": "fb0b3e86c357836efda1db35b75809427b1fcc847a9de8a17ce3d872d013aa8c",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/pm_helpers.c": {
+      "before_sha256": "04f0d387061f5c9bce5e6ba8be37075fcc9092dec4128998dd26f184dcf36fc4",
+      "after_sha256": "83634cce2d4fc4084a62b60ffae90bca533692f08f1599289a350e4acda04251",
+      "bindings_before": [],
+      "bindings_after": []
+    },
+    "drivers/media/platform/qcom/venus/venc.c": {
+      "before_sha256": "4ff80bbc40f1027dafa9fbe04b1bd370275473b4c0768e928207abdc35f44fa8",
+      "after_sha256": "75b256090457c9b8f9369357b0bd727792db7b34806a908eb750c0039ee83ac1",
+      "bindings_before": [
+        [
+          "of",
+          "{.compatible=\"venus-encoder\"},{}"
+        ]
+      ],
+      "bindings_after": [
+        [
+          "of",
+          "{.compatible=\"venus-encoder\"},{}"
+        ]
+      ]
+    },
+    "drivers/watchdog/qcom-wdt.c": {
+      "before_sha256": "288606f4f3f00995d504910a28aea661b805ff5865cd98ccc7a1dd8ace2f36d0",
+      "after_sha256": "4054885f6aca42515b66cdf8b6fe646175f1a0fbe01a39291e9f6a7cd4ba99bc",
+      "bindings_before": [
+        [
+          "of",
+          "{.compatible=\"qcom,apss-wdt-ipq5424\",.data=&match_data_ipq5424},{.compatible=\"qcom,kpss-timer\",.data=&match_data_apcs_tmr},{.compatible=\"qcom,scss-timer\",.data=&match_data_apcs_tmr},{.compatible=\"qcom,kpss-wdt\",.data=&match_data_kpss},{},"
+        ]
+      ],
+      "bindings_after": [
+        [
+          "of",
+          "{.compatible=\"qcom,apss-wdt-ipq5424\",.data=&match_data_ipq5424},{.compatible=\"qcom,kpss-timer\",.data=&match_data_apcs_tmr},{.compatible=\"qcom,scss-timer\",.data=&match_data_apcs_tmr},{.compatible=\"qcom,kpss-wdt\",.data=&match_data_kpss},{},"
+        ]
+      ]
+    },
+    "drivers/a9-fix11/pmi632-drain.h": {
+      "before_sha256": "654facee8758d87dd103c0a2c7f33e2033a5e2772da0a26c88b19a0b5a98a8fa",
+      "after_sha256": "74eade1337b084e4dc0634c5377a7229422a99b232a01504f80ee36a905bf81f",
+      "bindings_before": [],
+      "bindings_after": []
+    }
+  }
+}

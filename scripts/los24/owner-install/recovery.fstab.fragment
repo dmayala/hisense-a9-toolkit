@@ -1,0 +1,4 @@
+# Append to the matching TWRP's Android-format recovery fstab, if absent.
+# A real, persistent cache is required; /data/cache cannot retain a reset claim.
+# Do not add formattable or include cache in the installer's Data-format action.
+/dev/block/bootdevice/by-name/cache /cache ext4 noatime,nosuid,nodev wait

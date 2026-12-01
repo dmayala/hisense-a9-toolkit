@@ -1,0 +1,12 @@
+# The QTI AIDL HAL starts during fs, before vold. Only this fallback waits
+# for framework completion. Keep the R42 boot/USB deadline action independent.
+on property:sys.boot_completed=1 && property:ro.boot.slot_suffix=_a
+    start a9ml_mark_successful
+
+service a9ml_mark_successful /system/bin/sh /vendor/bin/a9-mark-successful.sh
+    user root
+    group root system shell
+    seclabel u:r:a9ml_rootsh:s0
+    disabled
+    oneshot
+    timeout_period 30

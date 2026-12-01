@@ -1,0 +1,10 @@
+{
+  "origin": "RC1-A R7 identity-free boot DTB; source recovered as lossless property-byte DTS, not private provisioned source",
+  "boot_sha256": "56c0bd8466dbc2ab93d70347c4e1d7b7120216b327a1aa26df990e4c9cc9783f",
+  "dtb_sha256": "6e45059201582b6a132c5b29b6425648a4c741d31a5c12b14ccc60442c36d53c",
+  "dtb_bytes": 104737,
+  "property_count": 3143,
+  "reservations": [],
+  "property_bytes_sha256": "939f225d1d09f3fe0ef5dde5bf18a42e8f732ba6376420155ffb9ce5a82da75d",
+  "DTS_sha256": "ef77fba096abe8113da73f3e8adae6d5c49304ae38d79b6f80c29784f65d9e5a"
+}

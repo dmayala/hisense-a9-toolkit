@@ -50,6 +50,8 @@ def prepare(boot,source,target,work):
     path='etc/init/hw/init.hlte556n.rc';rc=read(path)
     if b'/sys/module/a9_boot_deadline/parameters/boot_completed' not in rc:
         rc+=b'\n'+(HERE/'init.a9-boot-deadline.rc').read_bytes()
+    if b'# A9 drain test inhibitor.' not in rc:
+        rc+=b'\n'+(HERE.parent/'acceptance/drain-suspend.rc').read_bytes()
     changes={path:rc,'lib/modules/kernel-image.sha256':kh,'etc/thermal-a9.kernel-image.sha256':kh}
     original=read('etc/selinux/vendor_sepolicy.cil')
     additions=[line for line in RULES.splitlines() if line.startswith(b'(') and line not in original.splitlines()]

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "patches": [
+    {
+      "project": "external/libchrome",
+      "revision": "0aba0dccfcd93d8303678a4beb61594f7582c73c",
+      "relative": "external/libchrome/Android.bp",
+      "patch": "0001-libchrome-a9-codec2-visibility.patch",
+      "sha256": "621e13d6791c606faa99308929baaa22d9052d8f3112fc571c549713f06608d4",
+      "before_sha256": "026e28c7b1a309327b9313a3d15bc4026a749b70c561b7124e337fee797aaa65",
+      "after_sha256": "e3588e0bca9493a5c118114119d91dba21a6c94d431f141a2d990172a9be82d5",
+      "reason": "Grant only the pinned staged A9 Codec2 package access to the existing vendor_available libchrome implementation; no ABI, feature or license changes."
+    },
+    {
+      "project": "hardware/qcom-caf/bootctrl",
+      "revision": "25092672e644459db328b43fd1c7c57cbff65c91",
+      "relative": "hardware/qcom-caf/bootctrl/gpt-utils/Android.bp",
+      "patch": "0002-bootctrl-bionic-uapi.patch",
+      "sha256": "9e69b4e51dda2c6b58ea3b75cf3137f86c575ec94b0a63570d893f64bab3241e",
+      "before_sha256": "f053fcd8d8b24fcba9033189d48f13342381a9c8cbad1884237995c3937eaacf",
+      "after_sha256": "18b5756e298fe401068024090707ac8e14b3ecfed021051742ed3d2933d749ca",
+      "reason": "BootControl libgptutils.qti uses generic fs/bsg/scsi UAPI supplied by the pinned bionic libc; remove the unrelated Lineage kernel header generator without changing implementation or BSG compile flags."
+    }
+  ]
+}

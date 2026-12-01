@@ -1,0 +1,3 @@
+scripts/mainline/video/codec2/codec2-one-frame.c
+// SPDX-License-Identifier: Apache-2.0
+// Named MediaCodec ByteBuffer probe for the 320x240 Annex-B IDR fixtures.

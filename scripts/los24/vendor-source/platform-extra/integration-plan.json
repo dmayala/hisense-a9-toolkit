@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "kind": "platform-extra-integration-plan",
+  "outputs": [
+    {
+      "destination": "vendor/bin/hw/android.hardware.boot-service.qti",
+      "kind": "native",
+      "module": "android.hardware.boot-service.qti",
+      "source": "out-rc1-user/soong/.intermediates/hardware/qcom-caf/bootctrl/aidl/android.hardware.boot-service.qti/android_vendor_arm64_armv8-a/android.hardware.boot-service.qti",
+      "metadata": "out-rc1-user/soong/.intermediates/hardware/qcom-caf/bootctrl/aidl/android.hardware.boot-service.qti/android_vendor_arm64_armv8-a/meta_lic",
+      "namespace": "hardware/qcom-caf/bootctrl",
+      "license_notices": [
+        "notices/hardware_qcom-caf_bootctrl__NOTICE",
+        "notices/build_soong__licenses_LICENSE"
+      ]
+    },
+    {
+      "destination": "vendor/bin/hw/hostapd",
+      "kind": "native",
+      "module": "rc1m_hostapd",
+      "source": "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-extra/rc1m_hostapd/android_vendor_arm64_armv8-a/hostapd",
+      "metadata": "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-extra/rc1m_hostapd/android_vendor_arm64_armv8-a/meta_lic",
+      "namespace": "device/hisense/hlte556n/rc1m-batch2/platform-extra",
+      "license_notices": [
+        "notices/build_soong__licenses_LICENSE",
+        "notices/external_wpa_supplicant_8__LICENSE",
+        "notices/external_wpa_supplicant_8__COPYING"
+      ]
+    },
+    {
+      "destination": "vendor/lib64/a9-wrapped-stock/libicui18n.so",
+      "kind": "accepted-apex-member",
+      "module": "libicui18n",
+      "container_key": "accepted-r5-target-files",
+      "zip_member": "SYSTEM/apex/com.android.i18n.apex",
+      "payload_zip_member": "apex_payload.img",
+      "payload_member": "lib64/libicui18n.so",
+      "required_soname": "libicui18n.so",
+      "required_elf": {
+        "class_bits": 64,
+        "endian": "little",
+        "machine": 183
+      },
+      "license_notices": [
+        "notices/external_icu__icu4c_license.html",
+        "notices/external_icu__LICENSE"
+      ],
+      "source_definition": "external/icu/icu4c/source/i18n/Android.bp",
+      "metadata_status": "No immutable copied meta_lic available. Do not invent a metadata payload; use pinned declarations/notices with accepted r5 source manifest until final dependency closure is generated.",
+      "cached_native_producer": "out-rc1-user/soong/.intermediates/external/icu/icu4c/source/i18n/libicui18n/android_arm64_armv8-a_shared_apex10000/libicui18n.so",
+      "cached_producer_evidence_sha256": "ace2255755f0c26e0aac10f51116550643439d36621406ada545c11cf03a882d"
+    },
+    {
+      "destination": "vendor/lib64/a9-wrapped-stock/libicuuc.so",
+      "kind": "accepted-apex-member",
+      "module": "libicuuc",
+      "container_key": "accepted-r5-target-files",
+      "zip_member": "SYSTEM/apex/com.android.i18n.apex",
+      "payload_zip_member": "apex_payload.img",
+      "payload_member": "lib64/libicuuc.so",
+      "required_soname": "libicuuc.so",
+      "required_elf": {
+        "class_bits": 64,
+        "endian": "little",
+        "machine": 183
+      },
+      "license_notices": [
+        "notices/external_icu__icu4c_license.html",
+        "notices/external_icu__LICENSE"
+      ],
+      "source_definition": "external/icu/icu4c/source/common/Android.bp",
+      "metadata_status": "No immutable copied meta_lic available. Do not invent a metadata payload; use pinned declarations/notices with accepted r5 source manifest until final dependency closure is generated.",
+      "cached_native_producer": "out-rc1-user/soong/.intermediates/external/icu/icu4c/source/common/libicuuc/android_arm64_armv8-a_shared_apex10000/libicuuc.so",
+      "cached_producer_evidence_sha256": "ace2255755f0c26e0aac10f51116550643439d36621406ada545c11cf03a882d"
+    }
+  ],
+  "native_targets": [
+    "out-rc1-user/soong/.intermediates/hardware/qcom-caf/bootctrl/aidl/android.hardware.boot-service.qti/android_vendor_arm64_armv8-a/android.hardware.boot-service.qti",
+    "out-rc1-user/soong/.intermediates/hardware/qcom-caf/bootctrl/aidl/android.hardware.boot-service.qti/android_vendor_arm64_armv8-a/meta_lic",
+    "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-extra/rc1m_hostapd/android_vendor_arm64_armv8-a/hostapd",
+    "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-extra/rc1m_hostapd/android_vendor_arm64_armv8-a/meta_lic"
+  ],
+  "native_modules": [
+    "android.hardware.boot-service.qti",
+    "rc1m_hostapd"
+  ],
+  "required_namespace_exports": [
+    "hardware/qcom-caf/bootctrl",
+    "device/hisense/hlte556n/rc1m-batch2/platform-extra"
+  ],
+  "staging": {
+    "android_bp": "Android.bp",
+    "android_bp_sha256": "3abe4be746409d30f9284ba9a90b789f110700768b66d99afef74f773ae30a15",
+    "destination": "device/hisense/hlte556n/rc1m-batch2/platform-extra/Android.bp",
+    "make_append": "PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/bootctrl device/hisense/hlte556n/rc1m-batch2/platform-extra\n",
+    "source_patch_required": false
+  },
+  "controls": {
+    "notices/build_soong__licenses_LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "notices/external_icu__LICENSE": "ea75d2e79a97f8dfc1e1ca04beedc432a47af4993e0cd659cef062050a57d3f9",
+    "notices/external_icu__icu4c_license.html": "c62d7697c03979f5056d28b338fafc7a1152820f7b379adf4a9d88cd37160f96",
+    "notices/external_wpa_supplicant_8__COPYING": "a87ac4e333d0f120408a9d814e40c3672cd27f365af89b4f2f6631f7a9338953",
+    "notices/external_wpa_supplicant_8__LICENSE": "f1b5992bbdd015c3ccb7faaadd62ef58ed821e15b9329bf2ceb27511ccc3f562",
+    "notices/hardware_qcom-caf_bootctrl__NOTICE": "7d0efddc00c65e357f59c0ae2d2de0c71501fc271660301dca4143d9a2d744a8"
+  },
+  "containers": {
+    "accepted-r5-target-files": {
+      "path": "/share/build/los24-rc1/toshiro-r5/source-stage/device-attempt-nmccxjn1/artifacts/lineage_a9_gsi-target_files.zip",
+      "sha256": "56b871de574ea0e43b7a6e87c9a4e0c41fedb721b31b4052274ccd6bbc3f0a68",
+      "bytes": 2373662397,
+      "member_bytes": 42549248,
+      "member_crc32": 2810873143,
+      "receipt": "/share/build/los24-rc1/toshiro-r5/system-build.json",
+      "receipt_sha256": "5ba266d9dc5aac91d9fe511c9d07166af9adfa396b3b698c3181327f4fe30cb7",
+      "source_manifest_sha256": "e7aa9ca161e18aeee63413fd0c77789fbca4bca739ad366807b5fdbd73c3376c"
+    }
+  },
+  "qualification": {
+    "native_compiled": false,
+    "icu_extracted": false,
+    "icu_elf_soname_verified": false,
+    "consumer_symbol_compatibility_verified": false,
+    "license_closure": "PENDING final output meta_lic + full static/shared dependency NOTICE trace; copied declarations/notices are source evidence, not final aggregate NOTICE",
+    "runtime_qualified": false
+  },
+  "source_pins_sha256": "8ed33b4da4c70a49629268fa704a2e2f9a34a6492a783fd4d6d478973bb39105",
+  "module_visibility_trace": {
+    "hostapd_defaults": "external/wpa_supplicant_8/hostapd/Android.bp has no visibility/default_visibility restrictions; implicit public. Defined outside an explicit namespace, resolved from global namespace.",
+    "lib_driver_cmd_simulated_cf_bp": "device/google/cuttlefish/guest/libs/wpa_supplicant_8_lib/Android.bp has no visibility restrictions; ancestor Android.bp files have no soong_namespace; global lookup.",
+    "license": "A unique local license module copies exact BSD-3-Clause declaration/text from pinned root external/wpa_supplicant_8/Android.bp. Upstream license itself is //visibility:public, but local declaration avoids namespace assumptions."
+  },
+  "notice_alias_resolution": {
+    "external/wpa_supplicant_8/LICENSE": {
+      "alias_git_blob": "100b93820ade4c16225673b4ca62bb3ade63c313",
+      "target": "README",
+      "resolved_git_blob": "8392bb354fac34d6f5c946cb3869c9bed80e3075",
+      "resolved_sha256": "f1b5992bbdd015c3ccb7faaadd62ef58ed821e15b9329bf2ceb27511ccc3f562",
+      "published_copy": "notices/external_wpa_supplicant_8__LICENSE",
+      "copying_sha256": "a87ac4e333d0f120408a9d814e40c3672cd27f365af89b4f2f6631f7a9338953"
+    }
+  }
+}

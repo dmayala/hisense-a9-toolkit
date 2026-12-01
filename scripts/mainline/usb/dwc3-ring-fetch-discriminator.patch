@@ -1,0 +1,255 @@
+--- a/drivers/usb/dwc3/core.h
++++ b/drivers/usb/dwc3/core.h
+@@ -715,6 +715,7 @@
+ #define DWC3_EP_DIRECTION_RX	false
+ 
+ #define DWC3_TRB_NUM		256
++#define DWC3_TRB_OUT_NUM	128 /* Opt-in fetch discriminator; allocation unchanged. */
+ 
+ /**
+  * struct dwc3_ep - device side endpoint representation
+@@ -803,6 +804,11 @@
+ 	u8			combo_num;
+ 	int			start_cmd_status;
+ };
++
++static inline unsigned int dwc3_ring_trb_count(const struct dwc3_ep *dep)
++{
++	return dep->direction ? DWC3_TRB_NUM : DWC3_TRB_OUT_NUM;
++}
+ 
+ enum dwc3_phy {
+ 	DWC3_PHY_UNKNOWN = 0,
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -166,10 +166,10 @@
+  * if it is point to the link TRB, wrap around to the beginning. The
+  * link TRB is always at the last TRB entry.
+  */
+-static void dwc3_ep_inc_trb(u8 *index)
++static void dwc3_ep_inc_trb(struct dwc3_ep *dep, u8 *index)
+ {
+ 	(*index)++;
+-	if (*index == (DWC3_TRB_NUM - 1))
++	if (*index == (dwc3_ring_trb_count(dep) - 1))
+ 		*index = 0;
+ }
+ 
+@@ -179,7 +179,7 @@
+  */
+ static void dwc3_ep_inc_enq(struct dwc3_ep *dep)
+ {
+-	dwc3_ep_inc_trb(&dep->trb_enqueue);
++	dwc3_ep_inc_trb(dep, &dep->trb_enqueue);
+ }
+ 
+ /**
+@@ -188,7 +188,7 @@
+  */
+ static void dwc3_ep_inc_deq(struct dwc3_ep *dep)
+ {
+-	dwc3_ep_inc_trb(&dep->trb_dequeue);
++	dwc3_ep_inc_trb(dep, &dep->trb_dequeue);
+ }
+ 
+ static void dwc3_gadget_del_and_unmap_request(struct dwc3_ep *dep,
+@@ -973,7 +973,7 @@
+ 		/* Link TRB. The HWO bit is never reset */
+ 		trb_st_hw = &dep->trb_pool[0];
+ 
+-		trb_link = &dep->trb_pool[DWC3_TRB_NUM - 1];
++		trb_link = &dep->trb_pool[dwc3_ring_trb_count(dep) - 1];
+ 		trb_link->bpl = lower_32_bits(dwc3_trb_dma_offset(dep, trb_st_hw));
+ 		trb_link->bph = upper_32_bits(dwc3_trb_dma_offset(dep, trb_st_hw));
+ 		trb_link->ctrl |= DWC3_TRBCTL_LINK_TRB;
+@@ -1242,7 +1242,7 @@
+ 	u8 tmp = index;
+ 
+ 	if (!tmp)
+-		tmp = DWC3_TRB_NUM - 1;
++		tmp = dwc3_ring_trb_count(dep) - 1;
+ 
+ 	return &dep->trb_pool[tmp - 1];
+ }
+@@ -1253,7 +1253,7 @@
+ 
+ 	/*
+ 	 * If the enqueue & dequeue are equal then the TRB ring is either full
+-	 * or empty. It's considered full when there are DWC3_TRB_NUM-1 of TRBs
++	 * or empty. It's considered full when there are dwc3_ring_trb_count(dep)-1 of TRBs
+ 	 * pending to be processed by the driver.
+ 	 */
+ 	if (dep->trb_enqueue == dep->trb_dequeue) {
+@@ -1267,11 +1267,11 @@
+ 		if (req && req->num_trbs)
+ 			return 0;
+ 
+-		return DWC3_TRB_NUM - 1;
++		return dwc3_ring_trb_count(dep) - 1;
+ 	}
+ 
+ 	trbs_left = dep->trb_dequeue - dep->trb_enqueue;
+-	trbs_left &= (DWC3_TRB_NUM - 1);
++	trbs_left &= (dwc3_ring_trb_count(dep) - 1);
+ 
+ 	if (dep->trb_dequeue < dep->trb_enqueue)
+ 		trbs_left--;
+@@ -1614,6 +1614,8 @@
+ 	int			ret = 0;
+ 
+ 	BUILD_BUG_ON_NOT_POWER_OF_2(DWC3_TRB_NUM);
++	BUILD_BUG_ON_NOT_POWER_OF_2(DWC3_TRB_OUT_NUM);
++	BUILD_BUG_ON(DWC3_TRB_OUT_NUM > DWC3_TRB_NUM);
+ 
+ 	/*
+ 	 * We can get in a situation where there's a request in the started list
+@@ -2112,6 +2114,7 @@
+ 		trb = &dep->trb_pool[dep->trb_dequeue];
+ 		trb->ctrl &= ~DWC3_TRB_CTRL_HWO;
+ 		dwc3_ep_inc_deq(dep);
++		dwc3_debugfs_record_ep_progress(dep, DWC3_DIAG_SKIP, !dep->trb_dequeue);
+ 	}
+ 
+ 	req->num_trbs = 0;
+--- a/drivers/usb/dwc3/debugfs.c
++++ b/drivers/usb/dwc3/debugfs.c
+@@ -903,7 +903,7 @@
+ 
+ 	spin_lock_irqsave(&dwc->lock, flags);
+ 	if (!dep->endpoint.desc || !(dep->flags & DWC3_EP_ENABLED)) {
+-		seq_puts(s, "software_state_version=2 active=0\n");
++		seq_puts(s, "software_state_version=3 active=0\n");
+ 		goto out;
+ 	}
+ 	list_for_each_entry(req, &dep->pending_list, list) {
+@@ -930,16 +930,16 @@
+ 	}
+ 	/* The permanent Link TRB is excluded from data ownership counts. */
+ 	if (dep->number > 1 && dep->trb_pool) {
+-		struct dwc3_trb *link = &dep->trb_pool[DWC3_TRB_NUM - 1];
++		struct dwc3_trb *link = &dep->trb_pool[dwc3_ring_trb_count(dep) - 1];
+ 
+ 		ring_present = 1;
+-		indices_valid = dep->trb_enqueue < DWC3_TRB_NUM - 1 &&
+-				dep->trb_dequeue < DWC3_TRB_NUM - 1;
++		indices_valid = dep->trb_enqueue < dwc3_ring_trb_count(dep) - 1 &&
++				dep->trb_dequeue < dwc3_ring_trb_count(dep) - 1;
+ 		if (indices_valid) {
+-			window_slots = (dep->trb_enqueue + DWC3_TRB_NUM - 1 -
+-					dep->trb_dequeue) % (DWC3_TRB_NUM - 1);
++			window_slots = (dep->trb_enqueue + dwc3_ring_trb_count(dep) - 1 -
++					dep->trb_dequeue) % (dwc3_ring_trb_count(dep) - 1);
+ 			if (!window_slots && trbs)
+-				window_slots = DWC3_TRB_NUM - 1;
++				window_slots = dwc3_ring_trb_count(dep) - 1;
+ 			if (first_req && first_trbs) {
+ 				struct dwc3_trb *head = &dep->trb_pool[dep->trb_dequeue];
+ 
+@@ -952,15 +952,15 @@
+ 		link_ctrl = READ_ONCE(link->ctrl);
+ 		link_target_valid = READ_ONCE(link->bpl) == lower_32_bits(dep->trb_pool_dma) &&
+ 				    READ_ONCE(link->bph) == upper_32_bits(dep->trb_pool_dma);
+-		for (i = 0; i < DWC3_TRB_NUM - 1; i++) {
++		for (i = 0; i < dwc3_ring_trb_count(dep) - 1; i++) {
+ 			u32 ctrl = READ_ONCE(dep->trb_pool[i].ctrl);
+ 
+ 			if (!(ctrl & DWC3_TRB_CTRL_HWO))
+ 				continue;
+ 			hwo++;
+ 			if (indices_valid &&
+-			    ((i + DWC3_TRB_NUM - 1 - dep->trb_dequeue) %
+-			     (DWC3_TRB_NUM - 1)) < window_slots)
++			    ((i + dwc3_ring_trb_count(dep) - 1 - dep->trb_dequeue) %
++			     (dwc3_ring_trb_count(dep) - 1)) < window_slots)
+ 				window_hwo++;
+ 			ioc += !!(ctrl & DWC3_TRB_CTRL_IOC);
+ 			chain += !!(ctrl & DWC3_TRB_CTRL_CHN);
+@@ -973,10 +973,13 @@
+ 		event_length = READ_ONCE(evt->length);
+ 	}
+ 
+-	seq_printf(s, "software_state_version=2 active=1 flags=%u pending=%u started=%u cancelled=%u limited=%u trbs=%u pending_sgs=%u first_trbs=%u first_sgs=%u first_mapped=%u first_length=%u first_actual=%u ring_present=%u enqueue=%u dequeue=%u hwo=%u hwo_ioc=%u hwo_chain=%u\n",
++	seq_printf(s, "software_state_version=3 active=1 flags=%u pending=%u started=%u cancelled=%u limited=%u trbs=%u pending_sgs=%u first_trbs=%u first_sgs=%u first_mapped=%u first_length=%u first_actual=%u ring_present=%u enqueue=%u dequeue=%u hwo=%u hwo_ioc=%u hwo_chain=%u\n",
+ 		dep->flags, pending, started, cancelled, limited, trbs, pending_sgs,
+ 		first_trbs, first_sgs, first_mapped, first_length, first_actual,
+ 		ring_present, dep->trb_enqueue, dep->trb_dequeue, hwo, ioc, chain);
++	seq_printf(s, "ring_data_slots=%u ring_alloc_slots=%u\n",
++		   ring_present ? dwc3_ring_trb_count(dep) - 1 : 0,
++		   ring_present ? DWC3_TRB_NUM : 0);
+ 	seq_printf(s, "indices_valid=%u window_slots=%u window_hwo=%u outside_hwo=%u head_present=%u head_matches_request=%u head_hwo=%u head_ioc=%u head_chain=%u head_type=%u head_remaining=%u head_status=%u link_hwo=%u link_type=%u link_target_valid=%u\n",
+ 		indices_valid, window_slots, window_hwo, hwo - window_hwo,
+ 		head_present, head_matches, !!(head_ctrl & DWC3_TRB_CTRL_HWO),
+@@ -1004,6 +1007,8 @@
+ 	u64 last_update_status_valid, last_update_status, last_update_resource;
+ 	u64 prepares, reclaims, enqueue_wraps, dequeue_wraps, ring_resets;
+ 	u64 transfer_events, last_transfer_ns, last_transfer_type, last_transfer_status;
++	u64 skipped, successful_starts, last_start_ns, last_start_dequeue;
++	u64 last_start_resource, start_reclaims, start_skips, start_dequeue_wraps;
+ };
+ 
+ static DEFINE_XARRAY_FLAGS(dwc3_cmd_records, XA_FLAGS_LOCK_IRQ);
+@@ -1022,6 +1027,16 @@
+ 	s->commands++;
+ 	if (DWC3_DEPCMD_CMD(cmd) == DWC3_DEPCMD_STARTTRANSFER)
+ 		s->starts++;
++	if (DWC3_DEPCMD_CMD(cmd) == DWC3_DEPCMD_STARTTRANSFER &&
++	    valid && !ret && !DWC3_DEPCMD_STATUS(cmd_reg)) {
++		s->successful_starts++;
++		s->last_start_ns = ktime_get_boottime_ns();
++		s->last_start_dequeue = dep->trb_dequeue;
++		s->last_start_resource = DWC3_DEPCMD_GET_RSC_IDX(cmd_reg);
++		s->start_reclaims = s->reclaims;
++		s->start_skips = s->skipped;
++		s->start_dequeue_wraps = s->dequeue_wraps;
++	}
+ 	if (DWC3_DEPCMD_CMD(cmd) == DWC3_DEPCMD_ENDTRANSFER)
+ 		s->ends++;
+ 	if (DWC3_DEPCMD_CMD(cmd) != DWC3_DEPCMD_UPDATETRANSFER)
+@@ -1061,6 +1076,10 @@
+ 		s->reclaims++;
+ 		s->dequeue_wraps += !!value;
+ 		break;
++	case DWC3_DIAG_SKIP:
++		s->skipped++;
++		s->dequeue_wraps += !!value;
++		break;
+ 	case DWC3_DIAG_RING_RESET:
+ 		s->ring_resets++;
+ 		break;
+@@ -1088,7 +1107,7 @@
+ 	if (s)
+ 		copy = *s;
+ 	xa_unlock_irqrestore(&dwc3_cmd_records, flags);
+-	seq_printf(seq, "command_state_version=1 record_available=%u\n", available);
++	seq_printf(seq, "command_state_version=2 record_available=%u\n", available);
+ 	if (!available)
+ 		return 0;
+ 	seq_printf(seq, "counter_epoch_ns=%llu commands=%llu updates=%llu update_polled=%llu update_polled_ok=%llu update_unconfirmed=%llu update_errors=%llu update_timeouts=%llu update_status_errors=%llu\n",
+@@ -1097,6 +1116,8 @@
+ 		(unsigned long long)copy.starts, (unsigned long long)copy.ends, (unsigned long long)copy.last_update_ns, (unsigned long long)copy.last_update_polls, (unsigned long long)copy.last_update_errno, (unsigned long long)copy.last_update_status_valid, (unsigned long long)copy.last_update_status, (unsigned long long)copy.last_update_resource);
+ 	seq_printf(seq, "prepares=%llu reclaims=%llu enqueue_wraps=%llu dequeue_wraps=%llu ring_resets=%llu transfer_events=%llu last_transfer_ns=%llu last_transfer_type=%llu last_transfer_status=%llu\n",
+ 		(unsigned long long)copy.prepares, (unsigned long long)copy.reclaims, (unsigned long long)copy.enqueue_wraps, (unsigned long long)copy.dequeue_wraps, (unsigned long long)copy.ring_resets, (unsigned long long)copy.transfer_events, (unsigned long long)copy.last_transfer_ns, (unsigned long long)copy.last_transfer_type, (unsigned long long)copy.last_transfer_status);
++	seq_printf(seq, "skipped=%llu successful_starts=%llu last_start_ns=%llu last_start_dequeue=%llu last_start_resource=%llu start_reclaims=%llu start_skips=%llu start_dequeue_wraps=%llu\n",
++		(unsigned long long)copy.skipped, (unsigned long long)copy.successful_starts, (unsigned long long)copy.last_start_ns, (unsigned long long)copy.last_start_dequeue, (unsigned long long)copy.last_start_resource, (unsigned long long)copy.start_reclaims, (unsigned long long)copy.start_skips, (unsigned long long)copy.start_dequeue_wraps);
+ 	return 0;
+ }
+ 
+@@ -1175,7 +1196,7 @@
+ 
+ 	seq_puts(s, "buffer_addr,size,type,ioc,isp_imi,csp,chn,lst,hwo\n");
+ 
+-	for (i = 0; i < DWC3_TRB_NUM; i++) {
++	for (i = 0; i < dwc3_ring_trb_count(dep); i++) {
+ 		struct dwc3_trb *trb = &dep->trb_pool[i];
+ 		unsigned int type = DWC3_TRBCTL_TYPE(trb->ctrl);
+ 
+--- a/drivers/usb/dwc3/debug.h
++++ b/drivers/usb/dwc3/debug.h
+@@ -436,6 +436,7 @@
+ #define DWC3_DIAG_RECLAIM 2
+ #define DWC3_DIAG_RING_RESET 3
+ #define DWC3_DIAG_TRANSFER 4
++#define DWC3_DIAG_SKIP 5
+ 
+ #ifdef CONFIG_DEBUG_FS
+ extern void dwc3_debugfs_create_endpoint_dir(struct dwc3_ep *dep);

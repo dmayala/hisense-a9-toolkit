@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "release": "RC1 r5 user SYSTEM + pending RC1-G r8",
+  "system_build": {
+    "path": "/share/build/los24-rc1/toshiro-r5/system-build.json",
+    "sha256": "5ba266d9dc5aac91d9fe511c9d07166af9adfa396b3b698c3181327f4fe30cb7"
+  },
+  "source_manifest": {
+    "path": "/share/build/los24-rc1/toshiro-r5/source-manifest.xml",
+    "sha256": "e7aa9ca161e18aeee63413fd0c77789fbca4bca739ad366807b5fdbd73c3376c"
+  },
+  "platform_sources": {
+    "path": "/share/build/los24-rc1/toshiro-r5/platform-sources.json",
+    "sha256": "c0611d39c6945ff37a979ff13ded1a7f73f61d92242ba2278710831a6d710384"
+  },
+  "artifacts": {
+    "system": {
+      "path": "/share/build/los24-rc1/toshiro-r5/source-stage/device-attempt-nmccxjn1/artifacts/system.img",
+      "sha256": "3dde86f345d7366f7b9195a767f60436abe35446199b6592a4344fdcef1b0b92",
+      "bytes": 2369105920
+    },
+    "target_files": {
+      "path": "/share/build/los24-rc1/toshiro-r5/source-stage/device-attempt-nmccxjn1/artifacts/lineage_a9_gsi-target_files.zip",
+      "sha256": "56b871de574ea0e43b7a6e87c9a4e0c41fedb721b31b4052274ccd6bbc3f0a68",
+      "bytes": 2373662397
+    },
+    "otatools": {
+      "path": "/share/build/los24-rc1/toshiro-r5/source-stage/device-attempt-nmccxjn1/artifacts/otatools.zip",
+      "sha256": "a4a892c5e0d751b2b24fa9a1cef918e3935dc5b9cd09b4b615e84167cf0781ae",
+      "bytes": 534803573
+    },
+    "sepolicy_analyze": {
+      "path": "/share/build/los24-rc1/toshiro-r5/source-stage/device-attempt-nmccxjn1/artifacts/sepolicy-analyze",
+      "sha256": "10cf86f3d15df9aa41a51b67430666a35ed5863e248734ca8bb6e8d5cc3488a7",
+      "bytes": 542448
+    }
+  },
+  "kernel": {
+    "release": "RC1-G-r8",
+    "status": "PENDING"
+  }
+}

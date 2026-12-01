@@ -42,13 +42,14 @@
  #define MIN_SEEK 0
  
  enum {
-@@ -77,9 +93,73 @@
+@@ -77,9 +93,101 @@
  	size_t rw_buf_size;
  	size_t blk_offset;
  	uint16_t blk_expected;
 +#ifdef A9_TQFTP_SANDBOX
 +	uint64_t started_ms, progress_ms;
 +	size_t last_ack, last_sent;
++	unsigned a9_dig, a9_dig_full;
 +#endif
  };
  
@@ -56,6 +57,33 @@
 +#ifdef A9_TQFTP_SANDBOX
 +#include <signal.h>
 +static unsigned int a9_clients;
++static unsigned a9_dig_served;
++/* R146: fixed metadata only, at most five states per exact DIG per daemon.
++ * Presence of READY plus the complete exported trace bounds no-RRQ claims.
++ * Event timestamps describe the transaction, not later evidence replay. */
++enum a9_dig_event {
++	A9_DIG_RRQ, A9_DIG_DATA_FULL, A9_DIG_DATA_PARTIAL,
++	A9_DIG_CLOSE_ACK, A9_DIG_CLOSE_NOACK
++};
++static unsigned a9_dig_events[2];
++static void a9_dig_trace(unsigned kind, enum a9_dig_event event)
++{
++	static const char *const names[] = {
++		"rrq", "data-full", "data-partial", "close-ack", "close-noack"
++	};
++	struct timespec stamp;
++	uint64_t ms = 0;
++	if ((kind != 1 && kind != 2) || (unsigned)event >= sizeof(names)/sizeof(*names) ||
++	    (a9_dig_events[kind-1] & (1U << event)))
++		return;
++	a9_dig_events[kind-1] |= 1U << event;
++	/* A diagnostic clock failure must not change the protocol or fault state. */
++	if (!clock_gettime(CLOCK_MONOTONIC, &stamp))
++		ms = (uint64_t)stamp.tv_sec*1000 + stamp.tv_nsec/1000000;
++	fprintf(stderr, "A9_WIFI_TQFTP_TRACE dig=%s event=%s monotonic_ms=%llu\n",
++		kind == 1 ? "hw" : "sw", names[event], (unsigned long long)ms);
++	fflush(stderr);
++}
 +#define A9_MAX_CLIENTS 16
 +#define A9_MAX_SEEK (16 * 1024 * 1024)
 +#define A9_SESSION_MS 60000
@@ -116,7 +144,7 @@
  
  static struct list_head readers = LIST_INIT(readers);
  static struct list_head writers = LIST_INIT(writers);
-@@ -97,7 +177,9 @@
+@@ -97,7 +205,9 @@
  	fflush(stderr);
  }
  
@@ -127,7 +155,7 @@
  {
  	va_list ap;
  
-@@ -107,6 +189,19 @@
+@@ -107,6 +217,19 @@
  	fflush(stderr);
  }
  
@@ -147,7 +175,7 @@
  static void log_info(const char *fmt, ...)
  {
  	va_list ap;
-@@ -122,6 +217,9 @@
+@@ -122,6 +245,9 @@
  	size_t len;
  	char *buf;
  	int rc;
@@ -157,7 +185,7 @@
  
  	len = 4 + strlen(msg) + 1;
  
-@@ -150,6 +248,9 @@
+@@ -150,6 +276,9 @@
   */
  static void tftp_send_error_to(struct sockaddr_qrtr *sq, enum tftp_error code, const char *msg)
  {
@@ -167,10 +195,11 @@
  	int sock;
  	int ret;
  
-@@ -164,6 +265,55 @@
+@@ -163,6 +292,55 @@
+ 
  	close(sock);
  }
- 
++
 +#ifdef A9_TQFTP_SANDBOX
 +/* Run 12: a READ of a well-formed path that is not on the whitelist gets the TFTP
 + * "file not found" error (as upstream answers a missing file); the path is logged
@@ -219,11 +248,10 @@
 +	return 1;
 +}
 +#endif
-+
+ 
  static ssize_t tftp_send_data(struct tftp_client *client,
  			      unsigned int block, size_t offset, size_t response_size)
- {
-@@ -178,9 +328,18 @@
+@@ -178,9 +356,18 @@
  	*p++ = (block >> 8) & 0xff;
  	*p++ = block & 0xff;
  
@@ -243,7 +271,7 @@
  		tftp_send_error(client->sock, TFTP_ERROR_UNDEF, "Read error");
  		return len;
  	}
-@@ -192,7 +351,7 @@
+@@ -192,7 +379,7 @@
  		/* Header (4 bytes) + data size */
  		send_len = 4 + response_size;
  		if (send_len > p - buf) {
@@ -252,7 +280,7 @@
  				response_size, len);
  			return -EINVAL;
  		}
-@@ -201,7 +360,12 @@
+@@ -201,7 +388,16 @@
  	}
  
  	log_debug("Sending %zd bytes of DATA to %d:%d\n", send_len, client->sq.sq_node, client->sq.sq_port);
@@ -261,12 +289,16 @@
 +#ifdef A9_TQFTP_SANDBOX
 +	if (sent != (ssize_t)send_len) { a9_fault("short-data-send"); return -1; }
 +	client->last_sent = block;
++	/* A fixed marker requires the entire 32-byte object, then its peer ACK. */
++	if (client->a9_dig && block == 1 && offset == 0 && send_len == 36)
++		client->a9_dig_full = 1;
++	a9_dig_trace(client->a9_dig, client->a9_dig_full ? A9_DIG_DATA_FULL : A9_DIG_DATA_PARTIAL);
 +#endif
 +	return sent;
  }
  
  
-@@ -212,7 +376,11 @@
+@@ -212,7 +408,11 @@
  		uint16_t block;
  	} ack = { htons(OP_ACK), htons(block) };
  
@@ -279,7 +311,7 @@
  }
  
  static int tftp_send_oack(int sock, size_t *blocksize, size_t *tsize,
-@@ -305,7 +473,11 @@
+@@ -305,7 +505,11 @@
  		*p++ = '\0';
  	}
  
@@ -292,7 +324,7 @@
  }
  
  static int parse_options(const char *buf, size_t len, size_t *blksize,
-@@ -325,14 +497,14 @@
+@@ -325,14 +529,14 @@
  		opt = p;
  		opt_len = strnlen(opt, end - p);
  		if (opt_len == (size_t)(end - p)) {
@@ -309,7 +341,7 @@
  			return -1;
  		}
  
-@@ -340,11 +512,19 @@
+@@ -340,11 +544,19 @@
  		value = p;
  		value_len = strnlen(value, end - p);
  		if (value_len == (size_t)(end - p)) {
@@ -330,7 +362,7 @@
  		/*
  		 * blksize: block size - how many bytes to send at once
  		 * timeoutms: timeout in milliseconds
-@@ -357,7 +537,7 @@
+@@ -357,7 +569,7 @@
  			errno = 0;
  			parsed_val = strtoll(value, &endptr, 10);
  			if (errno != 0 || *endptr != '\0' || parsed_val < MIN_BLKSIZE || parsed_val > MAX_BLKSIZE) {
@@ -339,7 +371,7 @@
  					value, MIN_BLKSIZE, MAX_BLKSIZE);
  				return -1;
  			}
-@@ -366,7 +546,7 @@
+@@ -366,7 +578,7 @@
  			errno = 0;
  			parsed_val = strtoll(value, &endptr, 10);
  			if (errno != 0 || *endptr != '\0' || parsed_val < MIN_TIMEOUTMS || parsed_val > MAX_TIMEOUTMS) {
@@ -348,7 +380,7 @@
  					value, MIN_TIMEOUTMS, MAX_TIMEOUTMS);
  				return -1;
  			}
-@@ -375,7 +555,7 @@
+@@ -375,7 +587,7 @@
  			errno = 0;
  			parsed_val = strtoll(value, &endptr, 10);
  			if (errno != 0 || *endptr != '\0' || parsed_val < 0) {
@@ -357,7 +389,7 @@
  				return -1;
  			}
  			*tsize = (ssize_t)parsed_val;
-@@ -383,7 +563,7 @@
+@@ -383,7 +595,7 @@
  			errno = 0;
  			parsed_val = strtoll(value, &endptr, 10);
  			if (errno != 0 || *endptr != '\0' || parsed_val < 1 || parsed_val > MAX_RSIZE) {
@@ -366,7 +398,7 @@
  					value, MAX_RSIZE);
  				return -1;
  			}
-@@ -392,7 +572,7 @@
+@@ -392,7 +604,7 @@
  			errno = 0;
  			parsed_val = strtoll(value, &endptr, 10);
  			if (errno != 0 || *endptr != '\0' || parsed_val < MIN_WSIZE || parsed_val > MAX_WSIZE) {
@@ -375,7 +407,7 @@
  					value, MIN_WSIZE, MAX_WSIZE);
  				return -1;
  			}
-@@ -401,13 +581,21 @@
+@@ -401,13 +613,21 @@
  			errno = 0;
  			parsed_val = strtoll(value, &endptr, 10);
  			if (errno != 0 || *endptr != '\0' || parsed_val < MIN_SEEK) {
@@ -399,7 +431,7 @@
  		}
  	}
  
-@@ -433,39 +621,44 @@
+@@ -433,74 +653,92 @@
  	int ret;
  	int fd;
  
@@ -449,7 +481,13 @@
  			sq->sq_node, sq->sq_port, filename);
  		tftp_send_error_to(sq, TFTP_ERROR_EACCESS, "Access violation");
  		return;
-@@ -476,31 +669,41 @@
+ 	}
+ 
++#ifdef A9_TQFTP_SANDBOX
++	a9_dig_trace(a9_translate_dig_kind(filename), A9_DIG_RRQ);
++#endif
+ 	if (p < buf + len) {
+ 		do_oack = true;
  		ret = parse_options(p, len - (p - buf), &blksize, &tsize, &wsize,
  				    &timeoutms, &rsize, &seek);
  		if (ret < 0) {
@@ -471,10 +509,13 @@
  	sock = qrtr_open(0);
  	if (sock < 0) {
 -		log_err("unable to create new qrtr socket, reject\n");
+-		return;
+-	}
+-
 +		log_fault("unable to create new qrtr socket, reject\n");
- 		return;
- 	}
- 
++		return;
++	}
++
 +#ifdef A9_TQFTP_SANDBOX
 +	if (sock >= FD_SETSIZE) {
 +		a9_fault("descriptor-limit");
@@ -497,7 +538,7 @@
  		tftp_send_error(sock, TFTP_ERROR_ENOENT, "file not found");
  		goto out_close_sock;
  		return;
-@@ -509,19 +712,18 @@
+@@ -509,19 +747,18 @@
  	if (tsize != -1) {
  		tsize = lseek(fd, 0, SEEK_END);
  		if (tsize < 0) {
@@ -521,7 +562,14 @@
  		tftp_send_error(sock, TFTP_ERROR_UNDEF, "Resources temporarily unavailable");
  		/* client is NULL; free(NULL) is a no-op, fd and sock get closed */
  		goto out_free_client;
-@@ -533,12 +735,15 @@
+@@ -529,16 +766,22 @@
+ 	client->sq = *sq;
+ 	client->sock = sock;
+ 	client->fd = fd;
++#ifdef A9_TQFTP_SANDBOX
++	client->a9_dig = a9_translate_dig_kind(filename);
++#endif
+ 	client->blksize = blksize;
  	client->rsize = rsize;
  	client->wsize = wsize;
  	client->timeoutms = timeoutms;
@@ -538,7 +586,7 @@
  		tftp_send_error(sock, TFTP_ERROR_UNDEF, "Resources temporarily unavailable");
  		goto out_free_client;
  		return;
-@@ -546,7 +751,7 @@
+@@ -546,7 +789,7 @@
  
  	client->rw_buf = calloc(1, client->rw_buf_size);
  	if (!client->rw_buf) {
@@ -547,7 +595,7 @@
  		tftp_send_error(sock, TFTP_ERROR_UNDEF, "Resources temporary unavailable");
  		goto out_free_blk_buf;
  		return;
-@@ -555,16 +760,30 @@
+@@ -555,16 +798,30 @@
  	log_info("%s opened for reading from %d:%d\n", filename, sq->sq_node, sq->sq_port);
  
  	list_add(&readers, &client->node);
@@ -579,7 +627,7 @@
  	}
  
  	return;
-@@ -573,6 +792,7 @@
+@@ -573,6 +830,7 @@
  	free(client->blk_buf);
  out_free_client:
  	free(client);
@@ -587,7 +635,7 @@
  	close(fd);
  out_close_sock:
  	close(sock);
-@@ -597,32 +817,36 @@
+@@ -597,32 +855,36 @@
  	int ret;
  	int fd;
  
@@ -628,7 +676,7 @@
  		tftp_send_error_to(sq, TFTP_ERROR_EBADOP, "Only octet mode supported");
  		return;
  	}
-@@ -631,7 +855,7 @@
+@@ -631,7 +893,7 @@
  
  	/* Validate filename for path traversal attacks */
  	if (sanitize_path(filename) < 0) {
@@ -637,7 +685,7 @@
  			sq->sq_node, sq->sq_port, filename);
  		tftp_send_error_to(sq, TFTP_ERROR_EACCESS, "Access violation");
  		return;
-@@ -642,12 +866,15 @@
+@@ -642,12 +904,15 @@
  		ret = parse_options(p, len - (p - buf), &blksize, &tsize, &wsize,
  				    &timeoutms, &rsize, &seek);
  		if (ret < 0) {
@@ -654,7 +702,7 @@
  	fd = translate_open(filename, O_WRONLY | O_CREAT);
  	if (fd < 0) {
  		log_debug("unable to open %s (%d), reject\n", filename, errno);
-@@ -657,21 +884,24 @@
+@@ -657,21 +922,24 @@
  
  	sock = qrtr_open(0);
  	if (sock < 0) {
@@ -683,7 +731,7 @@
  		tftp_send_error(sock, TFTP_ERROR_UNDEF, "Resources temporary unavailable");
  		/* client is NULL; free(NULL) is a no-op, fd and sock get closed */
  		goto out_free_client;
-@@ -683,13 +913,16 @@
+@@ -683,13 +951,16 @@
  	client->rsize = rsize;
  	client->wsize = wsize;
  	client->timeoutms = timeoutms;
@@ -701,7 +749,7 @@
  		tftp_send_error(sock, TFTP_ERROR_UNDEF, "Resources temporary unavailable");
  		goto out_free_client;
  		return;
-@@ -697,7 +930,7 @@
+@@ -697,7 +968,7 @@
  
  	client->rw_buf = calloc(1, client->rw_buf_size);
  	if (!client->rw_buf) {
@@ -710,7 +758,7 @@
  		tftp_send_error(sock, TFTP_ERROR_UNDEF, "Resources temporary unavailable");
  		goto out_free_blk_buf;
  		return;
-@@ -706,16 +939,26 @@
+@@ -706,16 +977,26 @@
  	log_info("%s opened for writing from %d:%d\n", filename, sq->sq_node, sq->sq_port);
  
  	list_add(&writers, &client->node);
@@ -738,7 +786,7 @@
  	}
  
  	return;
-@@ -726,7 +969,6 @@
+@@ -726,7 +1007,6 @@
  	free(client);
  out_close_fd:
  	close(fd);
@@ -746,7 +794,7 @@
  	close(sock);
  }
  
-@@ -744,14 +986,15 @@
+@@ -744,14 +1024,15 @@
  
  	sl = sizeof(sq);
  	/* Reserve one byte so the ERROR message can be NUL-terminated below */
@@ -764,7 +812,7 @@
  	/* Drop unsolicited messages */
  	if (sq.sq_node != client->sq.sq_node ||
  	    sq.sq_port != client->sq.sq_port) {
-@@ -759,30 +1002,62 @@
+@@ -759,30 +1040,69 @@
  		return -1;
  	}
  
@@ -806,8 +854,15 @@
 +	last = (uint8_t)buf[2] << 8 | (uint8_t)buf[3];
 +	if (len != 4 || last > client->last_sent || last < client->last_ack) return -1;
 +	if (last > client->last_ack) { client->last_ack=last; a9_progress(client); }
-+	if (client->block && last == client->block)
++	if (client->block && last == client->block) {
++		if (client->a9_dig_full && last == 1 && !(a9_dig_served & client->a9_dig)) {
++			a9_dig_served |= client->a9_dig;
++			fprintf(stderr, "A9_WIFI_TQFTP_SERVED dig=%s bytes=32 ack=1\n",
++				client->a9_dig == 1 ? "hw" : "sw");
++			fflush(stderr);
++		}
 +		return 0;
++	}
 +	if (client->rsize && (size_t)last * client->blksize >= client->rsize)
 +		return 0;
 +	/* The admitted file is <4 MiB and blocksize >=512: no rollover. */
@@ -835,7 +890,7 @@
  	log_debug("Got ack for %d from %d:%d\n", last, sq.sq_node, sq.sq_port);
  
  	/* We've sent enough data for rsize already */
-@@ -799,7 +1074,7 @@
+@@ -799,7 +1119,7 @@
  		n = tftp_send_data(client, block + 1,
  				   offset, response_size);
  		if (n < 0) {
@@ -844,7 +899,7 @@
  			break;
  		}
  		log_debug("Sent block %d of %zd to %d:%d\n", block + 1, n, sq.sq_node, sq.sq_port);
-@@ -810,6 +1085,7 @@
+@@ -810,6 +1130,7 @@
  			break;
  	}
  
@@ -852,7 +907,7 @@
  	return 1;
  }
  
-@@ -825,34 +1101,36 @@
+@@ -825,34 +1146,36 @@
  	int ret;
  
  	sl = sizeof(sq);
@@ -895,7 +950,7 @@
  		tftp_send_error(client->sock, TFTP_ERROR_EBADOP, "Expected DATA opcode");
  		return -1;
  	}
-@@ -864,7 +1142,7 @@
+@@ -864,7 +1187,7 @@
  	if (block != client->blk_expected) {
  		uint16_t blk_expected = client->blk_expected;
  
@@ -904,7 +959,7 @@
  		tftp_send_error(client->sock, TFTP_ERROR_EBADOP, "Block number out of sequence");
  
  		/* Set blk_expected to beginning of current window */
-@@ -880,17 +1158,32 @@
+@@ -880,17 +1203,32 @@
  	}
  
  	client->blk_expected++;
@@ -939,7 +994,7 @@
  			tftp_send_error(client->sock, TFTP_ERROR_ENOSPACE, "Disk full or write error");
  			return -1;
  		}
-@@ -899,12 +1192,17 @@
+@@ -899,18 +1237,104 @@
  		tftp_send_ack(client->sock, block);
  	}
  
@@ -949,6 +1004,10 @@
  
  static void client_close_and_free(struct tftp_client *client)
  {
++#ifdef A9_TQFTP_SANDBOX
++	a9_dig_trace(client->a9_dig, client->block && client->last_ack == client->block ?
++		A9_DIG_CLOSE_ACK : A9_DIG_CLOSE_NOACK);
++#endif
  	list_del(&client->node);
 +#ifdef A9_TQFTP_SANDBOX
 +	if (a9_clients)
@@ -957,10 +1016,10 @@
  	close(client->sock);
  	close(client->fd);
  	free (client->blk_buf);
-@@ -912,6 +1210,83 @@
+ 	free (client->rw_buf);
  	free(client);
  }
- 
++
 +#ifdef A9_TQFTP_SANDBOX
 +/* Both list types expire by monotonic progress and total lifetime, even if
 + * no more datagram ever arrives. The controller treats expiry as a fault. */
@@ -1037,11 +1096,10 @@
 +	return (struct timeval){.tv_sec=wait/1000,.tv_usec=(wait%1000)*1000};
 +}
 +#endif
-+
+ 
  static void print_usage(void)
  {
- 	extern const char *__progname;
-@@ -937,6 +1312,18 @@
+@@ -937,6 +1361,18 @@
  	int ret;
  	int fd;
  
@@ -1060,7 +1118,7 @@
  	while ((opt = getopt(argc, argv, "dh")) != -1) {
  		switch (opt) {
  		case 'd':
-@@ -962,12 +1349,22 @@
+@@ -962,12 +1398,22 @@
  		exit(1);
  	}
  
@@ -1083,7 +1141,7 @@
  	for (;;) {
  		FD_ZERO(&rfds);
  		FD_SET(fd, &rfds);
-@@ -983,72 +1380,104 @@
+@@ -983,72 +1429,104 @@
  			nfds = MAX(nfds, client->sock);
  		}
  
@@ -1203,14 +1261,15 @@
  			} else {
 -				if (len < 2)
 -					continue;
-+				if (len < 2) { log_fault("short request opcode\n"); break; }
- 
+-
 -				opcode = buf[0] << 8 | buf[1];
++				if (len < 2) { log_fault("short request opcode\n"); break; }
++
 +				opcode = (uint8_t)buf[0] << 8 | (uint8_t)buf[1];
  				switch (opcode) {
  				case OP_RRQ:
  					handle_rrq(buf, len, &sq);
-@@ -1057,12 +1486,13 @@
+@@ -1057,12 +1535,13 @@
  					handle_wrq(buf, len, &sq);
  					break;
  				case OP_ERROR:
@@ -1227,7 +1286,7 @@
  						opcode, sq.sq_node, sq.sq_port);
  					break;
  				}
-@@ -1071,6 +1501,11 @@
+@@ -1071,6 +1550,11 @@
  	}
  
  	close(fd);
@@ -1238,11 +1297,12 @@
 +	return a9_failed ? 70 : (a9_done ? 0 : 1);
 +#else
  	return 0;
+-}
 +#endif
- }
++}
 --- a/translate.c
 +++ b/translate.c
-@@ -1,3 +1,155 @@
+@@ -1,3 +1,163 @@
 +#ifdef A9_TQFTP_SANDBOX
 +/* A9 capability translation: no pathname lookup in the daemon. */
 +#include <sys/stat.h>
@@ -1258,11 +1318,13 @@
 +#define A9_WLAN_BYTES 3814580
 +#define A9_WLAN_PATH "/readonly/firmware/image/wlanmdsp.mbn"
 +#define A9_RAM_BYTES (1024 * 1024)
-+struct a9_mapping { const char *path; int fd; int writable; };
++struct a9_mapping { const char *path; int fd; int writable; size_t bytes; };
 +static const struct a9_mapping a9_files[] = {
-+	{ A9_WLAN_PATH, 20, 0 },
-+	{ "/readwrite/mcfg.tmp", 21, 1 },
-+	{ "/readwrite/server_check.txt", 22, 1 },
++	{ A9_WLAN_PATH, 20, 0, A9_WLAN_BYTES },
++	{ "/readwrite/mcfg.tmp", 21, 1, A9_RAM_BYTES },
++	{ "/readwrite/server_check.txt", 22, 1, A9_RAM_BYTES },
++	{ "/readonly/firmware/image/modem_pr/mcfg/configs/mcfg_hw/mbn_hw.dig", 23, 0, 32 },
++	{ "/readonly/firmware/image/modem_pr/mcfg/configs/mcfg_sw/mbn_sw.dig", 24, 0, 32 },
 +};
 +/* Read-only spellings upstream tqftpserv strips to the same firmware file
 + * (READONLY_VENDOR_MNT_PATH etc.). Each maps ONLY to the already-open
@@ -1295,7 +1357,7 @@
 +	    !S_ISREG(st.st_mode) || (m->writable ? st.st_nlink > 1 : st.st_nlink != 1) ||
 +	    (m->writable && (fstatfs(m->fd, &fs) || fs.f_type != TMPFS_MAGIC)) ||
 +	    (m->writable ? st.st_size < 0 || st.st_size > A9_RAM_BYTES :
-+		st.st_size != A9_WLAN_BYTES)) {
++		st.st_size != (off_t)m->bytes)) {
 +		errno = EACCES;
 +		return -1;
 +	}
@@ -1304,8 +1366,8 @@
 +
 +static int a9_check_roles(void)
 +{
-+	struct stat st[3];
-+	for (unsigned i = 0; i < 3; i++) {
++	struct stat st[sizeof(a9_files) / sizeof(*a9_files)];
++	for (unsigned i = 0; i < sizeof(a9_files) / sizeof(*a9_files); i++) {
 +		if (a9_check_file(&a9_files[i]) || fstat(a9_files[i].fd, &st[i]))
 +			return -1;
 +		for (unsigned j = 0; j < i; j++) {
@@ -1316,6 +1378,12 @@
 +		}
 +	}
 +	return 0;
++}
++
++unsigned a9_translate_dig_kind(const char *path)
++{
++	const struct a9_mapping *m = a9_lookup(path);
++	return m && m->fd == 23 ? 1 : m && m->fd == 24 ? 2 : 0;
 +}
 +
 +int a9_translate_init(void)
@@ -1372,7 +1440,7 @@
 +		return -1;
 +	}
 +	for (unsigned i = 1; i < sizeof(a9_files) / sizeof(*a9_files); i++) {
-+		if (!a9_check_file(&a9_files[i]) && !fstat(a9_files[i].fd, &admitted) &&
++		if (a9_files[i].writable && !a9_check_file(&a9_files[i]) && !fstat(a9_files[i].fd, &admitted) &&
 +		    st.st_dev == admitted.st_dev && st.st_ino == admitted.st_ino)
 +			match = 1;
 +	}
@@ -1398,7 +1466,7 @@
  // SPDX-License-Identifier: BSD-3-Clause
  /*
   * Copyright (c) 2019, Linaro Ltd.
-@@ -318,3 +470,5 @@
+@@ -318,3 +478,5 @@
  
  	return fd;
  }
@@ -1406,17 +1474,17 @@
 +#endif
 --- a/translate.h
 +++ b/translate.h
-@@ -1,6 +1,13 @@
+@@ -1,5 +1,13 @@
  #ifndef __TRANSLATE_H__
  #define __TRANSLATE_H__
- 
++
 +#ifdef A9_TQFTP_SANDBOX
 +#include <stddef.h>
 +#include <sys/types.h>
 +int a9_translate_init(void);
++unsigned a9_translate_dig_kind(const char *path);
 +ssize_t a9_translate_pwrite(int fd, const void *buf, size_t len, off_t off);
 +#endif
-+
+ 
  int sanitize_path(const char *path);
  int translate_open(const char *path, int flags);
- 

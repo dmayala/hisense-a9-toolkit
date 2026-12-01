@@ -1,5 +1,12 @@
 # Android Wi-Fi first-run payload
 
+Release update, 2026-11-17: RC1-M boot8-r3 removes the historical AP property
+gate and uses the declared lazy IHostapd/default start, retaining ready/phy
+checks. The paired ath10k source supports AP mode; hotspot hardware acceptance
+is pending. See [boot8-r3](../scripts/los24/vendor-source/BOOT8-R3.md) for the
+current source and minimal hostapd policy changes. The first-run account below
+records the earlier STA experiment.
+
 2026-10-16. Offline implementation; no Android ARM64 binary was executed and
 no device was accessed. This is a staged experiment using the user's requested
 matched Android 16 Cuttlefish prebuilts, not a claim of A9 framework Wi-Fi parity.

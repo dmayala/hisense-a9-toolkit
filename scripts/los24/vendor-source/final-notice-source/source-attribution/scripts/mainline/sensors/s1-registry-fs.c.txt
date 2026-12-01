@@ -1,0 +1,6 @@
+scripts/mainline/sensors/s1-registry-fs.c
+// SPDX-License-Identifier: GPL-2.0-only
+/* Capability-rooted RAM-only file broker for DSP reverse file calls.
+ * No fallback to fopen(remote_path), real persist, sysfs, /dev or host cwd.
+ * openat2 is mandatory; an unsupported kernel fails closed.
+ */

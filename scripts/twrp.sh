@@ -6,11 +6,13 @@
 # `boot-recovery` command into the BCB (first bytes of the `misc` partition).
 # A working recovery clears it on startup; this TWRP build does not, so the
 # NEXT boot goes back into recovery instead of Android. Every exit therefore
-# has to clear the BCB by hand -- this wraps that.
+# has to clear the BCB by hand. Pending f2fs checkpoints must also be
+# enabled and synced before leaving, otherwise recovery writes can roll back.
 #
 # Usage:
 #   ./twrp.sh enter     # Android -> TWRP
-#   ./twrp.sh exit      # TWRP -> Android (clears the BCB first)
+#   ./twrp.sh exit      # commit Data, clear BCB, TWRP -> Android
+#   ./twrp.sh commit    # commit/sync Data, retain recovery for a manual reboot
 #   ./twrp.sh bcb       # just show / clear the BCB, no reboot
 #   ./twrp.sh status    # where is the device and what does the BCB say
 #
@@ -19,6 +21,8 @@ set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=a9-env.sh
 . "$HERE/a9-env.sh"
+# shellcheck source=twrp-checkpoint.sh
+. "$HERE/twrp-checkpoint.sh"
 MISC="/dev/block/bootdevice/by-name/misc"
 
 state() { a9_adb_state; }
@@ -61,12 +65,14 @@ case "${1:-status}" in
     echo "ERROR: TWRP did not come up." >&2; exit 1
     ;;
 
-  exit)
+  commit|exit)
     a9_usb_lock_inherit
     s=$(state)
     if [ "$s" != "recovery" ]; then
       echo "ERROR: not in TWRP (state='${s:-none}')." >&2; exit 1
     fi
+    a9_twrp_commit_data || exit 1
+    [ "$1" != commit ] || exit 0
     echo "-- BCB before:"; show_bcb
     clear_bcb || exit 1
     echo "-- rebooting to Android"
@@ -84,7 +90,7 @@ case "${1:-status}" in
   bcb)
     [ "$(state)" = "" ] && { echo "ERROR: no adb device." >&2; exit 1; }
     echo "-- BCB now:"; show_bcb
-    clear_bcb
+    clear_bcb || exit 1
     echo "-- BCB after:"; show_bcb
     ;;
 
@@ -103,5 +109,5 @@ case "${1:-status}" in
     fi
     ;;
 
-  *) echo "usage: $0 [enter|exit|bcb|status]" >&2; exit 2 ;;
+  *) echo "usage: $0 [enter|exit|commit|bcb|status]" >&2; exit 2 ;;
 esac

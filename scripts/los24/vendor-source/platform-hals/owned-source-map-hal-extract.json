@@ -1,0 +1,102 @@
+{
+  "files": [
+    {
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text",
+      "path": "/vendor/bin/hw/android.hardware.gnss-service.a9",
+      "recipe": "scripts/mainline/android/gnss-hal/build.py",
+      "recipe_sha256": "2f5b0c6aa207881623de5017de6df7f5795731bb97cd8acc29a2fb8b3d1f6bd8",
+      "sha256": "10917f80fb3535e22a7f4659fe9d0ceab50620643eb8ec13d1750481c26bcd74",
+      "source_declared_licenses": [
+        "Apache-2.0"
+      ],
+      "sources": {
+        "scripts/mainline/android/gnss-hal/runtime.cpp": "0b43cad75921aa6c0aa1aaefc9051deb3fa79a81b92123fd432bbedbcaa0b2ac",
+        "scripts/mainline/android/gnss-hal/runtime.h": "631009d0c696f743e5a4a2fc100914fb5f4b61cd625397bd89dbc838790f84b7",
+        "scripts/mainline/android/gnss-hal/service.cpp": "0b19fd6a409816d83ff168e5aac48660b9c641c250c611039d0a5a6a5dd4a3ab",
+        "scripts/mainline/android/gnss-hal/time-inject.h": "f3ab7e0bac54784164ce1db3b571ca6588cc4dbc21e893a5a1e151fb8cf3940c",
+        "scripts/mainline/android/gnss-hal/wire.h": "3658b4c3b8abe44df6327479e1324d741e19e23db5ede00d8ac8c9e013fa9fdb"
+      },
+      "status": "source recipe mapped; exact built-source receipt pending"
+    },
+    {
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text",
+      "path": "/vendor/bin/hw/android.hardware.sensors-service.a9",
+      "recipe": "scripts/mainline/android/sensors-hal/build.sh",
+      "recipe_sha256": "6facaadfbf30d1f2858e4cf857234fcdee76d753abcea36ec93a20f08bc044b0",
+      "sha256": "ea05827a5ad52e090e05301c44ab45fe95b8fb7d4290a4c7a52b83376f5e4908",
+      "source_declared_licenses": [],
+      "sources": {
+        "scripts/mainline/android/sensors-hal/Sensors.cpp": "42da1a711eb0334ac8c623cf857fe887494cce110aa54ed34ba9f62c6e31b956",
+        "scripts/mainline/android/sensors-hal/fmq_writer.cpp": "7e00b97cc6c82d6893cd2195caa0602cebe99af62e4dce6ac10d852644167e76",
+        "scripts/mainline/android/sensors-hal/fmq_writer.h": "c3299f0fba10745817946cfa5e5af5736c216f8e1366a5dc0552e53e1efcb66b",
+        "scripts/mainline/android/sensors-hal/sensors_core.cpp": "0ee00ba918a6b7086735b1bcd1c6e7fdca1f7202b16bd4caeae0bcb9623a32ad",
+        "scripts/mainline/android/sensors-hal/sensors_core.h": "c6ad82b6c1b33a57c9c2cf4b18413afdf5e39f3822a705811ef980986fdf7709"
+      },
+      "status": "source recipe mapped; exact built-source receipt pending"
+    },
+    {
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text",
+      "path": "/vendor/bin/hw/android.hardware.thermal-service.a9",
+      "recipe": "scripts/mainline/android/thermal-hal/build.sh",
+      "recipe_sha256": "01aa808fa21312ea3c105dfee6926c4ac5e8e906344d3d1d831482c6afd5bf75",
+      "sha256": "14c53d19d0accb2be77c4de08e60033fe2eb30380da92bb7ca990e2e85199933",
+      "source_declared_licenses": [],
+      "sources": {
+        "scripts/mainline/android/thermal-hal/Thermal.cpp": "0e0b4717d6118e8e11b1b7e84b77db2cc10a96aa77fe0aad657b1f5f5d6855c5",
+        "scripts/mainline/android/thermal-hal/thermal_core.cpp": "150bf610405dc64cf9a1ac12f29bc203a5b8299981a1d2afe9f3decc8ca810cc",
+        "scripts/mainline/android/thermal-hal/thermal_core.h": "4a4e22cc221643cb03d554b684f6bd65b328fe9974cae3a05bb9bdb587c32c61"
+      },
+      "status": "source recipe mapped; exact built-source receipt pending"
+    },
+    {
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text",
+      "path": "/vendor/bin/hw/android.hardware.usb.gadget-service.a9",
+      "recipe": "scripts/mainline/usb/build.py",
+      "recipe_sha256": "9471c944dfb48b4f5cf411532667f7864d0a5c06d288602457eb5e0033501a4b",
+      "sha256": "2aeb2a6380d6588e2713da24705799f5a2b89844b12509da0017ca7890f8d67e",
+      "source_declared_licenses": [
+        "Apache-2.0"
+      ],
+      "sources": {
+        "scripts/mainline/usb/UsbGadget.cpp": "1f330c5cea35bfc51c5988a517579ec3f8e74a678957e790947056c1d7742cc0",
+        "scripts/mainline/usb/UsbGadget.h": "1492a9502b51537b4e731df58c008cdd363028fb3fce7ee17624f84776eb8969",
+        "scripts/mainline/usb/gadget_core.cpp": "09a13ffb3fa93d6491b04df006d349c410ef633a3abdad31ee3c95b7dd7987f8",
+        "scripts/mainline/usb/gadget_core.h": "66e8599119983981ecc304e719fc75405876fe319171ad6cc0e6b7cb79a7554a",
+        "scripts/mainline/usb/service.cpp": "5e45e7466cdb0142db1d571dcbcde5ac45b5a256619a07da828a1c11196ae00b"
+      },
+      "status": "source recipe mapped; exact built-source receipt pending"
+    },
+    {
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text",
+      "path": "/vendor/bin/hw/android.hardware.vibrator-service.a9",
+      "recipe": "scripts/mainline/vibration/build-hal.sh",
+      "recipe_sha256": "3c0264e44fa72faad9da0436ea8f325bcb22c86f923b66b9447fa918fed723c3",
+      "sha256": "29cbf1a1b0057b0085e2c3b68c0511f345d3709a0a66c7bc1088bfb1e2f86182",
+      "source_declared_licenses": [
+        "Apache-2.0"
+      ],
+      "sources": {
+        "scripts/mainline/vibration/Vibrator.cpp": "c8b808add78f7af78f2af1700a12780f53a3e3f4522727d54137f56c70db1e59"
+      },
+      "status": "source recipe mapped; exact built-source receipt pending"
+    },
+    {
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text",
+      "path": "/vendor/bin/hw/android.hardware.radio-service.a9",
+      "recipe": "scripts/mainline/cellular/build.py",
+      "recipe_sha256": "bd3bba268008bec61797f98bd749296f1ac626cc69e5213bf2733c03dce75012",
+      "sha256": "ed20b9e9a7d4fd89e0b673545497d74ed018492c9309efefa726efb8616725d2",
+      "source_declared_licenses": [
+        "Apache-2.0"
+      ],
+      "sources": {
+        "scripts/mainline/cellular/src/hal/service.cpp": "2883aa9123dc8741d68e0c56d83c262b60cdfeadcf4be8055de5203fbd60ee85"
+      },
+      "status": "source recipe mapped; exact built-source receipt pending"
+    }
+  ],
+  "path": "scripts/los24/release/notices/owned-source-map.json",
+  "repository": "h3-toolkit",
+  "revision": "b50e4c4ab1d0520643293706db0868d8bae2cc39",
+  "whole_file_sha256": "aacd8a09f16c5202fc17532bab3eda4d593135a7e09c8022ed99430586a3602c"
+}

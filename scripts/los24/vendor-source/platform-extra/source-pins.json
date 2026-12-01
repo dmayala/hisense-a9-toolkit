@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "manifest_sha256": "e7aa9ca161e18aeee63413fd0c77789fbca4bca739ad366807b5fdbd73c3376c",
+  "projects": [
+    {
+      "path": "hardware/qcom-caf/bootctrl",
+      "revision": "25092672e644459db328b43fd1c7c57cbff65c91",
+      "name": "LineageOS/android_hardware_qcom_bootctrl",
+      "tree": "2bc0b2c7b7cc38c45f13bf7fd1ae9361d27e8227",
+      "blobs": [
+        {
+          "path": "Android.bp",
+          "mode": "100644",
+          "git_blob": "4b2ecdc612f7097a33f9a57d643b036ff9834a08",
+          "sha256": "1b1d1a2791496fffd5eac78a249b35c4713cf228c417c06c85db80f79fbcb411",
+          "bytes": 915,
+          "published_copy": "source-declarations/hardware_qcom-caf_bootctrl__Android.bp"
+        },
+        {
+          "path": "NOTICE",
+          "mode": "100644",
+          "git_blob": "820d40c5f154b7afc0135f7ca3555bab35f14848",
+          "sha256": "7d0efddc00c65e357f59c0ae2d2de0c71501fc271660301dca4143d9a2d744a8",
+          "bytes": 1510,
+          "published_copy": "notices/hardware_qcom-caf_bootctrl__NOTICE"
+        },
+        {
+          "path": "METADATA",
+          "mode": "100644",
+          "git_blob": "d97975ca3b99b2c09e1d43944d83625c0aee561e",
+          "sha256": "0c5e478ce932b46a4caf164ecfa3e099f2508acc701e1b567a1436f8e3c01c95",
+          "bytes": 39
+        },
+        {
+          "path": "aidl/Android.bp",
+          "mode": "100644",
+          "git_blob": "6c098303ac85eeee3f8cc871db466ced6e37106b",
+          "sha256": "25a425bb75a49b1c86a7b6dde7bbd56938eddbe35e1b65c74366f22ea3c3826b",
+          "bytes": 2360,
+          "published_copy": "source-declarations/hardware_qcom-caf_bootctrl__aidl_Android.bp"
+        },
+        {
+          "path": "aidl/BootControl.cpp",
+          "mode": "100644",
+          "git_blob": "32be1acf8a1cbf369681ad850b34dfa997645197",
+          "sha256": "2a910ffb3b9ca37b2940d5d2512bc361d1ff154a02cdf16ecc64e9fd04cec130",
+          "bytes": 5573
+        },
+        {
+          "path": "aidl/BootControl.h",
+          "mode": "100644",
+          "git_blob": "4e88dacb86708c3ebe7d4ec74edb187eae19d8a6",
+          "sha256": "23db33616db1f2d0f11f7d07f0d33d77b5846e0a2c1ac48e4d7d16b71840850e",
+          "bytes": 2057
+        },
+        {
+          "path": "aidl/main.cpp",
+          "mode": "100644",
+          "git_blob": "b2038bad0ce90de04acd62b3d560a49f1cad7a84",
+          "sha256": "8028a20d421616619ed3cb808c9ce163840b0941ed7d81ff7acb81caf11dbfac",
+          "bytes": 1765
+        },
+        {
+          "path": "aidl/boot-service.qti.xml",
+          "mode": "100644",
+          "git_blob": "37236bc8f9610dd9c9b753431ae7506a3e32d2c5",
+          "sha256": "6fd2525ff6ff75166a8167bd8f7b244c9cac22270ad7d0284a20b6bcfa7a7202",
+          "bytes": 301
+        },
+        {
+          "path": "aidl/android.hardware.boot-service.qti.rc",
+          "mode": "100644",
+          "git_blob": "7903c73200542aedb6b61e865fe4a9d16ff9e9d5",
+          "sha256": "6fc5cb92af56344cffebbe7c23a2b9f366e1ccb0e317e014bcb1e7a624aad446",
+          "bytes": 244
+        },
+        {
+          "path": "1.1/libboot_control_qti/Android.bp",
+          "mode": "100644",
+          "git_blob": "5e902b80f59e1ac05feff63d9409631be33528c3",
+          "sha256": "cb834d4a9582592b5662589fab715d010559848b884b0c1ef65799d13b7d5ac8",
+          "bytes": 724,
+          "published_copy": "source-declarations/hardware_qcom-caf_bootctrl__1.1_libboot_control_qti_Android.bp"
+        },
+        {
+          "path": "1.1/libboot_control_qti/libboot_control_qti.cpp",
+          "mode": "100644",
+          "git_blob": "7aa8619edb71e0242ea4b77f894a025aab607f55",
+          "sha256": "0b33f58808616fce55b51e5f06a4f390735389c82aa199f3467cd6c0913f29a1",
+          "bytes": 26357
+        },
+        {
+          "path": "1.1/libboot_control_qti/libboot_control_qti.h",
+          "mode": "100644",
+          "git_blob": "837be77baa5c524fd93260703e1f063a17d8a10f",
+          "sha256": "13294e0fdd04241aaa000b1da885efe9c4c0dc09e954dcb71a743f2645316f53",
+          "bytes": 2270
+        },
+        {
+          "path": "gpt-utils/Android.bp",
+          "mode": "100644",
+          "git_blob": "7a845a3266bb8b845ab9ff6611ed1639f16f329d",
+          "sha256": "f053fcd8d8b24fcba9033189d48f13342381a9c8cbad1884237995c3937eaacf",
+          "bytes": 591,
+          "published_copy": "source-declarations/hardware_qcom-caf_bootctrl__gpt-utils_Android.bp"
+        },
+        {
+          "path": "gpt-utils/gpt-utils.cpp",
+          "mode": "100644",
+          "git_blob": "e1db6931afeaaee73efbe2bcf58c6d2a9a572d5c",
+          "sha256": "0d363f87139b28d34ab518e2fa618110aad6e53a12cceb905f80da8f2a39569e",
+          "bytes": 57036
+        },
+        {
+          "path": "gpt-utils/gpt-utils.h",
+          "mode": "100644",
+          "git_blob": "92d1e4f67b5b3d84def6055b5e497e4b43b85ab1",
+          "sha256": "b689612fe73bea2046048a8383d0f34109f283cd7568da56413a4ea0334e7596",
+          "bytes": 8967
+        },
+        {
+          "path": "gpt-utils/recovery-ufs-bsg.cpp",
+          "mode": "100644",
+          "git_blob": "c23973f8f9b9a5ff1ab6eac9f61900499cb8f110",
+          "sha256": "effc9aa4603c902dfb59629428d1d7a83e7449bf3a215a11b353f6ff1f3dfa1b",
+          "bytes": 8092
+        },
+        {
+          "path": "gpt-utils/recovery-ufs-bsg.h",
+          "mode": "100644",
+          "git_blob": "fafea5f9e93e8d0bc60ab990e8c27224c6d6f77c",
+          "sha256": "e70d77a35fe0a841965d9339bb3d085a9451a8a668cb04d1549adb50db11220a",
+          "bytes": 3944
+        }
+      ]
+    },
+    {
+      "path": "external/wpa_supplicant_8",
+      "revision": "1063d796b547c4cd2c23c21da72ed988ac70a84a",
+      "name": "LineageOS/android_external_wpa_supplicant_8",
+      "tree": "a83de41a4e115a1fd31fb1d86af5e558f663500f",
+      "blobs": [
+        {
+          "path": "Android.bp",
+          "mode": "100644",
+          "git_blob": "470dd0fa92e55832e2a77a42c1354b9e697ad3fe",
+          "sha256": "07992c86cbfbb245f14dde86df423e0f859dbaffd6b8076dcf86de89011606d3",
+          "bytes": 2848,
+          "published_copy": "source-declarations/external_wpa_supplicant_8__Android.bp"
+        },
+        {
+          "path": "LICENSE",
+          "mode": "120000",
+          "git_blob": "100b93820ade4c16225673b4ca62bb3ade63c313",
+          "sha256": "2b7814d3fca2e99e56c51b6ff2aa313ea6e9da6424804240aa8ad891fdfe0900",
+          "bytes": 6,
+          "link_target": "README",
+          "resolved_notice": {
+            "path": "README",
+            "mode": "100644",
+            "git_blob": "8392bb354fac34d6f5c946cb3869c9bed80e3075",
+            "sha256": "f1b5992bbdd015c3ccb7faaadd62ef58ed821e15b9329bf2ceb27511ccc3f562",
+            "bytes": 2351,
+            "published_copy": "notices/external_wpa_supplicant_8__LICENSE"
+          },
+          "notice_rule": "Git symlink blob is alias evidence only; full regular target README supplies published license text.",
+          "alias_blob_is_license_text": false
+        },
+        {
+          "path": "hostapd/Android.bp",
+          "mode": "100644",
+          "git_blob": "98fea7d55901a9b0f36334804b52a28170f60c73",
+          "sha256": "c8dcd8513f8b4fe559fded80a6a341b2093da6dbfe67bf6eb2c26124ce8c3b1f",
+          "bytes": 23507,
+          "published_copy": "source-declarations/external_wpa_supplicant_8__hostapd_Android.bp"
+        },
+        {
+          "path": "hostapd/src",
+          "mode": "120000",
+          "git_blob": "5cd551cf2693e4b4f65d7954ec621454c2b20326",
+          "sha256": "77f293f5f33722ef0977096aa214efed274ab65d55fe2f640a83cb6f2ef40db0",
+          "bytes": 6,
+          "alias_blob_is_license_text": false
+        },
+        {
+          "path": "hostapd/aidl/Android.bp",
+          "mode": "100644",
+          "git_blob": "2c10d78cf62166a857435844ec6c5eb6b8d96bb4",
+          "sha256": "9d06c62bd1d611b3387d850926ddcdc6c370d09525b3ee45dd9261b64f8b1643",
+          "bytes": 1329,
+          "published_copy": "source-declarations/external_wpa_supplicant_8__hostapd_aidl_Android.bp"
+        },
+        {
+          "path": "src/drivers/driver_nl80211_android.c",
+          "mode": "100644",
+          "git_blob": "9431a12d4dc0c34ee08a14ef7cab8d5b95f5577f",
+          "sha256": "f0dde27099922d8bbf31fbba13b65d87269fd19ef9d4b38becdb08377abec227",
+          "bytes": 4595
+        },
+        {
+          "path": "README",
+          "mode": "100644",
+          "git_blob": "8392bb354fac34d6f5c946cb3869c9bed80e3075",
+          "sha256": "f1b5992bbdd015c3ccb7faaadd62ef58ed821e15b9329bf2ceb27511ccc3f562",
+          "bytes": 2351,
+          "published_copy": "notices/external_wpa_supplicant_8__LICENSE"
+        },
+        {
+          "path": "COPYING",
+          "mode": "100644",
+          "git_blob": "7ca30301e28bd2a3e453a9ed58117bd9acbf0e1a",
+          "sha256": "a87ac4e333d0f120408a9d814e40c3672cd27f365af89b4f2f6631f7a9338953",
+          "bytes": 965,
+          "published_copy": "notices/external_wpa_supplicant_8__COPYING"
+        }
+      ]
+    },
+    {
+      "path": "device/google/cuttlefish",
+      "revision": "283645aacf6cdb56cc31a9362f54d412dbc132a1",
+      "name": "device/google/cuttlefish",
+      "tree": "4156349bff4677184427409d9f633edb45e4ba84",
+      "blobs": [
+        {
+          "path": "guest/hals/hostapd/Android.bp",
+          "mode": "100644",
+          "git_blob": "a72b3b78007017db5e5dd1be7368502981ea26df",
+          "sha256": "02e61aa6fe0fdaee845b08b7f9d2008cd0c1ca64c33d815dccdd84f13322c10c",
+          "bytes": 856,
+          "published_copy": "source-declarations/device_google_cuttlefish__guest_hals_hostapd_Android.bp"
+        },
+        {
+          "path": "guest/libs/wpa_supplicant_8_lib/Android.bp",
+          "mode": "100644",
+          "git_blob": "1f4982d9d399534f1d86748c4df59b5d6fa3713c",
+          "sha256": "e8eb88f0810004164fa4b1dcb653342458ac4ed7595236f2a79289434c143a50",
+          "bytes": 1039,
+          "published_copy": "source-declarations/device_google_cuttlefish__guest_libs_wpa_supplicant_8_lib_Android.bp"
+        },
+        {
+          "path": "guest/libs/wpa_supplicant_8_lib/driver_cmd_nl80211.c",
+          "mode": "100644",
+          "git_blob": "509479bef3c2196b66794906132601366e0a7cc3",
+          "sha256": "4192be224ee7b3268f4e70b8d38513b8d32cd0b60833da07db529dadadcfd12f",
+          "bytes": 2650
+        },
+        {
+          "path": "Android.bp",
+          "mode": "100644",
+          "git_blob": "ae52babf03516e7afcfb57e7b065d2d5ffce9f0c",
+          "sha256": "2580299ebf86ef24dbf06e497dae23ae91d8db61262fd9aea07721dee234143b",
+          "bytes": 5664,
+          "published_copy": "source-declarations/device_google_cuttlefish__Android.bp"
+        }
+      ]
+    },
+    {
+      "path": "external/icu",
+      "revision": "00c713278f65a4db343c388f0c4f8501f70387b9",
+      "name": "platform/external/icu",
+      "tree": "0953b1541eadad6ff14290cc1f47db89faff8be2",
+      "blobs": [
+        {
+          "path": "Android.bp",
+          "mode": "100644",
+          "git_blob": "dbf17f4e52704c3cd16d7ffc68bf6704f40ccbe4",
+          "sha256": "4f215fda9bbd711e403a0526fafe08f943427bd814881e21adb38c8115f622ff",
+          "bytes": 3740,
+          "published_copy": "source-declarations/external_icu__Android.bp"
+        },
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "git_blob": "6fdb4aa2f0879f5bb86515fda3e9c8cec10a0de1",
+          "sha256": "ea75d2e79a97f8dfc1e1ca04beedc432a47af4993e0cd659cef062050a57d3f9",
+          "bytes": 36620,
+          "published_copy": "notices/external_icu__LICENSE"
+        },
+        {
+          "path": "icu4c/Android.bp",
+          "mode": "100644",
+          "git_blob": "6c45893b12189bc490b66568aa020f5492a5a9c1",
+          "sha256": "bbec9e4049faaf08d7b9afeaf89dd1a4c318d9c9db97da4f2c981b461f75b52c",
+          "bytes": 2157,
+          "published_copy": "source-declarations/external_icu__icu4c_Android.bp"
+        },
+        {
+          "path": "icu4c/LICENSE",
+          "mode": "120000",
+          "git_blob": "ea5b60640b01f74e295037aa8a6b7d4ea278a739",
+          "sha256": "1e881ecf2862d01e6e5bc2b861e46886d2a6fb01499c0c508a209a7271b13cf2",
+          "bytes": 10,
+          "link_target": "../LICENSE",
+          "resolved_notice": {
+            "path": "LICENSE",
+            "mode": "100644",
+            "git_blob": "6fdb4aa2f0879f5bb86515fda3e9c8cec10a0de1",
+            "sha256": "ea75d2e79a97f8dfc1e1ca04beedc432a47af4993e0cd659cef062050a57d3f9",
+            "bytes": 36620,
+            "published_copy": "notices/external_icu__LICENSE"
+          },
+          "notice_rule": "Git symlink blob is alias evidence only; regular root LICENSE supplies full text.",
+          "alias_blob_is_license_text": false
+        },
+        {
+          "path": "icu4c/license.html",
+          "mode": "100644",
+          "git_blob": "24846726670049cb129f1d72a9dd097ded9712d1",
+          "sha256": "c62d7697c03979f5056d28b338fafc7a1152820f7b379adf4a9d88cd37160f96",
+          "bytes": 622,
+          "published_copy": "notices/external_icu__icu4c_license.html"
+        },
+        {
+          "path": "icu4c/source/common/Android.bp",
+          "mode": "100644",
+          "git_blob": "b254026cb36145465a061000b22af11bd8d73856",
+          "sha256": "6a7eb3eb9761f22adc4227af51e4cbd4f8759d26dde6aef50b2cfec5e85638c9",
+          "bytes": 3995,
+          "published_copy": "source-declarations/external_icu__icu4c_source_common_Android.bp"
+        },
+        {
+          "path": "icu4c/source/i18n/Android.bp",
+          "mode": "100644",
+          "git_blob": "58861ff011bdc65014e3605d0cc929f2f44b889c",
+          "sha256": "ff906f484c04992bef6b4c1895dc4435f5f65376707bdcc8c7e53014e572996e",
+          "bytes": 2956,
+          "published_copy": "source-declarations/external_icu__icu4c_source_i18n_Android.bp"
+        }
+      ]
+    },
+    {
+      "path": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "name": "LineageOS/android_hardware_interfaces",
+      "tree": "bdcf4e7ac57e923337c2ff44b21eac2cc773d1eb",
+      "blobs": [
+        {
+          "path": "boot/1.1/default/boot_control/Android.bp",
+          "mode": "100644",
+          "git_blob": "d0dcb59f5e9caee7b669de8ca3f53746625ac5b1",
+          "sha256": "d74594cf1df6a9ee9977487d38ada10b69a5d1daedbfc7fe4822878b3163a634",
+          "bytes": 1969,
+          "published_copy": "source-declarations/hardware_interfaces__boot_1.1_default_boot_control_Android.bp"
+        },
+        {
+          "path": "boot/1.1/default/boot_control/libboot_control.cpp",
+          "mode": "100644",
+          "git_blob": "9387c32b14b7a57880ae13936d331192b3015186",
+          "sha256": "e510ae5faea5be121e827c92755319aad45186f8ffe6c55d88c7c9184ba0da46",
+          "bytes": 15260
+        },
+        {
+          "path": "boot/1.1/default/boot_control/include/libboot_control/libboot_control.h",
+          "mode": "100644",
+          "git_blob": "572a8b678492dd77f17b05b0f3703b6a56a2b9c4",
+          "sha256": "39f17e7052a60faec59b27924bb7daa78e0be7fdf3fb6f4d6c77014f21814824",
+          "bytes": 3200
+        }
+      ]
+    },
+    {
+      "path": "bootable/recovery",
+      "revision": "c1ccd0b4a17557f97ed864b96f160674609c1c54",
+      "name": "LineageOS/android_bootable_recovery",
+      "tree": "3769f100619b7a6251c13ab60328650c852bf8fd",
+      "blobs": [
+        {
+          "path": "bootloader_message/Android.bp",
+          "mode": "100644",
+          "git_blob": "4d7dbae49f7eb3ed5e0ce364f7af9388a8d3e10b",
+          "sha256": "c91d56ecd17182407e35c59af7133c84fbfa664470d5521891e7e1e283a664e3",
+          "bytes": 2494,
+          "published_copy": "source-declarations/bootable_recovery__bootloader_message_Android.bp"
+        },
+        {
+          "path": "bootloader_message/bootloader_message.cpp",
+          "mode": "100644",
+          "git_blob": "1836e64927a17de71f7b5b1c3e4ce927901de083",
+          "sha256": "8c3b98ce48326ce332b767aad025f3ed04f93950e4937bdb45f0aaff20373628",
+          "bytes": 13425
+        }
+      ]
+    },
+    {
+      "path": "build/soong",
+      "revision": "a528a88bd553d2a449ad9338a3e944b89a164971",
+      "name": "LineageOS/android_build_soong",
+      "tree": "6cb3c4e356598a6ff00011ad02fa63c0ac46ca11",
+      "blobs": [
+        {
+          "path": "licenses/LICENSE",
+          "mode": "100644",
+          "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358,
+          "published_copy": "notices/build_soong__licenses_LICENSE"
+        }
+      ]
+    }
+  ],
+  "scope": "Selected defining blobs plus whole-project immutable tree pins; no working-file/cache sources",
+  "notice_copy_rule": "Every published_copy is sourced from a regular Git blob. mode120000 hashes pin alias bytes only; resolved_notice links exact regular target identity and full copied bytes."
+}

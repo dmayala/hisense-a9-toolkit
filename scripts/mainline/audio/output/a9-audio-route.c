@@ -13,6 +13,7 @@
 #include "routes.h"
 #define A9_QUIET_LOG(...) __android_log_print(ANDROID_LOG_ERROR, "A9AudioRoute", __VA_ARGS__)
 #include "../a9-audio-quiet.h"
+#include "a9-audio-period.h"
 struct pcm;
 struct pcm_config;
 struct pcm_params;
@@ -32,6 +33,7 @@ static int (*next_write)(struct pcm *, const void *, unsigned);
 static int (*next_read)(struct pcm *, void *, unsigned);
 static const char *(*next_error)(const struct pcm *);
 static int (*next_pcm_fd)(const struct pcm *);
+static int (*next_builtin_profile)(void *, const struct pcm_config *, unsigned);
 static pthread_once_t once = PTHREAD_ONCE_INIT;
 static void resolve(void) {
     next_open = dlsym(RTLD_NEXT, "pcm_open");
@@ -42,6 +44,16 @@ static void resolve(void) {
     next_read = dlsym(RTLD_NEXT, "pcm_read");
     next_error = dlsym(RTLD_NEXT, "pcm_get_error");
     next_pcm_fd = dlsym(RTLD_NEXT, "pcm_get_file_descriptor");
+    next_builtin_profile = dlsym(RTLD_NEXT, "profile_fill_builtin_device_info");
+}
+/* Fix the profile before proxy_prepare copies its config. This keeps the
+ * ALSA ring and proxy_get_latency's cached geometry consistent. */
+int profile_fill_builtin_device_info(void *profile, const struct pcm_config *config, unsigned frames) {
+    pthread_once(&once, resolve);
+    if (!next_builtin_profile) return 0;
+    int result = next_builtin_profile(profile, config, frames);
+    if (result) a9_fast_alsa_profile(profile, frames);
+    return result;
 }
 static int apply(int fd, const struct route_ctl *items, size_t count) {
     for (size_t i = 0; i < count; ++i) {

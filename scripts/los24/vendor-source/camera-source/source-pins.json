@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "project": "hardware/interfaces",
+  "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+  "path": "camera/provider/2.4/default/service.cpp",
+  "original_sha256": "106584cdec5d9510bd65d91179bc5d6dd4b83191615d95e7740f29604027706e",
+  "patched_sha256": "8f1b354cf191244dee0b7e8edee0773e23a95934b9e9cbf94022de899b42050a",
+  "change": "Use /dev/binder for the modern libui AIDL allocator client. HIDL camera RPC still uses /dev/hwbinder."
+}

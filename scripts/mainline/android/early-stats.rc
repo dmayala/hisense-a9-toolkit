@@ -1,8 +1,12 @@
-# The packaged Cuttlefish APEXes declare IPowerStats/Memtrack but have no lazy-start
-# interface line. SystemServer requests it before the boot class_start hal.
-# Start the existing read-only reporting services after APEX configs are parsed,
-# in the current post-fs-data event, before the queued zygote-start event.
+# The packaged Cuttlefish APEXes declare IPower/IPowerStats/Memtrack but have no
+# lazy-start interface lines. SystemServer can request them before class_start
+# hal, behind the synchronous early-boot GPU and E Ink setup actions.
+# Start the existing services after APEX configs are parsed, in the current
+# post-fs-data event, before the queued zygote-start event.
 on post-fs-data
+    # PowerManagerService.nativeInit connects to IPower/default synchronously.
+    # Starting statistics alone leaves that separate bootstrap dependency late.
+    start vendor.power-default
     start vendor.power.stats-default
     # Stock memtrack has an interface line for early discovery. The packaged
     # AIDL example lacks it; SystemServer.startMemtrackProxyService waits here.

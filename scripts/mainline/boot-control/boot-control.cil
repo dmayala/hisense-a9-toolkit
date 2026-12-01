@@ -1,0 +1,14 @@
+; Reuse stock QTI markBootSuccessful: GPT success bits on paired slot entries.
+; Whole UFS LUNs get their own type. Raw access inherently includes partition
+; sectors, as on stock; no separate NV/persist partition-node grant is added.
+(type a9_bootctrl_gpt_device)
+(roletype object_r a9_bootctrl_gpt_device)
+(typeattributeset dev_type (a9_bootctrl_gpt_device))
+(allow hal_bootctl_default a9_bootctrl_gpt_device (blk_file (open read write getattr ioctl lock append map)))
+; QTI enumerates named paired partitions and resolves their parent disk.
+(allow hal_bootctl_default dev_type (blk_file (getattr)))
+(allow hal_bootctl_default block_device_202504 (dir (open read getattr search)))
+(allow hal_bootctl_default block_device_202504 (lnk_file (read getattr)))
+(allow hal_bootctl_default device_202504 (dir (open read getattr search)))
+; Preserve the existing root diagnostic domain's read-only whole-disk access.
+(allow a9ml_rootsh a9_bootctrl_gpt_device (blk_file (read open getattr ioctl)))

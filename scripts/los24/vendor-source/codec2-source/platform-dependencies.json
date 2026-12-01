@@ -1,0 +1,485 @@
+{
+  "schema": 1,
+  "qualification": "Exact selected source/interface/blueprint bytes; full source-project closure and native ELF/meta_lic qualification remain coordinator obligations. No binary donors.",
+  "projects": [
+    {
+      "project": "frameworks/av",
+      "selected_revision": "bf04f19d4512beee3c846535f1ef1b05268c41f4",
+      "public_repository": "https://github.com/LineageOS/android_frameworks_av",
+      "public_revision": "937eb9047ec2f88620f1f6a4d9e407f6c869d91a",
+      "files": [
+        {
+          "path": "Android.bp",
+          "sha256": "8117d146572e33f97314b2dafe5e5c28769a3551800e891a354fa6241258b0a8",
+          "bytes": 2118,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc",
+          "bytes": 17680,
+          "role": "license",
+          "public_revision_matches": true,
+          "notice_copy": "notices/frameworks_av__NOTICE"
+        },
+        {
+          "path": "media/codec2/vndk/Android.bp",
+          "sha256": "972e2026546a1c89484c9cd74a0f673a2d0c112ee88c4e80a41c4686dd9036a8",
+          "bytes": 5903,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/codec2/vndk/include/C2BufferPriv.h",
+          "sha256": "f7502678635efed1984e7aaa304cd2cdc031a70dcd8f1ffda7faa263354e05e4",
+          "bytes": 4052,
+          "role": "interface",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/codec2/vndk/internal/C2BlockInternal.h",
+          "sha256": "16d71e49cefca1a9f7bffd2fe0015255f3100cb74cbe2ca7e89d182753c6dba1",
+          "bytes": 20223,
+          "role": "interface",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/codec2/hal/hidl/1.1/utils/Android.bp",
+          "sha256": "3b0ea23a0b51ce8c8fbe71781e9d3e672dadc38adac9776aca9c6b6fcfe8b039",
+          "bytes": 4176,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/codec2/hal/hidl/1.2/utils/Android.bp",
+          "sha256": "2808932123c80a60139476f09909690ae060123c7459e4cf5c8034ac092b2408",
+          "bytes": 5016,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentStore.h",
+          "sha256": "a7a5ba563e48ab6cdd59f951003f157ee3dce1189f167db0bd93be53dc97052e",
+          "bytes": 6466,
+          "role": "interface",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/codec2/components/base/Android.bp",
+          "sha256": "500a07e9efd8bbffb00fe3e78631c41cd5cadca25f1a6054e356052b338b7e6f",
+          "bytes": 4095,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/codec2/sfplugin/utils/Android.bp",
+          "sha256": "22d4c83c002ccce1e7baf521905780342107245835486dc0a53e9fa5075e1a40",
+          "bytes": 1471,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/module/bqhelper/Android.bp",
+          "sha256": "a0aafdfe892ddef59b9a4b50887bbba630efb111f374e9947519c7be036ba30d",
+          "bytes": 2222,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/module/bufferpool/2.0/Android.bp",
+          "sha256": "b61e2c18af51833a3021c5a680b5e4c990618fcaaf9b7b4ee3f91a139eb09bf4",
+          "bytes": 1698,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/module/minijail/Android.bp",
+          "sha256": "be13839f9cee21bffb4fb422299ae364c91f96ae4f2381fbf9e5e9409613d540",
+          "bytes": 1175,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/module/foundation/Android.bp",
+          "sha256": "6414924a1cd58e1614c378ca5cd1ba3914a2df7e6af1b6997357e5f87b1a37d7",
+          "bytes": 4973,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/codec2/core/Android.bp",
+          "sha256": "1647180fa8cf9618c2d3ad53b259ff1bbe3f7fe63d687cbf9560a6240e8120a0",
+          "bytes": 1526,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/codec2/hal/hidl/1.0/utils/Android.bp",
+          "sha256": "a1b3d34bc2c68a8d90ac33ee59f6370937771c791ec431b785909f461d9d116a",
+          "bytes": 3727,
+          "role": "declaration",
+          "public_revision_matches": true
+        }
+      ]
+    },
+    {
+      "project": "frameworks/native",
+      "selected_revision": "46018f54b42489de960c62c3db9de131abce43ea",
+      "public_repository": "https://github.com/LineageOS/android_frameworks_native",
+      "public_revision": "46018f54b42489de960c62c3db9de131abce43ea",
+      "files": [
+        {
+          "path": "Android.bp",
+          "sha256": "ee3f0f2a8cbce321a732b70bc886988efa7e8d8fb5d89ab7876d95ef709beca4",
+          "bytes": 3334,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "libs/ui/Android.bp",
+          "sha256": "0be359d49e3a983969c07ca55ae5a11cea162bc9339f0b3c991d383418d93765",
+          "bytes": 7288,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "libs/ui/include/ui/GraphicBuffer.h",
+          "sha256": "db733b8c216ec0319e9663d2a15882910ae85b81a441402cf309452334ab3c9a",
+          "bytes": 13178,
+          "role": "interface",
+          "public_revision_matches": true
+        },
+        {
+          "path": "libs/nativewindow/Android.bp",
+          "sha256": "b4dc0315af877f201fd102ae899b79476ee5939075a73a5b7aefadaee2e8940f",
+          "bytes": 3431,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc",
+          "bytes": 17680,
+          "role": "license",
+          "notice_copy": "notices/frameworks_native__NOTICE"
+        }
+      ]
+    },
+    {
+      "project": "hardware/interfaces",
+      "selected_revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "public_repository": "https://github.com/LineageOS/android_hardware_interfaces",
+      "public_revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "files": [
+        {
+          "path": "Android.bp",
+          "sha256": "32bf5d5e9e591a16873394e50e0adba16ccd4951917d2041767c8253cc8122ea",
+          "bytes": 2281,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358,
+          "role": "license",
+          "public_revision_matches": true,
+          "notice_copy": "notices/hardware_interfaces__NOTICE"
+        },
+        {
+          "path": "media/c2/1.0/Android.bp",
+          "sha256": "24576d74f4453b406b88f08a4bb47b604815ac07022fce85564b2431ac8555ad",
+          "bytes": 1426,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/c2/1.1/Android.bp",
+          "sha256": "f5ad3c0d8f2da59513d567836f4fa30a97e7a95ce4a700cf67f6a49833e46825",
+          "bytes": 1254,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/c2/1.2/Android.bp",
+          "sha256": "56ee8611e6a60c17a859461857c735240dbfa5959c68002d620ea1f818c7da68",
+          "bytes": 1316,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/c2/1.2/IComponentStore.hal",
+          "sha256": "fcd17fb86c1b5570c8b55d855fd2ab93e4a2c6629d9ba9374372928469aad961",
+          "bytes": 2516,
+          "role": "interface",
+          "public_revision_matches": true
+        },
+        {
+          "path": "media/bufferpool/2.0/Android.bp",
+          "sha256": "7927eacdd48f971d96c8ca62f0c4b6b66dc8c8d2f8e29c2ab58b015882d393ad",
+          "bytes": 895,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "graphics/bufferqueue/2.0/Android.bp",
+          "sha256": "49c920c08c5aaeb63d679f26d86f538be6dea0a517a11f3570c02eac79bac546",
+          "bytes": 1059,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "graphics/common/1.0/Android.bp",
+          "sha256": "e57a21c02fc354f1a8d05ca8a8d6cef2c3eca3b90b46a2efca3127ee5d2c21ef",
+          "bytes": 824,
+          "role": "declaration",
+          "public_revision_matches": true
+        }
+      ]
+    },
+    {
+      "project": "external/libchrome",
+      "selected_revision": "0aba0dccfcd93d8303678a4beb61594f7582c73c",
+      "public_repository": "https://github.com/LineageOS/android_external_libchrome",
+      "public_revision": "0aba0dccfcd93d8303678a4beb61594f7582c73c",
+      "files": [
+        {
+          "path": "Android.bp",
+          "sha256": "026e28c7b1a309327b9313a3d15bc4026a749b70c561b7124e337fee797aaa65",
+          "bytes": 61689,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "7a209dd1b94cabdb5ea9c6f9164b9546ffa5daaa671e7767d49510db055f5c51",
+          "bytes": 1559,
+          "role": "license",
+          "public_revision_matches": true,
+          "notice_copy": "notices/external_libchrome__NOTICE"
+        },
+        {
+          "path": "base/bind.h",
+          "sha256": "0a5c281222b7ed05e208bb255ec597c6386314d02e57b8f7f871dc9445e9dcc4",
+          "bytes": 18914,
+          "role": "interface",
+          "public_revision_matches": true
+        },
+        {
+          "path": "base/callback.h",
+          "sha256": "14acefaa5942c15a522d943d88422e8f1d6e861998248ed2654b303752434ebf",
+          "bytes": 5644,
+          "role": "interface",
+          "public_revision_matches": true
+        }
+      ]
+    },
+    {
+      "project": "external/libyuv",
+      "selected_revision": "49130481509c59cdd486a05595fd809adafedf39",
+      "public_repository": "https://github.com/LineageOS/android_external_libyuv",
+      "public_revision": "49130481509c59cdd486a05595fd809adafedf39",
+      "files": [
+        {
+          "path": "Android.bp",
+          "sha256": "3ec9cfb2a6349048dad2ff1ea87309e371a2a463c0eef0e645f6aab97c5b39ee",
+          "bytes": 5784,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f",
+          "bytes": 1506,
+          "role": "license",
+          "public_revision_matches": true,
+          "notice_copy": "notices/external_libyuv__LICENSE"
+        },
+        {
+          "path": "PATENTS",
+          "sha256": "4da84211f947c6f9f7dd8fbce513e1522e01833407ae732b8c9a2bbb75fed495",
+          "bytes": 1387,
+          "role": "license",
+          "public_revision_matches": true,
+          "notice_copy": "notices/external_libyuv__PATENTS"
+        }
+      ]
+    },
+    {
+      "project": "external/googletest",
+      "selected_revision": "9bcfc87429e9a9e02ccf2b8424b748f05c4842a5",
+      "public_repository": "https://github.com/LineageOS/android_external_googletest",
+      "public_revision": "9bcfc87429e9a9e02ccf2b8424b748f05c4842a5",
+      "files": [
+        {
+          "path": "googletest/Android.bp",
+          "sha256": "477d0c399a4a2a0a04f70ec00a5c67a686b0ed8f159762e4333d84105e2cf498",
+          "bytes": 3388,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "googletest/LICENSE",
+          "sha256": "1e881ecf2862d01e6e5bc2b861e46886d2a6fb01499c0c508a209a7271b13cf2",
+          "bytes": 10,
+          "role": "license",
+          "public_revision_matches": true,
+          "notice_copy": "notices/external_googletest__googletest_LICENSE"
+        }
+      ]
+    },
+    {
+      "project": "hardware/libhardware",
+      "selected_revision": "d7f13275b6a210f56110b46609a2e83b2feccd99",
+      "public_repository": "https://github.com/LineageOS/android_hardware_libhardware",
+      "public_revision": "d7f13275b6a210f56110b46609a2e83b2feccd99",
+      "files": [
+        {
+          "path": "Android.bp",
+          "sha256": "539b05c4ad99f35bf4cbb8fcc649370f3fa5b8425d5f30cc6f15dce4030440c7",
+          "bytes": 4345,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a",
+          "bytes": 10695,
+          "role": "license",
+          "public_revision_matches": true,
+          "notice_copy": "notices/hardware_libhardware__NOTICE"
+        }
+      ]
+    },
+    {
+      "project": "system/libhidl",
+      "selected_revision": "061055fc4dad78e5d25a77d9217001794656f16b",
+      "public_repository": "https://github.com/LineageOS/android_system_libhidl",
+      "public_revision": "061055fc4dad78e5d25a77d9217001794656f16b",
+      "files": [
+        {
+          "path": "Android.bp",
+          "sha256": "6e997721960773fce46b2fb0d15adea77ab7e99a1f82aeed43635ae4db8fa889",
+          "bytes": 5721,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358,
+          "role": "license",
+          "public_revision_matches": true,
+          "notice_copy": "notices/system_libhidl__NOTICE"
+        },
+        {
+          "path": "transport/Android.bp",
+          "sha256": "1e240eb4f8b3ca3fbf449e125d66ff6330340fd7191ad3637ccc8127261e5486",
+          "bytes": 1078,
+          "role": "declaration",
+          "public_revision_matches": true
+        }
+      ]
+    },
+    {
+      "project": "system/core",
+      "selected_revision": "65d661b1a536701e8b118be4e9728d7b5ca727c9",
+      "public_repository": "https://github.com/LineageOS/android_system_core",
+      "public_revision": "65d661b1a536701e8b118be4e9728d7b5ca727c9",
+      "files": [
+        {
+          "path": "libutils/Android.bp",
+          "sha256": "dd6de537de330cb420b63883da38c739aa1ab7f9256fa22c2bb630e28909a3bb",
+          "bytes": 8090,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "libutils/NOTICE",
+          "sha256": "38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a",
+          "bytes": 10695,
+          "role": "license",
+          "public_revision_matches": true,
+          "notice_copy": "notices/system_core__libutils_NOTICE"
+        },
+        {
+          "path": "libcutils/Android.bp",
+          "sha256": "66180b77e91a6e6977540780c557d9fa84ef10cccc3fd19ce66a62c2d8d9fda2",
+          "bytes": 7715,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "libcutils/NOTICE",
+          "sha256": "38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a",
+          "bytes": 10695,
+          "role": "license",
+          "public_revision_matches": true,
+          "notice_copy": "notices/system_core__libcutils_NOTICE"
+        }
+      ]
+    },
+    {
+      "project": "system/logging",
+      "selected_revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "public_repository": "https://github.com/LineageOS/android_system_logging",
+      "public_revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "files": [
+        {
+          "path": "liblog/Android.bp",
+          "sha256": "6d338a6006e1b7aff334cca19930f45c6c5d7fcd67823591ad0636e29be7c1b4",
+          "bytes": 6450,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "liblog/NOTICE",
+          "sha256": "f09747e3bc87e0ec3bdea983b37e18eeda223e01e678f76418a8a731ed8f590f",
+          "bytes": 10695,
+          "role": "license",
+          "public_revision_matches": true,
+          "notice_copy": "notices/system_logging__liblog_NOTICE"
+        }
+      ]
+    },
+    {
+      "project": "external/libcxx",
+      "selected_revision": "88894a62bb97313ed9bf79a546f1486de4b2e723",
+      "public_repository": "https://github.com/LineageOS/android_external_libcxx",
+      "public_revision": "88894a62bb97313ed9bf79a546f1486de4b2e723",
+      "files": [
+        {
+          "path": "Android.bp",
+          "sha256": "62aebe1aef2385ce1b233c3675bb570f328fa1c2feb5ad266d2087a8699f1c50",
+          "bytes": 345,
+          "role": "declaration",
+          "public_revision_matches": true
+        },
+        {
+          "path": "LICENSE.TXT",
+          "sha256": "c1938c0e9e90639d1e8f5a7f6bebaab83a3642e0ee44295a4c69934686d0bda8",
+          "bytes": 3493,
+          "role": "license",
+          "public_revision_matches": true,
+          "notice_copy": "notices/external_libcxx__LICENSE.TXT"
+        }
+      ]
+    },
+    {
+      "project": "prebuilts/clang/host/linux-x86",
+      "selected_revision": "29182889399818f97baa65ea238c80e8117981eb",
+      "public_repository": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86",
+      "public_revision": "29182889399818f97baa65ea238c80e8117981eb",
+      "files": [
+        {
+          "path": "Android.bp",
+          "sha256": "d6c17476ae87bdd901e07bb2cc5ddbaeff4ce70569aa476ea40c7e119d521e1b",
+          "bytes": 17607,
+          "role": "declaration"
+        }
+      ]
+    }
+  ],
+  "runtime_provider_note": "libc++ is a platform llvm_prebuilt_library_shared declared by prebuilts/clang/host/linux-x86, not external/libcxx source. Public toolchain archive/source/license qualification must follow the coordinator plan. external/libcxx LICENSE.TXT is reference notice, not proof of the selected toolchain version."
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "EXPORT-LAYERS",
+    "status": "OPEN",
+    "fact": "Five accepted H3 snapshots precede D2 public/owner split, RC1-G LSUI correction and the new entry point.",
+    "fix": "Merge source commits and freeze five new exports with fresh tree hashes; keep original H3 dry runs as evidence."
+  },
+  {
+    "id": "LOCAL-PROJECT-COMMITS",
+    "status": "FIXED-SOURCE",
+    "fact": "Recorded r4 manifest named six local heads unavailable from public LineageOS.",
+    "fix": "New1239-project manifest uses public bases; four full source deltas published. Local Launcher and cosmetic overlay branches are omitted for plain visuals."
+  },
+  {
+    "id": "PATCH-ORDER",
+    "status": "FIXED-SOURCE",
+    "fact": "Naively replaying old companion patches after complete r4 deltas caused two conflicts; that failed preflight is retained.",
+    "fix": "Canonical six-patch sequence now passes actual isolated Git-index checks. Old numbered companions are archived/reference-only; do not apply them twice. Device/API/native matching still needs compilation."
+  },
+  {
+    "id": "DONOR-VENDOR",
+    "status": "OPEN",
+    "fact": "RC1-A copies private R131 vendor, then H3 copies R7 vendor and edits it. Removing identifiers does not establish source-to-binary closure.",
+    "fix": "Construct a new zeroed vendor filesystem from659 owner inputs, original owner transforms, pinned public firmware and every named source-built/native producer output, preserving declared labels/modes. No inherited donor bytes/slack."
+  },
+  {
+    "id": "DONOR-BOOT",
+    "status": "OPEN",
+    "fact": "RC1-A and RC1-G swap inherit private R131/R7 boot headers and ramdisk.",
+    "fix": "Generate ramdisk and v2/page4096 boot header from published init/fstab/file_contexts and fixed mkbootimg options; use clean RC1-G Image/DTB/DTBO. Publish all member/header metadata and run ABL check."
+  },
+  {
+    "id": "NATIVE-PRODUCERS",
+    "status": "OPEN",
+    "fact": "H3 binds227/259 compliance rows, only5 existing outputs byte-match; other retained files lack complete producer materialization/ABI proof.",
+    "fix": "Build named LOS modules with native licensing metadata, apply recorded packaging transforms, replace matching installed paths and rerun linker/ABI/runtime tests; never infer source from basename."
+  },
+  {
+    "id": "HAL-HELPERS",
+    "status": "OPEN",
+    "fact": "Published owned-source map has26 entries, with incomplete exact build revisions/recipes for retained binaries.",
+    "fix": "hal-helpers.json records every mapping. Wire each production source/compiler flags/dependencies/install metadata into Soong or pinned cross-build; omit optional diagnostics without source-equivalent proof."
+  },
+  {
+    "id": "RECOVERY-HELPER",
+    "status": "FIXED-SOURCE",
+    "fact": "RC1-F package.py requires an externally supplied static helper.",
+    "fix": "The public source plan stages owner-lp.cpp+Android.bp and builds a9-owner-lp with native LOS recovery libraries; require its actual ELF/self-test/build receipt, not the retained helper."
+  },
+  {
+    "id": "OPTIONAL-LEGACY-SERVER",
+    "status": "FIXED-SOURCE",
+    "fact": "Old provenance mentions a9_eink_server without exact reproducible binary/source proof.",
+    "fix": "Keep the RC1-C omission. No product or init service references to the legacy binary are permitted; use the source-built active mainline daemon."
+  },
+  {
+    "id": "VISUAL-ASSETS",
+    "status": "FIXED-SOURCE",
+    "fact": "Local Launcher glyph/wallpaper assets and historical custom boot animation do not have a complete public source/licence chain.",
+    "fix": "Use public upstream Launcher3 and Lineage boot animation, plain product default, no custom wallpaper/glyph cache. Preserve licensed OFL fonts and hardware E Ink RRO/Parts."
+  },
+  {
+    "id": "CLOCK-FONT",
+    "status": "FIXED-SOURCE",
+    "fact": "Framework delta contains a binary clock font.",
+    "fix": "Exact SHA7fb917c8 matches the public device Atkinson-Regular font; copy it with OFL.txt through copy-inputs.json instead of embedding an unexplained binary patch."
+  },
+  {
+    "id": "COMPAT-PLATFORM",
+    "status": "OPEN",
+    "fact": "Current assembly consumes retained GSI/Cuttlefish VNDK/APEX libraries through private caches.",
+    "fix": "Acquire exact public upstream artifacts with URLs/hashes/terms or build compatible modules from pinned upstream and revalidate ABI. These37 public inputs must never be disguised as owner stock."
+  },
+  {
+    "id": "CAMERA-GPU",
+    "status": "OPEN",
+    "fact": "libcamera/Mesa recipes carry fixed source identities but use retained sysroots/provider dependencies and host NDK paths.",
+    "fix": "Manifest pins libcamera191e2021/Mesaddaf85e3/libdrma8e5e10; fetch fresh, apply recorded patches, rebuild all dependencies in pinned toolchain and package source-generated CCM; publish dependency/ABI receipts."
+  },
+  {
+    "id": "BOOTSTRAP-TOOLS",
+    "status": "OPEN",
+    "fact": "Container tag Ubuntu24.04, apt repositories, repo bootstrap and fixed Nix store paths are host-state dependencies.",
+    "fix": "Use the pinned repo commit and fixed nixpkgs toolchain closure or immutable OCI digest+package snapshot; trace all loader/tool inputs. Never approve all /usr or /nix/store as an input root."
+  },
+  {
+    "id": "PRIVATE-REPORTS-AND-GIT",
+    "status": "OPEN",
+    "fact": "Controllers read private integration reports, result JSON, Git clone metadata, shared locks and fixed output directories.",
+    "fix": "Replace gate-report paths with verified public source/producer receipts; accept explicit approved roots and fresh workspace paths. Export folder trees do not supply private clone Git metadata."
+  },
+  {
+    "id": "IDENTITY-SELECTION",
+    "status": "OPEN",
+    "fact": "Current final checks load one developer private denylist/device JSON.",
+    "fix": "Accept the builder own identifier selection as owner-local input; redact values in reports and retain the same final image/decoded-container checks. No donor selection files."
+  },
+  {
+    "id": "COMPLETE-TRACE",
+    "status": "OPEN",
+    "fact": "No complete outsider build trace or two-run full-tuple result exists.",
+    "fix": "Collect every filesystem read/process input for all manifest stages in an isolated build; unknown/truncated paths or unpinned upstream trees fail. Compare clean-build outputs and run all existing final gates before closing R3/R17."
+  },
+  {
+    "id": "NATIVE-SOURCE-MATCH",
+    "status": "OPEN",
+    "fact": "Canonical source captures frozen r4 project heads plus the selected native reader guard and plain visuals; latest device/API behavior has not been compiled and compared with the final tuple.",
+    "fix": "Build the full source candidate and all device consumers, resolve any required companion rebase explicitly, then pin final source/output/ABI receipts. Do not call the source-only preflight final binary equivalence."
+  }
+]

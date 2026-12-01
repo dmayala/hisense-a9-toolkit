@@ -1,0 +1,4 @@
+scripts/mainline/cellular/stock/compat/rtp-getline.c
+/* RTP-only compatibility for the stock minijail EOF/errno check.
+ * Keep the seccomp policy and all genuine getline/getdelim errors intact.
+ */

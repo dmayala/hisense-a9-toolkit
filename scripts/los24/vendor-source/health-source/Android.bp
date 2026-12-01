@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: Apache-2.0
+// Staged by stage.py. The historical storage package has its own Android.bp.
+package {
+    default_applicable_licenses: ["rc1m_health_source_license"],
+}
+license {
+    name: "rc1m_health_source_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["LICENSE"],
+}
+cc_binary {
+    name: "rc1m_health_real",
+    stem: "android.hardware.health-service.cuttlefish",
+    vendor: true,
+    relative_install_path: "hw",
+    srcs: ["health-aidl.cpp"],
+    cflags: ["-Wall", "-Werror"],
+    static_libs: [
+        "android.hardware.health-V5-ndk",
+        "libbase",
+        "libbatterymonitor",
+        "libcutils",
+        "libhealth_aidl_impl",
+        "libhealthloop",
+        "libutils",
+    ],
+    shared_libs: ["libbinder_ndk", "liblog"],
+    stl: "c++_static",
+    // The existing A9 integration owns init/VINTF. Do not add CF APEX/init/XML.
+}

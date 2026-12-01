@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: Apache-2.0
+package { default_applicable_licenses: ["a9_rc1m_minigbm_license"] }
+license {
+    name: "a9_rc1m_minigbm_license",
+    license_kinds: ["SPDX-license-identifier-Apache-2.0", "SPDX-license-identifier-BSD", "SPDX-license-identifier-MIT"],
+    license_text: ["LICENSE"],
+}
+cc_library_shared {
+    name: "a9_rc1m_minigbm_gralloc",
+    stem: "libminigbm_gralloc",
+    defaults: ["minigbm_cros_gralloc_defaults"],
+    cflags: ["-DHAS_DMABUF_SYSTEM_HEAP"],
+    srcs: [
+        "amdgpu.c",
+        "backend_mock.c",
+        "dma_heap.c",
+        "drv.c",
+        "drv_array_helpers.c",
+        "drv_helpers.c",
+        "dumb_driver.c",
+        "i915.c",
+        "mediatek.c",
+        "msm.c",
+        "rockchip.c",
+        "vc4.c",
+        "virtgpu.c",
+        "virtgpu_cross_domain.c",
+        "virtgpu_virgl.c",
+        "xe.c",
+        "cros_gralloc/cros_gralloc_buffer.cc",
+        "cros_gralloc/cros_gralloc_driver.cc",
+        "cros_gralloc/cros_gralloc_helpers.cc",
+    ],
+    local_include_dirs: ["."],
+    compile_multilib: "64",
+    installable: false,
+}
+cc_binary {
+    name: "a9_rc1m_minigbm_layout_probe",
+    defaults: ["minigbm_cros_gralloc_defaults"],
+    srcs: ["layout-probe.cpp"],
+    cflags: ["-UNDEBUG"],
+    shared_libs: ["a9_rc1m_minigbm_gralloc"],
+    local_include_dirs: ["."],
+    ldflags: ["-Wl,--export-dynamic"],
+    compile_multilib: "64",
+    installable: false,
+}

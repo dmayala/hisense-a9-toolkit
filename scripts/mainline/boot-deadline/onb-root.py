@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """Native B commands on stdin; framework calls belong to ordinary adb shell."""
 from pathlib import Path
+import argparse
+import importlib.util
 import os
 import re
 import shlex
 import subprocess as sp
 import sys
 import tempfile
+import time
+
+spec = importlib.util.spec_from_file_location('adb_host', Path(__file__).with_name('adb_host.py'))
+adb_host = importlib.util.module_from_spec(spec); spec.loader.exec_module(adb_host)
 
 
 def error_kind(output):
@@ -31,9 +37,20 @@ def report_result(result):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--timeout', type=float, default=100,
+                        help='total push/execution budget in seconds (default: 100)')
+    options = parser.parse_args()
+    if not 0 < options.timeout <= 100:
+        parser.error('--timeout must be >0 and <=100')
+    end = time.monotonic() + options.timeout
+    def budget(limit):
+        return max(.001, min(limit, end-time.monotonic()))
+
     if os.environ.get('A9_BTRY_IN_HOOK') != '1':
         raise RuntimeError('root helper must run inside the B hook')
     adb = os.environ['ADB']
+    host = adb_host.Host(adb)
     out = Path(os.environ['A9_BTRY_LOGS'])
     source = ('exec 2>&1\nset -e\n'
               'trap \'r=$?; [ "$r" -eq 0 ] || printf '
@@ -61,8 +78,8 @@ def main():
         try:
             print(f'ONB root step={os.environ.get("A9_BTRY_ROOT_STEP", "native")} '
                   f'transport={kind} push={remote}', file=sys.stderr, flush=True)
-            pushed = sp.run([adb, 'push', str(script), remote], text=True,
-                            stdout=sp.PIPE, stderr=sp.STDOUT, timeout=30)
+            pushed = host.run([adb, 'push', str(script), remote], text=True,
+                            stdout=sp.PIPE, stderr=sp.STDOUT, timeout=budget(30))
             sys.stderr.write(pushed.stdout)
             failure_output = pushed.stdout
             if pushed.returncode:
@@ -70,8 +87,8 @@ def main():
                 raise RuntimeError(f'Native script push failed rc={pushed.returncode}')
             phase = 2
             print(f'ONB root execute: {shlex.join(args)}', file=sys.stderr, flush=True)
-            r = sp.run(args, input=input_text, text=True, stdout=sp.PIPE,
-                       stderr=sp.STDOUT, timeout=70)
+            r = host.run(args, input=input_text, text=True, stdout=sp.PIPE,
+                       stderr=sp.STDOUT, timeout=budget(70))
             code = r.returncode; phase = 3
             failure_output = r.stdout
             report_result(r)

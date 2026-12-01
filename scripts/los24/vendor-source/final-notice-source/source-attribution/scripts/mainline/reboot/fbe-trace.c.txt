@@ -1,0 +1,3 @@
+scripts/mainline/reboot/fbe-trace.c
+// SPDX-License-Identifier: Apache-2.0
+// Observe the existing stock Keymaster path. Never retry, upgrade or replace keys.

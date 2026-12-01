@@ -42,6 +42,15 @@ def main():
              ('a9ml_rootsh','sysfs_batteryinfo','file','write',0),
              ('a9ml_rootsh','a9ml_sysfs_drain_control','file','write',1),
              ('a9ml_rootsh','debugfs_wakeup_sources','file','read',1),
+             ('a9ml_rootsh','sysfs_wakeup','dir','search',1),
+             ('a9ml_rootsh','sysfs_wakeup','dir','read',1),
+             ('a9ml_rootsh','sysfs_wakeup','lnk_file','read',1),
+             ('a9ml_rootsh','sysfs_wakeup','file','read',1),
+             ('a9ml_rootsh','sysfs_wakeup','file','write',0),
+             ('a9ml_rootsh','sysfs_wake_lock','file','read',1),
+             ('a9ml_rootsh','sysfs_wake_lock','file','write',0),
+             ('a9ml_rootsh','sysfs_power','file','write',0),
+             ('vendor_init','sysfs_wake_lock','file','write',1),
              ('shell','a9ml_sysfs_drain_control','file','write',0)]
     with (out/'query.log').open('w') as log:
         for subject,target,cls,perm,expected in queries:

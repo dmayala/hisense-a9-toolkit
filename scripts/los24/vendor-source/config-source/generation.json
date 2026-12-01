@@ -1,0 +1,23 @@
+{
+  "kind": "pure-source-generation",
+  "native_build": false,
+  "device_test": false,
+  "source_map_sha256": "ffc1d3922652bc8aca63572a38d36b8b9feb2fadcfe02535d21d5152ddeb7392",
+  "producer_sha256": "a13a717b7904d761e1ad183b2cf24c59fe12d4510b00f109bee75be862d15358",
+  "outputs": {
+    "vendor/etc/audio_policy_engine_configuration.xml": "96fdcb6a1957687d04ccb115eb0dc6ea75219c7a501d38c8df2e196126bb996f",
+    "vendor/etc/audio_policy_volumes.xml": "f5448e1037f4e77a5de79e2ed67a7307d69038a483d2dbc4a978ae28e6e73d88",
+    "vendor/etc/default_volume_tables.xml": "700b3e3979801bc09875e948bfae489d4c488e8b17911e8dcc2eebbfd17bb4ec",
+    "vendor/etc/bluetooth_with_le_audio_policy_configuration_7_0.xml": "2e4922471c01fde5af585caac1e44d574ac3e24a677145e0a42556e2b3ed81d0",
+    "vendor/etc/config/emu_camera_back.json": "21f0003138530b6695961968b2f59dbd6c2927e019ebc34ff74adb512edbf5b9",
+    "vendor/etc/config/emu_camera_depth.json": "007fbca659dfd737eee71481f86b0355f5b97a239c45abdd91d73f41a912c970",
+    "vendor/etc/config/emu_camera_front.json": "6dcb2dc708512783cba89000f20ea9cba3edb8f8662804849468500d8ab8c911",
+    "vendor/etc/init/boringssl_self_test.rc": "a30ca035b49329cd72994ca3a75125990bca7fcfa9ef00c39632cc200d7caa48"
+  },
+  "notices": {
+    "frameworks-av-NOTICE": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc",
+    "boringssl-NOTICE": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f",
+    "boringssl-LICENSE": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f",
+    "Android-Apache-2.0": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  }
+}

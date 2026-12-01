@@ -1,0 +1,168 @@
+{
+  "status": "SOURCE_PREPARED_NOT_NATIVE_ACCEPTED",
+  "source_acquisition_gaps": [],
+  "source_stage_map_sha256": "35bfbeb4990a15014521911b05b8c69d78a7573b7d8d55636e34d3333b226879",
+  "rows": [
+    {
+      "destination": "vendor/lib64/a9-camera/android.hardware.common-V1-ndk_platform.so",
+      "module": "a9_legacy_common_v1_ndk_platform",
+      "alias_accepted": false,
+      "producer_install": "vendor/lib64/a9-legacy/android.hardware.common-V1-ndk_platform.so",
+      "bridge_module": "a9_legacy_common_v1_ndk_platform"
+    },
+    {
+      "destination": "vendor/lib64/a9-camera/android.hardware.graphics.common-V1-ndk_platform.so",
+      "module": "a9_legacy_graphics_common_v1_ndk_platform",
+      "alias_accepted": false,
+      "producer_install": "vendor/lib64/a9-legacy/android.hardware.graphics.common-V1-ndk_platform.so",
+      "bridge_module": "a9_legacy_graphics_common_v1_ndk_platform"
+    },
+    {
+      "destination": "vendor/lib64/a9-camera/libexif.so",
+      "module": "a9_legacy_libexif",
+      "alias_accepted": false,
+      "producer_install": "vendor/lib64/a9-legacy/libexif.so",
+      "bridge_module": "a9_legacy_libexif"
+    },
+    {
+      "destination": "vendor/lib64/a9-video/android.hardware.configstore-utils.so",
+      "module": "android.hardware.configstore-utils",
+      "alias_accepted": false,
+      "producer_install": "vendor/lib64/a9-legacy/android.hardware.configstore-utils.so",
+      "bridge_module": "android.hardware.configstore-utils"
+    },
+    {
+      "destination": "vendor/lib64/a9-video/android.hardware.configstore@1.0.so",
+      "module": "android.hardware.configstore@1.0",
+      "alias_accepted": false,
+      "producer_install": "vendor/lib64/android.hardware.configstore@1.0.so",
+      "bridge_module": "android.hardware.configstore@1.0.vendor"
+    },
+    {
+      "destination": "vendor/lib64/a9-video/android.hardware.configstore@1.1.so",
+      "module": "android.hardware.configstore@1.1",
+      "alias_accepted": false,
+      "producer_install": "vendor/lib64/android.hardware.configstore@1.1.so",
+      "bridge_module": "android.hardware.configstore@1.1.vendor"
+    },
+    {
+      "destination": "vendor/lib64/a9-video/libion.so",
+      "module": "a9_legacy_libion",
+      "alias_accepted": false,
+      "producer_install": "vendor/lib64/a9-legacy/libion.so",
+      "bridge_module": "a9_legacy_libion"
+    },
+    {
+      "destination": "vendor/lib64/a9-wifi/hal/libnl.so",
+      "module": "a9_legacy_libnl",
+      "alias_accepted": false,
+      "producer_install": "vendor/lib64/a9-legacy/libnl.so",
+      "bridge_module": "a9_legacy_libnl"
+    },
+    {
+      "destination": "vendor/lib64/a9-wifi/hal/libwifi-system-iface.so",
+      "module": "a9_legacy_libwifi-system-iface",
+      "alias_accepted": false,
+      "producer_install": "vendor/lib64/a9-legacy/libwifi-system-iface.so",
+      "bridge_module": "a9_legacy_libwifi-system-iface"
+    },
+    {
+      "destination": "vendor/lib64/a9-wifi/supplicant/libnl.so",
+      "module": "a9_legacy_libnl",
+      "alias_accepted": false,
+      "producer_install": "vendor/lib64/a9-legacy/libnl.so",
+      "bridge_module": "a9_legacy_libnl"
+    },
+    {
+      "destination": "vendor/lib64/a9-wrapped-stock/libion.so",
+      "module": "a9_legacy_libion",
+      "alias_accepted": false,
+      "producer_install": "vendor/lib64/a9-legacy/libion.so",
+      "bridge_module": "a9_legacy_libion"
+    },
+    {
+      "destination": "vendor/lib64/libion.so",
+      "module": "a9_legacy_libion",
+      "alias_accepted": false,
+      "producer_install": "vendor/lib64/a9-legacy/libion.so",
+      "bridge_module": "a9_legacy_libion"
+    }
+  ],
+  "staging": {
+    "namespace": "coordinator-selected fresh directory e.g. vendor/a9/legacy-source; exclude hardware-interfaces and evidence from Soong package copy",
+    "hidl_overlay": "hardware-interfaces/configstore -> hardware/interfaces/configstore",
+    "hidl_current_patch": "configstore-current.patch (apply under hardware/interfaces at pinned r5)",
+    "no_build_or_shared_tree_mutation_performed": true,
+    "temporary_library_install": "vendor/lib64/a9-legacy; finite assembly retains the original12 legacy final paths and SONAMEs"
+  },
+  "required_acceptance": [
+    "build exact arm64 vendor modules and genuine meta_lic targets",
+    "inspect exact new ELF SONAME, AArch64 machine and all DT_NEEDED",
+    "abi_check.py complete receipt-bound namespace contexts including consumers and runtime providers; every strong undefined symbol and version must resolve",
+    "confirm source-level C++ ABI/layout against the native consumer source contract, including AIDL parcelable generated headers; symbol pass alone is insufficient",
+    "all libion/libnl finite aliases require each destination namespace check; no alias silently accepted",
+    "bind full native receipt, source/patch pins and genuine license/NOTICE closure; preserve production resolver refusal until then"
+  ],
+  "notes": [
+    "AIDL wrappers whole-archive freshly generated exact frozen V1 static modules, not renamed newer DSOs. graphics V1 frozen import is common V2; NativeHandle V1/V2 field snapshots are verified equal.",
+    "libion explicitly selects public ion_legacy.c, include_legacy and exact kernel UAPI headers; no Soong product default inference.",
+    "Neither historical r7 byte equivalence nor runtime compatibility is claimed.",
+    "ClearKey CAS uses the existing qualified current LOS rebuild and vendor-available platform protobuf6.33.5; legacy protobuf4.25.8 source/modules are absent. Libion/configstore ABIs remain unchanged."
+  ],
+  "producer_install_policy": {
+    "a9_legacy_common_v1_ndk_platform": {
+      "vendor_only": true,
+      "compile_multilib": "64",
+      "producer_install": "vendor/lib64/a9-legacy/android.hardware.common-V1-ndk_platform.so",
+      "bridge_module": "a9_legacy_common_v1_ndk_platform"
+    },
+    "a9_legacy_graphics_common_v1_ndk_platform": {
+      "vendor_only": true,
+      "compile_multilib": "64",
+      "producer_install": "vendor/lib64/a9-legacy/android.hardware.graphics.common-V1-ndk_platform.so",
+      "bridge_module": "a9_legacy_graphics_common_v1_ndk_platform"
+    },
+    "a9_legacy_libexif": {
+      "vendor_only": true,
+      "compile_multilib": "64",
+      "producer_install": "vendor/lib64/a9-legacy/libexif.so",
+      "bridge_module": "a9_legacy_libexif"
+    },
+    "android.hardware.configstore-utils": {
+      "vendor_only": true,
+      "compile_multilib": "64",
+      "producer_install": "vendor/lib64/a9-legacy/android.hardware.configstore-utils.so",
+      "bridge_module": "android.hardware.configstore-utils"
+    },
+    "android.hardware.configstore@1.0": {
+      "vendor_only": false,
+      "compile_multilib": "64",
+      "producer_install": "vendor/lib64/android.hardware.configstore@1.0.so",
+      "bridge_module": "android.hardware.configstore@1.0.vendor"
+    },
+    "android.hardware.configstore@1.1": {
+      "vendor_only": false,
+      "compile_multilib": "64",
+      "producer_install": "vendor/lib64/android.hardware.configstore@1.1.so",
+      "bridge_module": "android.hardware.configstore@1.1.vendor"
+    },
+    "a9_legacy_libion": {
+      "vendor_only": true,
+      "compile_multilib": "64",
+      "producer_install": "vendor/lib64/a9-legacy/libion.so",
+      "bridge_module": "a9_legacy_libion"
+    },
+    "a9_legacy_libnl": {
+      "vendor_only": true,
+      "compile_multilib": "64",
+      "producer_install": "vendor/lib64/a9-legacy/libnl.so",
+      "bridge_module": "a9_legacy_libnl"
+    },
+    "a9_legacy_libwifi-system-iface": {
+      "vendor_only": true,
+      "compile_multilib": "64",
+      "producer_install": "vendor/lib64/a9-legacy/libwifi-system-iface.so",
+      "bridge_module": "a9_legacy_libwifi-system-iface"
+    }
+  }
+}

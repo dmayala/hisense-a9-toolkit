@@ -1,0 +1,33 @@
+diff --git a/services/camera/libcameraservice/common/hidl/HidlProviderInfo.cpp b/services/camera/libcameraservice/common/hidl/HidlProviderInfo.cpp
+index 790c580..e5338fa 100644
+--- a/services/camera/libcameraservice/common/hidl/HidlProviderInfo.cpp
++++ b/services/camera/libcameraservice/common/hidl/HidlProviderInfo.cpp
+@@ -601,6 +601,28 @@ HidlProviderInfo::HidlDeviceInfo3::HidlDeviceInfo3(
+         return;
+     }
+ 
++    // A9 libcamera trial: the inherited front mount reports 270, while the
++    // image17 preview is inverted. Keep the correction at metadata ingestion
++    // so API1, API2 and Camera3Device share it. Other products default off.
++    if (property_get_bool("ro.camera.a9_front_orientation_fix", false) &&
++            parentProvider->mProviderName == "legacy/0" &&
++            !mCameraCharacteristics.exists(ANDROID_INFO_DEVICE_STATE_ORIENTATIONS)) {
++        const auto facing = mCameraCharacteristics.find(ANDROID_LENS_FACING);
++        const auto orientation = mCameraCharacteristics.find(ANDROID_SENSOR_ORIENTATION);
++        if (facing.count == 1 && facing.data.u8[0] == ANDROID_LENS_FACING_FRONT &&
++                orientation.count == 1 && orientation.data.i32[0] == 270) {
++            const int32_t correctedOrientation = 90;
++            status_t res = mCameraCharacteristics.update(ANDROID_SENSOR_ORIENTATION,
++                    &correctedOrientation, 1);
++            if (res != OK) {
++                ALOGE("%s: A9 front orientation update failed: %d", __FUNCTION__, res);
++                status = Status::INTERNAL_ERROR;
++                return;
++            }
++            ALOGI("%s: A9 front sensor orientation corrected from 270 to 90", __FUNCTION__);
++        }
++    }
++
+     if (mCameraCharacteristics.exists(ANDROID_INFO_DEVICE_STATE_ORIENTATIONS)) {
+         const auto &stateMap = mCameraCharacteristics.find(ANDROID_INFO_DEVICE_STATE_ORIENTATIONS);
+         if ((stateMap.count > 0) && ((stateMap.count % 2) == 0)) {

@@ -1,5 +1,9 @@
 # Mainline development and release images
 
+The full-size 2026-10-27 release and its host-patched Magisk alternative are
+documented in [mainline-dogfood.md](mainline-dogfood.md), including current
+signing, ramdisk, USB, restore and qualification limits.
+
 The default remains the development image and its adb-root sweep. Set
 `A9_RELEASE=1` or `--release` on `scripts/mainline/build-integrated.sh` or the
 current `reboot/build14.py` family to finalize a release after feature assembly.
@@ -34,7 +38,17 @@ Measured from integ26 boot/vendor and its exact LOS v8 GSI, not a phone:
 Every loaded build.prop/prop.default is rewritten, including partition build
 types/tags and fingerprint suffixes. System defaults are corrected as well as
 vendor defaults, so first-write-wins properties cannot retain insecure system
-values. The release marker is `ro.vendor.a9ml.release=1`. Acceptance row27
+values. The audited v8 adbd also needs a code correction: it unconditionally disabled
+authentication, regardless of `ro.adb.secure`. The finalizer pins its exact bytes
+and removes that one store from the vendor copy. A synchronous init bind before
+the real-Data/zygote restart also covers the later APEX service executable;
+the obsolete PHH alternate daemon service is removed. This retains signed APEX
+contents and adds only the required vendor-init `adbd_exec:file mounton` rule.
+Both the original instruction and its replacement were checked in isolated
+AArch64 emulation; ordinary authenticated USB still needs device qualification.
+The retaining development variant intentionally keeps the original daemon.
+
+The release marker is `ro.vendor.a9ml.release=1`. Acceptance row27
 measures these user/security settings only on a marked release; dev remains
 informational NOT_RUN. The host receipt verifies actual signing separately;
 release-keys text alone is not signing evidence.
@@ -58,7 +72,9 @@ Keys remain outside Git. The existing private store is
 only a symlink to it. The build reads existing keys and never creates or rotates
 them. It requires a private0700 directory, releasekey.pk8/x509.pem and one
 private0600 `apex/<package>.pem` per re-signed APEX. The seven VNDK payload keys
-were not provisioned during this host task. Existing release keys were untouched.
+were not provisioned during the original 2026-10-25 host task. The 2026-10-27
+dogfood task added them after a verified private backup; all existing keys were
+retained.
 
 The explicit `release/prepare-keys.py --keys DIR --vendor IMAGE --avbtool TOOL`
 command creates missing payload keys only, with exclusive creation; it requires
@@ -103,10 +119,36 @@ the release finalizer does not remove the watchdog or invent a new shutdown path
 
 Host tests cover real APEX signing with temporary keys, actual policy linkage,
 metadata-preserving offline ext4 replacement/readback and a complete small-image
-finalization. Full-size release assembly was not run: free space was about17GiB,
-and the build requires the15GiB reserve plus system/vendor copies and1GiB signing
-workspace. The finalizer refuses insufficient space. No other worker's files
+finalization. The initial 2026-10-25 task lacked space for full-size assembly; the later
+2026-10-27 dogfood delivery performed it after verified archival of its own
+prior outputs. The build requires the15GiB reserve plus system/vendor copies
+and1GiB signing workspace. The finalizer refuses insufficient space. No other worker's files
 were removed to make room. Fresh-data/setup, APEX-update migration, diagnostic
 availability and ordinary app behavior still need coordinator-owned phone
 qualification. This is not bootloader relocking, boot-image AVB signing, OTA
 delivery or CTS certification.
+
+## Known host issue: adb push stalls on Linux 6.12.49
+
+Measured 2026-10-29. Large `adb push` transfers over host adb's libusb backend
+(`ADB_LIBUSB=1`) stall on a computer running Linux **6.12.49**. That stable
+release carries an xHCI ring-expansion regression (backport `9b28ef1e4cc0`,
+reverted in 6.12.50 by `cbfd3c7d4ed2`): when the OUT ring grows, the host
+controller halts on a TRB whose cycle bit was flipped. Mainline adbd lets the
+host queue about 20 OUT transfers, enough to trigger the expansion; stock
+Android's kernel keeps the host at about 3 and does not hit it. Proof:
+`A9-build/mainline/adb-stall-20261027/adb-stall-host-xhci-20261029.md`.
+
+The phone needs no change. On build-host after the upgrade to 6.18.59, with
+the unchanged dev11 phone kernel, a libusb 256 MiB push passed 6/6 at about
+80 MB/s with a matching hash, and the native backend passed 4/4.
+
+For users:
+
+- Any host kernel other than 6.12.49 works. On 6.12.49, set `ADB_LIBUSB=0`
+  (native usbfs backend, the default in `scripts/a9-env.sh`) and restart the
+  server with `adb kill-server`; the backend is chosen by the server.
+- Use adb 35 only with the native backend. adb **35.0.2**'s libusb backend
+  fails pushes within a second on Linux 6.18 (the host resets the device every
+  ~2 s; the phone logs only "Error while reading USB block"). adb **37.0.0**
+  passes with both backends.

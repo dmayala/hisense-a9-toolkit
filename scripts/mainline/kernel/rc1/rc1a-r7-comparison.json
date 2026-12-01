@@ -1,0 +1,14 @@
+{
+  "source_commit": "fb2cb8c78ef9573234b187ba2bea0e22181270fa",
+  "image_outputs": {
+    "attempts/attempt-heoctw8c/boot-rc1a.img": "56c0bd8466dbc2ab93d70347c4e1d7b7120216b327a1aa26df990e4c9cc9783f",
+    "attempts/attempt-heoctw8c/vendor-rc1a.img": "f1ed101dabb9438e1303c20d32893e1c3efc741cd426010b55d5d18dbb3f8be1",
+    "attempts/attempt-heoctw8c/recovery_dtbo.img": "cf2fe1f2b10d73f5f99d2972e9fecb87fd281c33d92cf305f5b4f41b55ec01d0"
+  },
+  "module_count": 103,
+  "all_module_digests_equal_audited_rc1a": true,
+  "notice_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+  "scope": "read retained coordinator final-tree snapshot; fresh image binding deferred to coordinator audit",
+  "all_regular_paths_equal": true,
+  "regular_file_count": 1419
+}

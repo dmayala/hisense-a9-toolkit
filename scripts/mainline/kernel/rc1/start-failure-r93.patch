@@ -1,0 +1,90 @@
+--- a/drivers/gpu/drm/bridge/tc358767.c
++++ b/drivers/gpu/drm/bridge/tc358767.c
+@@ -1471,6 +1471,9 @@
+ 	return ret < 0 ? ret : -EIO;
+ }
+ 
++/* Diagnostic-only, paired with the A9 panel; no I2C or power writes. */
++extern void a9_eink_panel_start_diag(struct device_node *np);
++
+ static int tc_dpi_stream_enable_seq(struct tc_data *tc)
+ {
+ 	int i, ret, err = 0;
+@@ -1496,6 +1499,14 @@
+ 
+ 		ret = tc_raw_write(tc, reg, val);
+ 		if (ret) {
++			/* Capture once, at the first exhausted write, before teardown. */
++			if (!err) {
++				dev_warn(tc->dev, "a9-r93: first_failed_write index %d reg 0x%03x ret %d vddc %d ref_hz %lu\n",
++					 i, reg, ret,
++					 tc->vddc ? regulator_is_enabled(tc->vddc) : -ENOENT,
++					 clk_get_rate(tc->refclk));
++				a9_eink_panel_start_diag(tc->panel_bridge->of_node);
++			}
+ 			dev_err(tc->dev, "init seq #%d reg 0x%03x: %d\n", i, reg, ret);
+ 			err = ret;
+ 			tc->a9_failed_writes++;
+--- a/drivers/gpu/drm/panel/panel-hisense-hlte556n-eink.c
++++ b/drivers/gpu/drm/panel/panel-hisense-hlte556n-eink.c
+@@ -53,6 +53,7 @@
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/regulator/consumer.h>
++#include <linux/regulator/fp9929a.h>
+ 
+ #include <drm/drm_connector.h>
+ #include <drm/drm_modes.h>
+@@ -340,6 +341,52 @@
+ }
+ EXPORT_SYMBOL_GPL(a9_eink_panel_pre_start);
+ 
++/* Passive GPIO/PG sample after a bridge write failed; process context only.
++ * A successful status read is GPIO/cached state, never a PMIC I2C transfer.
++ * Keep unknown state explicit instead of reporting zeroes as an off proof.
++ */
++static void a9_eink_start_diag(struct a9_eink *a9)
++{
++	struct device_node *np;
++	struct fp9929a_status st = { };
++	int ret;
++
++	np = of_parse_phandle(a9->dev->of_node, "vpanel-supply", 0);
++	ret = np ? fp9929a_get_status(np, &st) : -ENOENT;
++	of_node_put(np);
++	dev_warn(a9->dev,
++		 "a9-r93: panel_sample_us %lld powered %d staged %d stock_reset %d active %d enable %d reset %d mux %d power %d xoe %d mode %d xon %d\n",
++		 ktime_to_us(ktime_get()), a9->powered, a9->start_staged,
++		 READ_ONCE(stock_reset), a9->reset_active, READ_ONCE(enable),
++		 gpiod_get_value_cansleep(a9->reset),
++		 a9->mux ? gpiod_get_value_cansleep(a9->mux) : -ENOENT,
++		 gpiod_get_value_cansleep(a9->power),
++		 gpiod_get_value_cansleep(a9->xoe),
++		 gpiod_get_value_cansleep(a9->mode),
++		 gpiod_get_value_cansleep(a9->xon));
++	dev_warn(a9->dev,
++		 "a9-r93: pmic_status_ret %d on %d energized %d forced %d emergency %d pg_valid %d pg_raw %d pg_sample_us %lld\n",
++		 ret, ret ? -1 : st.on, ret ? -1 : st.energized,
++		 ret ? -1 : st.forced_off, ret ? -1 : st.emergency,
++		 ret ? -1 : st.pg_valid, ret ? -ENODATA : st.pg_raw,
++		 ret ? -1LL : st.pg_at_us);
++}
++
++void a9_eink_panel_start_diag(struct device_node *np);
++void a9_eink_panel_start_diag(struct device_node *np)
++{
++	struct platform_device *pdev = of_find_device_by_node(np);
++
++	if (!pdev)
++		return;
++	device_lock(&pdev->dev);
++	if (pdev->dev.driver == &a9_eink_driver.driver)
++		a9_eink_start_diag(platform_get_drvdata(pdev));
++	device_unlock(&pdev->dev);
++	put_device(&pdev->dev);
++}
++EXPORT_SYMBOL_GPL(a9_eink_panel_start_diag);
++
+ module_platform_driver(a9_eink_driver);
+ 
+ MODULE_DESCRIPTION("Hisense A9 E Ink transport panel (skeleton)");

@@ -1,0 +1,3 @@
+scripts/mainline/suspend/a9ml-suspend.c
+// SPDX-License-Identifier: GPL-2.0-only
+// Bounded A9 s2idle POC. Run on the phone only by the coordinator.

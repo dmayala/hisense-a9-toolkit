@@ -114,6 +114,7 @@ done
 # $GW/mesa-src (do not delete it) so the binaries can be re-derived and audited
 { echo "mesa $MESA_TAG $(git -C "$GW/mesa-src" rev-parse HEAD) dirty=$(git -C "$GW/mesa-src" status --porcelain | wc -l)";
   echo "mesa-tree $(git -C "$GW/mesa-src" rev-parse 'HEAD^{tree}') libdrm-tree $(git -C "$GW/libdrm-src" rev-parse 'HEAD^{tree}')";
+  echo "mesa-diff $(git -C "$GW/mesa-src" diff --binary HEAD | sha256sum | cut -d' ' -f1)";
   echo "recipe $(sha256sum "$0" | cut -c1-16) (sha256 of build-mesa.sh)";
   echo "libdrm $DRM_TAG $(git -C "$GW/libdrm-src" rev-parse HEAD)"; echo "ndk $ANDROID_NDK_HOME api $API sdk $SDK"; } > "$OUT/BUILDINFO"
 (cd "$OUT" && find . -type f ! -name SHA256SUMS | sort | xargs sha256sum > SHA256SUMS)

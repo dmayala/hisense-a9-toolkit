@@ -33,17 +33,18 @@
  *   fp9929a.allow_power_on=1                the PMIC may raise the rails
  * Before the first frame the driver checks that the FP9929A really is on;
  * after every update it ends on an all-zero (no drive) frame and powers the
- * pipeline down (hv_hold_ms later, default 0). hv_max_ms caps any continuous
- * high-voltage period. If a power-down commit fails, the FP9929A is forced
+ * pipeline down (hv_hold_ms later, default 0). hv_max_ms caps intervals
+ * without physical output. If a power-down commit fails, the FP9929A is forced
  * down through its regulator.
  * Frame-progress interlock (a9_eink_transport.c): a drive frame left on the
  * glass without progress logs at100ms; at500ms, or a failed
  * zero commit at power-down, drops the FP9929A rails from hardirq context
- * (fp9929a_emergency_off), sets enable = 0 and latches a fault: updates are
- * refused until 1 is written to a9_eink.clear_fault (and fp9929a.clear_fault
- * for the PMIC). The same holds for a rail fault (patch 0039): the FP9929A
- * unavailable or hard-off at an update's start while the pipeline is on latches,
- * powers down, and the first real update after the clear is a full Clear. Real updates also run only inside the temperature-bin
+ * (fp9929a_emergency_off). Drive commits are blocked until the worker joins
+ * the producer, powers down, and clears the transient fault. Every recovery
+ * queues a full Clear of the latest shadow. Repeated faults back off for
+ * 1/2/5/10 seconds, with unlimited retries and user permission gates preserved.
+ * The same recovery handles rail dropouts and render/DRM errors.
+ * Real updates also run only inside the temperature-bin
  * window a9_eink.bin_min..bin_max (default 0..13), checked before power-up
  * and again, with the fresh samples, before the first frame.
  *
@@ -95,9 +96,17 @@ static bool enable;
 module_param(enable, bool, 0644);
 MODULE_PARM_DESC(enable, "Send drive frames to the E Ink panel (default: no = dry run)");
 
+static bool auto_recovery = true;
+module_param(auto_recovery, bool, 0444);
+MODULE_PARM_DESC(auto_recovery, "Read-only capability: automatic fault recovery with full Clear and capped backoff");
+
 static bool clear_shadow = true;
 module_param(clear_shadow, bool, 0444);
 MODULE_PARM_DESC(clear_shadow, "Initial Clear UI shadow curve (near-black text -> level 0); 0 = stock-compatible Clear bytes. Runtime: eink/clear_shadow");
+
+static bool full_input = true;
+module_param(full_input, bool, 0644);
+MODULE_PARM_DESC(full_input, "Stock-style full composed input read and full conditioning, independent of DRM damage (default Y); N restores damage input/prepare policy");
 
 static bool damage_prep;
 module_param(damage_prep, bool, 0644);
@@ -131,6 +140,19 @@ MODULE_PARM_DESC(convert_bounce, "Convert the plane through a cached bounce band
 static bool input_diagnostics;
 module_param(input_diagnostics, bool, 0600);
 MODULE_PARM_DESC(input_diagnostics, "Opt-in numeric input stats; first 4096 samples per device, no reset");
+
+static bool input_rectangles;
+module_param(input_rectangles, bool, 0600);
+MODULE_PARM_DESC(input_rectangles, "Opt-in last 128 input rectangle records in debugfs; numeric metadata only, default N");
+
+/* shadow_lock held; recheck at publication so disabling freezes the history. */
+static void a9_input_rect_save(struct a9_eink *a9, struct a9_input_rect *r)
+{
+	if (!READ_ONCE(input_rectangles))
+		return;
+	r->seq = ++a9->rect_seq;
+	a9->rect_history[(r->seq - 1) % A9_RECT_HISTORY] = *r;
+}
 
 /* Called under shadow_lock, only on accepted userspace requests. */
 static void a9_input_request(struct a9_eink *a9, bool manual)
@@ -177,9 +199,40 @@ MODULE_PARM_DESC(pg_dip_policy, "Read-only policy ID: 1 = stock PG telemetry onl
 /* F6: at most this many VCOM readbacks per boot (log-only diagnostic) */
 #define A9_VCOM_READS_MAX 64
 
-static unsigned int hv_max_ms = 60000;
+static unsigned int hv_max_ms;
 module_param(hv_max_ms, uint, 0644);
-MODULE_PARM_DESC(hv_max_ms, "Power down between updates after this much continuous HV-on time; stock has no cap, 33 s seen (default 60000)");
+MODULE_PARM_DESC(hv_max_ms, "Power down between updates after this much continuous HV-on time; 0 = no cap, like stock (default 0)");
+
+/* Optional dev14 watchdog API. Hold both symbol references until driver exit. */
+static int (*a9_watchdog_kick_fn)(struct device_node *np);
+static int (*a9_watchdog_recover_fn)(struct device_node *np);
+static bool watchdog_kick_available;
+module_param(watchdog_kick_available, bool, 0444);
+MODULE_PARM_DESC(watchdog_kick_available, "Read-only: both renewable watchdog and narrow timeout recovery exports acquired");
+
+/* Orderly rollover between jobs, before the independent FP9929A watchdog. */
+static unsigned int hv_session_max_ms = 540000;
+
+static int a9_session_max_set(const char *val, const struct kernel_param *kp)
+{
+	unsigned int v;
+	int ret = kstrtouint(val, 0, &v);
+
+	if (ret)
+		return ret;
+	if (!v && !(a9_watchdog_kick_fn && a9_watchdog_recover_fn))
+		return -EINVAL;
+	WRITE_ONCE(hv_session_max_ms, v);
+	return 0;
+}
+
+static const struct kernel_param_ops a9_session_max_ops = {
+	.set = a9_session_max_set,
+	.get = param_get_uint,
+};
+module_param_cb(hv_session_max_ms, &a9_session_max_ops, &hv_session_max_ms, 0644);
+__MODULE_PARM_TYPE(hv_session_max_ms, "uint");
+MODULE_PARM_DESC(hv_session_max_ms, "Orderly power-session restart between jobs after this much HV-on time (ms, default 540000; 0 only with renewable watchdog)");
 
 /* Initial admission credit, independent of the fixed 32-slot capacity.
  * Review 19 selects twelve slots for supervised qualification; this is not
@@ -327,7 +380,8 @@ static void a9_plane_atomic_update(struct drm_plane *plane, struct drm_atomic_co
 	enum a9e_fmt fmt;
 	const u8 *src;
 	int sx, sy, idx;
-	bool measure, full = false;
+	bool measure, full = false, rectangles, scan_full;
+	struct a9_input_rect record = { 0 };
 	u64 mark = 0, ns[4] = { 0 }, pixels = 0;
 	int access;
 
@@ -346,6 +400,19 @@ static void a9_plane_atomic_update(struct drm_plane *plane, struct drm_atomic_co
 	src = (const u8 *)sps->data[0].vaddr +
 	      (size_t)sy * fb->pitches[0] + (size_t)sx * fb->format->cpp[0];
 
+	scan_full = READ_ONCE(full_input);
+	rectangles = READ_ONCE(input_rectangles);
+	if (rectangles) {
+		record.ms = ktime_to_ms(ktime_get());
+		record.full_input = scan_full;
+		record.blob = !!ps->fb_damage_clips;
+		record.raw = drm_plane_get_damage_clips_count(ps);
+		record.ignore = ps->ignore_damage_clips;
+		record.fb_changed = old->fb != fb;
+		record.src = drm_plane_state_src(ps); /* 16.16, as checked by DRM */
+		record.format = fb->format->format;
+		record.pitch = fb->pitches[0];
+	}
 	measure = a9_input_sample(&a9->input_reserved);
 	if (measure)
 		mark = ktime_get_ns();
@@ -355,6 +422,12 @@ static void a9_plane_atomic_update(struct drm_plane *plane, struct drm_atomic_co
 		mark = ktime_get_ns();
 	}
 	if (access) {
+		if (rectangles) {
+			record.access = access;
+			mutex_lock(&a9->shadow_lock);
+			a9_input_rect_save(a9, &record);
+			mutex_unlock(&a9->shadow_lock);
+		}
 		if (measure) {
 			mutex_lock(&a9->shadow_lock);
 			a9->input.failures++;
@@ -368,7 +441,23 @@ static void a9_plane_atomic_update(struct drm_plane *plane, struct drm_atomic_co
 		mark = ktime_get_ns();
 	}
 	drm_atomic_helper_damage_iter_init(&iter, old, ps);
+	record.full = iter.full_update;
 	drm_atomic_for_each_plane_damage(&iter, &clip) {
+		if (rectangles) {
+			if (record.count < A9_RECT_CLIPS)
+				record.clips[record.count] = clip;
+			if (!record.count)
+				record.bounds = clip;
+			else {
+				record.bounds.x1 = min(record.bounds.x1, clip.x1);
+				record.bounds.y1 = min(record.bounds.y1, clip.y1);
+				record.bounds.x2 = max(record.bounds.x2, clip.x2);
+				record.bounds.y2 = max(record.bounds.y2, clip.y2);
+			}
+			record.count++;
+		}
+		if (scan_full)
+			continue; /* Retain supplied geometry, but never use it to crop input. */
 		if (measure) {
 			pixels += (u64)(clamp(clip.x2 - sx, 0, A9E_FB_W) -
 				clamp(clip.x1 - sx, 0, A9E_FB_W)) *
@@ -391,6 +480,25 @@ static void a9_plane_atomic_update(struct drm_plane *plane, struct drm_atomic_co
 					      clip.x1 - sx, clip.y1 - sy, clip.x2 - sx, clip.y2 - sy, &changed,
 					      READ_ONCE(convert_bounce) ? a9->convert_scratch : NULL);
 		}
+	}
+	if (scan_full) {
+		/* Stock's producer snapshots the whole composed canvas. Reading it
+		 * here also catches changes omitted from a nonempty/empty damage
+		 * blob. Keep the existing CPU-access bracket and cached converter.
+		 * Tile history is incomplete, so an OFF toggle still falls back to
+		 * full conditioning for a job which consumed this shadow. */
+		a9->tm_lost = true;
+		a9e_fb_to_grey_bounce(a9->shadow, src, fb->pitches[0], fmt,
+				      0, 0, A9E_FB_W, A9E_FB_H, &changed,
+				      READ_ONCE(convert_bounce) ? a9->convert_scratch : NULL);
+		if (measure) {
+			pixels = (u64)A9E_FB_W * A9E_FB_H;
+			full = true;
+		}
+	}
+	if (rectangles) {
+		record.changed = changed;
+		a9_input_rect_save(a9, &record);
 	}
 	if (measure)
 		ns[2] = ktime_get_ns() - mark;
@@ -836,6 +944,8 @@ static ssize_t recover_stall_store(struct device *kdev, struct device_attribute 
 }
 static DEVICE_ATTR(recover_stall, 0200, NULL, recover_stall_store);
 
+static unsigned int a9_recovery_delay(unsigned int failures);
+
 static ssize_t stall_recovery_show(struct device *kdev, struct device_attribute *attr, char *buf)
 {
 	struct a9_eink *a9 = kdev_to_a9(kdev);
@@ -843,14 +953,15 @@ static ssize_t stall_recovery_show(struct device *kdev, struct device_attribute 
 	struct fp9929a_status st;
 	int ret = fp9929a_get_status(a9->pmic_np, &st);
 
-	return sysfs_emit(buf, "kind %d retries %u limit 2 backoff_ms %u result %d pmic_hard %d transport_hard %d grants %llu soft_events %llu soft_ms %u hard_ms %u clean_refill_ms %u\n",
-	                  READ_ONCE(a9->tx.stall_kind), READ_ONCE(a9->stall_retries),
-	                  READ_ONCE(a9->stall_retries) ? 30000 : 5000,
+	return sysfs_emit(buf, "kind %d retries %u limit 0 backoff_ms %u result %d pmic_hard %d transport_hard %d grants %llu soft_events %llu soft_ms %u hard_ms %u clean_refill_ms %u auto_recovery 1 recovery_pending %d\n",
+	                  READ_ONCE(a9->tx.stall_kind), READ_ONCE(a9->recovery_failures),
+	                  a9_recovery_delay(READ_ONCE(a9->recovery_failures)),
 	                  READ_ONCE(a9->recover_ret), ret || st.forced_off ||
 	                  (st.emergency && READ_ONCE(a9->tx.stall_kind) != 1 && READ_ONCE(a9->tx.stall_kind) != 3),
 	                  READ_ONCE(a9->tx.transport_error) || msm_a9_commit_faulted(),
 	                  READ_ONCE(a9->stall_grants), READ_ONCE(a9->tx.soft_stalls),
-	                  A9X_STALL_SOFT_MS, A9X_STALL_HARD_MS, A9X_RECOVERY_CLEAN_MS);
+	                  A9X_STALL_SOFT_MS, A9X_STALL_HARD_MS, 0u,
+	                  READ_ONCE(a9->recovery_pending));
 }
 static DEVICE_ATTR_RO(stall_recovery);
 
@@ -991,7 +1102,7 @@ static ssize_t status_show(struct device *kdev, struct device_attribute *attr, c
 		"rail_fault %d rail_faults %llu rail_at_ms %lld rail_getter %d rail_pg_raw %d rail_on %d"
 		" rail_energized %d rail_forced %d rail_emergency %d rail_pg_valid %d rail_tx_on %d"
 		" rail_gone %d rail_front_null %d rail_armed %d rail_session_ms %lld rail_since_wf_ms %lld"
-		" rail_wf_ret %d force_clear %d\n"
+		" rail_wf_ret %d force_clear %d rail_forced_recovered %llu\n"
 		"session id %llu frames %llu full_frames %llu waveforms %llu done %llu"
 		" full_started %llu full_done %llu clear_started %llu clear_done %llu"
 		" transition_started %llu transition_done %llu\n"
@@ -1032,7 +1143,7 @@ static ssize_t status_show(struct device *kdev, struct device_attribute *attr, c
 		a9->rail.pg_raw, a9->rail.on, a9->rail.energized, a9->rail.forced,
 		a9->rail.emergency, a9->rail.pg_valid, a9->rail.tx_on, a9->rail.tx_gone,
 		a9->rail.front_null, a9->rail.armed, a9->rail.session_ms, a9->rail.since_wf_ms,
-		a9->rail.wf_ret, READ_ONCE(a9->force_clear),
+		a9->rail.wf_ret, READ_ONCE(a9->force_clear), a9->rail_forced_recovered,
 		a9->session.id, a9_session_frames(a9), a9->session.full_frames,
 		a9->session.waveforms, a9->session.waveforms_done,
 		a9->session.full_started, a9->session.full_done, a9->session.clears,
@@ -1335,7 +1446,11 @@ static bool a9_hv_maybe_on(struct a9_eink *a9)
 /* transport fault (hardirq, from the interlock): stop the worker's waveform */
 static void a9_tx_fault(struct a9x_transport *t)
 {
-	WRITE_ONCE(enable, false);
+	/* Keep the user's enable policy: the transient fault blocks drive commits.
+	 * The sole consumer joins the producer and powers down before recovery. */
+	struct a9_eink *a9 = container_of(t, struct a9_eink, tx);
+
+	wake_up_all(&a9->wq);
 }
 
 /* ---- pipeline power ------------------------------------------------------------- */
@@ -1348,7 +1463,7 @@ static void a9_force_hv_off(struct a9_eink *a9, const char *why)
 	a9->hv_fault = true;
 }
 
-static void a9_power_off(struct a9_eink *a9)
+static void a9_power_off_local(struct a9_eink *a9)
 {
 	if (READ_ONCE(a9->tx.unreg_hv_unknown)) {
 		WRITE_ONCE(a9->tx.unreg_hv_unknown, false);
@@ -1364,6 +1479,25 @@ static void a9_power_off(struct a9_eink *a9)
 		a9_force_hv_off(a9, "pipeline power-down failed");
 	else
 		a9->hv_fault = false;
+}
+
+/* Every ordered close observes a timeout before hiding tx.on, including idle,
+ * suspend, rollover and shutdown. Recovery uses the non-recursive local close. */
+static int a9_check_rail_sample(struct a9_eink *a9, bool was_on, int ret,
+			      const struct fp9929a_status *st);
+
+static void a9_power_off(struct a9_eink *a9)
+{
+	if (READ_ONCE(a9->tx.on)) {
+		struct fp9929a_status st;
+		int ret = a9_hv_sample(a9, &st);
+
+		if (!a9_hv_good(ret, &st)) {
+			a9_check_rail_sample(a9, true, ret, &st);
+			return;
+		}
+	}
+	a9_power_off_local(a9);
 }
 
 /*
@@ -1542,9 +1676,8 @@ static void a9_rail_fault(struct a9_eink *a9, int ret, const struct fp9929a_stat
 	a9->rail.wf_ret = a9->wf_ret;
 	a9->rail.at_ms = ktime_to_ms(now);
 	a9->rail.count++;
-	/* synchronous containment: nothing drives or powers up until clear_fault */
+	/* Contain this update until the worker completes shutdown and recovery. */
 	atomic_set(&a9x_rail_fault, 1);
-	WRITE_ONCE(enable, false);
 	a9->force_clear = true;	/* glass state unknown: full Clear first */
 	/* Reporting is deliberately deferred until the existing power-off returns. */
 }
@@ -1557,10 +1690,10 @@ static void a9_rail_report(struct a9_eink *a9)
 	/* No new lookup, GPIO read or log was added ahead of rail removal.
 	 * An unknown/failed shutdown does not justify a diagnostic status read. */
 	a9->rail.pd_off_confirmed = !a9->tx.on && !a9->hv_fault;
-	dev_err(a9->dev, "FP9929A dropped out while the pipeline was on: rail fault latched"
+	dev_err_ratelimited(a9->dev, "FP9929A dropped out while the pipeline was on: recovery pending"
 		" (getter %d pg_raw %d on %d energized %d forced %d emergency %d pg_valid %d"
 		" tx_on %d gone %d front_null %d armed %d session_ms %lld since_wf_ms %lld wf_ret %d);"
-		" write 1 to a9_eink.clear_fault, then a full Clear runs first\n",
+		" automatic recovery, then a full Clear runs first\n",
 		a9->rail.getter, a9->rail.pg_raw, a9->rail.on, a9->rail.energized,
 		a9->rail.forced, a9->rail.emergency, a9->rail.pg_valid,
 		a9->rail.tx_on, a9->rail.tx_gone, a9->rail.front_null,
@@ -1592,7 +1725,7 @@ static void a9_rail_report(struct a9_eink *a9)
 		a9->rail.session.full_started, a9->rail.session.full_done);
 }
 
-/* Only device/API/hard-off failures latch. PG observations never act. */
+/* Device/API/hard-off failures stop this update. PG observations never act. */
 static int a9_check_rail_sample(struct a9_eink *a9, bool was_on, int ret,
 			      const struct fp9929a_status *st)
 {
@@ -1600,8 +1733,8 @@ static int a9_check_rail_sample(struct a9_eink *a9, bool was_on, int ret,
 	if (!was_on || a9_hv_good(ret, st))
 		return 0;
 	a9_rail_fault(a9, ret, st);
-	a9_power_off(a9); /* ordered neutral; emergency HV off if that fails */
-	a9_rail_report(a9); /* original sample stays frozen, no recovery */
+	a9_power_off_local(a9); /* ordered neutral; emergency HV off if that fails */
+	a9_rail_report(a9); /* original sample stays frozen for diagnostics */
 	return -EIO;
 }
 
@@ -1695,6 +1828,7 @@ static int a9_power_on(struct a9_eink *a9)
 	}
 	ret = a9x_power_on(&a9->tx);
 	if (ret) {
+		atomic_set(&a9x_rail_fault, 1);
 		a9_power_off(a9);
 		return ret;
 	}
@@ -1702,6 +1836,7 @@ static int a9_power_on(struct a9_eink *a9)
 		/* a gate refused (panel or fp9929a) or the PMIC failed: drive nothing */
 		dev_err(a9->dev, "FP9929A is not on after enable: no frames sent "
 			"(panel_hisense_hlte556n_eink.enable / fp9929a.allow_power_on?)\n");
+		atomic_set(&a9x_rail_fault, 1);
 		a9_power_off(a9);
 		return -EIO;
 	}
@@ -1723,6 +1858,7 @@ struct a9_job {
 	int clear, mask;
 	bool dry;
 	struct a9e_rect rect;
+	bool full_input;		/* policy snapshotted with this job, not during its waveform */
 	bool tm_ok;			/* tm lists every grey change since the previous job */
 	u8 tm[A9E_NTILES];
 };
@@ -1899,10 +2035,9 @@ static int a9_run_ring(struct a9_eink *a9, bool init, int bin, struct sha256_ctx
 				WRITE_ONCE(a9->tx.transport_error, true);
 			if (!atomic_read(&a9x_stall_fault))
 				WRITE_ONCE(a9->tx.stall_kind, 2);
-			/* A partial prefix is not stock waveform/DC balance. No retry. */
+			/* A partial prefix needs shutdown and a full Clear, never a resume. */
 			atomic_set(&a9x_stall_fault, 1);
-			WRITE_ONCE(enable, false);
-			dev_err(a9->dev, "render-ahead trial failed (%d): fault latched\n", ret);
+			dev_err_ratelimited(a9->dev, "render-ahead failed (%d): automatic recovery pending\n", ret);
 		}
 		if (a9x_blank(&a9->tx))
 			a9x_emergency_off(&a9->tx, "a9_eink: render-ahead abort neutral failed");
@@ -1960,7 +2095,7 @@ static void __a9_update(struct a9_eink *a9, const struct a9_job *job)
 	int t1, t2, bin, ret, steps = 0, lo, hi;
 
 	if (a9x_fault_latched()) {
-		dev_err_ratelimited(a9->dev, "update refused: %s fault latched (write 1 to a9_eink.clear_fault)\n",
+		dev_err_ratelimited(a9->dev, "update deferred: %s recovery pending\n",
 				    atomic_read(&a9x_rail_fault) ? "rail" : "frame-progress");
 		a9->aborts++;
 		return;
@@ -2045,7 +2180,12 @@ static void __a9_update(struct a9_eink *a9, const struct a9_job *job)
 		/* the levels the update starts from (trace / E5a levels_before) */
 		if (hash)
 			memcpy(a9->trace_old, a9->e.old, A9T_N);
-		a9->e.inc_enable = READ_ONCE(damage_prep) && a9->e.ee;
+		/* A full prepare may return unchanged without a9e_end(). Drop
+		 * incremental history now so a later OFF toggle cannot reuse
+		 * diffusion errors from before these full conditioning passes. */
+		if (job->full_input)
+			a9e_inc_invalidate(&a9->e);
+		a9->e.inc_enable = !job->full_input && READ_ONCE(damage_prep) && a9->e.ee;
 		a9->e.dmg = job->tm_ok ? job->tm : NULL;
 		steps = a9e_prepare(&a9->e, job->mode, job->clear, &job->rect, job->mask);
 		prepared = true;
@@ -2309,6 +2449,7 @@ static bool a9_take_job(struct a9_eink *a9, struct a9_job *job)
 	if (a9->kick) {
 		a9->kick = false;
 		job->dry = !READ_ONCE(enable);
+		job->full_input = READ_ONCE(full_input);
 		if (a9->controls_dirty) {
 			mutex_lock(&a9->eng_lock);
 			a9t_set_controls(&a9->e.st, a9->controls[0], a9->controls[1], a9->controls[2]);
@@ -2376,14 +2517,21 @@ static unsigned int a9_hold_ms(void)
 	return min(READ_ONCE(hv_hold_ms), 10000u);
 }
 
-/* Orderly-close budget for the idle wait: hv_max_ms (0 = unset), never above
- * 15 s, i.e. 5 s inside the FP9929A 20 s hard cap (fp9929a.max_on_ms, which is
- * neither changed nor consulted here). The between-job hv_max_ms check is
- * unchanged.
+/* Orderly-close budget without real output: hv_max_ms (0 = unset), never
+ * above 15 s. Physical output renews this budget; before the first output in
+ * a power session it starts at power-on. The independent FP9929A max_on_ms
+ * watchdog is set by the vendor open script, not changed or consulted here.
  */
 #define A9_IDLE_BUDGET_MS 15000u
 
-static long a9_idle_clip(bool on, ktime_t on_since, long tmo)
+static ktime_t a9_output_idle_since(ktime_t on_since, ktime_t idle_since,
+				   bool have_prev, ktime_t prev_output)
+{
+	/* idle_since also timestamps prewarm; only real output may renew a cap. */
+	return have_prev && prev_output >= on_since ? idle_since : on_since;
+}
+
+static long a9_idle_clip(bool on, ktime_t output_since, long tmo)
 {
 	unsigned int cap = READ_ONCE(hv_max_ms);
 	s64 left;
@@ -2391,7 +2539,21 @@ static long a9_idle_clip(bool on, ktime_t on_since, long tmo)
 	if (!on)
 		return tmo;
 	cap = cap ? min(cap, A9_IDLE_BUDGET_MS) : A9_IDLE_BUDGET_MS;
-	left = (s64)cap - ktime_ms_delta(ktime_get(), on_since);
+	left = (s64)cap - ktime_ms_delta(ktime_get(), output_since);
+	if (left <= 0)
+		return 0;
+	return min(tmo, (long)msecs_to_jiffies(left));
+}
+
+/* Bound even an otherwise long idle wait by the absolute session deadline. */
+static long a9_session_clip(bool on, ktime_t on_since, long tmo)
+{
+	s64 left;
+
+	if (!on || !READ_ONCE(hv_session_max_ms))
+		return tmo;
+	left = (s64)READ_ONCE(hv_session_max_ms) -
+		ktime_ms_delta(ktime_get(), on_since);
 	if (left <= 0)
 		return 0;
 	return min(tmo, (long)msecs_to_jiffies(left));
@@ -2542,83 +2704,96 @@ static const struct input_device_id a9_input_ids[] = {
 	{ },
 };
 
-/* Called only by the consumer after the producer has joined and shutdown
- * completed. Unknown/unreturned progress, failed neutral/DPMS, PG/rail faults and PMIC
- * hard latches never qualify. Grants are refilled only by clean real updates. */
-static void a9_recover_stall(struct a9_eink *a9)
+/* All automatic recovery is owned by the consumer, with no borrowed engine,
+ * producer or in-flight DRM call. Fault bits contain the current update, never
+ * change a user's enable/allow gate and never exhaust a retry budget. */
+static bool a9_needs_recovery(struct a9_eink *a9)
 {
-	struct a9x_transport *t = &a9->tx;
-	int ret = -EPERM;
-
-	hrtimer_cancel(&t->stall); /* join any hardirq before examining its reason */
-	if (READ_ONCE(enable) || a9->suspending || a9->hv_fault || t->gone ||
-	    t->on || !t->front_null || t->stall_armed || t->commit_active ||
-	    (READ_ONCE(t->stall_kind) != 1 &&
-	     !(READ_ONCE(t->stall_kind) == 3 && READ_ONCE(t->stall_commit_ok))) ||
-	    READ_ONCE(t->transport_error) || msm_a9_commit_faulted() || atomic_read(&a9x_rail_fault) ||
-	    a9->stall_retries >= 2)
-		goto out;
-	if (ktime_ms_delta(ktime_get(), t->stall_at) <
-	    (a9->stall_retries ? 30000 : 5000)) {
-		ret = -EAGAIN;
-		goto out;
-	}
-	ret = fp9929a_recover_starvation(a9->pmic_np);
-	if (ret)
-		goto out;
-	/* Full GC16 owed, including after a prior manual a9 clear_fault. */
-	a9->force_clear = true;
-	a9->same.valid = 0;
-	atomic_set(&a9x_stall_fault, 0);
-	WRITE_ONCE(t->stall_kind, 0);
-	a9->stall_retries++;
-	a9->stall_grants++;
-	a9->stall_clean_since = 0;
-	dev_info(a9->dev, "starvation recovery granted %u/2: gates remain closed, full Clear owed\n",
-	         a9->stall_retries);
-out:
-	a9->recover_ret = ret;
-	atomic_set(&a9->recover_req, 0);
-	wake_up_all(&a9->wq);
+	return a9->recovery_pending || a9->hv_fault || a9x_fault_latched() ||
+		READ_ONCE(a9->tx.transport_error) || msm_a9_commit_faulted() ||
+		READ_ONCE(a9->tx.unreg_hv_unknown);
 }
 
-/* Sole worker, after actual non-dry output. Soft events are diagnostics, not
- * grants, but restart the clean interval; idle time can count between successful
- * real updates. Never replenish while faulted or after an aborted update. */
-static void a9_recovery_clean_progress(struct a9_eink *a9)
+static unsigned int a9_recovery_delay(unsigned int failures)
 {
-	u64 soft, hard;
-	ktime_t now;
-	unsigned long flags;
-	bool refilled = false;
+	static const unsigned int delays[] = { 1000, 2000, 5000, 10000 };
 
-	raw_spin_lock_irqsave(&a9->tx.stall_lock, flags);
-	soft = a9->tx.soft_stalls;
-	hard = a9->tx.stalls;
-	now = ktime_get();
-	if (a9x_fault_latched() || a9->hv_fault || a9->last.aborted ||
-	    READ_ONCE(a9->tx.transport_error) || msm_a9_commit_faulted()) {
-		a9->stall_clean_since = 0;
-		goto out;
+	return delays[min(failures, (unsigned int)ARRAY_SIZE(delays) - 1)];
+}
+
+static int a9_auto_recover(struct a9_eink *a9)
+{
+	struct a9x_transport *t = &a9->tx;
+	struct fp9929a_status st;
+	ktime_t now = ktime_get();
+	int ret;
+
+	if (!a9->recovery_pending) {
+		if (!a9->recovery_last ||
+		    ktime_ms_delta(now, a9->recovery_last) >= 60000)
+			a9->recovery_failures = 0;
+		a9->recovery_pending = true;
+		a9->recovery_at = ktime_add_ms(now,
+			a9_recovery_delay(a9->recovery_failures));
 	}
-	if (!a9->stall_clean_since || soft != a9->stall_clean_soft ||
-	    hard != a9->stall_clean_hard) {
-		a9->stall_clean_since = now;
-		a9->stall_clean_soft = soft;
-		a9->stall_clean_hard = hard;
-		goto out;
+	/* Protection precedes backoff, including a fault during the idle hold. */
+	a9_power_off_local(a9);
+	hrtimer_cancel(&t->stall);
+	if (ktime_before(ktime_get(), a9->recovery_at))
+		return -EAGAIN;
+
+	ret = -EBUSY;
+	if (t->on || a9->hv_fault || READ_ONCE(t->commit_active) ||
+	    READ_ONCE(a9->rjob))
+		goto retry;
+	ret = fp9929a_recover(a9->pmic_np);
+	if (ret)
+		goto retry;
+	ret = a9_hv_sample(a9, &st);
+	if (ret || st.on || st.energized || st.emergency || st.forced_off) {
+		ret = ret ?: -EBUSY;
+		goto retry;
 	}
-	if (a9->stall_retries &&
-	    ktime_ms_delta(now, a9->stall_clean_since) >= A9X_RECOVERY_CLEAN_MS) {
-		a9->stall_retries = 0;
-		a9->stall_clean_since = now;
-		refilled = true;
+	/* DPMS-off returned and the PMIC confirms off. The next power-up uses
+	 * its unchanged min_off_ms discharge interval and a fresh full modeset.
+	 * A failed neutral is harmless here only because HV is already off. */
+	mutex_lock(&t->lock);
+	msm_a9_commit_recover();
+	WRITE_ONCE(t->transport_error, false);
+	WRITE_ONCE(t->stall_kind, 0);
+	t->stall_armed = false;
+	atomic_set(&a9x_stall_fault, 0);
+	atomic_set(&a9x_rail_fault, 0);
+	mutex_unlock(&t->lock);
+	mutex_lock(&a9->eng_lock);
+	a9->force_clear = true;
+	a9->same.valid = 0;
+	a9e_inc_invalidate(&a9->e);
+	mutex_unlock(&a9->eng_lock);
+	/* Use the newest shadow even if the failed job consumed the last kick.
+	 * Explicit enable=0 stays disabled; recovery never opens user gates. */
+	mutex_lock(&a9->shadow_lock);
+	if (READ_ONCE(enable)) {
+		a9->clear_req = true;
+		a9->kick = true;
 	}
-out:
-	raw_spin_unlock_irqrestore(&a9->tx.stall_lock, flags);
-	if (refilled)
-		dev_info(a9->dev, "starvation recovery budget refilled after10min clean progress; total grants %llu\n",
-		         a9->stall_grants);
+	mutex_unlock(&a9->shadow_lock);
+	a9->recovery_pending = false;
+	a9->recovery_last = ktime_get();
+	a9->recovery_failures = min(a9->recovery_failures + 1, 3u);
+	a9->stall_grants++;
+	dev_warn_ratelimited(a9->dev,
+		"automatic recovery %llu: rails off, full Clear queued (next backoff %u ms)\n",
+		a9->stall_grants, a9_recovery_delay(a9->recovery_failures));
+	return 0;
+retry:
+	a9->recovery_failures = min(a9->recovery_failures + 1, 3u);
+	a9->recovery_at = ktime_add_ms(ktime_get(),
+		a9_recovery_delay(a9->recovery_failures));
+	dev_warn_ratelimited(a9->dev,
+		"automatic recovery deferred (%d), retry in %u ms\n",
+		ret, a9_recovery_delay(a9->recovery_failures));
+	return ret;
 }
 
 static int a9_thread(void *data)
@@ -2631,6 +2806,8 @@ static int a9_thread(void *data)
 	while (!kthread_should_stop()) {
 		unsigned int hold = a9_session_hold(a9_hold_ms(), a9->tx.on, a9->tx.on_since,
 						    boosted, boost_since);
+		ktime_t output_since = a9_output_idle_since(a9->tx.on_since, idle_since,
+							  have_prev, prev_output);
 		bool physical = false;
 		long tmo;
 
@@ -2647,26 +2824,36 @@ static int a9_thread(void *data)
 			smp_store_release(&a9->parked, false);
 			continue;
 		}
-		if (a9->hv_fault) {
+		if (a9_needs_recovery(a9)) {
 			tmo = HZ;			/* retry the power-down, no busy loop */
 			have_prev = boosted = false;	/* a fault ends the interaction */
-		} else if (a9->tx.on)
-			tmo = a9_idle_clip(true, a9->tx.on_since,
+		} else if (a9->tx.on) {
+			tmo = a9_idle_clip(true, output_since,
 					   a9_idle_timeout(hold, idle_since));
-		else
+			tmo = a9_session_clip(true, a9->tx.on_since, tmo);
+		} else
 			tmo = MAX_SCHEDULE_TIMEOUT;
 		if (tmo)
 			wait_event_interruptible_timeout(a9->wq,
 				READ_ONCE(a9->kick) || READ_ONCE(a9->suspending) ||
 				READ_ONCE(a9->prewarm_req) ||
-				READ_ONCE(a9->tx.unreg_hv_unknown) || atomic_read(&a9->recover_req) || kthread_should_stop(), tmo);
+				a9_needs_recovery(a9) || atomic_read(&a9->recover_req) || kthread_should_stop(), tmo);
 		if (kthread_should_stop())
 			break;
 		if (READ_ONCE(a9->suspending))
 			continue;
-		if (atomic_cmpxchg(&a9->recover_req, 1, 2) == 1) {
-			a9_power_off(a9);
-			a9_recover_stall(a9);
+		if (a9_needs_recovery(a9) || atomic_read(&a9->recover_req)) {
+			WRITE_ONCE(a9->busy, true);
+			have_prev = boosted = false;
+			a9->recover_ret = a9_auto_recover(a9);
+			atomic_set(&a9->recover_req, 0);
+			smp_store_release(&a9->busy, false);
+			wake_up_all(&a9->wq);
+			if (a9->recover_ret)
+				wait_event_interruptible_timeout(a9->wq,
+					READ_ONCE(a9->suspending) || kthread_should_stop(),
+					max_t(long, 1, nsecs_to_jiffies(max_t(s64, 0,
+						ktime_to_ns(ktime_sub(a9->recovery_at, ktime_get()))))));
 			continue;
 		}
 		if (!READ_ONCE(a9->kick) && READ_ONCE(a9->prewarm_req)) {
@@ -2712,9 +2899,20 @@ static int a9_thread(void *data)
 		if (a9_load_waveform(a9)) {
 			WRITE_ONCE(a9->kick, false);	/* dropped; retried at the next commit */
 		} else {
+			/* Observe/recover before take_job snapshots the full-Clear debt. */
+			a9_check_live_rails(a9);
+			if (a9_needs_recovery(a9)) {
+				smp_store_release(&a9->busy, false);
+				wake_up_all(&a9->wq);
+				continue;
+			}
+			if (a9->tx.on && READ_ONCE(hv_session_max_ms) &&
+			    ktime_ms_delta(ktime_get(), a9->tx.on_since) >=
+			    READ_ONCE(hv_session_max_ms))
+				a9_power_off(a9);	/* orderly rollover; never truncate a job */
 			if (a9->tx.on && hv_max_ms &&
-			    ktime_ms_delta(ktime_get(), a9->tx.on_since) > hv_max_ms)
-				a9_power_off(a9);	/* bounded continuous HV time */
+			    ktime_ms_delta(ktime_get(), output_since) > hv_max_ms)
+				a9_power_off(a9);	/* bounded time without output */
 			if (a9_take_job(a9, &job)) {
 				u64 frames0 = a9->tx.frames;
 				u64 preps0 = a9->e.full_prepares + a9->e.inc_prepares;
@@ -2734,7 +2932,8 @@ static int a9_thread(void *data)
 				/* Only actual real output renews the idle hold. */
 				if (!job.dry && a9->tx.on && a9->tx.frames != frames0) {
 					idle_since = ktime_get();
-					a9_recovery_clean_progress(a9);
+					if (a9_watchdog_kick_fn)
+						a9_watchdog_kick_fn(a9->pmic_np);
 					physical = true;
 					a9->prewarm_session = false;	/* the prewarm was used */
 					/* Output history may cross a session boundary (that is
@@ -2837,6 +3036,44 @@ static int a9_dbg_last_show(struct seq_file *m, void *v)
 }
 DEFINE_SHOW_ATTRIBUTE(a9_dbg_last);
 
+/* Copy once under shadow_lock, then format without holding that lock. */
+static int a9_dbg_input_rectangles_show(struct seq_file *m, void *v)
+{
+	struct a9_eink *a9 = m->private;
+	struct a9_input_rect *history;
+	u64 end, start, seq;
+
+	history = kmalloc(sizeof(a9->rect_history), GFP_KERNEL);
+	if (!history)
+		return -ENOMEM;
+	mutex_lock(&a9->shadow_lock);
+	end = a9->rect_seq;
+	memcpy(history, a9->rect_history, sizeof(a9->rect_history));
+	mutex_unlock(&a9->shadow_lock);
+	start = end > A9_RECT_HISTORY ? end - A9_RECT_HISTORY + 1 : 1;
+	seq_printf(m, "v2 last %llu capacity %u stored_clips %u\n",
+		   end, A9_RECT_HISTORY, A9_RECT_CLIPS);
+	for (seq = start; seq <= end; seq++) {
+		const struct a9_input_rect *r = &history[(seq - 1) % A9_RECT_HISTORY];
+		u32 i;
+
+		seq_printf(m, "seq %llu ms %llu access %d blob %u raw %u ignore %u fb_changed %u full %u full_input %u format %08x pitch %u src16 %d,%d-%d,%d count %u omitted %u bounds %d,%d-%d,%d changed %d,%d-%d,%d\n",
+			   r->seq, r->ms, r->access, r->blob, r->raw, r->ignore,
+			   r->fb_changed, r->full, r->full_input, r->format, r->pitch,
+			   r->src.x1, r->src.y1, r->src.x2, r->src.y2,
+			   r->count, r->count > A9_RECT_CLIPS ? r->count - A9_RECT_CLIPS : 0,
+			   r->bounds.x1, r->bounds.y1, r->bounds.x2, r->bounds.y2,
+			   r->changed.x1, r->changed.y1, r->changed.x2, r->changed.y2);
+		for (i = 0; i < min_t(u32, r->count, A9_RECT_CLIPS); i++)
+			seq_printf(m, "clip %llu %u %d,%d-%d,%d\n", r->seq, i,
+				   r->clips[i].x1, r->clips[i].y1,
+				   r->clips[i].x2, r->clips[i].y2);
+	}
+	kfree(history);
+	return 0;
+}
+DEFINE_SHOW_ATTRIBUTE(a9_dbg_input_rectangles);
+
 static void a9_debugfs(struct a9_eink *a9)
 {
 	static struct debugfs_blob_wrapper grey, old, lv, dlv;
@@ -2855,6 +3092,8 @@ static void a9_debugfs(struct a9_eink *a9)
 	dlv.size = A9T_N;
 	debugfs_create_blob("dry_levels", 0400, a9->dbg, &dlv);
 	debugfs_create_file("last", 0400, a9->dbg, a9, &a9_dbg_last_fops);
+	debugfs_create_file("input_rectangles", 0400, a9->dbg, a9,
+			    &a9_dbg_input_rectangles_fops);
 }
 
 /* ---- probe -------------------------------------------------------------------------- */
@@ -3141,7 +3380,43 @@ static struct platform_driver a9_driver = {
 		.of_match_table = a9_of_match,
 	},
 };
-module_platform_driver(a9_driver);
+static int __init a9_driver_init(void)
+{
+	int ret;
+
+	a9_watchdog_kick_fn = symbol_get(fp9929a_watchdog_kick);
+	a9_watchdog_recover_fn = symbol_get(fp9929a_watchdog_recover);
+	watchdog_kick_available = a9_watchdog_kick_fn && a9_watchdog_recover_fn;
+	/* A partial API is not a renewable capability. */
+	if (!watchdog_kick_available) {
+		if (a9_watchdog_kick_fn)
+			symbol_put(fp9929a_watchdog_kick);
+		if (a9_watchdog_recover_fn)
+			symbol_put(fp9929a_watchdog_recover);
+		a9_watchdog_kick_fn = NULL;
+		a9_watchdog_recover_fn = NULL;
+	}
+	ret = platform_driver_register(&a9_driver);
+	if (ret && watchdog_kick_available) {
+		symbol_put(fp9929a_watchdog_kick);
+		symbol_put(fp9929a_watchdog_recover);
+		watchdog_kick_available = false;
+		a9_watchdog_kick_fn = NULL;
+		a9_watchdog_recover_fn = NULL;
+	}
+	return ret;
+}
+module_init(a9_driver_init);
+
+static void __exit a9_driver_exit(void)
+{
+	platform_driver_unregister(&a9_driver);
+	if (watchdog_kick_available) {
+		symbol_put(fp9929a_watchdog_kick);
+		symbol_put(fp9929a_watchdog_recover);
+	}
+}
+module_exit(a9_driver_exit);
 
 #if IS_ENABLED(CONFIG_DRM_A9_EINK_KUNIT_TEST)
 #include "a9_eink_kms_test.c"

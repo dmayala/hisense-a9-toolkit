@@ -1,0 +1,150 @@
+{
+  "manifest_sha256": "e7aa9ca161e18aeee63413fd0c77789fbca4bca739ad366807b5fdbd73c3376c",
+  "source_inputs": [
+    {
+      "project": "hardware/interfaces",
+      "repository": "LineageOS/android_hardware_interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "path": "Android.bp",
+      "sha256": "32bf5d5e9e591a16873394e50e0adba16ccd4951917d2041767c8253cc8122ea",
+      "git_blob": "baf3291f608c14dc5e7bc1dfd437fc5684916060"
+    },
+    {
+      "project": "hardware/interfaces",
+      "repository": "LineageOS/android_hardware_interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "path": "NOTICE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "project": "hardware/interfaces",
+      "repository": "LineageOS/android_hardware_interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "path": "audio/aidl/default/ModulePrimary.cpp",
+      "sha256": "38a3899c72fc1935299712bf0800c14ce8dc86e93330fd61e2af1257240bdf60",
+      "git_blob": "9e4e9e7575fff49970903c7d9a5312c76ead6153"
+    },
+    {
+      "project": "hardware/interfaces",
+      "repository": "LineageOS/android_hardware_interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "path": "audio/aidl/default/Android.bp",
+      "sha256": "bc49f4cec84035cb086a0d73e53bf35e1c72fa3a0ade2460eb834a1399066755",
+      "git_blob": "f46c2ee30df6fd5859960e1251d8e9ea3212317a"
+    },
+    {
+      "project": "hardware/interfaces",
+      "repository": "LineageOS/android_hardware_interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "path": "audio/aidl/default/Module.cpp",
+      "sha256": "bdc2914a2787b40c6148c7e16ded18001b66d74a6b132745299ab08030265233",
+      "git_blob": "6f37f0b930d4f0cf66aba558a0a94f94137fe920"
+    },
+    {
+      "project": "hardware/interfaces",
+      "repository": "LineageOS/android_hardware_interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "path": "audio/aidl/common/include/Utils.h",
+      "sha256": "34905fdee7e3561a4dbb31a4ba26203a4b7ac6040121ca88be78dc040f1e3ffc",
+      "git_blob": "6b4300ae8b267cc4b79aefe37a8343eab57d3618"
+    },
+    {
+      "project": "hardware/interfaces",
+      "repository": "LineageOS/android_hardware_interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "path": "audio/aidl/default/apex/com.android.hardware.audio/Android.bp",
+      "sha256": "d998859f94c2152732132eeb2d814845c01f2bd1664997a82e2813dea8a796d1",
+      "git_blob": "510fee5f849703de64acccd55500618e7a1ae9c4"
+    },
+    {
+      "project": "external/tinyalsa_new",
+      "repository": "platform/external/tinyalsa_new",
+      "revision": "faac725f32811c68eb40e2d5956eadc51dbb8a60",
+      "path": "src/pcm.c",
+      "sha256": "c6f79c09ddaef501f7f0df99d0d666ac1c3d78deda3e68033e5d2d9d7d9427cd",
+      "git_blob": "1b2103a2ef27cbb7c9186928ccc8801d03b426af"
+    },
+    {
+      "project": "external/tinyalsa_new",
+      "repository": "platform/external/tinyalsa_new",
+      "revision": "faac725f32811c68eb40e2d5956eadc51dbb8a60",
+      "path": "Android.bp",
+      "sha256": "565f447f3398821ea3d743786f73e0e6fe06fa1afedf5528a3891bd14d384bd9",
+      "git_blob": "5148592936d201a991d3cef495c9c6024beba871"
+    },
+    {
+      "project": "external/tinyalsa_new",
+      "repository": "platform/external/tinyalsa_new",
+      "revision": "faac725f32811c68eb40e2d5956eadc51dbb8a60",
+      "path": "NOTICE",
+      "sha256": "1401e1769d37424806c1f453124a7220b7fe544c82cdc68d3137c64451baf61e",
+      "git_blob": "5e78690be1b40626066d14b75534838db80d1d19"
+    },
+    {
+      "project": "external/tinyalsa_new",
+      "repository": "platform/external/tinyalsa_new",
+      "revision": "faac725f32811c68eb40e2d5956eadc51dbb8a60",
+      "path": "include/tinyalsa/pcm.h",
+      "sha256": "99875751123ea33a896fe2ab76cc0b4013c95c4541616ae760945c42456fd632",
+      "git_blob": "35318a5ce4f578fcd4ecc3efb5e8e4a9e3642254"
+    },
+    {
+      "project": "system/media",
+      "repository": "LineageOS/android_system_media",
+      "revision": "f150131cfd6d8dacecf86a3e0cded02d249296a4",
+      "path": "alsa_utils/Android.bp",
+      "sha256": "def7d4b8f234dda77e148722a89779caba321eb4440fa77cdd50c94e8910644f",
+      "git_blob": "402b76feeea37ae20e7090459cb8e4ebeeb39981"
+    }
+  ],
+  "patches": [
+    {
+      "path": "hardware/interfaces/audio/aidl/default/ModulePrimary.cpp",
+      "patch": "0001-primary-fast-latency.patch",
+      "before_sha256": "38a3899c72fc1935299712bf0800c14ce8dc86e93330fd61e2af1257240bdf60",
+      "after_sha256": "b4351e373fa9c6669921046df602fd1c17381b77f84b19796e206a72540d818d",
+      "patch_sha256": "98076ef83d4e6242034dae27b424577bd7dcb8f64440c60cef8eb376a4f18750"
+    },
+    {
+      "path": "external/tinyalsa_new/src/pcm.c",
+      "patch": "0002-tinyalsa-negotiated-config.patch",
+      "before_sha256": "c6f79c09ddaef501f7f0df99d0d666ac1c3d78deda3e68033e5d2d9d7d9427cd",
+      "after_sha256": "a6d9722aafaa7b6950e364ad726f529a11e6ce6739347270cf45ecaa53a312e1",
+      "patch_sha256": "b4e2d9d40e3803e5f6919e9d189de8b2d0950da691ad12a6005c95452a366cdf"
+    }
+  ],
+  "old_transform_commit": "0b5ad71048844a4a90254ce6fd7d780b75ca63b7",
+  "old_transform_files_sha256": {
+    "scripts/mainline/audio/output/build.py": "d037ec674b361f99b384f89365c19ecafce24c488675eba1c3fb80d017115741",
+    "scripts/mainline/audio/output/build-period.py": "85170ad04ee3006fd39cfdd9f7c172bd49e8a1fdea8b481aef672426d5d4a537",
+    "scripts/mainline/audio/output/build-fix3.py": "f1d40e656e968da30d8bbed815c851308974fe6db94a38a72376ca661de12688",
+    "scripts/mainline/audio/output/primary-fast-latency.S": "b96971cf5af2d35f96f6090a9bc16b166c96d27f2586e4c3cb490a23ef4e9551",
+    "scripts/mainline/audio/output/a9-audio-period.h": "8129035633e0a0c6418b21c44dce6e02c53dab9d82e6322fe982b8e57bb5dd5f"
+  },
+  "qualification": "Source reconstruction only; no compile, ABI, packaging or hardware qualification",
+  "licenses": [
+    {
+      "project": "hardware/interfaces",
+      "module": "hardware_interfaces_license",
+      "license_kinds": [
+        "SPDX-license-identifier-Apache-2.0",
+        "SPDX-license-identifier-NCSA"
+      ],
+      "license_text": "NOTICE",
+      "definition": "Android.bp",
+      "source_file_header": "ModulePrimary.cpp: Apache-2.0",
+      "metadata_note": "APEX Make installed row has no metadata field in r2; collect regenerated transitive license data, do not fabricate acceptance"
+    },
+    {
+      "project": "external/tinyalsa_new",
+      "module": "external_tinyalsa_new_license",
+      "license_kinds": [
+        "SPDX-license-identifier-BSD",
+        "SPDX-license-identifier-Unlicense"
+      ],
+      "license_text": "NOTICE",
+      "definition": "Android.bp"
+    }
+  ]
+}

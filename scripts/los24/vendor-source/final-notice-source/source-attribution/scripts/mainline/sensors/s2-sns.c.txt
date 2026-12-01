@@ -1,0 +1,26 @@
+scripts/mainline/sensors/s2-sns.c
+// SPDX-License-Identifier: GPL-2.0-only
+/* Minimal SNS client encoders/decoders. Layout sources (golden stock vendor,
+ * Ghidra addresses = file VA + 0x100000), details in s2-sns-layouts.md:
+ *   libsnsapi sns_client_request_msg::SerializeWithCachedSizes 0x2249b0
+ *     1 suid (msg), 2 msg_id (fixed32), 3 susp_config (msg), 4 request (msg)
+ *   suspend_config 0x222ce8: 1 client_proc_type (enum, member +0x2c),
+ *     2 delivery_type (enum, member +0x28), 3 nowakeup_msg_ids (fixed32)
+ *   sns_std_suid 0x207ad8: 1 suid_low, 2 suid_high (fixed64)
+ *   sns_std_request 0x20ec3c: 1 batching (msg), 2 payload (bytes), 3 is_passive (bool)
+ *   sns_std_request_batch_spec 0x20daf0: 1 batch_period, 2 flush_period (uint32), 3, 4 (bool)
+ *   sns_suid_req 0x21cfd0: 1 data_type (string), 2 register_updates, 3 default_only (bool)
+ *   sns_std_sensor_config 0x1d2e80: 1 sample_rate (float)
+ *   sns_client_event_msg 0x227894: 1 suid, 2 events (repeated msg)
+ *   ..._sns_client_event 0x225f2c: 1 msg_id (fixed32), 2 timestamp (fixed64), 3 payload (bytes)
+ *   sns_suid_event 0x21e708: 1 data_type (string), 2 suid (repeated msg)
+ *   sns_std_sensor_event 0x1d3e04: 1 data (repeated float), 2 status (enum)
+ *   sns_std_attr_event 0x210ec0: 1 attributes; sns_std_attr 0x20c8b0: 1 attr_id (int32), 2 value;
+ *   sns_std_attr_value 0x209080: 1 values; _data 0x20ad5c: 1 subtype, 2 str, 3 flt, 4 sint (sfixed64), 5 boolean
+ *   sns_std_error_event 0x212084: 1 error (enum)
+ *   QMI: SNS_CLIENT_SVC_qmi_idl_service_object_v01 (Ghidra 0x264570): service 400,
+ *     req 0x20 (TLV 0x01 u16-len array <=1000, TLV 0x10 u8), resp 0x20 (0x02 result,
+ *     0x10 u64 client_id, 0x11 u32 result), ind 0x21 (0x01 u64, 0x02 array <=1000),
+ *     ind 0x22 (0x01 u64, 0x02 array <=62000). libssc send_request (0x114248)
+ *     sets use_jumbo_report_valid=1, use_jumbo_report=1 (strh 0x101 @ +1004).
+ */

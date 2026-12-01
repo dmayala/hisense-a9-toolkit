@@ -1,0 +1,5 @@
+A9 original source changes for the retained audio behavior:
+ModulePrimary::getNominalLatencyMs: FAST outputs join MMAP in the existing 10 ms nominal-latency selection.
+Tinyalsa pcm_open: retain negotiated/default configuration through pcm->config rather than the caller's unmodified request.
+The patched audio APEX supplies only the extracted loose primary service; the previously qualified unpatched APEX remains shipped.
+No compiled artifact or stock text is included. Retain upstream headers and complete NOTICE files.

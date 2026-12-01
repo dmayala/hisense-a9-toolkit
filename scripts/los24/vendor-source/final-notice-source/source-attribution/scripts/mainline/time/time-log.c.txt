@@ -1,0 +1,5 @@
+scripts/mainline/time/time-log.c
+/* SPDX-License-Identifier: Apache-2.0
+ * Android main-buffer logdw datagrams, matching the existing diagnostics
+ * transport. No liblog dependency, blocking retries, or device-log reads.
+ */

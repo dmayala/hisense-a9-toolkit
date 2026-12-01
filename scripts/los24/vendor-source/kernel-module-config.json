@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "scope": "Explicit public integration loader configuration recovered from the R7 module selection; not kernel binary inputs. Preserve exact historical explicit load/options/alias policy. Fresh module names/dependencies are checked before use; Image admission hashes are generated from the actual clean RC1-G build.",
+  "files": {
+    "vendor/lib/modules/modules.alias": {
+      "source": "module-config/modules.alias",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "vendor/lib/modules/modules.audio-poc": {
+      "source": "module-config/modules.audio-poc",
+      "sha256": "ced1eeb1cfa50d4e812147d3f340a6b2fe093a7cd8a592fcad39906f8c64e086"
+    },
+    "vendor/lib/modules/modules.bluetooth": {
+      "source": "module-config/modules.bluetooth",
+      "sha256": "d929b9fa0adeb0406857f73fb0ad80008417af4196654dccae1400c8a6415564"
+    },
+    "vendor/lib/modules/modules.dep": {
+      "source": "module-config/modules.dep",
+      "sha256": "027f858d812629e37d56f899a8a25a5e2bfd10cce0e4b8e556962027c6e7471a"
+    },
+    "vendor/lib/modules/modules.gpu": {
+      "source": "module-config/modules.gpu",
+      "sha256": "9c93f69d00713a1cdf635f99c716ed979e9453dafa647a4cbb5d286bc2659bc3"
+    },
+    "vendor/lib/modules/modules.load": {
+      "source": "module-config/modules.load",
+      "sha256": "c84dca70902bf51f5365623ad847e82efdefa1f0680d400c62890bd668469594"
+    },
+    "vendor/lib/modules/modules.options": {
+      "source": "module-config/modules.options",
+      "sha256": "81a7a1c8607699fdd9ed126adf6cf91956dbc9a7050cd4c3f0fb64023477b078"
+    },
+    "vendor/lib/modules/modules.sensors": {
+      "source": "module-config/modules.sensors",
+      "sha256": "aeee2a00ab676cb512ac9965877ddc5d70edecf5e1433267bf539243633f3a01"
+    },
+    "vendor/lib/modules/modules.softdep": {
+      "source": "module-config/modules.softdep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "vendor/lib/modules/modules.wifi": {
+      "source": "module-config/modules.wifi",
+      "sha256": "5e6adb195d1f266c70fc4dfa4949149b8522ef752181428886ffc9dd6e9fb26e"
+    }
+  },
+  "dependency_preloads": {
+    "snd-soc-a9-audio.ko": [
+      "snd-soc-a9-aw87519.ko"
+    ]
+  }
+}

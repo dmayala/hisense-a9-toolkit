@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /* PROPOSAL ONLY. Include after the board DTS. No charging validation flag. */
 #include <dt-bindings/iio/qcom,spmi-vadc.h>
+#include <dt-bindings/interrupt-controller/irq.h>
 
 &pmi632_adc {
 	/* Export voltage, NOT the generic 100k NTC temperature conversion. */
@@ -18,6 +19,33 @@
 		a9_pmi632_power: charger@1000 {
 			compatible = "hisense,hlte556n-pmi632-power";
 			reg = <0x1000>;
+			/* Stock PMI632 interrupt specifiers; battery driver enables wake. */
+			interrupts = <0x2 0x13 4 IRQ_TYPE_EDGE_BOTH>,
+				     <0x2 0x13 6 IRQ_TYPE_EDGE_RISING>,
+				     <0x2 0x13 3 IRQ_TYPE_EDGE_BOTH>,
+				     <0x2 0x13 2 IRQ_TYPE_EDGE_RISING>,
+				     <0x2 0x10 1 IRQ_TYPE_EDGE_RISING>,
+				     <0x2 0x10 0 IRQ_TYPE_EDGE_RISING>,
+				     <0x2 0x12 0 IRQ_TYPE_EDGE_RISING>,
+				     <0x2 0x12 2 IRQ_TYPE_EDGE_BOTH>,
+				     <0x2 0x12 4 IRQ_TYPE_EDGE_BOTH>,
+				     <0x2 0x12 5 IRQ_TYPE_EDGE_BOTH>,
+				     <0x2 0x16 6 IRQ_TYPE_EDGE_RISING>,
+				     <0x2 0x16 1 IRQ_TYPE_EDGE_RISING>,
+				     <0x2 0x16 0 IRQ_TYPE_EDGE_RISING>;
+			interrupt-names = "usbin-plugin",
+					  "usbin-src-change",
+					  "usbin-ov",
+					  "usbin-uv",
+					  "chg-state-change",
+					  "chgr-error",
+					  "bat-temp",
+					  "bat-ov",
+					  "bat-therm-or-id-missing",
+					  "bat-terminal-missing",
+					  "temp-change",
+					  "wdog-bark",
+					  "wdog-snarl";
 			io-channels = <&pmi632_adc ADC5_BAT_THERM_30K_PU>,
 				      <&pmi632_adc ADC5_USB_IN_V_16>,
 				      <&pmi632_adc ADC5_DIE_TEMP>;

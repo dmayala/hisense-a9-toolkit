@@ -1,0 +1,44 @@
+From: A9 mainline contributors <dmayala@users.noreply.github.com>
+Date: Thu, 29 Oct 2026 15:00:00 +0000
+Subject: [PATCH] regulator: fp9929a: accept max_on_ms up to 600000
+
+Raise the accepted ceiling of the max_on_ms parameter from 20000 to
+600000 ms. The default stays 20000; energized writes stay refused.
+---
+--- a/drivers/regulator/fp9929a.c
++++ b/drivers/regulator/fp9929a.c
+@@ -34,7 +34,7 @@
+  *    last completed power-down to the next energize (datasheet VGL discharge
+  *    VLD >= 500 ms); an earlier power-up waits, checking the gate;
+  *  - TMST (register 0) is a signed byte; range policy belongs to the consumer;
+- *  - hard on-time limit: fp9929a.max_on_ms (1..20000, default 20000), counted
++ *  - hard on-time limit: fp9929a.max_on_ms (1..600000, default 20000), counted
+  *    from the moment PWRUP is first raised (so it also covers a power-up
+  *    that stalls, e.g. in I2C). If the rails are still energized that long
+  *    afterwards, the work below runs the stock power-down and LATCHES a
+@@ -160,11 +160,11 @@
+  * max_on_ms: the per-power-up HV limit, counted from energize (before PWRUP).
+  * 1..FP9929A_MAX_ON_CEIL ms; 0 (no limit) and larger values are refused, and
+  * so is any change while the rails are energized: a new value only ever
+- * applies to the NEXT power-up. The E3/E5 sequencer lowers it per session
+- * and restores the default afterwards. Setter below (needs struct fp9929a).
+- */
+-#define FP9929A_MAX_ON_CEIL	20000
+-static unsigned int max_on_ms = FP9929A_MAX_ON_CEIL;
++ * applies to the NEXT power-up. The accepted ceiling is ten minutes; the
++ * default remains twenty seconds. Setter below (needs struct fp9929a).
++ */
++#define FP9929A_MAX_ON_CEIL	600000
++static unsigned int max_on_ms = 20000;
+ 
+ /* bumped by every write of 1 to clear_fault; a latch older than it is void */
+ static atomic_t fp9929a_clear_gen = ATOMIC_INIT(0);
+@@ -273,7 +273,7 @@
+ };
+ module_param_cb(max_on_ms, &fp9929a_max_on_ops, &max_on_ms, 0644);
+ MODULE_PARM_DESC(max_on_ms,
+-		 "Force the E Ink rails down and latch a fault this long after a power-up starts (ms, 1..20000, default 20000; read at each power-up, refused while energized)");
++		 "Force the E Ink rails down and latch a fault this long after a power-up starts (ms, 1..600000, default 20000; read at each power-up, refused while energized)");
+ 
+ /*
+  * min_off_ms: minimum time from the last completed power-down to the next

@@ -17,7 +17,7 @@ code runs; the memset/memcpy PLT stubs are done in Python.
 Output (little endian): 80-byte header
   u32 magic 0x54433941 ("A9CT"), u32 version 1, u32 header_size 80,
   u32 payload_size 1485568, u8 source_sha256[32], u8 payload_sha256[32]
-then the payload. Default OUT: ~/A9-build/mainline/firmware/hisense/a9-ctrl-template.bin
+then the payload. Default OUT: ~/.cache/a9/a9-ctrl-template.bin
 (refuses to write inside a git work tree).
 
 Cross-checks (host only, nothing is written by them):
@@ -52,7 +52,7 @@ TEMPLATE_SHA256 = "a88ae8efc5325e1ab52e4e48b73d2abb1a3c81a7989baa2a226513b07cebf
 W, H = 448, 829
 N = W * H * 4                    # 1,485,568 = A9T_FRAME_BYTES
 MAGIC, VERSION, HDR = 0x54433941, 1, 80
-DEFAULT_OUT = os.path.expanduser("~/A9-build/mainline/firmware/hisense/a9-ctrl-template.bin")
+DEFAULT_OUT = os.path.expanduser("~/.cache/a9/a9-ctrl-template.bin")
 
 MEM_TOP = 0x6000000
 STACK = 0x5f00000

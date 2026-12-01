@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: Apache-2.0
+package { default_applicable_licenses: ["a9_rc1m_camera_license"] }
+license {
+    name: "a9_rc1m_camera_license",
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["LICENSE"],
+}
+// Retain the platform transport's exact dependencies and compile settings.
+// camera_service_defaults contributes service.cpp from this module directory.
+cc_binary {
+    name: "a9_rc1m_camera_provider",
+    stem: "android.hardware.camera.provider@2.4-service.a9",
+    defaults: ["camera_service_defaults"],
+    compile_multilib: "64",
+    installable: false,
+}

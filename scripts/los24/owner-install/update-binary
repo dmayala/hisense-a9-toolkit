@@ -1,0 +1,17 @@
+#!/system/bin/sh
+# TWRP ZIP interface: API version, output FD, ZIP path. No Android execution.
+set -eu
+umask 077
+outfd=$2
+zip=$3
+tools=/tmp/a9-owner-installer.$$
+mkdir "$tools"
+trap 'rm -rf "$tools"' EXIT
+unzip -o "$zip" 'installer/*' -d "$tools" >/dev/null
+chmod 700 "$tools/installer/a9-owner-lp"
+if /system/bin/sh "$tools/installer/install.sh" "$zip" "$tools/installer"; then
+    printf 'ui_print A9 owner installation step complete.\nui_print\n' > "/proc/self/fd/$outfd"
+else
+    printf 'ui_print A9 installation refused or incomplete. Stay in TWRP; see the terminal log.\nui_print\n' > "/proc/self/fd/$outfd"
+    exit 1
+fi

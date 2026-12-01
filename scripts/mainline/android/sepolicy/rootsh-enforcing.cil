@@ -67,13 +67,34 @@
 ; process context, separately from per-interface add/find permissions.
 (allow a9ml_rootsh hwservicemanager (hwservice_manager (list)))
 ; Opt-in standby drain: read real power telemetry/wakeup residency, and write
-; only the dedicated USER input-pause node. No generic battery sysfs writes.
+; only dedicated USER input-pause and QG measurement controls. No generic battery sysfs writes.
 (allow a9ml_rootsh sysfs_batteryinfo (dir (getattr open read search)))
 (allow a9ml_rootsh sysfs_batteryinfo (file (getattr open read)))
 (allow a9ml_rootsh debugfs_wakeup_sources (file (getattr open read)))
+; Drain reads the named inhibitor and the stock-compatible wakeup-class fallback.
+; Init alone writes the existing test lock; no generic suspend/write grant.
+(allow a9ml_rootsh sysfs_wake_lock (file (getattr open read)))
+(allow a9ml_rootsh sysfs_wakeup (dir (getattr open read search)))
+(allow a9ml_rootsh sysfs_wakeup (lnk_file (getattr read)))
+(allow a9ml_rootsh sysfs_wakeup (file (getattr open read)))
+; Unplugged drain logger: sparse BOOTTIME alarm samples, no USB input writes.
+(allow a9ml_rootsh self (capability2 (wake_alarm)))
+(allow a9ml_rootsh sysfs_suspend_stats (dir (getattr open read search)))
+(allow a9ml_rootsh sysfs_suspend_stats (file (getattr open read)))
+(allow a9ml_rootsh a9ml_sysfs_beacon (file (getattr open read)))
 (type a9ml_sysfs_drain_control)
 (roletype object_r a9ml_sysfs_drain_control)
 (typeattributeset fs_type (a9ml_sysfs_drain_control))
 (typeattributeset sysfs_type (a9ml_sysfs_drain_control))
 (genfscon sysfs "/devices/platform/soc@0/1c40000.spmi/spmi-0/0-02/1c40000.spmi:pmic@2:charger@1000/power_supply/a9-usb/input_suspend" (u object_r a9ml_sysfs_drain_control ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/1c40000.spmi/spmi-0/0-02/1c40000.spmi:pmic@2:charger@1000/power_supply/battery/drain_measure" (u object_r a9ml_sysfs_drain_control ((s0) (s0))))
 (allow a9ml_rootsh a9ml_sysfs_drain_control (file (getattr open read write)))
+
+; Read-only durable fscrypt proof. Neither key bytes nor a setter are exposed.
+(type a9ml_sysfs_fbe_evidence)
+(roletype object_r a9ml_sysfs_fbe_evidence)
+(typeattributeset fs_type (a9ml_sysfs_fbe_evidence))
+(typeattributeset sysfs_type (a9ml_sysfs_fbe_evidence))
+(genfscon sysfs "/module/fscrypto/parameters/a9_fbe_wrapped_68" (u object_r a9ml_sysfs_fbe_evidence ((s0) (s0))))
+(genfscon sysfs "/module/fscrypto/parameters/a9_fbe_native_xts" (u object_r a9ml_sysfs_fbe_evidence ((s0) (s0))))
+(allow a9ml_rootsh a9ml_sysfs_fbe_evidence (file (getattr open read)))

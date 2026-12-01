@@ -1,0 +1,16 @@
+scripts/mainline/sensors/s2-sns-probe.c
+// SPDX-License-Identifier: GPL-2.0-only
+/* S2a probe: first real sensor samples from the A9 sensors PD over QMI SNS (400).
+ *
+ * Bounded, one shot, QRTR datagrams only (no FastRPC, files, persist, diag,
+ * calibration or registry writes from this side). Sequence, each on a fresh
+ * QRTR socket (stock libssc uses one connection per stream):
+ *   1. SUID lookup (msg 512, default_only) for ambient_light, accel, proximity
+ *   2. attribute request (msg 1) for each SUID found
+ *   3. ambient_light: on-change config (514) if STREAM_TYPE==1, else 5 Hz (513); 10 s
+ *   4. accel: 50 Hz (513); 5 s
+ *   5. disable (msg 10) and close after each stream
+ * PASS needs >=1 finite ALS sample >= 0 and >=10 accel samples with mean |a|
+ * within 9.8 +/- 1.5 m/s^2 (phone lying still), no SNS error event, no QMI error.
+ * Proximity is lookup + attributes only (never enabled in S2a).
+ */

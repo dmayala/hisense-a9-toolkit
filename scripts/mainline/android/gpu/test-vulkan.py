@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Focused host checks; only small synthetic filesystems and an inert bionic dlopen."""
 import importlib.util
+import hashlib
 from pathlib import Path
 import shutil
 import subprocess as sp
@@ -59,6 +60,20 @@ class Vulkan(unittest.TestCase):
             (mesa/'SHA256SUMS').write_text('\n'.join(lines)+'\n')
             with self.assertRaises(AssertionError): v.payload(read, mesa=mesa)
 
+        # Only the reviewed Android import diff may accompany this dirty tree.
+        with tempfile.TemporaryDirectory() as tmp:
+            mesa = Path(tmp)
+            for name in (*v.GLES, v.DRIVER):
+                p = mesa/name; p.parent.mkdir(parents=True, exist_ok=True); p.symlink_to(v.MESA/name)
+            def metadata(diff):
+                (mesa/'BUILDINFO').write_text('mesa mesa-26.2.5 '+v.REVISION+' dirty=1\nmesa-diff '+diff+'\n')
+                members = (*v.GLES, v.DRIVER, 'BUILDINFO')
+                (mesa/'SHA256SUMS').write_text(''.join(hashlib.sha256((mesa/n).read_bytes()).hexdigest()+'  '+n+'\n' for n in members))
+            metadata(v.ANDROID_LINEAR_DIFF)
+            self.assertIn(v.DRIVER, v.payload(read, mesa=mesa)[0])
+            metadata('0'*64)
+            with self.assertRaises(AssertionError): v.payload(read, mesa=mesa)
+
     def test_3_real_ext4_incremental_and_fresh_stage(self):
         self.assertGreaterEqual(shutil.disk_usage('/tmp').free, 15*1024**3+192*1024**2)
         with tempfile.TemporaryDirectory(prefix='a9-vulkan-') as tmp:
@@ -79,7 +94,8 @@ class Vulkan(unittest.TestCase):
             for name in (v.GLES[0], 'etc/media_codecs_c2.xml', 'build.prop', 'etc/init/init.a9ml-gpu.rc'):
                 label.write_bytes(('u:object_r:'+('same_process_hal_file' if name == v.GLES[0] else 'vendor_configs_file')+':s0\0').encode())
                 sp.run(['debugfs', '-w', '-R', f'ea_set -f {label} /{name} security.selinux', base], check=True, capture_output=True)
-            output = root/'out'; output.mkdir(); shutil.copyfile(base, output/'vendor.img')
+            output = root/'out'; output.mkdir()
+            sp.run(['cp', '--reflink=auto', '--sparse=always', base, output/'vendor.img'], check=True)
             files, removed = v.payload(lambda name: integ.member(base, name))
             sources = {}
             for i, (name, data) in enumerate(files.items()):
@@ -96,12 +112,13 @@ class Vulkan(unittest.TestCase):
             sp.run(['python3', '-I', HERE/'vulkan.py', '--stage', stage], check=True, capture_output=True)
             for name, data in files.items(): self.assertEqual((stage/name).read_bytes(), data)
             self.assertFalse((stage/v.REMOVE[0]).exists())
-            # The general integrated builder uses this separate refresh path.
+            # Overlay-only updates now preserve the explicitly selected GPU payload.
             overlay = root/'overlay'; overlay.mkdir()
             refresh = root/'refresh'
-            sp.run(['python3', '-I', MAIN/'android/refresh-integrated-vendor.py',
-                    '--base-vendor', base, '--overlay', overlay, '--overlay-only',
-                    '--out', refresh], check=True, capture_output=True, timeout=30)
+            refreshed = sp.run(['python3', '-I', MAIN/'android/refresh-integrated-vendor.py',
+                    '--base-vendor', output/'vendor.img', '--overlay', overlay, '--overlay-only',
+                    '--out', refresh], capture_output=True, text=True, timeout=30)
+            self.assertEqual(refreshed.returncode, 0, refreshed.stdout+refreshed.stderr)
             for name, data in files.items():
                 self.assertEqual(integ.member(refresh/'vendor.img', name), data)
             self.assertNotIn(v.REMOVE[0], set(meta.vendor_files(refresh/'vendor.img')))

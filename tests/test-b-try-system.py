@@ -84,6 +84,8 @@ class Tests(unittest.TestCase):
                 owner=out/'runtime/boot-deadline/b-try.sh';owner.parent.mkdir(parents=True)
                 owner.write_text('#!/bin/sh\nprintf "%s\\n" "${A9_BTRY_SYSTEM:-none}"\n');owner.chmod(0o700)
                 for name in ('run.sh','run-fingerprint.sh'):
+                    expected_default = '1' if name == 'run.sh' else '0'
+                    self.assertIn('A9_SWEEP_HVENC_QUALIFY:-'+expected_default, (out/name).read_text())
                     p=sp.run(['bash',out/name],env=dict(os.environ,A9_BTRY_SYSTEM='/stale/other-system.img'),capture_output=True,text=True,timeout=3)
                     self.assertEqual(p.returncode,0,p.stderr)
                     self.assertEqual(p.stdout.strip(),str(out/'system.img') if included else 'none')
@@ -93,6 +95,7 @@ class Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); launcher=root/'acceptance/run.sh'
             launcher.parent.mkdir(); launcher.write_bytes((ROOT/'scripts/mainline/acceptance/run.sh').read_bytes())
+            self.assertIn('A9_SWEEP_HVENC_QUALIFY:-1', launcher.read_text())
             owner=root/'boot-deadline/b-try.sh'; owner.parent.mkdir()
             owner.write_text('#!/bin/sh\nprintf "%s\\n" "${A9_BTRY_SYSTEM:-none}"\n');owner.chmod(0o700)
             image=root/'image';image.mkdir();manifest=image/'integrated-build.json'

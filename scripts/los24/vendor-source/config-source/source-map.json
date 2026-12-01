@@ -1,0 +1,175 @@
+{
+  "format": 1,
+  "manifest_sha256": "e7aa9ca161e18aeee63413fd0c77789fbca4bca739ad366807b5fdbd73c3376c",
+  "inputs": [
+    {
+      "project": "frameworks/av",
+      "revision": "bf04f19d4512beee3c846535f1ef1b05268c41f4",
+      "path": "services/audiopolicy/config/audio_policy_volumes.xml",
+      "role": "audio_policy_volumes.xml",
+      "sha256": "c76950c2751984d6edc10c892068e2dce1bfdc9ee4622a8a01a082ae3cb017b5",
+      "git_blob": "22af99db6f087cb94b468fdb440006e370b21f49",
+      "source_kind": "immutable-public-git-blob"
+    },
+    {
+      "project": "frameworks/av",
+      "revision": "bf04f19d4512beee3c846535f1ef1b05268c41f4",
+      "path": "services/audiopolicy/config/default_volume_tables.xml",
+      "role": "default_volume_tables.xml",
+      "sha256": "9b865f9fe272bdd0f23357f630da21ffd73742358e7e33bfcdf6c853e9e59f79",
+      "git_blob": "ccfdbd2a8ba38514efc2536276613045827b9d8f",
+      "source_kind": "immutable-public-git-blob"
+    },
+    {
+      "project": "frameworks/av",
+      "revision": "bf04f19d4512beee3c846535f1ef1b05268c41f4",
+      "path": "services/audiopolicy/config/bluetooth_with_le_audio_policy_configuration_7_0.xml",
+      "role": "bluetooth_with_le_audio_policy_configuration_7_0.xml",
+      "sha256": "59615b080e62635347c24511168fad0f6e1f959e520d9cf402e7e6f98be4b914",
+      "git_blob": "c453dea25be7543103861442c8b14b6b99295694",
+      "source_kind": "immutable-public-git-blob"
+    },
+    {
+      "project": "hardware/google/camera",
+      "revision": "02ce1b699c02dc02f1360bcf921992a7e0d35f37",
+      "path": "devices/EmulatedCamera/hwl/configs/emu_camera_back.json",
+      "role": "emu_camera_back.json",
+      "sha256": "328764b479a478768ae33377843897b752be4fa82c3bfb6ab6ba10998765f011",
+      "git_blob": "42b769af8a2cfb3b99a12f8c509368462ba33879",
+      "source_kind": "immutable-public-git-blob"
+    },
+    {
+      "project": "hardware/google/camera",
+      "revision": "02ce1b699c02dc02f1360bcf921992a7e0d35f37",
+      "path": "devices/EmulatedCamera/hwl/configs/emu_camera_depth.json",
+      "role": "emu_camera_depth.json",
+      "sha256": "1a025e50a2572e58845afad3051c93484b20883db64792827f29a02a58b23be9",
+      "git_blob": "5fd4cc284c7c1df839fc32395bbbfe3219203da4",
+      "source_kind": "immutable-public-git-blob"
+    },
+    {
+      "project": "hardware/google/camera",
+      "revision": "02ce1b699c02dc02f1360bcf921992a7e0d35f37",
+      "path": "devices/EmulatedCamera/hwl/configs/emu_camera_front.json",
+      "role": "emu_camera_front.json",
+      "sha256": "a19f2cea698ac7494205c0cb6d7abf4fd7b44ee8abd3c215023c5381fb269d31",
+      "git_blob": "363c130d7c8c89dd110dec6848a0ac786e0075e5",
+      "source_kind": "immutable-public-git-blob"
+    },
+    {
+      "project": "external/boringssl",
+      "revision": "0cd1f6a94b670e6b61af95a06e71e690ae8e3262",
+      "path": "selftest/boringssl_self_test.rc",
+      "role": "boringssl_self_test.rc",
+      "sha256": "a30ca035b49329cd72994ca3a75125990bca7fcfa9ef00c39632cc200d7caa48",
+      "git_blob": "2f20f802524dc5ea8c8a70f03437fc85b6afc211",
+      "source_kind": "immutable-public-git-blob"
+    },
+    {
+      "project": "a9",
+      "revision": "0b5ad71048844a4a90254ce6fd7d780b75ca63b7",
+      "path": "scripts/mainline/audio/output/volume-policy.py",
+      "role": "volume-policy.py",
+      "sha256": "a1cd5175b2f38505e1b634671f86c0ecf98fb928ff437e97149acae2e8fe5a88",
+      "git_blob": "645ebca61edd31833aec80ce9f80fb0698c2ecd5",
+      "source_kind": "public-toolkit-file-sha256",
+      "revision_role": "historical attribution only; not required for generation"
+    },
+    {
+      "project": "a9",
+      "revision": "0b5ad71048844a4a90254ce6fd7d780b75ca63b7",
+      "path": "scripts/mainline/audio/output/build.py",
+      "role": "published-build.py",
+      "sha256": "d037ec674b361f99b384f89365c19ecafce24c488675eba1c3fb80d017115741",
+      "git_blob": "0f033e623d7d0d6c1af94c5123bf46896d2b1a98",
+      "source_kind": "public-toolkit-file-sha256",
+      "revision_role": "historical attribution only; not required for generation"
+    }
+  ],
+  "notices": [
+    {
+      "project": "frameworks/av",
+      "revision": "bf04f19d4512beee3c846535f1ef1b05268c41f4",
+      "path": "NOTICE",
+      "role": "frameworks-av-NOTICE",
+      "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc",
+      "git_blob": "152be2059579780efa1e1ff9f914ff17af575bfe",
+      "source_kind": "immutable-public-git-blob"
+    },
+    {
+      "project": "external/boringssl",
+      "revision": "0cd1f6a94b670e6b61af95a06e71e690ae8e3262",
+      "path": "NOTICE",
+      "role": "boringssl-NOTICE",
+      "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f",
+      "git_blob": "37a5b7439bf6d245179326da069fa561e20067ef",
+      "source_kind": "immutable-public-git-blob"
+    },
+    {
+      "project": "external/boringssl",
+      "revision": "0cd1f6a94b670e6b61af95a06e71e690ae8e3262",
+      "path": "src/LICENSE",
+      "role": "boringssl-LICENSE",
+      "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f",
+      "git_blob": "37a5b7439bf6d245179326da069fa561e20067ef",
+      "source_kind": "immutable-public-git-blob"
+    },
+    {
+      "project": "build/soong",
+      "revision": "a528a88bd553d2a449ad9338a3e944b89a164971",
+      "path": "licenses/LICENSE",
+      "role": "Android-Apache-2.0",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "source_kind": "immutable-public-git-blob"
+    }
+  ],
+  "licensing": [
+    {
+      "project": "frameworks/av",
+      "revision": "bf04f19d4512beee3c846535f1ef1b05268c41f4",
+      "path": "services/audiopolicy/config/Android.bp",
+      "role": "audio-license-declaration",
+      "sha256": "88eaec1a5ac9c7ff505e75afb6b54856316fa2800f7764bfd2efab685d246d54",
+      "git_blob": "7d529df7e10d7d15e87c7e8ebcaea5d7ab46559f",
+      "source_kind": "immutable-public-git-blob"
+    },
+    {
+      "project": "frameworks/av",
+      "revision": "bf04f19d4512beee3c846535f1ef1b05268c41f4",
+      "path": "Android.bp",
+      "role": "frameworks-av-license-declaration",
+      "sha256": "8117d146572e33f97314b2dafe5e5c28769a3551800e891a354fa6241258b0a8",
+      "git_blob": "889e02fbd1de7ae022051c23d3c45b19231d6e88",
+      "source_kind": "immutable-public-git-blob"
+    },
+    {
+      "project": "hardware/google/camera",
+      "revision": "02ce1b699c02dc02f1360bcf921992a7e0d35f37",
+      "path": "devices/EmulatedCamera/hwl/configs/Android.bp",
+      "role": "camera-license-declaration",
+      "sha256": "4e43867fcf16e4c4474b19fb222394bc9a34023f397c0cb55bd1d92862b24fc8",
+      "git_blob": "459a51066756a625ab79f2ba3416b32b7bb57a20",
+      "source_kind": "immutable-public-git-blob"
+    },
+    {
+      "project": "external/boringssl",
+      "revision": "0cd1f6a94b670e6b61af95a06e71e690ae8e3262",
+      "path": "Android.bp",
+      "role": "boringssl-license-declaration",
+      "sha256": "c0cd7dc7044f4d9326e5ca0bea26318a1bf5c33907c9ac365ed3067d49476958",
+      "git_blob": "2f7a86cc33b3c40a04b847b1b4215c4b4198214f",
+      "source_kind": "immutable-public-git-blob"
+    }
+  ],
+  "outputs": {
+    "audio_policy_engine_configuration.xml": "vendor/etc/audio_policy_engine_configuration.xml",
+    "audio_policy_volumes.xml": "vendor/etc/audio_policy_volumes.xml",
+    "default_volume_tables.xml": "vendor/etc/default_volume_tables.xml",
+    "bluetooth_with_le_audio_policy_configuration_7_0.xml": "vendor/etc/bluetooth_with_le_audio_policy_configuration_7_0.xml",
+    "emu_camera_back.json": "vendor/etc/config/emu_camera_back.json",
+    "emu_camera_depth.json": "vendor/etc/config/emu_camera_depth.json",
+    "emu_camera_front.json": "vendor/etc/config/emu_camera_front.json",
+    "boringssl_self_test.rc": "vendor/etc/init/boringssl_self_test.rc"
+  }
+}

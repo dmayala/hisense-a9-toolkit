@@ -1,0 +1,1589 @@
+
+===== include/base/nl-base-utils.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/linux-private/linux/atm.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/atmapi.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/atmioc.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/atmsap.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/byteorder/little_endian.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/can/netlink.h =====
+/* SPDX-License-Identifier: GPL-2.0-only WITH Linux-syscall-note */
+
+===== include/linux-private/linux/const.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/ethtool.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/falloc.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/fib_rules.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/gen_stats.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/genetlink.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/hdlc/ioctl.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/if.h =====
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+
+===== include/linux-private/linux/if_addr.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/if_arp.h =====
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+
+===== include/linux-private/linux/if_bridge.h =====
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+
+===== include/linux-private/linux/if_ether.h =====
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+
+===== include/linux-private/linux/if_link.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/if_macsec.h =====
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+
+===== include/linux-private/linux/if_packet.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/if_tunnel.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/if_vlan.h =====
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+
+===== include/linux-private/linux/in.h =====
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+
+===== include/linux-private/linux/in6.h =====
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+
+===== include/linux-private/linux/in_route.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/inet_diag.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/ioctl.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/ip.h =====
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+
+===== include/linux-private/linux/ipv6.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/libc-compat.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/limits.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/lwtunnel.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/mpls.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/mpls_iptunnel.h =====
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+
+===== include/linux-private/linux/neighbour.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/netconf.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/netdevice.h =====
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+
+===== include/linux-private/linux/netfilter/nf_conntrack_common.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/netfilter/nf_conntrack_tcp.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/netfilter/nfnetlink.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/netfilter/nfnetlink_compat.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/netfilter/nfnetlink_conntrack.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/netfilter/nfnetlink_log.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/netfilter/nfnetlink_queue.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/netfilter.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/netlink.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/nexthop.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/pkt_cls.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/pkt_sched.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/posix_types.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/rtnetlink.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/seg6.h =====
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+
+===== include/linux-private/linux/seg6_hmac.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/seg6_iptunnel.h =====
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+
+===== include/linux-private/linux/seg6_local.h =====
+/*
+ *  SR-IPv6 implementation
+ *
+ *  Author:
+ *  David Lebrun <david.lebrun@uclouvain.be>
+ *
+ *
+ *  This program is free software; you can redistribute it and/or
+ *      modify it under the terms of the GNU General Public License
+ *      as published by the Free Software Foundation; either version
+ *      2 of the License, or (at your option) any later version.
+ */
+
+===== include/linux-private/linux/snmp.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/sock_diag.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/socket.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/stddef.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/swab.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/taskstats.h =====
+/* SPDX-License-Identifier: LGPL-2.1 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/tc_act/tc_gact.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/tc_act/tc_mirred.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/tc_act/tc_nat.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/tc_act/tc_skbedit.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/tc_act/tc_vlan.h =====
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+
+===== include/linux-private/linux/tc_ematch/tc_em_cmp.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/tc_ematch/tc_em_meta.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/tc_ematch/tc_em_nbyte.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/tc_ematch/tc_em_text.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/types.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/veth.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/linux-private/linux/xfrm.h =====
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+===== include/netlink/addr.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/attr.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cache-api.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cache.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cli/addr.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cli/class.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cli/cls.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cli/ct.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cli/exp.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cli/link.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cli/mdb.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cli/neigh.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cli/nh.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cli/qdisc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cli/route.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cli/rule.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cli/tc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/cli/utils.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/data.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/errno.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/fib_lookup/lookup.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/fib_lookup/request.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/genl/ctrl.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/genl/family.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/genl/genl.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/genl/mngt.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/handlers.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/hashtable.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/idiag/idiagnl.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/idiag/meminfo.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/idiag/msg.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/idiag/req.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/idiag/vegasinfo.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/list.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/msg.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/netfilter/ct.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/netfilter/exp.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/netfilter/log.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/netfilter/log_msg.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/netfilter/netfilter.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/netfilter/nfnl.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/netfilter/queue.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/netfilter/queue_msg.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/netlink-compat.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/netlink.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/object-api.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/object.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/act/gact.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/act/mirred.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/act/nat.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/act/skbedit.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/act/vlan.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/action.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/addr.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/class.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/classifier.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/cls/basic.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/cls/cgroup.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/cls/ematch/cmp.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/cls/ematch/meta.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/cls/ematch/nbyte.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/cls/ematch/text.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/cls/ematch.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/cls/flower.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/cls/fw.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/cls/matchall.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/cls/police.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/cls/u32.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/api.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/bonding.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/bridge.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/bridge_info.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/can.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/geneve.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/inet.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/inet6.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/info-api.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/ip6gre.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/ip6tnl.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/ip6vti.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/ipgre.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/ipip.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/ipvlan.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/ipvti.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/macsec.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/macvlan.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/macvtap.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/ppp.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/sit.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/sriov.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/team.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/veth.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/vlan.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/vrf.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/vxlan.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link/xfrmi.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/link.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/mdb.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/neighbour.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/neightbl.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/netconf.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/nexthop.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/nh.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/pktloc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/qdisc/cbq.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/qdisc/dsmark.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/qdisc/fifo.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/qdisc/fq_codel.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/qdisc/hfsc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/qdisc/htb.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/qdisc/mqprio.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/qdisc/netem.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/qdisc/plug.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/qdisc/prio.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/qdisc/red.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/qdisc/sfq.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/qdisc/tbf.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/qdisc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/route.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/rtnl.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/rule.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/tc-api.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/route/tc.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/socket.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/types.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/utils.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/netlink/xfrm/ae.h =====
+/*
+ * Copyright (C) 2012 Texas Instruments Incorporated - http://www.ti.com/
+ *
+ *
+ *  Redistribution and use in source and binary forms, with or without
+ *  modification, are permitted provided that the following conditions
+ *  are met:
+ *
+ *    Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ *    Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the
+ *    distribution.
+ *
+ *    Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ *  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ *  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ *  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ *  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ *  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ *  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ *  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ *  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ *  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+*/
+
+===== include/netlink/xfrm/lifetime.h =====
+/*
+ * Copyright (C) 2012 Texas Instruments Incorporated - http://www.ti.com/
+ *
+ *
+ *  Redistribution and use in source and binary forms, with or without
+ *  modification, are permitted provided that the following conditions
+ *  are met:
+ *
+ *    Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ *    Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the
+ *    distribution.
+ *
+ *    Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ *  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ *  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ *  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ *  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ *  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ *  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ *  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ *  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ *  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+*/
+
+===== include/netlink/xfrm/sa.h =====
+/*
+ * Copyright (C) 2012 Texas Instruments Incorporated - http://www.ti.com/
+ *
+ *
+ *  Redistribution and use in source and binary forms, with or without
+ *  modification, are permitted provided that the following conditions
+ *  are met:
+ *
+ *    Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ *    Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the
+ *    distribution.
+ *
+ *    Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ *  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ *  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ *  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ *  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ *  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ *  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ *  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ *  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ *  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+*/
+
+===== include/netlink/xfrm/selector.h =====
+/*
+ * Copyright (C) 2012 Texas Instruments Incorporated - http://www.ti.com/
+ *
+ *
+ *  Redistribution and use in source and binary forms, with or without
+ *  modification, are permitted provided that the following conditions
+ *  are met:
+ *
+ *    Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ *    Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the
+ *    distribution.
+ *
+ *    Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ *  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ *  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ *  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ *  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ *  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ *  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ *  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ *  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ *  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+*/
+
+===== include/netlink/xfrm/sp.h =====
+/*
+ * Copyright (C) 2012 Texas Instruments Incorporated - http://www.ti.com/
+ *
+ *
+ *  Redistribution and use in source and binary forms, with or without
+ *  modification, are permitted provided that the following conditions
+ *  are met:
+ *
+ *    Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ *    Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the
+ *    distribution.
+ *
+ *    Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ *  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ *  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ *  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ *  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ *  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ *  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ *  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ *  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ *  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+*/
+
+===== include/netlink/xfrm/template.h =====
+/*
+ * Copyright (C) 2012 Texas Instruments Incorporated - http://www.ti.com/
+ *
+ *
+ *  Redistribution and use in source and binary forms, with or without
+ *  modification, are permitted provided that the following conditions
+ *  are met:
+ *
+ *    Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ *    Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the
+ *    distribution.
+ *
+ *    Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ *  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ *  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ *  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ *  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ *  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ *  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ *  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ *  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ *  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+*/
+
+===== include/nl-aux-core/nl-core.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/nl-aux-route/nl-route.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/nl-aux-xfrm/nl-xfrm.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/nl-default.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/nl-priv-dynamic-core/cache-api.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/nl-priv-dynamic-core/nl-core.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/nl-priv-dynamic-core/object-api.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/nl-priv-dynamic-route/nl-priv-dynamic-route.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== include/nl-priv-static-route/nl-priv-static-route.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/addr.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/attr.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/cache.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/cache_mngr.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/cache_mngt.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/cli/cls/basic.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/cli/cls/cgroup.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/cli/qdisc/bfifo.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/cli/qdisc/blackhole.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/cli/qdisc/fq_codel.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/cli/qdisc/hfsc.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/cli/qdisc/htb.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/cli/qdisc/ingress.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/cli/qdisc/pfifo.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/cli/qdisc/plug.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/data.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/error.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/fib_lookup/lookup.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/fib_lookup/request.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/genl/ctrl.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/genl/family.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/genl/genl.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/genl/mngt.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/genl/nl-genl.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/handlers.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/hash.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/hashtable.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/idiag/idiag.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/idiag/idiag_meminfo_obj.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/idiag/idiag_msg_obj.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/idiag/idiag_req_obj.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/idiag/idiag_vegasinfo_obj.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/idiag/nl-idiag.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/mpls.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/msg.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/ct.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/ct_obj.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/exp.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/exp_obj.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/log.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/log_msg.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/log_msg_obj.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/log_obj.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/netfilter.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/nfnl.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/nl-netfilter.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/queue.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/queue_msg.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/queue_msg_obj.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/netfilter/queue_obj.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/nl-core.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/nl.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/object.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/act/gact.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/act/mirred.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/act/nat.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/act/skbedit.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/act/vlan.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/act.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/addr.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/class.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/classid.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/cls/basic.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/cls/cgroup.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/cls/ematch/cmp.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/cls/ematch/container.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/cls/ematch/meta.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/cls/ematch/nbyte.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/cls/ematch/text.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/cls/ematch.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/cls/flower.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/cls/fw.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/cls/mall.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/cls/police.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/cls/u32.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/cls.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/api.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/bonding.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/bridge.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/bridge_info.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/can.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/dummy.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/geneve.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/ifb.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/inet.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/inet6.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/ip6gre.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/ip6tnl.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/ip6vti.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/ipgre.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/ipip.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/ipvlan.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/ipvti.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/link-api.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/macsec.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/macvlan.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/ppp.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/sit.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/sriov.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/team.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/veth.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/vlan.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/vrf.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/vxlan.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link/xfrmi.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link-sriov.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/link.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/mdb.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/neigh.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/neightbl.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/netconf.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/nexthop.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/nexthop_encap.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/nh.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/nh_encap_mpls.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/nl-route.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/pktloc.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/blackhole.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/cbq.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/dsmark.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/fifo.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/fq_codel.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/hfsc.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/htb.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/ingress.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/mqprio.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/netem.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/plug.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/prio.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/red.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/sfq.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc/tbf.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/qdisc.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/route.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/route_obj.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/route_utils.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/rtnl.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/rule.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/tc-api.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/route/tc.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/socket.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/utils.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/version.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/xfrm/ae.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/xfrm/lifetime.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/xfrm/nl-xfrm.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/xfrm/sa.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/xfrm/selector.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/xfrm/sp.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== lib/xfrm/template.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/genl-ctrl-list.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/idiag-socket-details.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/lib/addr.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/lib/class.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/lib/cls.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/lib/ct.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/lib/exp.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/lib/link.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/lib/neigh.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/lib/nh.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/lib/qdisc.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/lib/route.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/lib/rule.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/lib/tc.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/lib/utils.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nf-ct-add.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nf-ct-events.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nf-ct-list.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nf-exp-add.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nf-exp-delete.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nf-exp-list.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nf-log.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nf-monitor.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nf-queue.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-addr-add.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-addr-delete.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-addr-list.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-class-add.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-class-delete.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-class-list.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-classid-lookup.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-cls-add.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-cls-delete.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-cls-list.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-fib-lookup.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-link-enslave.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-link-ifindex2name.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-link-list.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-link-name2ifindex.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-link-release.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-link-set.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-link-stats.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-list-caches.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-list-sockets.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-monitor.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-neigh-add.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-neigh-delete.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-neigh-list.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-neightbl-list.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-nh-list.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-pktloc-lookup.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-qdisc-add.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-qdisc-delete.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-qdisc-list.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-route-add.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-route-delete.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-route-get.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-route-list.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-rule-list.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-tctree-list.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== src/nl-util-addr.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/check-all.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/check-direct.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/cksuite-all-addr.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/cksuite-all-attr.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/cksuite-all-ematch-tree-clone.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/cksuite-all-netns.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/nl-test-util.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/nl-test-util.h =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-cache-mngr.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-complex-HTB-with-hash-filters.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-bond.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-bridge.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-geneve.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-ifb.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-ip6tnl.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-ipgre.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-ipgretap.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-ipip.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-ipvlan.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-ipvti.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-macsec.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-macvlan.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-macvtap.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-sit.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-veth.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-vlan.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-vrf.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-vxlan.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-create-xfrmi.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-delete-link.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-genl.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-loopback-up-down.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-nf-cache-mngr.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-socket-creation.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */
+
+===== tests/test-u32-filter-with-actions.c =====
+/* SPDX-License-Identifier: LGPL-2.1-only */

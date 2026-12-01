@@ -1,0 +1,13 @@
+# Both software PNO gates are required by the installed Android Wi-Fi module.
+# Configure the framework flag after its services exist, including when Wi-Fi
+# is disabled at boot. Android alone selects and joins saved networks.
+on property:sys.boot_completed=1 && property:ro.vendor.a9ml.retain=1 && property:ro.a9ml.wifi.android=1
+    start a9ml_wifi_scan_config
+
+service a9ml_wifi_scan_config /system/bin/sh /vendor/bin/a9ml-wifi-scan-config.sh
+    user root
+    group root
+    seclabel u:r:a9ml_rootsh:s0
+    disabled
+    oneshot
+    timeout_period 30

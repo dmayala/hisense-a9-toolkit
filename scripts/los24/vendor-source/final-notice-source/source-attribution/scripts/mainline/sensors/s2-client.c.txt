@@ -1,0 +1,4 @@
+scripts/mainline/sensors/s2-client.c
+// SPDX-License-Identifier: GPL-2.0-only
+/* SNS client protocol steps (moved out of s2-sns-probe.c unchanged in wire behaviour; the
+ * byte-exact probe tests pin that). Layouts: s2-sns-layouts.md. */

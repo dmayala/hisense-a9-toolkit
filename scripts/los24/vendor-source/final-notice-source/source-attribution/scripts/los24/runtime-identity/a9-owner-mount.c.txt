@@ -1,0 +1,4 @@
+scripts/los24/runtime-identity/a9-owner-mount.c
+// SPDX-License-Identifier: MIT
+// Fixed owner-RAM publication; no partition opens or writes. Toybox's -o bind
+// remount inference can remount the backing filesystem; pass MS_BIND explicitly.

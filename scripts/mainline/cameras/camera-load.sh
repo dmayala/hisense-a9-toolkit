@@ -17,4 +17,7 @@ for name do
         insmod "$M/$name.ko"
     fi
 done
-ls -l /dev/media* /dev/v4l-subdev* /dev/video*
+# Shell-only node diagnostics: no terminal ioctl on /dev/kmsg.
+for node in /dev/media* /dev/v4l-subdev* /dev/video*; do
+    [ ! -e "$node" ] || echo "A9_CAMERA_NODE $node"
+done

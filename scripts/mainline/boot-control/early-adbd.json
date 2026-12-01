@@ -1,0 +1,22 @@
+{
+  "lib64/a9ml-adbd/libadbd_fs.so": "6067b18733dae668a167cb779d885d29dcfe208443e840096ba6d0e228b38985",
+  "lib64/a9ml-adbd/liblog.so": "d826aa79a49936eccbbbb0cd9da127eeda73428c5d075fbf8e611b4d6c72dbd8",
+  "lib64/a9ml-adbd/libselinux.so": "9801ecf09ba52fcdd937b8195119996450628cf66e40b5896c1c5475411d3818",
+  "lib64/a9ml-adbd/libbase.so": "b75fe4acf74aff8c4852655aa05204aa58f87bf31d46c0eb640d941c2ffb1dc8",
+  "lib64/a9ml-adbd/libprocessgroup.so": "f658b27758c992515c375cb406f718d62613567bb58ec36a15aad179292415ee",
+  "lib64/a9ml-adbd/libadbd_auth.so": "7396c9262c242edf9bd409a84279c2cb5ecc9d36e5be46cd84a3b736f0d77913",
+  "lib64/a9ml-adbd/libcrypto.so": "f0f7eb65f92005aad95e1a1782eb969f2daa8ac3893e0087ce28b3bf345c8dd6",
+  "lib64/a9ml-adbd/adbd_flags_c_lib.so": "edfff17ecc705886772246282b412a882b356317744c11e1a08387dfa50a9ee9",
+  "lib64/a9ml-adbd/libbinder_ndk.so": "b0e16007e00cb048f7d566ff102ee6952e725e80840774eca6dc65ff85cfadb0",
+  "lib64/a9ml-adbd/libc++.so": "dd327fb7c8d4abcb0fbb5bb839a946d365102af120466b956637e3559f4353e8",
+  "lib64/a9ml-adbd/libbinder.so": "9ac5561ef12c6e5d98b19a40b6db5908da22ee6884c0a2893253eb5e47c7b207",
+  "lib64/a9ml-adbd/libutils.so": "287ac8f2d4973d6fddc731cdc76e3bd28f9ba3280a533a27c59a0331a9876cce",
+  "lib64/a9ml-adbd/libcutils.so": "57dbcfe913e23525ee221e2337a3405b36773b3a0800853b8b91181d3cfe2dbb",
+  "lib64/a9ml-adbd/libvndksupport.so": "de7820cb957f1a9c84caa9892e319cbf8337d2f6098558fd81e1200c43af5d69",
+  "lib64/a9ml-adbd/libdl_android.so": "643a36a355454c9b2d132a62301bd89f330154019e00646fa817cb2c8a101a99",
+  "lib64/a9ml-adbd/ld-android.so": "6beedd970d5c5067b3514632480107f45e9edc754edd2cb791f3d752206f16bb",
+  "lib64/a9ml-adbd/libapexsupport.so": "1c33d22c8eefe7449a60c4c82a5cae1a8e29c58acb3d854eb887e220fce3254d",
+  "lib64/a9ml-adbd/libaconfig_storage_read_api_cc.so": "ef5e5e5ac49a992327fe064e94d04700097dc6ed6ff344f7eadc98b8b95091ca",
+  "lib64/a9ml-adbd/libpcre2.so": "b913fb54e717b9ab4995414df8056a140feb46585fa17ce9a6855c3d55c136b6",
+  "lib64/a9ml-adbd/libpackagelistparser.so": "80ec1fe25d07642418eb07a44e934cb9aa43cdc0726e73e948ba2b9f0c52509d"
+}

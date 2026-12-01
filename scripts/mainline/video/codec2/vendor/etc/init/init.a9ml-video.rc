@@ -13,8 +13,7 @@ on post-fs-data
 
 # The GSI's prefer-hardware action otherwise selects AIDL. This payload uses
 # Android16 HIDL1.2, including the GSI's matching software Codec2 fallback.
-on property:persist.sys.phh.prefer_hw_codecs=true
-    setprop media.c2.hal.selection hidl
+# HIDL selection is unconditional above; no legacy PHH property trigger.
 
 service a9ml_video_load /system/bin/sh /vendor/bin/a9-video-start
     user root

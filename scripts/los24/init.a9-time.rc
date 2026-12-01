@@ -1,0 +1,42 @@
+# Restore wall time only after the real wrapped Data handoff, before zygote.
+# The RTC is read-only. Android owns network/manual time selection.
+# The stopped restore oneshot is normal after completion. These trace markers
+# distinguish action dispatch from service exit; logcat records its result.
+on post-fs-data && property:vendor.a9.data.ready=1
+    setprop vendor.a9.trace.time_restore entered
+    mkdir /data/vendor/time 0700 system system
+    restorecon_recursive /data/vendor/time
+    chmod 0660 /dev/rtc0
+    chown system system /dev/rtc0
+    exec_start a9_time_restore
+    setprop vendor.a9.trace.time_restore returned
+    start a9_time_watch
+
+service a9_time_restore /vendor/bin/a9-time --restore
+    user system
+    group system
+    capabilities SYS_TIME
+    disabled
+    oneshot
+
+service a9_time_watch /vendor/bin/a9-time --watch ${ro.build.date.utc}
+    user system
+    group system
+    capabilities SYS_TIME
+    disabled
+    # Persistent while healthy, but never restart after a failed launch/exit.
+    # Init disables a oneshot on exit before updatable crash accounting.
+    oneshot
+
+# Init runs shutdown actions before shutdown_done stops services/unmounts Data.
+# Stop the observer to serialize ats.new, then synchronously flush current time.
+on shutdown && property:vendor.a9.data.ready=1
+    stop a9_time_watch
+    exec_start a9_time_save
+
+service a9_time_save /vendor/bin/a9-time --save ${ro.build.date.utc}
+    user system
+    group system
+    disabled
+    oneshot
+    timeout_period 5

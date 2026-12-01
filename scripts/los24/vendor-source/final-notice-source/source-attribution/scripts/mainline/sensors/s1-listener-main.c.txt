@@ -1,0 +1,6 @@
+scripts/mainline/sensors/s1-listener-main.c
+// SPDX-License-Identifier: GPL-2.0-only
+/* Private, explicit invocation only. No init service, auto-attach or retry.
+ * The guardian owns this process and stops ADSP before waiting for its exit.
+ * A blocked FastRPC ioctl is NOT made safe by killing this process.
+ */

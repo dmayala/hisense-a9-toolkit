@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+service vendor.thermal-a9 /vendor/bin/hw/android.hardware.thermal-service.a9
+    seclabel u:r:hal_thermal_default:s0
+    class hal
+    user system
+    group system

@@ -2,8 +2,8 @@
 # INERT unless the boot image sets androidboot.a9ml.eink=1 (mkramdisk.sh --eink)
 # AND the vendor carries the E Ink modules (build-vendor.sh --eink).
 # Setup only loads the modules and points drm_hwcomposer at the a9_eink card;
-# every panel gate stays CLOSED. Gates open only on a property set by the test
-# script (android-boot.sh --eink --open-gates), never by this file.
+# retaining dogfood opens the gates when setup is ready, using private vendor
+# firmware and the stock bin range. Test images still require the host request.
 # docs/mainline-android.md section 9.
 
 on early-boot && property:ro.boot.a9ml.eink=1
@@ -18,6 +18,12 @@ on early-boot && property:ro.boot.a9ml.eink=1
     write /sys/module/drm/parameters/debug 0x10
     start a9ml_drmdebug_off
     start vendor.hwcomposer-3
+
+# One bootstrap per boot: a fault/close never changes ready or reopens gates.
+on property:vendor.a9ml.eink.ready=1 && property:ro.vendor.a9ml.retain=1 && property:ro.boot.a9ml.eink=1
+    setprop vendor.a9ml.eink.hv_hold default
+    setprop vendor.a9ml.eink.bins 0-13
+    setprop vendor.a9ml.eink.gate open
 
 on property:vendor.a9ml.eink.gate=open && property:ro.boot.a9ml.eink=1 && property:vendor.a9ml.eink.ready=1
     start a9ml_eink_open
@@ -35,7 +41,7 @@ on shutdown
 
 service a9ml_eink_setup /system/bin/sh /vendor/bin/a9ml-eink.sh setup
     user root
-    group root system graphics
+    group root system graphics readproc
     seclabel u:r:phhsu_daemon:s0
     oneshot
     disabled

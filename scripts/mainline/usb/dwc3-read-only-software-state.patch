@@ -1,0 +1,138 @@
+--- a/drivers/usb/dwc3/debugfs.c
++++ b/drivers/usb/dwc3/debugfs.c
+@@ -880,6 +880,119 @@
+ 	return 0;
+ }
+ 
++/* Software-only endpoint snapshot. Do not read MMIO or acquire a PM vote. */
++static int dwc3_software_state_show(struct seq_file *s, void *unused)
++{
++	struct dwc3_ep *dep = s->private;
++	struct dwc3 *dwc = dep->dwc;
++	struct dwc3_request *req, *first_req = NULL;
++	struct dwc3_event_buffer *evt = dwc->ev_buf;
++	unsigned long flags;
++	unsigned int pending = 0, started = 0, cancelled = 0, limited = 0;
++	unsigned int trbs = 0, pending_sgs = 0, hwo = 0, ioc = 0, chain = 0;
++	unsigned int first_trbs = 0, first_sgs = 0, first_mapped = 0;
++	unsigned int first_length = 0, first_actual = 0, ring_present = 0;
++	unsigned int window_slots = 0, window_hwo = 0, indices_valid = 0;
++	unsigned int head_present = 0, head_matches = 0, head_ctrl = 0, head_size = 0;
++	unsigned int link_ctrl = 0, link_target_valid = 0;
++	unsigned int event_flags = 0, event_count = 0, event_lpos = 0, event_length = 0;
++	unsigned int i;
++
++	spin_lock_irqsave(&dwc->lock, flags);
++	if (!dep->endpoint.desc || !(dep->flags & DWC3_EP_ENABLED)) {
++		seq_puts(s, "software_state_version=2 active=0\n");
++		goto out;
++	}
++	list_for_each_entry(req, &dep->pending_list, list) {
++		if (pending == 512) { limited = 1; break; }
++		pending++;
++	}
++	list_for_each_entry(req, &dep->cancelled_list, list) {
++		if (cancelled == 512) { limited = 1; break; }
++		cancelled++;
++	}
++	list_for_each_entry(req, &dep->started_list, list) {
++		if (started == 512) { limited = 1; break; }
++		if (!started) {
++			first_req = req;
++			first_trbs = req->num_trbs;
++			first_sgs = req->num_pending_sgs;
++			first_mapped = req->request.num_mapped_sgs;
++			first_length = req->request.length;
++			first_actual = req->request.actual;
++		}
++		started++;
++		trbs += req->num_trbs;
++		pending_sgs += req->num_pending_sgs;
++	}
++	/* The permanent Link TRB is excluded from data ownership counts. */
++	if (dep->number > 1 && dep->trb_pool) {
++		struct dwc3_trb *link = &dep->trb_pool[DWC3_TRB_NUM - 1];
++
++		ring_present = 1;
++		indices_valid = dep->trb_enqueue < DWC3_TRB_NUM - 1 &&
++				dep->trb_dequeue < DWC3_TRB_NUM - 1;
++		if (indices_valid) {
++			window_slots = (dep->trb_enqueue + DWC3_TRB_NUM - 1 -
++					dep->trb_dequeue) % (DWC3_TRB_NUM - 1);
++			if (!window_slots && trbs)
++				window_slots = DWC3_TRB_NUM - 1;
++			if (first_req && first_trbs) {
++				struct dwc3_trb *head = &dep->trb_pool[dep->trb_dequeue];
++
++				head_present = 1;
++				head_matches = first_req->trb == head;
++				head_ctrl = READ_ONCE(head->ctrl);
++				head_size = READ_ONCE(head->size);
++			}
++		}
++		link_ctrl = READ_ONCE(link->ctrl);
++		link_target_valid = READ_ONCE(link->bpl) == lower_32_bits(dep->trb_pool_dma) &&
++				    READ_ONCE(link->bph) == upper_32_bits(dep->trb_pool_dma);
++		for (i = 0; i < DWC3_TRB_NUM - 1; i++) {
++			u32 ctrl = READ_ONCE(dep->trb_pool[i].ctrl);
++
++			if (!(ctrl & DWC3_TRB_CTRL_HWO))
++				continue;
++			hwo++;
++			if (indices_valid &&
++			    ((i + DWC3_TRB_NUM - 1 - dep->trb_dequeue) %
++			     (DWC3_TRB_NUM - 1)) < window_slots)
++				window_hwo++;
++			ioc += !!(ctrl & DWC3_TRB_CTRL_IOC);
++			chain += !!(ctrl & DWC3_TRB_CTRL_CHN);
++		}
++	}
++	if (evt) {
++		event_flags = READ_ONCE(evt->flags);
++		event_count = READ_ONCE(evt->count);
++		event_lpos = READ_ONCE(evt->lpos);
++		event_length = READ_ONCE(evt->length);
++	}
++
++	seq_printf(s, "software_state_version=2 active=1 flags=%u pending=%u started=%u cancelled=%u limited=%u trbs=%u pending_sgs=%u first_trbs=%u first_sgs=%u first_mapped=%u first_length=%u first_actual=%u ring_present=%u enqueue=%u dequeue=%u hwo=%u hwo_ioc=%u hwo_chain=%u\n",
++		dep->flags, pending, started, cancelled, limited, trbs, pending_sgs,
++		first_trbs, first_sgs, first_mapped, first_length, first_actual,
++		ring_present, dep->trb_enqueue, dep->trb_dequeue, hwo, ioc, chain);
++	seq_printf(s, "indices_valid=%u window_slots=%u window_hwo=%u outside_hwo=%u head_present=%u head_matches_request=%u head_hwo=%u head_ioc=%u head_chain=%u head_type=%u head_remaining=%u head_status=%u link_hwo=%u link_type=%u link_target_valid=%u\n",
++		indices_valid, window_slots, window_hwo, hwo - window_hwo,
++		head_present, head_matches, !!(head_ctrl & DWC3_TRB_CTRL_HWO),
++		!!(head_ctrl & DWC3_TRB_CTRL_IOC), !!(head_ctrl & DWC3_TRB_CTRL_CHN),
++		DWC3_TRBCTL_TYPE(head_ctrl) >> 4, head_size & DWC3_TRB_SIZE_MASK,
++		DWC3_TRB_SIZE_TRBSTS(head_size), !!(link_ctrl & DWC3_TRB_CTRL_HWO),
++		DWC3_TRBCTL_TYPE(link_ctrl) >> 4, link_target_valid);
++	/* Cached software state only: no register reads or runtime-PM vote. */
++	seq_printf(s, "resource_index=%u software_connected=%u software_pullups=%u software_suspended=%u software_link_state=%u pending_events=%u event_buffer_present=%u event_pending=%u event_count=%u event_lpos=%u event_length=%u\n",
++		dep->resource_index, dwc->connected, dwc->pullups_connected,
++		dwc->suspended, (unsigned int)dwc->link_state, dwc->pending_events,
++		!!evt, !!(event_flags & DWC3_EVENT_PENDING), event_count,
++		event_lpos, event_length);
++
++out:
++	spin_unlock_irqrestore(&dwc->lock, flags);
++	return 0;
++}
++
+ static int dwc3_trb_ring_show(struct seq_file *s, void *unused)
+ {
+ 	struct dwc3_ep		*dep = s->private;
+@@ -965,6 +1078,7 @@
+ DEFINE_SHOW_ATTRIBUTE(dwc3_event_queue);
+ DEFINE_SHOW_ATTRIBUTE(dwc3_transfer_type);
+ DEFINE_SHOW_ATTRIBUTE(dwc3_trb_ring);
++DEFINE_SHOW_ATTRIBUTE(dwc3_software_state);
+ DEFINE_SHOW_ATTRIBUTE(dwc3_ep_info_register);
+ 
+ static const struct dwc3_ep_file_map dwc3_ep_file_map[] = {
+@@ -977,6 +1091,7 @@
+ 	{ "event_queue", &dwc3_event_queue_fops, },
+ 	{ "transfer_type", &dwc3_transfer_type_fops, },
+ 	{ "trb_ring", &dwc3_trb_ring_fops, },
++	{ "software_state", &dwc3_software_state_fops, },
+ 	{ "GDBGEPINFO", &dwc3_ep_info_register_fops, },
+ };
+ 

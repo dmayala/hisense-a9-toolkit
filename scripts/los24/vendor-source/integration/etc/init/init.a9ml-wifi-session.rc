@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on property:vendor.a9ml.wifi.s2.start=1 && property:ro.a9ml.wifi.session=1
+    setprop vendor.a9ml.wifi.session.state armed
+    exec_start a9_owner_wifi
+    start a9ml_wifi_session
+
+on property:sys.powerctl=*
+    setprop vendor.a9ml.wifi.session.stop 1
+
+on shutdown
+    setprop vendor.a9ml.wifi.session.stop 1
+    exec_start a9ml_wifi_session_stop
+
+service a9ml_wifi_session_stop /system/bin/sh /vendor/bin/a9ml-wifi-session.sh stop
+    user root
+    group root
+    seclabel u:r:a9_wifi_radio:s0
+    disabled
+    oneshot
+    shutdown critical
+    timeout_period 90
+
+service a9ml_wifi_session /system/bin/sh /vendor/bin/a9ml-wifi-session.sh start
+    user root
+    group root
+    seclabel u:r:a9_wifi_radio:s0
+    disabled
+    restart_period 10
+
+# A disabled or ended owner must not be restarted by restart_period.
+on property:vendor.a9ml.wifi.session.state=disabled
+    stop a9ml_wifi_session
+
+on property:vendor.a9ml.wifi.session.state=ended
+    stop a9ml_wifi_session

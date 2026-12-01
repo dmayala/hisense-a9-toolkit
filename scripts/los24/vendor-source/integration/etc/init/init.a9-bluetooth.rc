@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+on post-fs-data && property:ro.a9ml.wifi=1 && property:ro.vendor.a9.bluetooth=1
+    mkdir /mnt/a9-wifi 0700 root root
+    mkdir /mnt/a9-wifi/firmware 0755 root root
+    exec_start a9ml_wifi_firmware
+
+on post-fs-data && property:ro.vendor.a9.bluetooth=1
+    mkdir /data/vendor/bluetooth 0770 bluetooth bluetooth
+    mkdir /data/vendor/bluedroid 0770 bluetooth bluetooth
+    # Preparation and setup run at boot, after post-fs-data.
+
+service vendor.a9-bt-setup /vendor/bin/a9ml-bluetooth.sh
+    seclabel u:r:a9ml_bt:s0
+    class late_start
+    user root
+    group root bluetooth
+    disabled
+    oneshot
+

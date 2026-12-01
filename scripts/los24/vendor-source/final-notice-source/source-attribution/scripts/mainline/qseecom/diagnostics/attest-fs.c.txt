@@ -1,0 +1,3 @@
+scripts/mainline/qseecom/diagnostics/attest-fs.c
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Passive qseecomd-only observer. No storage lookup, retry or redirection. */

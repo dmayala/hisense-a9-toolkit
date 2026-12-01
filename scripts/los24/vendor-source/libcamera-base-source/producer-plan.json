@@ -1,0 +1,759 @@
+{
+  "schema": 1,
+  "status": "SOURCE_AND_NATIVE_PRODUCER_SELECTION_ONLY",
+  "target": "vendor/lib64/a9-camera/libcamera-base.so",
+  "component": "libcamera",
+  "source": {
+    "url": "https://git.libcamera.org/libcamera/libcamera.git",
+    "revision": "191e202178f02430b5942397c70d215cdd2056fa",
+    "tag": "v0.7.2"
+  },
+  "accepted_sibling": {
+    "target": "vendor/lib64/a9-camera/libcamera.so",
+    "sha256": "44133b241dfaa1af8be00e73bebaa2bdf11537b36e9720a5cb4a59445276d26d",
+    "qualification": "retained built/shipped bytes verified; no new build"
+  },
+  "selected_native_sha256": "cd51edff7cbb09cf9444e51a34c2d5dbeba10c80eb1b41396eef8ed1a3290028",
+  "manifest_row": "lib64/a9-camera/libcamera-base.so",
+  "native_build_target": "src/libcamera/base/libcamera-base.so",
+  "native_recipe_toolkit_revision": "5fe80a5a6743be5cc50648303e42701ea704ad43",
+  "patch_stack_digest": "248cfd79d7196105ce786f03bf40e2b8ff99695a6358435dae918c701c2e7c86",
+  "source_archives": [
+    {
+      "path": "sources/libcamera-upstream.tar.gz",
+      "sha256": "4a9e94ae5ed62323628c9b649975713515bb56545eb794da0309b6ed4d47abd6",
+      "component": "libcamera"
+    },
+    {
+      "path": "sources/libcamera-modified.tar.gz",
+      "sha256": "570ea81be2f1912ccd7672e231e66fed1855da75979f320dcffdb77b04a88f07",
+      "component": "libcamera"
+    },
+    {
+      "path": "sources/yaml-0.2.5.tar.gz",
+      "sha256": "c642ae9b75fee120b2d96c712538bd2cf283228d2337df2cf2988e3c02678ef4",
+      "component": "libcamera"
+    },
+    {
+      "path": "sources/libjpeg-turbo-3.0.4.tar.gz",
+      "sha256": "99130559e7d62e8d695f2c0eaeef912c5828d5b84a0537dcb24c9678c9d5b76b",
+      "component": "libcamera"
+    },
+    {
+      "path": "sources/libexif-0.6.25.tar.gz",
+      "sha256": "16fdfa59cf9d301a9ccd5c1bc2fe05c78ee0ee2bf96e39640039e3dc0fd593cb",
+      "component": "libcamera"
+    },
+    {
+      "path": "sources/libyuv.tar.gz",
+      "sha256": "2cb512b82b24f92e68d5dae0ada61f8815744e9446c1b4dfaf7e37beb9816dcf",
+      "component": "libcamera"
+    },
+    {
+      "path": "sources/foss-recipes.tar.gz",
+      "sha256": "2037f44e56f0f79332a3514b6764c1054e75e16c7db39a7696d7e80dffb91806",
+      "component": "foss"
+    }
+  ],
+  "producer_evidence": [
+    {
+      "path": "evidence/libcamera/0-SHA256SUMS",
+      "sha256": "90f18e84a2c6810a2ae41322e1b5491d242a5dd67064592be196bf10fad03bdc",
+      "original_path_sha256": "71822db55cf4fa07cc5e6ef2c3f9adc3cc0d735ce58cc3b901025e10e1339b73"
+    },
+    {
+      "path": "evidence/libcamera/1-.patched",
+      "sha256": "f4f12320437d89ec04e94e6e459babc3bfdb88d6e519b1ea5aca93fbebc915b3",
+      "original_path_sha256": "66c39e3b1bb59a6f16e048282509ef457d4a65b031036e251cac705917bd7727"
+    },
+    {
+      "path": "evidence/libcamera/2-hal-build.log",
+      "sha256": "97fa8c9a67f86a3f85c889bbc16021ece7ee052b04b4d8fe0c1693d45b27b0ab",
+      "original_path_sha256": "25ae25e16badf0f10223850fd460fa84aa855642c1b968f0a517a90518da49c6"
+    },
+    {
+      "path": "evidence/libcamera/3-hal-install.log",
+      "sha256": "dfd9f864905e2066fc86f331e0b3d53dee127425f4ed44e1cae0a9399c0e428f",
+      "original_path_sha256": "448bd38dcd8d4a372d81964568a4ad9abefdcc5da6dbbd1266c124c914a5d3ca"
+    },
+    {
+      "path": "evidence/libcamera/4-build.ninja",
+      "sha256": "a0b84768efae2154d7cfceebfd392610e2133fdbec46ef526061f70af66910a2",
+      "original_path_sha256": "26e70354de91a867c77b68ff9681e3de3a364dbd17e610a16166a0df7a4e77e2"
+    }
+  ],
+  "native_recipes": [
+    {
+      "toolkit_commit": "5fe80a5a6743be5cc50648303e42701ea704ad43",
+      "path": "evidence/native-recipes/libcamera/build.sh",
+      "sha256": "e0c1318eb7fc37e1ee2ebbed8ebd6d222adc1ae1e0999cd8838d27e5a9e3c223",
+      "original_path_sha256": "c6ceb96282742c5812da4285b5dddc915cf0b1f98f79ac0c62b49eb9db771948"
+    }
+  ],
+  "notice_files": [
+    {
+      "name": "foss/libcamera/COPYING.rst",
+      "path": "texts/libcamera/COPYING.rst",
+      "sha256": "e1d29c75dddc10752e2f6c2d8e089cb4d5711e7925827268c492290d7b3877b4",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/LICENSES/Apache-2.0.txt",
+      "path": "texts/libcamera/LICENSES/Apache-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/LICENSES/BSD-2-Clause.txt",
+      "path": "texts/libcamera/LICENSES/BSD-2-Clause.txt",
+      "sha256": "fd38b2c053c0cce46d9c5ef3545a6e34d157a240ba99c9b8dca5d37a8147da6c",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/LICENSES/BSD-3-Clause.txt",
+      "path": "texts/libcamera/LICENSES/BSD-3-Clause.txt",
+      "sha256": "e11af671c491efac2f94c1d752bea92f4308ca2450c7d11e582e4b48c40e4de1",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/LICENSES/CC-BY-4.0.txt",
+      "path": "texts/libcamera/LICENSES/CC-BY-4.0.txt",
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/LICENSES/CC-BY-SA-4.0.txt",
+      "path": "texts/libcamera/LICENSES/CC-BY-SA-4.0.txt",
+      "sha256": "ec3732087acf8c52429a020d6bba362ff578705bdb53365a21744485ec15b0e6",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/LICENSES/CC0-1.0.txt",
+      "path": "texts/libcamera/LICENSES/CC0-1.0.txt",
+      "sha256": "6a573fb2f9082662978cf21fb153096df0a1981deaea7dbc10a11046fe005d9f",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/LICENSES/GPL-2.0-only.txt",
+      "path": "texts/libcamera/LICENSES/GPL-2.0-only.txt",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/LICENSES/GPL-2.0-or-later.txt",
+      "path": "texts/libcamera/LICENSES/GPL-2.0-or-later.txt",
+      "sha256": "606aa26338f69ce178f1cbc648b7574aec4b5bbaeb20f4df36ff49010cb8fbbd",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/LICENSES/LGPL-2.1-or-later.txt",
+      "path": "texts/libcamera/LICENSES/LGPL-2.1-or-later.txt",
+      "sha256": "1ccf09bf2f598308df4bed9cd8e9657dc5cd0973d2800318f2e241486e2edf3f",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/LICENSES/Linux-syscall-note.txt",
+      "path": "texts/libcamera/LICENSES/Linux-syscall-note.txt",
+      "sha256": "3f9e477523febab58de8b716ccfbcf02e6ef1c8e7728953905e8558637abe2a9",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/LICENSES/MIT.txt",
+      "path": "texts/libcamera/LICENSES/MIT.txt",
+      "sha256": "8f25018489d6fe0dec34a352314c38dc146247b7de65735790f4398a92afa84b",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/copyright-headers.txt",
+      "path": "texts/libcamera/copyright-headers.txt",
+      "sha256": "d80b9af88629a355d98f2afbdcdefce566780f695d83a9b47aca2d058e9a52c6",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/minigbm-LICENSE",
+      "path": "texts/libcamera/minigbm-LICENSE",
+      "sha256": "8610954adbca6c6b85d8b1ae5613b44b0014e437d32fcad6683bb27541411686",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/src/android/mm/minigbm-LICENSE",
+      "path": "texts/libcamera/src/android/mm/minigbm-LICENSE",
+      "sha256": "8610954adbca6c6b85d8b1ae5613b44b0014e437d32fcad6683bb27541411686",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libcamera/utils/codegen/ipc/mojo/public/LICENSE",
+      "path": "texts/libcamera/utils/codegen/ipc/mojo/public/LICENSE",
+      "sha256": "ff11d445fb41a1087c7630e120ab15f1a2cb67c1b707173cb494141805fca35e",
+      "source": {
+        "id": "libcamera",
+        "component": "libcamera",
+        "url": "https://git.libcamera.org/libcamera/libcamera.git",
+        "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+        "archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07",
+        "upstream_git_archive_sha256": "9a69690566abf41304b7a48c5279971a4d00f9ac930479ee8ef56345d8d2cc07"
+      }
+    },
+    {
+      "name": "foss/libexif-0.6.25/copyright-headers.txt",
+      "path": "texts/libexif-0.6.25/copyright-headers.txt",
+      "sha256": "c040832151b405338769c6d0e313496ded4875f3c221a90e059a736fe2604c1b",
+      "source": {
+        "component": "libcamera",
+        "url": "https://github.com/libexif/libexif/releases/download/v0.6.25/libexif-0.6.25.tar.gz",
+        "sha256": "16fdfa59cf9d301a9ccd5c1bc2fe05c78ee0ee2bf96e39640039e3dc0fd593cb"
+      }
+    },
+    {
+      "name": "foss/libexif-0.6.25/libexif-0.6.25/COPYING",
+      "path": "texts/libexif-0.6.25/libexif-0.6.25/COPYING",
+      "sha256": "36b6d3fa47916943fd5fec313c584784946047ec1337a78b440e5992cb595f89",
+      "source": {
+        "component": "libcamera",
+        "url": "https://github.com/libexif/libexif/releases/download/v0.6.25/libexif-0.6.25.tar.gz",
+        "sha256": "16fdfa59cf9d301a9ccd5c1bc2fe05c78ee0ee2bf96e39640039e3dc0fd593cb"
+      }
+    },
+    {
+      "name": "foss/libjpeg-turbo-3.0.4/copyright-headers.txt",
+      "path": "texts/libjpeg-turbo-3.0.4/copyright-headers.txt",
+      "sha256": "db93db08ba411d5e06eb70f4e5b78965e233d25483204ef34f7ad56736eb3124",
+      "source": {
+        "component": "libcamera",
+        "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.0.4/libjpeg-turbo-3.0.4.tar.gz",
+        "sha256": "99130559e7d62e8d695f2c0eaeef912c5828d5b84a0537dcb24c9678c9d5b76b"
+      }
+    },
+    {
+      "name": "foss/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/LICENSE.md",
+      "path": "texts/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/LICENSE.md",
+      "sha256": "e548c96c0c09397c94b5c5531836c02ff2c403f1f2b130cad8e3ec9439b5a7cc",
+      "source": {
+        "component": "libcamera",
+        "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.0.4/libjpeg-turbo-3.0.4.tar.gz",
+        "sha256": "99130559e7d62e8d695f2c0eaeef912c5828d5b84a0537dcb24c9678c9d5b76b"
+      }
+    },
+    {
+      "name": "foss/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/README.ijg",
+      "path": "texts/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/README.ijg",
+      "sha256": "f4a85f8677ca4e41b185c0a9f7c31a30ddb9ce43c561483ee92ef12db37c2a10",
+      "source": {
+        "component": "libcamera",
+        "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.0.4/libjpeg-turbo-3.0.4.tar.gz",
+        "sha256": "99130559e7d62e8d695f2c0eaeef912c5828d5b84a0537dcb24c9678c9d5b76b"
+      }
+    },
+    {
+      "name": "foss/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/java/doc/legal/LICENSE",
+      "path": "texts/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/java/doc/legal/LICENSE",
+      "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
+      "source": {
+        "component": "libcamera",
+        "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.0.4/libjpeg-turbo-3.0.4.tar.gz",
+        "sha256": "99130559e7d62e8d695f2c0eaeef912c5828d5b84a0537dcb24c9678c9d5b76b"
+      }
+    },
+    {
+      "name": "foss/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/release/License.rtf",
+      "path": "texts/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/release/License.rtf",
+      "sha256": "d26120ab237f87dea10aa4fa7fd4243cadffd26e54eb2f3903d5fb0f8ed336b2",
+      "source": {
+        "component": "libcamera",
+        "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.0.4/libjpeg-turbo-3.0.4.tar.gz",
+        "sha256": "99130559e7d62e8d695f2c0eaeef912c5828d5b84a0537dcb24c9678c9d5b76b"
+      }
+    },
+    {
+      "name": "foss/libyuv/LICENSE",
+      "path": "texts/libyuv/LICENSE",
+      "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f",
+      "source": {
+        "component": "libcamera",
+        "url": "https://chromium.googlesource.com/libyuv/libyuv/+archive/500f45652c459cfccd20f83f297eb66cb7b015cb.tar.gz",
+        "sha256": "2cb512b82b24f92e68d5dae0ada61f8815744e9446c1b4dfaf7e37beb9816dcf"
+      }
+    },
+    {
+      "name": "foss/libyuv/copyright-headers.txt",
+      "path": "texts/libyuv/copyright-headers.txt",
+      "sha256": "a4042f2545ce6ce97f592574fc8e88bfda9bc3dddbc9b9dcb5e2b7c4514fb6bd",
+      "source": {
+        "component": "libcamera",
+        "url": "https://chromium.googlesource.com/libyuv/libyuv/+archive/500f45652c459cfccd20f83f297eb66cb7b015cb.tar.gz",
+        "sha256": "2cb512b82b24f92e68d5dae0ada61f8815744e9446c1b4dfaf7e37beb9816dcf"
+      }
+    },
+    {
+      "name": "foss/ndk-r27/NOTICE",
+      "path": "texts/ndk-r27/NOTICE",
+      "sha256": "4d5224d1c0b54ffa88b0dc0088191638fdbb7227835095dfb98f7f66b416a323",
+      "source": {
+        "component": "Android NDK r27 27.0.12077973",
+        "url": "https://developer.android.com/ndk/downloads/revision_history"
+      }
+    },
+    {
+      "name": "foss/ndk-r27/NOTICE.toolchain",
+      "path": "texts/ndk-r27/NOTICE.toolchain",
+      "sha256": "cbe3237be53c0a819f8df6aac5358fdee848eee3b6571b4e2ca20767ebd7465e",
+      "source": {
+        "component": "Android NDK r27 27.0.12077973",
+        "url": "https://developer.android.com/ndk/downloads/revision_history"
+      }
+    },
+    {
+      "name": "foss/yaml-0.2.5/yaml-0.2.5/License",
+      "path": "texts/yaml-0.2.5/yaml-0.2.5/License",
+      "sha256": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29",
+      "source": {
+        "component": "libcamera",
+        "url": "https://pyyaml.org/download/libyaml/yaml-0.2.5.tar.gz",
+        "sha256": "c642ae9b75fee120b2d96c712538bd2cf283228d2337df2cf2988e3c02678ef4"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence/libcamera/0-SHA256SUMS",
+      "published_copy": "evidence/libcamera/0-SHA256SUMS",
+      "sha256": "90f18e84a2c6810a2ae41322e1b5491d242a5dd67064592be196bf10fad03bdc",
+      "bytes": 7565
+    },
+    {
+      "path": "evidence/libcamera/1-.patched",
+      "published_copy": "evidence/libcamera/1-.patched",
+      "sha256": "f4f12320437d89ec04e94e6e459babc3bfdb88d6e519b1ea5aca93fbebc915b3",
+      "bytes": 65
+    },
+    {
+      "path": "texts/libcamera/COPYING.rst",
+      "published_copy": "texts/libcamera/COPYING.rst",
+      "sha256": "e1d29c75dddc10752e2f6c2d8e089cb4d5711e7925827268c492290d7b3877b4",
+      "bytes": 3798
+    },
+    {
+      "path": "texts/libcamera/LICENSES/Apache-2.0.txt",
+      "published_copy": "texts/libcamera/LICENSES/Apache-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "texts/libcamera/LICENSES/BSD-2-Clause.txt",
+      "published_copy": "texts/libcamera/LICENSES/BSD-2-Clause.txt",
+      "sha256": "fd38b2c053c0cce46d9c5ef3545a6e34d157a240ba99c9b8dca5d37a8147da6c",
+      "bytes": 1288
+    },
+    {
+      "path": "texts/libcamera/LICENSES/BSD-3-Clause.txt",
+      "published_copy": "texts/libcamera/LICENSES/BSD-3-Clause.txt",
+      "sha256": "e11af671c491efac2f94c1d752bea92f4308ca2450c7d11e582e4b48c40e4de1",
+      "bytes": 1480
+    },
+    {
+      "path": "texts/libcamera/LICENSES/CC-BY-4.0.txt",
+      "published_copy": "texts/libcamera/LICENSES/CC-BY-4.0.txt",
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "bytes": 17023
+    },
+    {
+      "path": "texts/libcamera/LICENSES/CC-BY-SA-4.0.txt",
+      "published_copy": "texts/libcamera/LICENSES/CC-BY-SA-4.0.txt",
+      "sha256": "ec3732087acf8c52429a020d6bba362ff578705bdb53365a21744485ec15b0e6",
+      "bytes": 20132
+    },
+    {
+      "path": "texts/libcamera/LICENSES/CC0-1.0.txt",
+      "published_copy": "texts/libcamera/LICENSES/CC0-1.0.txt",
+      "sha256": "6a573fb2f9082662978cf21fb153096df0a1981deaea7dbc10a11046fe005d9f",
+      "bytes": 6916
+    },
+    {
+      "path": "texts/libcamera/LICENSES/GPL-2.0-only.txt",
+      "published_copy": "texts/libcamera/LICENSES/GPL-2.0-only.txt",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "bytes": 18092
+    },
+    {
+      "path": "texts/libcamera/LICENSES/GPL-2.0-or-later.txt",
+      "published_copy": "texts/libcamera/LICENSES/GPL-2.0-or-later.txt",
+      "sha256": "606aa26338f69ce178f1cbc648b7574aec4b5bbaeb20f4df36ff49010cb8fbbd",
+      "bytes": 17622
+    },
+    {
+      "path": "texts/libcamera/LICENSES/LGPL-2.1-or-later.txt",
+      "published_copy": "texts/libcamera/LICENSES/LGPL-2.1-or-later.txt",
+      "sha256": "1ccf09bf2f598308df4bed9cd8e9657dc5cd0973d2800318f2e241486e2edf3f",
+      "bytes": 25906
+    },
+    {
+      "path": "texts/libcamera/LICENSES/Linux-syscall-note.txt",
+      "published_copy": "texts/libcamera/LICENSES/Linux-syscall-note.txt",
+      "sha256": "3f9e477523febab58de8b716ccfbcf02e6ef1c8e7728953905e8558637abe2a9",
+      "bytes": 624
+    },
+    {
+      "path": "texts/libcamera/LICENSES/MIT.txt",
+      "published_copy": "texts/libcamera/LICENSES/MIT.txt",
+      "sha256": "8f25018489d6fe0dec34a352314c38dc146247b7de65735790f4398a92afa84b",
+      "bytes": 1108
+    },
+    {
+      "path": "texts/libcamera/copyright-headers.txt",
+      "published_copy": "texts/libcamera/copyright-headers.txt",
+      "sha256": "d80b9af88629a355d98f2afbdcdefce566780f695d83a9b47aca2d058e9a52c6",
+      "bytes": 72309
+    },
+    {
+      "path": "texts/libcamera/minigbm-LICENSE",
+      "published_copy": "texts/libcamera/minigbm-LICENSE",
+      "sha256": "8610954adbca6c6b85d8b1ae5613b44b0014e437d32fcad6683bb27541411686",
+      "bytes": 1566
+    },
+    {
+      "path": "texts/libcamera/src/android/mm/minigbm-LICENSE",
+      "published_copy": "texts/libcamera/src/android/mm/minigbm-LICENSE",
+      "sha256": "8610954adbca6c6b85d8b1ae5613b44b0014e437d32fcad6683bb27541411686",
+      "bytes": 1566
+    },
+    {
+      "path": "texts/libcamera/utils/codegen/ipc/mojo/public/LICENSE",
+      "published_copy": "texts/libcamera/utils/codegen/ipc/mojo/public/LICENSE",
+      "sha256": "ff11d445fb41a1087c7630e120ab15f1a2cb67c1b707173cb494141805fca35e",
+      "bytes": 1537
+    },
+    {
+      "path": "texts/libexif-0.6.25/copyright-headers.txt",
+      "published_copy": "texts/libexif-0.6.25/copyright-headers.txt",
+      "sha256": "c040832151b405338769c6d0e313496ded4875f3c221a90e059a736fe2604c1b",
+      "bytes": 53914
+    },
+    {
+      "path": "texts/libexif-0.6.25/libexif-0.6.25/COPYING",
+      "published_copy": "texts/libexif-0.6.25/libexif-0.6.25/COPYING",
+      "sha256": "36b6d3fa47916943fd5fec313c584784946047ec1337a78b440e5992cb595f89",
+      "bytes": 26434
+    },
+    {
+      "path": "texts/libjpeg-turbo-3.0.4/copyright-headers.txt",
+      "published_copy": "texts/libjpeg-turbo-3.0.4/copyright-headers.txt",
+      "sha256": "db93db08ba411d5e06eb70f4e5b78965e233d25483204ef34f7ad56736eb3124",
+      "bytes": 200750
+    },
+    {
+      "path": "texts/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/LICENSE.md",
+      "published_copy": "texts/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/LICENSE.md",
+      "sha256": "e548c96c0c09397c94b5c5531836c02ff2c403f1f2b130cad8e3ec9439b5a7cc",
+      "bytes": 5620
+    },
+    {
+      "path": "texts/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/README.ijg",
+      "published_copy": "texts/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/README.ijg",
+      "sha256": "f4a85f8677ca4e41b185c0a9f7c31a30ddb9ce43c561483ee92ef12db37c2a10",
+      "bytes": 12715
+    },
+    {
+      "path": "texts/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/java/doc/legal/LICENSE",
+      "published_copy": "texts/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/java/doc/legal/LICENSE",
+      "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
+      "bytes": 19274
+    },
+    {
+      "path": "texts/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/release/License.rtf",
+      "published_copy": "texts/libjpeg-turbo-3.0.4/libjpeg-turbo-3.0.4/release/License.rtf",
+      "sha256": "d26120ab237f87dea10aa4fa7fd4243cadffd26e54eb2f3903d5fb0f8ed336b2",
+      "bytes": 2178
+    },
+    {
+      "path": "texts/libyuv/LICENSE",
+      "published_copy": "texts/libyuv/LICENSE",
+      "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f",
+      "bytes": 1506
+    },
+    {
+      "path": "texts/libyuv/copyright-headers.txt",
+      "published_copy": "texts/libyuv/copyright-headers.txt",
+      "sha256": "a4042f2545ce6ce97f592574fc8e88bfda9bc3dddbc9b9dcb5e2b7c4514fb6bd",
+      "bytes": 47333
+    },
+    {
+      "path": "texts/ndk-r27/NOTICE",
+      "published_copy": "texts/ndk-r27/NOTICE",
+      "sha256": "4d5224d1c0b54ffa88b0dc0088191638fdbb7227835095dfb98f7f66b416a323",
+      "bytes": 522923
+    },
+    {
+      "path": "texts/ndk-r27/NOTICE.toolchain",
+      "published_copy": "texts/ndk-r27/NOTICE.toolchain",
+      "sha256": "cbe3237be53c0a819f8df6aac5358fdee848eee3b6571b4e2ca20767ebd7465e",
+      "bytes": 806124
+    },
+    {
+      "path": "texts/yaml-0.2.5/yaml-0.2.5/License",
+      "published_copy": "texts/yaml-0.2.5/yaml-0.2.5/License",
+      "sha256": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29",
+      "bytes": 1101
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/patches/0001-android-softisp-a9.patch",
+      "published_copy": "public-recipe/libcamera/patches/0001-android-softisp-a9.patch",
+      "sha256": "5f24b1153c4337edab6ea689c872735f0b4720c58e99886dc02bc2c9d2f6c03e",
+      "bytes": 312954
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/patches/0002-camera-error-result-metadata.patch",
+      "published_copy": "public-recipe/libcamera/patches/0002-camera-error-result-metadata.patch",
+      "sha256": "dd12b153bc9898024d5a2022a54a7925d05e5aa37b0085eeb4ce7fa30ff1ecb3",
+      "bytes": 1253
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/patches/0003-jpeg-blob-logical-capacity.patch",
+      "published_copy": "public-recipe/libcamera/patches/0003-jpeg-blob-logical-capacity.patch",
+      "sha256": "9bfeb57fa94356c2716e2b3efa75c2c7d5ebcd111da04d2e7feb82462e32b606",
+      "bytes": 6761
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/patches/0004-a6l-3a-statistics-request-lifecycle.patch",
+      "published_copy": "public-recipe/libcamera/patches/0004-a6l-3a-statistics-request-lifecycle.patch",
+      "sha256": "f00c99c357183cdcc7ce003b92d12528f95fe4020f6cc606ecc9f3ebe529a082",
+      "bytes": 66729
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/patches/0005-a9-variable-frame-duration.patch",
+      "published_copy": "public-recipe/libcamera/patches/0005-a9-variable-frame-duration.patch",
+      "sha256": "88e69de6fcd24ce02c2e9d7dc07e0874059e1c42ad4d3902e96d3a955ecc3cee",
+      "bytes": 7832
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/patches/0006-a9-rgba-display-preview.patch",
+      "published_copy": "public-recipe/libcamera/patches/0006-a9-rgba-display-preview.patch",
+      "sha256": "2bdce1ccb316db6fafea0dc6466dbf93679026f7c4cff6cf61e406b6dc9f04d4",
+      "bytes": 26165
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/patches/0007-a9-af-torch.patch",
+      "published_copy": "public-recipe/libcamera/patches/0007-a9-af-torch.patch",
+      "sha256": "46d934f34d475e6e26f041ccb5d8205a5f85fc8970c4a6d6330a9b0eba297147",
+      "bytes": 18826
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/patches/0008-bionic-clone-child-fdsan.patch",
+      "published_copy": "public-recipe/libcamera/patches/0008-bionic-clone-child-fdsan.patch",
+      "sha256": "f0d367cbb86bbb4df83c0ec7192503864b36b2e93c06406335d6f53ff909f3b3",
+      "bytes": 1464
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/patches/0009-refresh-lens-map-after-configure-reset.patch",
+      "published_copy": "public-recipe/libcamera/patches/0009-refresh-lens-map-after-configure-reset.patch",
+      "sha256": "643a88fa38af35668de7f86476a61889477e58d2cf0c14501964fdec7f2343e6",
+      "bytes": 773
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/patches/0010-drain-android-stream-workers.patch",
+      "published_copy": "public-recipe/libcamera/patches/0010-drain-android-stream-workers.patch",
+      "sha256": "c5e8391ee4ae7b295e0f28d4d531f443eec9e54c7ce4fe31fa85c6061042963a",
+      "bytes": 823
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/sources.json",
+      "published_copy": "public-recipe/libcamera/sources.json",
+      "sha256": "f76c65d1263291e6e3a4a1c0a3d112b729302e4337fd2f428da67cfbe4376911",
+      "bytes": 824
+    },
+    {
+      "repository": "https://git.libcamera.org/libcamera/libcamera.git",
+      "revision": "191e202178f02430b5942397c70d215cdd2056fa",
+      "path": "src/libcamera/base/meson.build",
+      "published_copy": "source-declarations/src/libcamera/base/meson.build",
+      "sha256": "f145a645f9c228245ed9fb43c1236d61345578fa75d4398c1b31b4704c37d7d0",
+      "bytes": 2596
+    },
+    {
+      "repository": "https://git.libcamera.org/libcamera/libcamera.git",
+      "revision": "191e202178f02430b5942397c70d215cdd2056fa",
+      "path": "meson.build",
+      "published_copy": "source-declarations/meson.build",
+      "sha256": "c4e3ae7860898f3f3176660a5c278584d816ab5b7a04bc74c5b30466c52c45cf",
+      "bytes": 10689
+    },
+    {
+      "repository": "https://git.libcamera.org/libcamera/libcamera.git",
+      "revision": "191e202178f02430b5942397c70d215cdd2056fa",
+      "path": "meson_options.txt",
+      "published_copy": "source-declarations/meson_options.txt",
+      "sha256": "d742da9cd4f0285461cc98d9031ca2311253fd29af10682f6bbada3c5b1ed299",
+      "bytes": 3903
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/build.sh",
+      "published_copy": "public-recipe/libcamera/build.sh",
+      "sha256": "0a0618001e6f006252cfd1d41c7cf043ed744ab53a2cefab68d175a222a7cc03",
+      "bytes": 3588
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/fetch.py",
+      "published_copy": "public-recipe/libcamera/fetch.py",
+      "sha256": "5ebd3a6c01742a31fea39e2d588dd6b1a66c9523662fffb4014f616e7ec6a906",
+      "bytes": 1866
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/patch-origins.json",
+      "published_copy": "public-recipe/libcamera/patch-origins.json",
+      "sha256": "39862e8b166b4c706cb0e24b5695cb73ae611af2496349650616033c799d96ce",
+      "bytes": 2459
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/quality-patch-origins.json",
+      "published_copy": "public-recipe/libcamera/quality-patch-origins.json",
+      "sha256": "d257d7ad9a0907b2629c4d77a5434491af2cac8eb91947e3ef5dcaadcea4fdb4",
+      "bytes": 1788
+    },
+    {
+      "archive": "sources/foss-recipes.tar.gz",
+      "member": "libcamera/retained-version.cpp",
+      "published_copy": "public-recipe/libcamera/retained-version.cpp",
+      "sha256": "1ab67089d8c5ccdae40e94136df252edf138c66f25d22f2f0ccd5db46696d200",
+      "bytes": 339
+    }
+  ],
+  "elf_requirements": {
+    "class": 64,
+    "machine": 183,
+    "endian": "little",
+    "type": 3,
+    "soname": "libcamera-base.so"
+  },
+  "qualification": "Exact retained native producer sibling extension; not a fresh native rebuild or ABI/runtime qualification",
+  "coordinator_actions": [
+    "Verify this finite selection; obtain the candidate artifact through coordinator-owned existing native producer collection.",
+    "Run produce.py with explicit --artifact and --out, then create a NEW qualified FOSS binding for this one target using same component sources/notices/native evidence.",
+    "Do not mutate accepted RC1J receipt, expand owner policy, or mark arbitrary cache files as sources.",
+    "Root owns final ABI/SONAME/DT_NEEDED check against accepted libcamera.so, full NOTICE ledger and unified runner."
+  ],
+  "portable_recipe": {
+    "path": "public-recipe/libcamera/build-portable.sh",
+    "sha256": "0a0618001e6f006252cfd1d41c7cf043ed744ab53a2cefab68d175a222a7cc03",
+    "change": "Only original workspace default and fixed Nix NDK path replaced with required explicit variables; all compiler flags, patches and Meson options unchanged",
+    "executed": false
+  },
+  "public_evidence_policy": "Raw native build graph and original host-specific recipe remain in accepted private binding root; exact SHA plus original_path_sha256 preserve identity. Public portable source recipe preserves flags/patches."
+}

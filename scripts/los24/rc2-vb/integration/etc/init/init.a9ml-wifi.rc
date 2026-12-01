@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: Apache-2.0
+on post-fs-data && property:ro.a9ml.wifi=1
+    mkdir /mnt/a9-wifi 0700 root root
+    mkdir /mnt/a9-wifi/firmware 0755 root root
+    mkdir /mnt/a9-wifi/rmtfs 0700 root root
+    mkdir /mnt/a9-wifi/tqftpserv 0700 root root
+    mkdir /mnt/a9-wifi/pd-mapper 0700 root root
+    mkdir /mnt/a9-wifi/diag-router 0700 root root
+    restorecon_recursive /mnt/a9-wifi
+    exec_start a9ml_wifi_firmware
+
+# R171c: mount helper must have returned and platform data setup completed.
+on boot && property:ro.vendor.a9ml.retain=1 && property:vendor.a9.data.ready=1
+    mkdir /mnt/a9-wifi 0700 root root
+    mkdir /mnt/a9-wifi/firmware 0755 root root
+    mkdir /mnt/a9-wifi/rmtfs 0700 root root
+    mkdir /mnt/a9-wifi/tqftpserv 0700 root root
+    mkdir /mnt/a9-wifi/pd-mapper 0700 root root
+    mkdir /mnt/a9-wifi/diag-router 0700 root root
+    restorecon_recursive /mnt/a9-wifi
+    exec_start a9ml_wifi_firmware
+    setprop vendor.a9ml.wifi.session.state armed
+    exec_start a9_owner_wifi
+    start a9ml_wifi_session
+
+# LOS24 persistent profile: verified radio data preparation on either slot.
+# Keep after the firmware bridge above; no WLAN session/ready gate is needed.
+# Data is mounted in late-fs; platform post-fs-data creates /data/vendor first.
+on boot && property:vendor.a9.data.ready=1 && property:ro.vendor.a9ml.cellular=1
+    setprop vendor.a9ml.cellular.stock.ready 0
+    setprop vendor.a9ml.cellular.stock.state requested
+    setprop vendor.a9ml.cellular.stock.phase modules
+    setprop vendor.a9ml.cellular.stock.count 0
+    setprop vendor.a9ml.cellular 1
+    exec_start a9ml-cellular-prepare
+    exec_start a9ml-stock-radio-prepare
+
+service a9ml_wifi_firmware /system/bin/sh /vendor/bin/a9ml-wifi-firmware.sh
+    user root
+    group root
+    seclabel u:r:a9_wifi_radio:s0
+    disabled
+    oneshot
+    timeout_period 10
+
+service a9ml_wifi_modules /system/bin/sh /vendor/bin/a9ml-wifi-modules.sh
+    user root
+    group root
+    seclabel u:r:a9_wifi_radio:s0
+    disabled
+    oneshot
+
+service vendor.rmtfs /vendor/bin/a9-wifi-sandbox rmtfs
+    user root
+    group root
+    seclabel u:r:a9_wifi_radio:s0
+    disabled
+    oneshot
+
+service vendor.tqftpserv /vendor/bin/a9-wifi-sandbox tqftpserv
+    user root
+    group root
+    seclabel u:r:a9_wifi_radio:s0
+    disabled
+    oneshot
+
+service vendor.pd_mapper /vendor/bin/a9-wifi-sandbox pd-mapper
+    user root
+    group root
+    seclabel u:r:a9_wifi_radio:s0
+    disabled
+    oneshot
+
+
+service vendor.diag_router /vendor/bin/a9-wifi-sandbox diag-router
+    user root
+    group root
+    seclabel u:r:a9_wifi_radio:s0
+    disabled
+    oneshot

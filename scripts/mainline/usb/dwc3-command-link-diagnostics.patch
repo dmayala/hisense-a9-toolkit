@@ -1,0 +1,315 @@
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -317,6 +317,7 @@
+ 	struct dwc3		*dwc = dep->dwc;
+ 	u32			timeout = 5000;
+ 	u32			saved_config = 0;
++	u32			diag_polls = 0, diag_cmd_reg = 0;
+ 	u32			reg;
+ 
+ 	int			cmd_status = 0;
+@@ -401,6 +402,8 @@
+ 
+ 	do {
+ 		reg = dwc3_readl(dwc, DWC3_DEPCMD(epnum));
++		diag_cmd_reg = reg;
++		diag_polls++;
+ 		if (!(reg & DWC3_DEPCMD_CMDACT)) {
+ 			cmd_status = DWC3_DEPCMD_STATUS(reg);
+ 
+@@ -441,6 +444,7 @@
+ 	}
+ 
+ skip_status:
++	dwc3_debugfs_record_ep_cmd(dep, cmd, ret, diag_polls, diag_cmd_reg);
+ 	trace_dwc3_gadget_ep_cmd(dep, cmd, params, cmd_status);
+ 
+ 	if (DWC3_DEPCMD_CMD(cmd) == DWC3_DEPCMD_STARTTRANSFER) {
+@@ -964,6 +968,7 @@
+ 		/* Initialize the TRB ring */
+ 		memset(dep->trb_pool, 0,
+ 		       sizeof(struct dwc3_trb) * DWC3_TRB_NUM);
++		dwc3_debugfs_record_ep_progress(dep, DWC3_DIAG_RING_RESET, 0);
+ 
+ 		/* Link TRB. The HWO bit is never reset */
+ 		trb_st_hw = &dep->trb_pool[0];
+@@ -1429,6 +1434,7 @@
+ 	trb->ctrl |= DWC3_TRB_CTRL_HWO;
+ 
+ 	dwc3_ep_inc_enq(dep);
++	dwc3_debugfs_record_ep_progress(dep, DWC3_DIAG_PREPARE, !dep->trb_enqueue);
+ 
+ 	trace_dwc3_prepare_trb(dep, trb);
+ }
+@@ -3551,6 +3557,7 @@
+ 	unsigned int		count;
+ 
+ 	dwc3_ep_inc_deq(dep);
++	dwc3_debugfs_record_ep_progress(dep, DWC3_DIAG_RECLAIM, !dep->trb_dequeue);
+ 
+ 	trace_dwc3_complete_trb(dep, trb);
+ 	req->num_trbs--;
+@@ -3744,6 +3751,8 @@
+ 	struct dwc3		*dwc = dep->dwc;
+ 	bool			no_started_trb = true;
+ 
++	dwc3_debugfs_record_ep_progress(dep, DWC3_DIAG_TRANSFER,
++				event->endpoint_event | (event->status << 8));
+ 	dwc3_gadget_ep_cleanup_completed_requests(dep, event, status);
+ 
+ 	if (dep->flags & DWC3_EP_END_TRANSFER_PENDING)
+--- a/drivers/usb/dwc3/debugfs.c
++++ b/drivers/usb/dwc3/debugfs.c
+@@ -17,6 +17,9 @@
+ #include <linux/seq_file.h>
+ #include <linux/delay.h>
+ #include <linux/uaccess.h>
++#include <linux/xarray.h>
++#include <linux/ktime.h>
++#include <linux/pm_runtime.h>
+ 
+ #include <linux/usb/ch9.h>
+ 
+@@ -993,6 +996,165 @@
+ 	return 0;
+ }
+ 
++/* Private diagnostic records: no core/endpoint structure or exported ABI change. */
++struct dwc3_cmd_stats {
++	u64 counter_epoch_ns, commands, updates, update_polled, update_polled_ok;
++	u64 update_unconfirmed, update_errors, update_timeouts, update_status_errors;
++	u64 starts, ends, last_update_ns, last_update_polls, last_update_errno;
++	u64 last_update_status_valid, last_update_status, last_update_resource;
++	u64 prepares, reclaims, enqueue_wraps, dequeue_wraps, ring_resets;
++	u64 transfer_events, last_transfer_ns, last_transfer_type, last_transfer_status;
++};
++
++static DEFINE_XARRAY_FLAGS(dwc3_cmd_records, XA_FLAGS_LOCK_IRQ);
++
++void dwc3_debugfs_record_ep_cmd(struct dwc3_ep *dep, u32 cmd, int ret,
++			      u32 polls, u32 cmd_reg)
++{
++	struct dwc3_cmd_stats *s;
++	unsigned long flags;
++	bool valid = polls && !(cmd_reg & DWC3_DEPCMD_CMDACT);
++
++	xa_lock_irqsave(&dwc3_cmd_records, flags);
++	s = xa_load(&dwc3_cmd_records, (unsigned long)dep);
++	if (!s)
++		goto out;
++	s->commands++;
++	if (DWC3_DEPCMD_CMD(cmd) == DWC3_DEPCMD_STARTTRANSFER)
++		s->starts++;
++	if (DWC3_DEPCMD_CMD(cmd) == DWC3_DEPCMD_ENDTRANSFER)
++		s->ends++;
++	if (DWC3_DEPCMD_CMD(cmd) != DWC3_DEPCMD_UPDATETRANSFER)
++		goto out;
++	s->updates++;
++	s->update_polled += !!polls;
++	s->update_unconfirmed += !polls;
++	s->update_polled_ok += valid && !ret && !DWC3_DEPCMD_STATUS(cmd_reg);
++	s->update_errors += ret < 0;
++	s->update_timeouts += ret == -ETIMEDOUT;
++	s->update_status_errors += valid && DWC3_DEPCMD_STATUS(cmd_reg);
++	s->last_update_ns = ktime_get_boottime_ns();
++	s->last_update_polls = polls;
++	s->last_update_errno = ret < 0 ? -ret : 0;
++	s->last_update_status_valid = valid;
++	s->last_update_status = valid ? DWC3_DEPCMD_STATUS(cmd_reg) : 0;
++	s->last_update_resource = DWC3_DEPCMD_GET_RSC_IDX(cmd);
++ out:
++	xa_unlock_irqrestore(&dwc3_cmd_records, flags);
++}
++
++void dwc3_debugfs_record_ep_progress(struct dwc3_ep *dep, u32 kind, u32 value)
++{
++	struct dwc3_cmd_stats *s;
++	unsigned long flags;
++
++	xa_lock_irqsave(&dwc3_cmd_records, flags);
++	s = xa_load(&dwc3_cmd_records, (unsigned long)dep);
++	if (!s)
++		goto out;
++	switch (kind) {
++	case DWC3_DIAG_PREPARE:
++		s->prepares++;
++		s->enqueue_wraps += !!value;
++		break;
++	case DWC3_DIAG_RECLAIM:
++		s->reclaims++;
++		s->dequeue_wraps += !!value;
++		break;
++	case DWC3_DIAG_RING_RESET:
++		s->ring_resets++;
++		break;
++	case DWC3_DIAG_TRANSFER:
++		s->transfer_events++;
++		s->last_transfer_ns = ktime_get_boottime_ns();
++		s->last_transfer_type = value & 0xff;
++		s->last_transfer_status = value >> 8;
++		break;
++	}
++ out:
++	xa_unlock_irqrestore(&dwc3_cmd_records, flags);
++}
++
++static int dwc3_command_state_show(struct seq_file *seq, void *unused)
++{
++	struct dwc3_ep *dep = seq->private;
++	struct dwc3_cmd_stats *s, copy;
++	unsigned long flags;
++	bool available;
++
++	xa_lock_irqsave(&dwc3_cmd_records, flags);
++	s = xa_load(&dwc3_cmd_records, (unsigned long)dep);
++	available = !!s;
++	if (s)
++		copy = *s;
++	xa_unlock_irqrestore(&dwc3_cmd_records, flags);
++	seq_printf(seq, "command_state_version=1 record_available=%u\n", available);
++	if (!available)
++		return 0;
++	seq_printf(seq, "counter_epoch_ns=%llu commands=%llu updates=%llu update_polled=%llu update_polled_ok=%llu update_unconfirmed=%llu update_errors=%llu update_timeouts=%llu update_status_errors=%llu\n",
++		(unsigned long long)copy.counter_epoch_ns, (unsigned long long)copy.commands, (unsigned long long)copy.updates, (unsigned long long)copy.update_polled, (unsigned long long)copy.update_polled_ok, (unsigned long long)copy.update_unconfirmed, (unsigned long long)copy.update_errors, (unsigned long long)copy.update_timeouts, (unsigned long long)copy.update_status_errors);
++	seq_printf(seq, "starts=%llu ends=%llu last_update_ns=%llu last_update_polls=%llu last_update_errno=%llu last_update_status_valid=%llu last_update_status=%llu last_update_resource=%llu\n",
++		(unsigned long long)copy.starts, (unsigned long long)copy.ends, (unsigned long long)copy.last_update_ns, (unsigned long long)copy.last_update_polls, (unsigned long long)copy.last_update_errno, (unsigned long long)copy.last_update_status_valid, (unsigned long long)copy.last_update_status, (unsigned long long)copy.last_update_resource);
++	seq_printf(seq, "prepares=%llu reclaims=%llu enqueue_wraps=%llu dequeue_wraps=%llu ring_resets=%llu transfer_events=%llu last_transfer_ns=%llu last_transfer_type=%llu last_transfer_status=%llu\n",
++		(unsigned long long)copy.prepares, (unsigned long long)copy.reclaims, (unsigned long long)copy.enqueue_wraps, (unsigned long long)copy.dequeue_wraps, (unsigned long long)copy.ring_resets, (unsigned long long)copy.transfer_events, (unsigned long long)copy.last_transfer_ns, (unsigned long long)copy.last_transfer_type, (unsigned long long)copy.last_transfer_status);
++	return 0;
++}
++
++/* Explicit opt-in snapshot. Never resume, issue a command or write registers. */
++static int dwc3_hardware_state_show(struct seq_file *seq, void *unused)
++{
++	struct dwc3_ep *dep = seq->private;
++	struct dwc3 *dwc = dep->dwc;
++	unsigned long flags;
++	u32 dsts = 0, dctl = 0, ena = 0, phy = 0, count = 0, size = 0, cmd = 0, imod = 0;
++	unsigned int available = 0, reason = 2, interval = 0;
++	int pin;
++
++	/* In-use pin only; unlike resume_and_get, this cannot wake the device. */
++	pin = pm_runtime_get_if_in_use(dwc->dev);
++	if (pin <= 0) {
++		seq_printf(seq, "hardware_state_version=1 hardware_state_available=0 hardware_state_reason=%u pm_reference_taken=0\n",
++			   pin < 0 ? 3 : 1);
++		return 0;
++	}
++	spin_lock_irqsave(&dwc->lock, flags);
++	if (dep->number > 1 && dep->number < DWC3_ENDPOINTS_NUM &&
++	    dep->endpoint.desc && (dep->flags & DWC3_EP_ENABLED) &&
++	    usb_endpoint_xfer_bulk(dep->endpoint.desc)) {
++		dsts = dwc3_readl(dwc, DWC3_DSTS);
++		dctl = dwc3_readl(dwc, DWC3_DCTL);
++		ena = dwc3_readl(dwc, DWC3_DALEPENA);
++		phy = dwc3_readl(dwc, DWC3_GUSB2PHYCFG(0));
++		count = dwc3_readl(dwc, DWC3_GEVNTCOUNT(0));
++		size = dwc3_readl(dwc, DWC3_GEVNTSIZ(0));
++		cmd = dwc3_readl(dwc, DWC3_DEPCMD(dep->number));
++		interval = dwc->imod_interval;
++		if (interval)
++			imod = dwc3_readl(dwc, DWC3_DEV_IMOD(0));
++		available = 1;
++		reason = 0;
++	}
++	spin_unlock_irqrestore(&dwc->lock, flags);
++	pm_runtime_put_noidle(dwc->dev);
++	seq_printf(seq, "hardware_state_version=1 hardware_state_available=%u hardware_state_reason=%u pm_reference_taken=1\n",
++		   available, reason);
++	if (!available)
++		return 0;
++	seq_printf(seq, "hardware_link_state=%u hardware_speed=%u hardware_frame=%u device_halted=%u core_idle=%u rx_fifo_empty=%u device_not_ready=%u run_stop=%u core_soft_reset=%u endpoint_enabled=%u phy_susphy=%u phy_enblslpm=%u\n",
++		DWC3_DSTS_USBLNKST(dsts), dsts & DWC3_DSTS_CONNECTSPD,
++		DWC3_DSTS_SOFFN(dsts), !!(dsts & DWC3_DSTS_DEVCTRLHLT),
++		!!(dsts & DWC3_DSTS_COREIDLE), !!(dsts & DWC3_DSTS_RXFIFOEMPTY),
++		!!(dsts & DWC3_DSTS_DCNRD), !!(dctl & DWC3_DCTL_RUN_STOP),
++		!!(dctl & DWC3_DCTL_CSFTRST), !!(ena & DWC3_DALEPENA_EP(dep->number)),
++		!!(phy & DWC3_GUSB2PHYCFG_SUSPHY), !!(phy & DWC3_GUSB2PHYCFG_ENBLSLPM));
++	seq_printf(seq, "hardware_event_count=%u event_irq_masked=%u event_ehb=%u hardware_event_size=%u hardware_cmd_type=%u hardware_cmd_active=%u hardware_cmd_status=%u hardware_cmd_resource=%u imod_interval=%u hardware_imod=%u\n",
++		count & DWC3_GEVNTCOUNT_MASK, !!(size & DWC3_GEVNTSIZ_INTMASK),
++		!!(count & DWC3_GEVNTCOUNT_EHB), DWC3_GEVNTSIZ_SIZE(size),
++		DWC3_DEPCMD_CMD(cmd), !!(cmd & DWC3_DEPCMD_CMDACT),
++		DWC3_DEPCMD_STATUS(cmd), DWC3_DEPCMD_GET_RSC_IDX(cmd), interval, imod);
++	return 0;
++}
++
+ static int dwc3_trb_ring_show(struct seq_file *s, void *unused)
+ {
+ 	struct dwc3_ep		*dep = s->private;
+@@ -1079,6 +1241,8 @@
+ DEFINE_SHOW_ATTRIBUTE(dwc3_transfer_type);
+ DEFINE_SHOW_ATTRIBUTE(dwc3_trb_ring);
+ DEFINE_SHOW_ATTRIBUTE(dwc3_software_state);
++DEFINE_SHOW_ATTRIBUTE(dwc3_command_state);
++DEFINE_SHOW_ATTRIBUTE(dwc3_hardware_state);
+ DEFINE_SHOW_ATTRIBUTE(dwc3_ep_info_register);
+ 
+ static const struct dwc3_ep_file_map dwc3_ep_file_map[] = {
+@@ -1092,6 +1256,8 @@
+ 	{ "transfer_type", &dwc3_transfer_type_fops, },
+ 	{ "trb_ring", &dwc3_trb_ring_fops, },
+ 	{ "software_state", &dwc3_software_state_fops, },
++	{ "command_state", &dwc3_command_state_fops, },
++	{ "hardware_state", &dwc3_hardware_state_fops, },
+ 	{ "GDBGEPINFO", &dwc3_ep_info_register_fops, },
+ };
+ 
+@@ -1099,7 +1265,17 @@
+ {
+ 	struct dentry		*dir;
+ 	int			i;
+-
++	struct dwc3_cmd_stats *stats, *previous;
++
++	stats = kzalloc(sizeof(*stats), GFP_KERNEL);
++	if (stats) {
++		stats->counter_epoch_ns = ktime_get_boottime_ns();
++		previous = xa_store(&dwc3_cmd_records, (unsigned long)dep, stats, GFP_KERNEL);
++		if (xa_is_err(previous))
++			kfree(stats);
++		else
++			kfree(previous);
++	}
+ 	dir = debugfs_create_dir(dep->name, dep->dwc->debug_root);
+ 	for (i = 0; i < ARRAY_SIZE(dwc3_ep_file_map); i++) {
+ 		const struct file_operations *fops = dwc3_ep_file_map[i].fops;
+@@ -1112,6 +1288,7 @@
+ void dwc3_debugfs_remove_endpoint_dir(struct dwc3_ep *dep)
+ {
+ 	debugfs_lookup_and_remove(dep->name, dep->dwc->debug_root);
++	kfree(xa_erase(&dwc3_cmd_records, (unsigned long)dep));
+ }
+ 
+ void dwc3_debugfs_init(struct dwc3 *dwc)
+--- a/drivers/usb/dwc3/debug.h
++++ b/drivers/usb/dwc3/debug.h
+@@ -432,9 +432,17 @@
+ }
+ 
+ 
++#define DWC3_DIAG_PREPARE 1
++#define DWC3_DIAG_RECLAIM 2
++#define DWC3_DIAG_RING_RESET 3
++#define DWC3_DIAG_TRANSFER 4
++
+ #ifdef CONFIG_DEBUG_FS
+ extern void dwc3_debugfs_create_endpoint_dir(struct dwc3_ep *dep);
+ extern void dwc3_debugfs_remove_endpoint_dir(struct dwc3_ep *dep);
++extern void dwc3_debugfs_record_ep_cmd(struct dwc3_ep *dep, u32 cmd, int ret,
++				     u32 polls, u32 cmd_reg);
++extern void dwc3_debugfs_record_ep_progress(struct dwc3_ep *dep, u32 kind, u32 value);
+ extern void dwc3_debugfs_init(struct dwc3 *d);
+ extern void dwc3_debugfs_exit(struct dwc3 *d);
+ #else
+@@ -442,6 +450,11 @@
+ {  }
+ static inline void dwc3_debugfs_remove_endpoint_dir(struct dwc3_ep *dep)
+ {  }
++static inline void dwc3_debugfs_record_ep_cmd(struct dwc3_ep *dep, u32 cmd,
++					   int ret, u32 polls, u32 cmd_reg)
++{  }
++static inline void dwc3_debugfs_record_ep_progress(struct dwc3_ep *dep, u32 kind, u32 value)
++{  }
+ static inline void dwc3_debugfs_init(struct dwc3 *d)
+ {  }
+ static inline void dwc3_debugfs_exit(struct dwc3 *d)

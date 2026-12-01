@@ -7,6 +7,20 @@ HERE=Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('independent_fake',HERE/'selftest.py');fake=importlib.util.module_from_spec(spec);spec.loader.exec_module(fake);m=fake.sweep
 class Rows(unittest.TestCase):
  setUp=fake.Tests.setUp
+ def test_rear_close_timeout_preserves_later_tests_and_restart(self):
+  s=fake.Fake();original=s.app
+  def app(package,activity,extras='',seconds=90):
+   if extras=='--es mode camera --ei facing 1':
+    return dict(completed=0,software_encoder=1,camera_stop_phase=3,camera_stop_timeout=1,
+                encoded_samples=283,frames=281,encoder_eos=0,error_kind=4)
+   return original(package,activity,extras,seconds)
+  with patch.object(s,'app',side_effect=app),patch.object(m.sp,'run',side_effect=AssertionError('real subprocess forbidden')):
+   s.execute()
+  self.assertEqual(s.results['19_rear_video']['status'],'FAIL')
+  self.assertEqual(s.results['19_rear_video']['evidence']['camera_stop_phase'],3)
+  for row in ('19_front_video','12_wifi','13_bluetooth','18_hardware_encoder','01_restart','cleanup'):
+   self.assertEqual(s.results[row]['status'],'PASS',row)
+  self.assertEqual(sum(c==['FAKE_ADB','reboot'] for c in s.calls),1)
  def test_photo_exception_preserves_other_rows_and_cleanup(self):
   s=fake.Fake();original=s.app
   def app(package,activity,extras='',seconds=90):

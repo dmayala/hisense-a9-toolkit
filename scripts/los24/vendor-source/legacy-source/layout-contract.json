@@ -1,0 +1,1181 @@
+{
+  "schema": 1,
+  "scope": "frozen common V1 +graphics.common V1 C++ layout and 158 enum constants; exactly one pinned upstream frozen V1 VENDOR_MASK correction is intentional, runtime pending",
+  "reference_public_project": "https://android.googlesource.com/platform/prebuilts/vndk/v31",
+  "reference_generation": "v31 ndk_platform commonV2 and graphicsV2 headers; V1 parcelable fields individually checked against frozenV1 sources",
+  "types": [
+    {
+      "name": "::aidl::android::hardware::common::NativeHandle",
+      "kind": "parcelable",
+      "include": "aidl/android/hardware/common/NativeHandle.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "common/aidl/aidl_api/android.hardware.common/1/android/hardware/common/NativeHandle.aidl",
+        "sha256": "5f22e54fd63bbbb18ba2e0fbcca1f50693ec721ecde21058577c8c8595ab97c0"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/common/aidl/android.hardware.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/common/NativeHandle.h",
+        "sha256": "4e41e531409abc70fe18f55443289fd10dd16e8fe7e61a90155f90ac1347b097"
+      },
+      "fields": [
+        {
+          "name": "fds",
+          "type": "std::vector<::ndk::ScopedFileDescriptor>"
+        },
+        {
+          "name": "ints",
+          "type": "std::vector<int32_t>"
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::BlendMode",
+      "kind": "enum",
+      "include": "aidl/android/hardware/graphics/common/BlendMode.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/BlendMode.aidl",
+        "sha256": "1c3607af7257f25fa11b951174bc873aa3d062f2aff3b63a9b44955b1fc3d51c"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/BlendMode.h",
+        "sha256": "6b46355f5dbaa37c3a06ff764e8b20cc8aed7ef366ebe9e4a5b757d8df6df4a0"
+      },
+      "underlying": "int32_t",
+      "enum_values": [
+        {
+          "name": "INVALID",
+          "source_value": 0
+        },
+        {
+          "name": "NONE",
+          "source_value": 1
+        },
+        {
+          "name": "PREMULTIPLIED",
+          "source_value": 2
+        },
+        {
+          "name": "COVERAGE",
+          "source_value": 3
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::BufferUsage",
+      "kind": "enum",
+      "include": "aidl/android/hardware/graphics/common/BufferUsage.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/BufferUsage.aidl",
+        "sha256": "1d8ac07eabb98bbadb609e75af783d1e83cade2a19d8472e70c0060829888d83"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/BufferUsage.h",
+        "sha256": "92119103664ca089f98b586eb828bbfff3597b93847e525207ae67bb63b929d1"
+      },
+      "underlying": "int64_t",
+      "enum_values": [
+        {
+          "name": "CPU_READ_MASK",
+          "source_value": 15
+        },
+        {
+          "name": "CPU_READ_NEVER",
+          "source_value": 0
+        },
+        {
+          "name": "CPU_READ_RARELY",
+          "source_value": 2
+        },
+        {
+          "name": "CPU_READ_OFTEN",
+          "source_value": 3
+        },
+        {
+          "name": "CPU_WRITE_MASK",
+          "source_value": 240
+        },
+        {
+          "name": "CPU_WRITE_NEVER",
+          "source_value": 0
+        },
+        {
+          "name": "CPU_WRITE_RARELY",
+          "source_value": 32
+        },
+        {
+          "name": "CPU_WRITE_OFTEN",
+          "source_value": 48
+        },
+        {
+          "name": "GPU_TEXTURE",
+          "source_value": 256
+        },
+        {
+          "name": "GPU_RENDER_TARGET",
+          "source_value": 512
+        },
+        {
+          "name": "COMPOSER_OVERLAY",
+          "source_value": 2048
+        },
+        {
+          "name": "COMPOSER_CLIENT_TARGET",
+          "source_value": 4096
+        },
+        {
+          "name": "PROTECTED",
+          "source_value": 16384
+        },
+        {
+          "name": "COMPOSER_CURSOR",
+          "source_value": 32768
+        },
+        {
+          "name": "VIDEO_ENCODER",
+          "source_value": 65536
+        },
+        {
+          "name": "CAMERA_OUTPUT",
+          "source_value": 131072
+        },
+        {
+          "name": "CAMERA_INPUT",
+          "source_value": 262144
+        },
+        {
+          "name": "RENDERSCRIPT",
+          "source_value": 1048576
+        },
+        {
+          "name": "VIDEO_DECODER",
+          "source_value": 4194304
+        },
+        {
+          "name": "SENSOR_DIRECT_DATA",
+          "source_value": 8388608
+        },
+        {
+          "name": "GPU_CUBE_MAP",
+          "source_value": 33554432
+        },
+        {
+          "name": "GPU_MIPMAP_COMPLETE",
+          "source_value": 67108864
+        },
+        {
+          "name": "HW_IMAGE_ENCODER",
+          "source_value": 134217728
+        },
+        {
+          "name": "GPU_DATA_BUFFER",
+          "source_value": 16777216
+        },
+        {
+          "name": "VENDOR_MASK",
+          "source_value": 4026531840
+        },
+        {
+          "name": "VENDOR_MASK_HI",
+          "source_value": -281474976710656
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::ChromaSiting",
+      "kind": "enum",
+      "include": "aidl/android/hardware/graphics/common/ChromaSiting.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/ChromaSiting.aidl",
+        "sha256": "7ae69485ab73b0f76f8e1467af15ce6f61d486c7b44892a31a90cc2ee2851b1f"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/ChromaSiting.h",
+        "sha256": "8177ca438697a818b39ea3c67d50377544b132099567da370e6d9892b8cd5918"
+      },
+      "underlying": "int64_t",
+      "enum_values": [
+        {
+          "name": "NONE",
+          "source_value": 0
+        },
+        {
+          "name": "UNKNOWN",
+          "source_value": 1
+        },
+        {
+          "name": "SITED_INTERSTITIAL",
+          "source_value": 2
+        },
+        {
+          "name": "COSITED_HORIZONTAL",
+          "source_value": 3
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::Compression",
+      "kind": "enum",
+      "include": "aidl/android/hardware/graphics/common/Compression.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/Compression.aidl",
+        "sha256": "09146dd32f802152b57492da2be4d080f2df2af4dd264914eda141228293c424"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/Compression.h",
+        "sha256": "92385dba28b4e53aa37b28c34ad8dfb4420412a98c596dcc2509246794c0b065"
+      },
+      "underlying": "int64_t",
+      "enum_values": [
+        {
+          "name": "NONE",
+          "source_value": 0
+        },
+        {
+          "name": "DISPLAY_STREAM_COMPRESSION",
+          "source_value": 1
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::Cta861_3",
+      "kind": "parcelable",
+      "include": "aidl/android/hardware/graphics/common/Cta861_3.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/Cta861_3.aidl",
+        "sha256": "50afae9f6a95eaaa49e89227581b80f7cb371bf5b6644e8b7958331c6220917c"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/Cta861_3.h",
+        "sha256": "3f4afbb0becd437e0f3ccfeb5bebd4378c58dd409323539c3f7ce6c7245880fa"
+      },
+      "fields": [
+        {
+          "name": "maxContentLightLevel",
+          "type": "float"
+        },
+        {
+          "name": "maxFrameAverageLightLevel",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::Dataspace",
+      "kind": "enum",
+      "include": "aidl/android/hardware/graphics/common/Dataspace.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/Dataspace.aidl",
+        "sha256": "ed51345d00029e04dd2d50144eb96659c1707bd5fff6c27eb21c1ef5bf9e7c57"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/Dataspace.h",
+        "sha256": "c00cf4b28c28873db2f96620aa5d94e1cf37bd5ad2834c31493ef230ed8a82f4"
+      },
+      "underlying": "int32_t",
+      "enum_values": [
+        {
+          "name": "UNKNOWN",
+          "source_value": 0
+        },
+        {
+          "name": "ARBITRARY",
+          "source_value": 1
+        },
+        {
+          "name": "STANDARD_SHIFT",
+          "source_value": 16
+        },
+        {
+          "name": "STANDARD_MASK",
+          "source_value": 4128768
+        },
+        {
+          "name": "STANDARD_UNSPECIFIED",
+          "source_value": 0
+        },
+        {
+          "name": "STANDARD_BT709",
+          "source_value": 65536
+        },
+        {
+          "name": "STANDARD_BT601_625",
+          "source_value": 131072
+        },
+        {
+          "name": "STANDARD_BT601_625_UNADJUSTED",
+          "source_value": 196608
+        },
+        {
+          "name": "STANDARD_BT601_525",
+          "source_value": 262144
+        },
+        {
+          "name": "STANDARD_BT601_525_UNADJUSTED",
+          "source_value": 327680
+        },
+        {
+          "name": "STANDARD_BT2020",
+          "source_value": 393216
+        },
+        {
+          "name": "STANDARD_BT2020_CONSTANT_LUMINANCE",
+          "source_value": 458752
+        },
+        {
+          "name": "STANDARD_BT470M",
+          "source_value": 524288
+        },
+        {
+          "name": "STANDARD_FILM",
+          "source_value": 589824
+        },
+        {
+          "name": "STANDARD_DCI_P3",
+          "source_value": 655360
+        },
+        {
+          "name": "STANDARD_ADOBE_RGB",
+          "source_value": 720896
+        },
+        {
+          "name": "TRANSFER_SHIFT",
+          "source_value": 22
+        },
+        {
+          "name": "TRANSFER_MASK",
+          "source_value": 130023424
+        },
+        {
+          "name": "TRANSFER_UNSPECIFIED",
+          "source_value": 0
+        },
+        {
+          "name": "TRANSFER_LINEAR",
+          "source_value": 4194304
+        },
+        {
+          "name": "TRANSFER_SRGB",
+          "source_value": 8388608
+        },
+        {
+          "name": "TRANSFER_SMPTE_170M",
+          "source_value": 12582912
+        },
+        {
+          "name": "TRANSFER_GAMMA2_2",
+          "source_value": 16777216
+        },
+        {
+          "name": "TRANSFER_GAMMA2_6",
+          "source_value": 20971520
+        },
+        {
+          "name": "TRANSFER_GAMMA2_8",
+          "source_value": 25165824
+        },
+        {
+          "name": "TRANSFER_ST2084",
+          "source_value": 29360128
+        },
+        {
+          "name": "TRANSFER_HLG",
+          "source_value": 33554432
+        },
+        {
+          "name": "RANGE_SHIFT",
+          "source_value": 27
+        },
+        {
+          "name": "RANGE_MASK",
+          "source_value": 939524096
+        },
+        {
+          "name": "RANGE_UNSPECIFIED",
+          "source_value": 0
+        },
+        {
+          "name": "RANGE_FULL",
+          "source_value": 134217728
+        },
+        {
+          "name": "RANGE_LIMITED",
+          "source_value": 268435456
+        },
+        {
+          "name": "RANGE_EXTENDED",
+          "source_value": 402653184
+        },
+        {
+          "name": "SRGB_LINEAR",
+          "source_value": 138477568
+        },
+        {
+          "name": "SCRGB_LINEAR",
+          "source_value": 406913024
+        },
+        {
+          "name": "SRGB",
+          "source_value": 142671872
+        },
+        {
+          "name": "SCRGB",
+          "source_value": 411107328
+        },
+        {
+          "name": "JFIF",
+          "source_value": 146931712
+        },
+        {
+          "name": "BT601_625",
+          "source_value": 281149440
+        },
+        {
+          "name": "BT601_525",
+          "source_value": 281280512
+        },
+        {
+          "name": "BT709",
+          "source_value": 281083904
+        },
+        {
+          "name": "DCI_P3_LINEAR",
+          "source_value": 139067392
+        },
+        {
+          "name": "DCI_P3",
+          "source_value": 155844608
+        },
+        {
+          "name": "DISPLAY_P3_LINEAR",
+          "source_value": 139067392
+        },
+        {
+          "name": "DISPLAY_P3",
+          "source_value": 143261696
+        },
+        {
+          "name": "ADOBE_RGB",
+          "source_value": 151715840
+        },
+        {
+          "name": "BT2020_LINEAR",
+          "source_value": 138805248
+        },
+        {
+          "name": "BT2020",
+          "source_value": 147193856
+        },
+        {
+          "name": "BT2020_PQ",
+          "source_value": 163971072
+        },
+        {
+          "name": "DEPTH",
+          "source_value": 4096
+        },
+        {
+          "name": "SENSOR",
+          "source_value": 4097
+        },
+        {
+          "name": "BT2020_ITU",
+          "source_value": 281411584
+        },
+        {
+          "name": "BT2020_ITU_PQ",
+          "source_value": 298188800
+        },
+        {
+          "name": "BT2020_ITU_HLG",
+          "source_value": 302383104
+        },
+        {
+          "name": "BT2020_HLG",
+          "source_value": 168165376
+        },
+        {
+          "name": "DISPLAY_BT2020",
+          "source_value": 142999552
+        },
+        {
+          "name": "DYNAMIC_DEPTH",
+          "source_value": 4098
+        },
+        {
+          "name": "JPEG_APP_SEGMENTS",
+          "source_value": 4099
+        },
+        {
+          "name": "HEIF",
+          "source_value": 4100
+        },
+        {
+          "name": "BT709_FULL_RANGE",
+          "source_value": 146866176
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::ExtendableType",
+      "kind": "parcelable",
+      "include": "aidl/android/hardware/graphics/common/ExtendableType.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/ExtendableType.aidl",
+        "sha256": "a1f086f8af26d0ea7bf81a1add2c9205d21da7fa186b9c7fcc8075e30a4d7f6f"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/ExtendableType.h",
+        "sha256": "da397ac18e96085d686db251139491b2922749260ce4cdcf8a62ea73f11dbaea"
+      },
+      "fields": [
+        {
+          "name": "name",
+          "type": "std::string"
+        },
+        {
+          "name": "value",
+          "type": "int64_t"
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::HardwareBuffer",
+      "kind": "parcelable",
+      "include": "aidl/android/hardware/graphics/common/HardwareBuffer.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/HardwareBuffer.aidl",
+        "sha256": "a7f1230edda7a2e05fe40877766ea35f61eaa962f96c33b4820ed407a4e6ebc2"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/HardwareBuffer.h",
+        "sha256": "0ad3bc9e46bc213df3529fc51d0ab56b284325aece4de98cea7306645958ade9"
+      },
+      "fields": [
+        {
+          "name": "description",
+          "type": "::aidl::android::hardware::graphics::common::HardwareBufferDescription"
+        },
+        {
+          "name": "handle",
+          "type": "::aidl::android::hardware::common::NativeHandle"
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::HardwareBufferDescription",
+      "kind": "parcelable",
+      "include": "aidl/android/hardware/graphics/common/HardwareBufferDescription.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/HardwareBufferDescription.aidl",
+        "sha256": "22a5a5b8682a46a396ff22fc382b365db8e6473af94d72677d85f3ab2b66fce6"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/HardwareBufferDescription.h",
+        "sha256": "fd5c667250b6e651bd9b9f272b8aa033be9c850306282a8bef3b9efaf90aa209"
+      },
+      "fields": [
+        {
+          "name": "width",
+          "type": "int32_t"
+        },
+        {
+          "name": "height",
+          "type": "int32_t"
+        },
+        {
+          "name": "layers",
+          "type": "int32_t"
+        },
+        {
+          "name": "format",
+          "type": "::aidl::android::hardware::graphics::common::PixelFormat"
+        },
+        {
+          "name": "usage",
+          "type": "::aidl::android::hardware::graphics::common::BufferUsage"
+        },
+        {
+          "name": "stride",
+          "type": "int32_t"
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::Interlaced",
+      "kind": "enum",
+      "include": "aidl/android/hardware/graphics/common/Interlaced.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/Interlaced.aidl",
+        "sha256": "eeb77743508569c0a7feb7db994fddb7423c829e73e5b3c74a55faf8b05ef9a5"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/Interlaced.h",
+        "sha256": "bd16c0b4975f42983a854938c95ce30c0889e388c38efb0da0ca6e7c927328ab"
+      },
+      "underlying": "int64_t",
+      "enum_values": [
+        {
+          "name": "NONE",
+          "source_value": 0
+        },
+        {
+          "name": "TOP_BOTTOM",
+          "source_value": 1
+        },
+        {
+          "name": "RIGHT_LEFT",
+          "source_value": 2
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::PixelFormat",
+      "kind": "enum",
+      "include": "aidl/android/hardware/graphics/common/PixelFormat.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/PixelFormat.aidl",
+        "sha256": "a8dcf077d780387ca2d697341a240146227b4507253a539018766ed03c528fb1"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/PixelFormat.h",
+        "sha256": "52a60520ebd5b60bcba4c6e8192e58d097c0b7b734ed479f6bac8e4feeea0db2"
+      },
+      "underlying": "int32_t",
+      "enum_values": [
+        {
+          "name": "UNSPECIFIED",
+          "source_value": 0
+        },
+        {
+          "name": "RGBA_8888",
+          "source_value": 1
+        },
+        {
+          "name": "RGBX_8888",
+          "source_value": 2
+        },
+        {
+          "name": "RGB_888",
+          "source_value": 3
+        },
+        {
+          "name": "RGB_565",
+          "source_value": 4
+        },
+        {
+          "name": "BGRA_8888",
+          "source_value": 5
+        },
+        {
+          "name": "YCBCR_422_SP",
+          "source_value": 16
+        },
+        {
+          "name": "YCRCB_420_SP",
+          "source_value": 17
+        },
+        {
+          "name": "YCBCR_422_I",
+          "source_value": 20
+        },
+        {
+          "name": "RGBA_FP16",
+          "source_value": 22
+        },
+        {
+          "name": "RAW16",
+          "source_value": 32
+        },
+        {
+          "name": "BLOB",
+          "source_value": 33
+        },
+        {
+          "name": "IMPLEMENTATION_DEFINED",
+          "source_value": 34
+        },
+        {
+          "name": "YCBCR_420_888",
+          "source_value": 35
+        },
+        {
+          "name": "RAW_OPAQUE",
+          "source_value": 36
+        },
+        {
+          "name": "RAW10",
+          "source_value": 37
+        },
+        {
+          "name": "RAW12",
+          "source_value": 38
+        },
+        {
+          "name": "RGBA_1010102",
+          "source_value": 43
+        },
+        {
+          "name": "Y8",
+          "source_value": 538982489
+        },
+        {
+          "name": "Y16",
+          "source_value": 540422489
+        },
+        {
+          "name": "YV12",
+          "source_value": 842094169
+        },
+        {
+          "name": "DEPTH_16",
+          "source_value": 48
+        },
+        {
+          "name": "DEPTH_24",
+          "source_value": 49
+        },
+        {
+          "name": "DEPTH_24_STENCIL_8",
+          "source_value": 50
+        },
+        {
+          "name": "DEPTH_32F",
+          "source_value": 51
+        },
+        {
+          "name": "DEPTH_32F_STENCIL_8",
+          "source_value": 52
+        },
+        {
+          "name": "STENCIL_8",
+          "source_value": 53
+        },
+        {
+          "name": "YCBCR_P010",
+          "source_value": 54
+        },
+        {
+          "name": "HSV_888",
+          "source_value": 55
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::PlaneLayout",
+      "kind": "parcelable",
+      "include": "aidl/android/hardware/graphics/common/PlaneLayout.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/PlaneLayout.aidl",
+        "sha256": "fd9ecf5895c382d53126e823e5c810f96ab52d65fe0b85d35fb5a37b745b2f6d"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/PlaneLayout.h",
+        "sha256": "991a5ad1f6df4c4dfdb9e25339b040b554a6fc8d1cd4abf7f30e4ce04e11ca6c"
+      },
+      "fields": [
+        {
+          "name": "components",
+          "type": "std::vector<::aidl::android::hardware::graphics::common::PlaneLayoutComponent>"
+        },
+        {
+          "name": "offsetInBytes",
+          "type": "int64_t"
+        },
+        {
+          "name": "sampleIncrementInBits",
+          "type": "int64_t"
+        },
+        {
+          "name": "strideInBytes",
+          "type": "int64_t"
+        },
+        {
+          "name": "widthInSamples",
+          "type": "int64_t"
+        },
+        {
+          "name": "heightInSamples",
+          "type": "int64_t"
+        },
+        {
+          "name": "totalSizeInBytes",
+          "type": "int64_t"
+        },
+        {
+          "name": "horizontalSubsampling",
+          "type": "int64_t"
+        },
+        {
+          "name": "verticalSubsampling",
+          "type": "int64_t"
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::PlaneLayoutComponent",
+      "kind": "parcelable",
+      "include": "aidl/android/hardware/graphics/common/PlaneLayoutComponent.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/PlaneLayoutComponent.aidl",
+        "sha256": "1df7198b8623fc4f2e73b07ba283e5e4f11865f15e321c94bacc269e0179c822"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/PlaneLayoutComponent.h",
+        "sha256": "7674d6f56ce722ed667d3a90b519da5017d3f236859d43289d5b5ca272ab5069"
+      },
+      "fields": [
+        {
+          "name": "type",
+          "type": "::aidl::android::hardware::graphics::common::ExtendableType"
+        },
+        {
+          "name": "offsetInBits",
+          "type": "int64_t"
+        },
+        {
+          "name": "sizeInBits",
+          "type": "int64_t"
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::PlaneLayoutComponentType",
+      "kind": "enum",
+      "include": "aidl/android/hardware/graphics/common/PlaneLayoutComponentType.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/PlaneLayoutComponentType.aidl",
+        "sha256": "55f017df242002809e6294308097a52dd4ccf2079447af4406450eb5474f5caf"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/PlaneLayoutComponentType.h",
+        "sha256": "5b07465d0a9b6b6c864461f4055646fbd5cf1819777937e0343a175bdd38107c"
+      },
+      "underlying": "int64_t",
+      "enum_values": [
+        {
+          "name": "Y",
+          "source_value": 1
+        },
+        {
+          "name": "CB",
+          "source_value": 2
+        },
+        {
+          "name": "CR",
+          "source_value": 4
+        },
+        {
+          "name": "R",
+          "source_value": 1024
+        },
+        {
+          "name": "G",
+          "source_value": 2048
+        },
+        {
+          "name": "B",
+          "source_value": 4096
+        },
+        {
+          "name": "RAW",
+          "source_value": 1048576
+        },
+        {
+          "name": "A",
+          "source_value": 1073741824
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::Rect",
+      "kind": "parcelable",
+      "include": "aidl/android/hardware/graphics/common/Rect.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/Rect.aidl",
+        "sha256": "5f974fd174bc1c21dc263e2daaf820a82d8ac1c3c92399659263367ec72f268e"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/Rect.h",
+        "sha256": "df9b70761844a67328d73a1edbc072a4d82c0c7aadab15117bbb5218bf8b3074"
+      },
+      "fields": [
+        {
+          "name": "left",
+          "type": "int32_t"
+        },
+        {
+          "name": "top",
+          "type": "int32_t"
+        },
+        {
+          "name": "right",
+          "type": "int32_t"
+        },
+        {
+          "name": "bottom",
+          "type": "int32_t"
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::Smpte2086",
+      "kind": "parcelable",
+      "include": "aidl/android/hardware/graphics/common/Smpte2086.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/Smpte2086.aidl",
+        "sha256": "6a6a9b0140a25d541c83180efe04850df31373aedd22437cf0ae4d1c4a02defe"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/Smpte2086.h",
+        "sha256": "1117ca0ff479bef9a7c9307eaab7dec30bc09e1b6d410a480213c5153bef2f4b"
+      },
+      "fields": [
+        {
+          "name": "primaryRed",
+          "type": "::aidl::android::hardware::graphics::common::XyColor"
+        },
+        {
+          "name": "primaryGreen",
+          "type": "::aidl::android::hardware::graphics::common::XyColor"
+        },
+        {
+          "name": "primaryBlue",
+          "type": "::aidl::android::hardware::graphics::common::XyColor"
+        },
+        {
+          "name": "whitePoint",
+          "type": "::aidl::android::hardware::graphics::common::XyColor"
+        },
+        {
+          "name": "maxLuminance",
+          "type": "float"
+        },
+        {
+          "name": "minLuminance",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::StandardMetadataType",
+      "kind": "enum",
+      "include": "aidl/android/hardware/graphics/common/StandardMetadataType.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/StandardMetadataType.aidl",
+        "sha256": "c9ff4f7a01aaf6ea8daf004fbc506c1f5505f8ffbc6fb4c79d3c4f88f6b412c8"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/StandardMetadataType.h",
+        "sha256": "31b1dea6dcbde26a377b40197dfd647590eca3f6e85f84839c68bef6f9da1523"
+      },
+      "underlying": "int64_t",
+      "enum_values": [
+        {
+          "name": "INVALID",
+          "source_value": 0
+        },
+        {
+          "name": "BUFFER_ID",
+          "source_value": 1
+        },
+        {
+          "name": "NAME",
+          "source_value": 2
+        },
+        {
+          "name": "WIDTH",
+          "source_value": 3
+        },
+        {
+          "name": "HEIGHT",
+          "source_value": 4
+        },
+        {
+          "name": "LAYER_COUNT",
+          "source_value": 5
+        },
+        {
+          "name": "PIXEL_FORMAT_REQUESTED",
+          "source_value": 6
+        },
+        {
+          "name": "PIXEL_FORMAT_FOURCC",
+          "source_value": 7
+        },
+        {
+          "name": "PIXEL_FORMAT_MODIFIER",
+          "source_value": 8
+        },
+        {
+          "name": "USAGE",
+          "source_value": 9
+        },
+        {
+          "name": "ALLOCATION_SIZE",
+          "source_value": 10
+        },
+        {
+          "name": "PROTECTED_CONTENT",
+          "source_value": 11
+        },
+        {
+          "name": "COMPRESSION",
+          "source_value": 12
+        },
+        {
+          "name": "INTERLACED",
+          "source_value": 13
+        },
+        {
+          "name": "CHROMA_SITING",
+          "source_value": 14
+        },
+        {
+          "name": "PLANE_LAYOUTS",
+          "source_value": 15
+        },
+        {
+          "name": "CROP",
+          "source_value": 16
+        },
+        {
+          "name": "DATASPACE",
+          "source_value": 17
+        },
+        {
+          "name": "BLEND_MODE",
+          "source_value": 18
+        },
+        {
+          "name": "SMPTE2086",
+          "source_value": 19
+        },
+        {
+          "name": "CTA861_3",
+          "source_value": 20
+        },
+        {
+          "name": "SMPTE2094_40",
+          "source_value": 21
+        }
+      ]
+    },
+    {
+      "name": "::aidl::android::hardware::graphics::common::XyColor",
+      "kind": "parcelable",
+      "include": "aidl/android/hardware/graphics/common/XyColor.h",
+      "frozen_source": {
+        "project": "hardware/interfaces",
+        "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/XyColor.aidl",
+        "sha256": "60011f67de562b07568df1a84e6360bf4f3d513ce72a02061595c1c7c1ade718"
+      },
+      "reference": {
+        "project": "prebuilts/vndk/v31",
+        "revision": "1a059a5a203352d3e0c2fd3ccff5719cc37fc340",
+        "path": "arm64/include/generated-headers/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V2-ndk_platform-source/gen/include/aidl/android/hardware/graphics/common/XyColor.h",
+        "sha256": "1da17b0bccb9ab4bb90432733dc4b14b5aca81fb5ba560776b1adc096a8b4c97"
+      },
+      "fields": [
+        {
+          "name": "x",
+          "type": "float"
+        },
+        {
+          "name": "y",
+          "type": "float"
+        }
+      ]
+    }
+  ],
+  "expected_enum_deltas": [
+    {
+      "type": "::aidl::android::hardware::graphics::common::BufferUsage",
+      "constant": "VENDOR_MASK",
+      "old_bits": 18446744073441116160,
+      "new_bits": 4026531840,
+      "classification": "documented-upstream-frozen-api-correction",
+      "upstream": {
+        "project": "https://github.com/LineageOS/android_hardware_interfaces",
+        "commit": "1d762b4e8661aae603077d17bdfa958c84c91e8c",
+        "old_revision": "711a1acb2f71aa55fb10cd72935e73d915e788f2",
+        "new_revision": "1d762b4e8661aae603077d17bdfa958c84c91e8c",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/BufferUsage.aidl",
+        "old_source_sha256": "5e0bbaa063a188a1cc3ba530ed07f67f57119f14bbaf995e7af5cae0f37fdb77",
+        "new_source_sha256": "1d8ac07eabb98bbadb609e75af783d1e83cade2a19d8472e70c0060829888d83"
+      },
+      "scope": "One exact compile-time enum value and inline helpers; all parcelable layouts/backing widths/wire field structure and all other enum values must remain identical."
+    }
+  ]
+}

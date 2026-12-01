@@ -1,0 +1,44 @@
+--- a/drivers/i2c/busses/i2c-qcom-geni.c
++++ b/drivers/i2c/busses/i2c-qcom-geni.c
+@@ -269,8 +269,19 @@
+ 
+ static void geni_i2c_err(struct geni_i2c_dev *gi2c, int err)
+ {
+-	if (!gi2c->err)
++	if (!gi2c->err) {
+ 		gi2c->err = gi2c_log[err].err;
++		/* A9 bridge only: preserve the NACK IRQ before it is cleared.
++		 * No PM/clock calls that can sleep from this IRQ context.
++		 */
++		if (err == NACK && gi2c->cur && gi2c->cur->addr == 0x0f)
++			dev_warn_ratelimited(gi2c->se.dev,
++				"a9-r93: nack_irq addr 0x%x flags 0x%x len %u irq 0x%x ios 0x%x status 0x%x\n",
++				gi2c->cur->addr, gi2c->cur->flags, gi2c->cur->len,
++				readl_relaxed(gi2c->se.base + SE_GENI_M_IRQ_STATUS),
++				readl_relaxed(gi2c->se.base + SE_GENI_IOS),
++				readl_relaxed(gi2c->se.base + SE_GENI_STATUS));
++	}
+ 	if (gi2c->cur)
+ 		dev_dbg(gi2c->se.dev, "len:%d, slv-addr:0x%x, RD/WR:%d\n",
+ 			gi2c->cur->len, gi2c->cur->addr, gi2c->cur->flags);
+@@ -968,6 +979,20 @@
+ 	else
+ 		ret = geni_i2c_fifo_xfer(gi2c, msgs, num);
+ 
++	/* Resources are still held here. GPI/FIFO both report their real errno;
++	 * these post-transfer IRQ bits may already be cleared by the ISR.
++	 */
++	if (ret < 0 && num > 0 && msgs[0].addr == 0x0f)
++		dev_warn_ratelimited(gi2c->se.dev,
++			"a9-r93: post_xfer ret %d addr 0x%x num %d gpi %d pm_active %d irq 0x%x ios 0x%x status 0x%x clk_sel 0x%x m_clk 0x%x\n",
++			ret, msgs[0].addr, num, gi2c->gpi_mode,
++			pm_runtime_active(gi2c->se.dev),
++			readl_relaxed(gi2c->se.base + SE_GENI_M_IRQ_STATUS),
++			readl_relaxed(gi2c->se.base + SE_GENI_IOS),
++			readl_relaxed(gi2c->se.base + SE_GENI_STATUS),
++			readl_relaxed(gi2c->se.base + SE_GENI_CLK_SEL),
++			readl_relaxed(gi2c->se.base + GENI_SER_M_CLK_CFG));
++
+ 	pm_runtime_put_autosuspend(gi2c->se.dev);
+ 	gi2c->cur = NULL;
+ 	gi2c->err = 0;

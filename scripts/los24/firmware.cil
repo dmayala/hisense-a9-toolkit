@@ -1,0 +1,18 @@
+; Signed Keymaster TA in read-only vendor, labeled with the existing firmware type.
+(allow a9ml_rootsh a9ml_firmware_file (dir (getattr search)))
+(allow a9ml_rootsh a9ml_firmware_file (file (getattr open read)))
+(allow tee a9ml_firmware_file (dir (getattr search)))
+(allow tee a9ml_firmware_file (file (getattr open read map)))
+(allow hal_keymaster_default a9ml_firmware_file (dir (getattr search)))
+(allow hal_keymaster_default a9ml_firmware_file (file (getattr open read map)))
+(allow hal_gatekeeper_default a9ml_firmware_file (dir (getattr search)))
+(allow hal_gatekeeper_default a9ml_firmware_file (file (getattr open read map)))
+; Targeted lshal debug: lookup and call only Keymaster, no all-HAL PID scan.
+(allow a9ml_rootsh hal_keymaster_default (binder (call transfer)))
+(allow hal_keymaster_default a9ml_rootsh (binder (transfer)))
+(allow hal_keymaster_default a9ml_rootsh (fd (use)))
+(allow hal_keymaster_default a9ml_rootsh (fifo_file (getattr write)))
+; Android17 metadata dirs are created in vendor_init (mkdir is a subcontext
+; builtin), unlike mount which runs in init. Fix the observed mkdir denial.
+(allow vendor_init aconfig_storage_metadata_file (dir (create getattr search write add_name setattr)))
+(allow vendor_init aconfig_storage_flags_metadata_file (dir (create getattr search write add_name setattr)))

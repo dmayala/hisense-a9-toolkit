@@ -1,0 +1,31 @@
+{
+  "source_component_sha256": "FROM_coordinator_run.py_--identity",
+  "reference_inventory": "/share/build/rc1m-vendor-reference-r2/inventory.json",
+  "reference_inventory_sha256": "REPLACE_WITH_ACTUAL_SHA256",
+  "bundles": {
+    "los": {
+      "root": "/fresh/los/output",
+      "receipt": "/private/los-receipt.json",
+      "receipt_sha256": "REPLACE_WITH_ACTUAL_SHA256"
+    }
+  },
+  "tools": {
+    "debugfs": {"path": "/pinned/host/debugfs", "sha256": "REPLACE_WITH_ACTUAL_SHA256"},
+    "mke2fs": {"path": "/pinned/host/mke2fs", "sha256": "REPLACE_WITH_ACTUAL_SHA256"},
+    "e2fsck": {"path": "/pinned/host/e2fsck", "sha256": "REPLACE_WITH_ACTUAL_SHA256"},
+    "libselinux": {"path": "/pinned/host/libselinux.so", "sha256": "REPLACE_WITH_ACTUAL_SHA256"},
+    "host-init-verifier": {"path": "/fresh/los/host/bin/host_init_verifier", "sha256": "REPLACE_WITH_ACTUAL_SHA256"},
+    "checkvintf": {"path": "/fresh/los/host/bin/checkvintf", "sha256": "REPLACE_WITH_ACTUAL_SHA256"},
+    "readelf": {"path": "/pinned/host/llvm-readelf", "sha256": "REPLACE_WITH_ACTUAL_SHA256"}
+  },
+  "differences": {},
+  "validation": {
+    "system-root": "/fresh/los/output/system",
+    "file-contexts": "/fresh/combined-source-file_contexts",
+    "toolkit": "/exports/toolkit/tree",
+    "kernel-release": "/fresh/rc1g/kernel.release",
+    "kernel-config": "/fresh/rc1g/.config",
+    "partition": ["system_ext=/fresh/los/output/system_ext", "product=/fresh/los/output/product", "odm=/fresh/los/output/odm"],
+    "property": ["ro.product.first_api_level=30"]
+  }
+}

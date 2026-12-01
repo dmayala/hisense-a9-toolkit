@@ -5,6 +5,17 @@ image, runtime qualification or changes to the live integ18 sweep. Initial
 base main68ac010; rebased again before final host validation and ff-only merge.
 `A_stability` remains **unproven** until an owned coordinator run passes it.
 
+[Integ39 attribution](../../../docs/mainline-integ39-stability.md) distinguishes
+complete bootstrap diagnostic inventories from actual incidents at boot
+baselines. Unknown artifacts and real startup events still fail. Integ39 has
+no Phone ANR, but its retained Wellbeing direct-boot crash remains a failure.
+
+[Integ40](../../../docs/mainline-integ40-phone-anr.md) again has a real Phone
+ANR with the remote owner missing. Its opt-in framework diagnostics and bounded
+1MiB/4096-frame reader preserve server stacks and anonymous monitor-owner edges.
+Mixed inventories now report recognized bootstrap files individually without
+exempting the remaining incidents.
+
 ## INTEG26 follow-up
 
 [Attribution and fixes](../../../runs/integ26-stability-20261025.md): two real

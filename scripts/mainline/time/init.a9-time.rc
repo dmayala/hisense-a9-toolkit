@@ -1,0 +1,25 @@
+# Restore wall time only after the real wrapped Data handoff, before zygote.
+# The RTC is read-only. Android owns network/manual time selection.
+on post-fs-data && property:vendor.a9.data.ready=1
+    mkdir /data/vendor/time 0700 system system
+    restorecon_recursive /data/vendor/time
+    chmod 0660 /dev/rtc0
+    chown system system /dev/rtc0
+    exec_start a9_time_restore
+    start a9_time_watch
+
+service a9_time_restore /vendor/bin/a9-time --restore
+    user system
+    group system
+    capabilities SYS_TIME
+    disabled
+    oneshot
+
+service a9_time_watch /vendor/bin/a9-time --watch ${ro.build.date.utc}
+    user system
+    group system
+    capabilities SYS_TIME
+    disabled
+    # Persistent while healthy, but never restart after a failed launch/exit.
+    # Init disables a oneshot on exit before updatable crash accounting.
+    oneshot

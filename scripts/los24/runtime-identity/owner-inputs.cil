@@ -1,0 +1,52 @@
+; RC1-A owner-local acquisition. No physical block write, permissive domain,
+; DSP start or E Ink control is added. Existing a9_wifi_radio owns preparation.
+(allow a9_wifi_radio mnt_vendor_file_202504 (dir (write add_name create setattr)))
+; Bind RAM inputs at the immutable sandbox/HAL ABI paths. These permissions
+; relabel RAM inodes only; vendor remains a read-only filesystem.
+(allow a9_wifi_radio a9_wifi_ram_file (dir (relabelfrom)))
+(allow a9_wifi_radio a9_wifi_ram_file (file (relabelfrom)))
+(allow a9_wifi_radio tmpfs_202504 (dir (relabelfrom)))
+(allow a9_wifi_radio tmpfs_202504 (file (relabelfrom)))
+(allow a9_wifi_radio vendor_configs_file_202504 (dir (relabelto mounton setattr)))
+(allow a9_wifi_radio vendor_configs_file_202504 (file (relabelto mounton setattr)))
+(allow vendor_configs_file_202504 tmpfs_202504 (filesystem (associate)))
+; Consumers read private boot RAM; they gain no physical-persist capability.
+(allow a9ml_bt a9_wifi_ram_file (dir (read open search getattr)))
+(allow a9ml_bt a9_wifi_ram_file (file (read open getattr)))
+(allow a9ml_sensors a9_wifi_ram_file (dir (read open search getattr)))
+(allow a9ml_sensors a9_wifi_ram_file (file (read open getattr)))
+(allow a9_wifi_radio vendor_persist_data_file (dir (read open search getattr)))
+(allow a9_wifi_radio vendor_persist_data_file (file (read open getattr)))
+(allow a9_wifi_radio bluetooth_prop_202504 (file (read open getattr map)))
+(allow a9_wifi_radio exported_bluetooth_prop_202504 (file (read open getattr map)))
+(allow a9_wifi_radio random_device_202504 (chr_file (read open getattr)))
+; Only socinfo's live SMEM-derived debugfs subtree is readable. This optional
+; compatibility path is needed when mainline lacks downstream soc0 attributes;
+; missing/unmounted data leaves sensors off. No debugfs writes or blanket file read.
+(type a9_owner_socinfo) (roletype object_r a9_owner_socinfo)
+(typeattributeset fs_type (a9_owner_socinfo))
+(typeattributeset debugfs_type (a9_owner_socinfo))
+(genfscon debugfs "/qcom_socinfo" (u object_r a9_owner_socinfo ((s0) (s0))))
+(allow a9_wifi_radio debugfs_202504 (dir (search getattr)))
+(allow a9_wifi_radio a9_owner_socinfo (dir (read open search getattr)))
+(allow a9_wifi_radio a9_owner_socinfo (file (read open getattr)))
+(allow a9_wifi_radio sysfs_202504 (dir (read open search getattr)))
+(allow a9_wifi_radio sysfs_202504 (lnk_file (read getattr)))
+(allow a9_wifi_radio sysfs_202504 (file (read open getattr)))
+
+; Retrying unpublished owner RAM: flock serializes transactions. Reverse label
+; changes apply only after matching binds/persist are detached and no descendant
+; mounts remain; the physical read-only vendor is never a write target.
+(allow a9_wifi_radio a9_wifi_ram_file (file (lock relabelto)))
+(allow a9_wifi_radio a9_wifi_ram_file (dir (relabelto)))
+(allow a9_wifi_radio tmpfs_202504 (file (lock)))
+(allow a9_wifi_radio vendor_configs_file_202504 (file (relabelfrom)))
+(allow a9_wifi_radio vendor_configs_file_202504 (dir (relabelfrom)))
+
+; Observed R4 AVC: initial seed/manifest bind targets keep the private Wi-Fi
+; label. The remount sees the RAM source's vendor_configs label (above).
+(allow a9_wifi_radio a9_wifi_private_file (dir (mounton)))
+(allow a9_wifi_radio a9_wifi_private_file (file (mounton)))
+; selinux_mount requires filesystem remount even for MS_REMOUNT|MS_BIND.
+; The fixed native helper changes only read-only bind flags on tmpfs inputs.
+(allow a9_wifi_radio tmpfs_202504 (filesystem (remount)))

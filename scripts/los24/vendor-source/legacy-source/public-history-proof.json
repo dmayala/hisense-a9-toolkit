@@ -1,0 +1,18 @@
+[
+  {
+    "project": "hardware/interfaces",
+    "revision": "3ca78bd10da8778d5db8434176274ebe8e028c0e",
+    "public_r5_head": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+    "ancestor_check_returncode": 0,
+    "declared_remote": "https://github.com/LineageOS/android_hardware_interfaces",
+    "tree": "72ec6edca564cc4df1e14b0367ddc61197923628"
+  },
+  {
+    "project": "external/protobuf",
+    "revision": "146bf838302e38341de0d7c0d03d89f00e03d340",
+    "public_r5_head": "db06feae31e2a10ffc7ddaccd9e285ff7c13c0ab",
+    "ancestor_check_returncode": 0,
+    "declared_remote": "https://android.googlesource.com/platform/external/protobuf",
+    "tree": "89e2f8fe705d96409e441452cfff586aa82c6ce3"
+  }
+]

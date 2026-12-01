@@ -1,0 +1,620 @@
+[
+  {
+    "installed_path": "vendor/lib/modules/a9-aw86xx.ko",
+    "sha256": "5da3f8e5689db1ece56656e89de1781dc846c40c401735ec57869645772e149a",
+    "source": "scripts/mainline/audio/aw86xx",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/a9-frontlight.ko",
+    "sha256": "c69d54f18f00eaa18b111966d8a178785743bf6f9260ab40976e13259707bd9e",
+    "source": "scripts/mainline/frontlight",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/a9-sunwave.ko",
+    "sha256": "e86cd12b2de9c98fff4a3f4bf45775075ee95c459a0c6a626fbb96f1272f171a",
+    "source": "scripts/mainline/fingerprint/driver",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/a9-usb-compat.ko",
+    "sha256": "eca808c421ff607a25c06b224d267eefb010302fd0ded9f4bdd692965ab222fb",
+    "source": "scripts/mainline/usb",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/a9_eink.ko",
+    "sha256": "3acf1c7209ca2eb25b4292f08228fb1268860c4b9df8187903fa07c28e006ace",
+    "source": "rc1/module-inputs/a9_eink (R90)",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/apr.ko",
+    "sha256": "7221d794516a4c5e7e1c1a53071b4d3c77c02aefb56ca0f39652793215815d3a",
+    "source": "drivers/soc/qcom/apr",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/ath.ko",
+    "sha256": "9b9e09e177ad0d2e63bb700a8726705b3fcb22e18e5cb9240dd1e5af72b2950c",
+    "source": "drivers/net/wireless/ath/ath",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/ath10k_core.ko",
+    "sha256": "636d81fd682baaba5fb93bb0bd6a5d37b3092b092a42a0c80afdb4841f403656",
+    "source": "drivers/net/wireless/ath/ath10k/ath10k_core",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/ath10k_snoc.ko",
+    "sha256": "0ac30a6457c8873a31140d2a84565203e467c2fbed632b3b82cb36c822dac829",
+    "source": "drivers/net/wireless/ath/ath10k/ath10k_snoc",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/bluetooth.ko",
+    "sha256": "7fd50256ec5cfb160f742776d0749d924e554cfb3771c04732cfef1e2bad8d6a",
+    "source": "net/bluetooth/bluetooth",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/btqca.ko",
+    "sha256": "4dbd1dfadb84c0b13aefa78831a0511d74263b86ed9377447cf3fe2f185b10e1",
+    "source": "drivers/bluetooth/btqca",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/cec.ko",
+    "sha256": "cd43fdbf68f0eec8382fdfaad776db809b4aeba520f006291a126d25bf89efe4",
+    "source": "drivers/media/cec/core/cec",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/dispcc-sm6115.ko",
+    "sha256": "d0ee37dd96a67f86facca44b4d21ed5d3c356bd9adf3896b47d5855d7c390b00",
+    "source": "drivers/clk/qcom/dispcc-sm6115",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/drm_display_helper.ko",
+    "sha256": "9249f302823cccceb8990e3b8c3a3cd28dca9bdfed740fc30570603cf7a3f23d",
+    "source": "drivers/gpu/drm/display/drm_display_helper",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/drm_dp_aux_bus.ko",
+    "sha256": "5784b3e50dab2858bc35e82a4be9ec84babcf67d455180661225b9ef6bb19f18",
+    "source": "drivers/gpu/drm/display/drm_dp_aux_bus",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/drm_exec.ko",
+    "sha256": "8b765e33e5a92876d860f5a27b7e75bde7d84ec1e6a5a32f73708ca0f5f36904",
+    "source": "drivers/gpu/drm/drm_exec",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/drm_gpuvm.ko",
+    "sha256": "00df55e6639689f980475384dc88c12aee33f8b971697987c2abc4028da2548b",
+    "source": "drivers/gpu/drm/drm_gpuvm",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/dw9714p-a9.ko",
+    "sha256": "559de88fd9304f11036167e237fd19ac0b3e83e58ad1894efe015282aa5ec452",
+    "source": "scripts/mainline/cameras",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/ecc.ko",
+    "sha256": "d28257ef98b49f17d56eeedff09587bc7e187f6d74b3cdd9df6355967226a7cd",
+    "source": "crypto/ecc",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/ecdh_generic.ko",
+    "sha256": "a717e9a792f9fac6f51c064a3b83bba3f898a37ef5083b30cd9639dd8b6658f3",
+    "source": "crypto/ecdh_generic",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/fastrpc.ko",
+    "sha256": "c4719357d810948aae4f1453bbcde0e1c7576b0d4351c7f378a45abb64486677",
+    "source": "drivers/misc/fastrpc",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/gpu-sched.ko",
+    "sha256": "768b28047cd0a0d138fdc1b7d78edfc9cc121c54ac58ac79ee42de10af3a7334",
+    "source": "drivers/gpu/drm/scheduler/gpu-sched",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/hci_uart.ko",
+    "sha256": "3441a7275bf7d6810b148b9547e63e291f641cf13d51a2997864761fd666ace4",
+    "source": "drivers/bluetooth/hci_uart",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/hi556-a9.ko",
+    "sha256": "75572833a5cec42346cf90d8b0056607ed3abc66571d94e7ffe271e2421e13b3",
+    "source": "scripts/mainline/cameras",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/i2c-qcom-cci.ko",
+    "sha256": "9ef61533fab1d4bb038b81e5ed772e87393b0d9bbecd8fde6a34f679ee494504",
+    "source": "drivers/i2c/busses/i2c-qcom-cci",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/ipa.ko",
+    "sha256": "3c661a44f53929cb4882aa80c96f7222713e47b2c8e2e8966e57621145ac2ced",
+    "source": "drivers/net/ipa/ipa",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/kpp.ko",
+    "sha256": "d7a4ceba710235819939896aa29c4267ed7b2f7554d198dbe365e324852cec04",
+    "source": "crypto/kpp",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/llcc-qcom.ko",
+    "sha256": "8e47b9c0bb095ec9bdf2ad359fd93406020274f09d4bb020e3d21949ea2c7973",
+    "source": "drivers/soc/qcom/llcc-qcom",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/lpasscc-sm6115.ko",
+    "sha256": "da9c2842ce13ab37f63374b42299f3757c42179ea3ae843be864bafa2112a4dd",
+    "source": "drivers/clk/qcom/lpasscc-sm6115",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/mc.ko",
+    "sha256": "e878183355b1dfaf175c55bcf3b2881ea4b9944ea152259219a6c47927c2d341",
+    "source": "drivers/media/mc",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/mdt_loader.ko",
+    "sha256": "f191211a14215396c88694fc13a83d9bdb75a0a4d340c0b513e5e745b3fe7246",
+    "source": "drivers/soc/qcom/mdt_loader",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/msm.ko",
+    "sha256": "e3a32ef3ad7ee7ccd27cba1852faf394670b02e00f79b44f56348b625de5cfde",
+    "source": "rc1/module-inputs/msm (R90)",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/ocmem.ko",
+    "sha256": "ce0c6b3e7600431a1653a16c0900034d6dde0419a9f1d8364e7a00cd5dfea4dc",
+    "source": "drivers/soc/qcom/ocmem",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/panel-hisense-hlte556n-eink.ko",
+    "sha256": "d8674d5552f1976262e9f0e788a7513305632607816c4afc1759542df4b3c865",
+    "source": "rc1/module-inputs/bridge-r99 (R99 final addendum-gpio; not R93 bridge snapshots)",
+    "build_status": "exact R99 source snapshots recovered with installed output/source hashes; full clean-source/toolchain rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/pdr_interface.ko",
+    "sha256": "0f76afabcfb9bf0243fce1af01b96d5dd1d8ff86f82b8089504df829a48f2f65",
+    "source": "drivers/soc/qcom/pdr_interface",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/pinctrl-lpass-lpi.ko",
+    "sha256": "4f2ee8ee38d2539af03a58e427718983071ccbdd15419221ffac4c9ceef0d077",
+    "source": "drivers/pinctrl/qcom/pinctrl-lpass-lpi",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/pinctrl-sm6115-lpass-lpi.ko",
+    "sha256": "fe5e69d1c2e615fd06081218b60a5d45a7c697f07d4042859072dacd1d819850",
+    "source": "drivers/pinctrl/qcom/pinctrl-sm6115-lpass-lpi",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/pmi632-a9-torch.ko",
+    "sha256": "171d1157c81faae22ff0947d6e58f595b829634a63d2629714c1ef8503baa650",
+    "source": "scripts/mainline/cameras",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/pmi632-battery.ko",
+    "sha256": "3a3a775e07d4ea401edd36631a2aeb558d49bf6a743977f6cb193f10d1ae64a6",
+    "source": "scripts/mainline/pmic/battery (R131)",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/q6adm.ko",
+    "sha256": "0a3b36d48dce7d9b2a255bc9963e13cc1ad68c32e2576f0dda273c3ff42ca4d2",
+    "source": "sound/soc/qcom/qdsp6/q6adm",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/q6afe-clocks.ko",
+    "sha256": "1f10656cbe897b213768f719b1580970242679625870fbf5f766f72c2f44a772",
+    "source": "sound/soc/qcom/qdsp6/q6afe-clocks",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/q6afe-dai.ko",
+    "sha256": "3700b40b8eee85aacc14ae4e673567239930758bae4a7715ad5e7cd09cca04f9",
+    "source": "sound/soc/qcom/qdsp6/q6afe-dai",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/q6afe.ko",
+    "sha256": "d5f5a01e4e1f1ab533b0a5f68ec485ab208b9dbc1c9d08cb2550d13545c38133",
+    "source": "sound/soc/qcom/qdsp6/q6afe",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/q6asm-dai.ko",
+    "sha256": "734bdba5d46cac1024f1511ac8b8f03a457dc793bb084079471fac12ae49e41e",
+    "source": "sound/soc/qcom/qdsp6/q6asm-dai",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/q6asm.ko",
+    "sha256": "4a8f40a4127e239014224f177aea040564680335fe56223ea085c02e02c0ae9f",
+    "source": "sound/soc/qcom/qdsp6/q6asm",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/q6core.ko",
+    "sha256": "ab7b47a2ac0ffe7e1b67a28795eb560c96ffba9c425ad00b876d2bbf3d08b1c8",
+    "source": "sound/soc/qcom/qdsp6/q6core",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/q6routing.ko",
+    "sha256": "909a5bd5daa772aeaa3dff3e66156114f33572048d283a3307032c48dab83c31",
+    "source": "sound/soc/qcom/qdsp6/q6routing",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/qcom-camss.ko",
+    "sha256": "92590444217074f5906236d970771892100fd4630d1c6d4dd207618c344d5185",
+    "source": "drivers/media/platform/qcom/camss",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/qcom_common.ko",
+    "sha256": "c538c0be2d7e5f563d8259b1f52887b5c11395f02d5bd7cded69ab8331191281",
+    "source": "drivers/remoteproc/qcom_common",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/qcom_glink_smem.ko",
+    "sha256": "a7d68d138deeaf5689af2080058bb3b3694a5f5d019a54c5a8c6ca993bc8b784",
+    "source": "drivers/rpmsg/qcom_glink_smem",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/qcom_pd_mapper.ko",
+    "sha256": "604055f9f34ca439ee5d18e3bbe38301c2d2c436ea140e1f2629f760c3d4e18e",
+    "source": "drivers/soc/qcom/qcom_pd_mapper",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/qcom_pdr_msg.ko",
+    "sha256": "4f26a05ebe504354e9ab13185ca7abce3cdb6dfe479a6b4d5c09057e35c70511",
+    "source": "drivers/soc/qcom/qcom_pdr_msg",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/qcom_pil_info.ko",
+    "sha256": "1263d0cf795eec31a53b0a3605b2dcc516c2f799f8d86867adcc0c718d7f2f4c",
+    "source": "drivers/remoteproc/qcom_pil_info",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/qcom_q6v5.ko",
+    "sha256": "3d97311c041a2efbd6afc72255b84e7b0fb0661f7fac542a2568ccf0562b374c",
+    "source": "drivers/remoteproc/qcom_q6v5",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/qcom_q6v5_pas.ko",
+    "sha256": "73bde8da6404ac480576d09412126719bbfbca049be5cab0b7576e08db4b0c5b",
+    "source": "drivers/remoteproc/qcom_q6v5_pas",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/qcom_sysmon.ko",
+    "sha256": "b4382fd630313bc422840b2db7b396a7c0fd5e4b4cdd7f18e65685912bdcceca",
+    "source": "drivers/remoteproc/qcom_sysmon",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/qmi_helpers.ko",
+    "sha256": "32f8eb0d808b5432c4afb51e7c02075e1a68b97848a1f5861ea48cf789fa4e4c",
+    "source": "drivers/soc/qcom/qmi_helpers",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/qrtr-smd.ko",
+    "sha256": "e9b610c455a641dfdee1f69318c1a0d5e20c6bb2c96981a864a812ef8817796b",
+    "source": "net/qrtr/qrtr-smd",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/qrtr.ko",
+    "sha256": "555f4df83f4dc91a9a96ffc122ca7769b931d161a1ebf52f42a11957e764b52b",
+    "source": "net/qrtr/qrtr",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/regmap-sdw.ko",
+    "sha256": "5e2b54023a31c1c920e25fd47ae89bcade1fce2885b134f521c0b68f4404a374",
+    "source": "drivers/base/regmap/regmap-sdw",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/rmnet.ko",
+    "sha256": "44fd1171bd498a3a5a8fc0c8549a163c284afe000cddab02d0efd57d99a88a57",
+    "source": "drivers/net/ethernet/qualcomm/rmnet/rmnet",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/rmtfs_mem.ko",
+    "sha256": "880545d06430a713e0ae0c575b01603d7b10128f2de77ab2b4456b8d0d91f9b7",
+    "source": "drivers/soc/qcom/rmtfs_mem",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/s5k3l6-a9.ko",
+    "sha256": "e06379a6d431f9d213261532f55bfab434e8e403952a29788b663ac7124c760f",
+    "source": "scripts/mainline/cameras",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/slimbus.ko",
+    "sha256": "1e046909dc85938b08917525eb1b7ec65a51fe6f1269d5b23f9f0f69a147c415",
+    "source": "drivers/slimbus/slimbus",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-compress.ko",
+    "sha256": "f18d2698be70b76ec967da265a82581f0bea4052c1715bdabe755b51d8a365ca",
+    "source": "sound/core/snd-compress",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-pcm-dmaengine.ko",
+    "sha256": "424aff8f8f841cc233b0edb97264d2836ba255d5566b8ecd4ab6c8290115e6f0",
+    "source": "sound/core/snd-pcm-dmaengine",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-pcm.ko",
+    "sha256": "e2c1bad5784a8497e416f244fbb54c5b8977f8d34737f4cae8f959fbb0b75974",
+    "source": "sound/core/snd-pcm",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-q6dsp-common.ko",
+    "sha256": "381724a6863da444974387e5e06b6c5fdc6729777da63643ace8c32b6398cdbf",
+    "source": "sound/soc/qcom/qdsp6/snd-q6dsp-common",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-a9-audio.ko",
+    "sha256": "8a52016d04b563b627f6dedab98d4568c09023afa60ed397d8ac86efc59bf7cc",
+    "source": "scripts/mainline/audio",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-a9-aw87519.ko",
+    "sha256": "b18542a7324ab29c4d19570a9a087c1649a3426857d14d4c6b89ea4f2969a499",
+    "source": "scripts/mainline/audio",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-core.ko",
+    "sha256": "e2ef9e52051e71d3635fb7fb1f3de885d6d8a1b9bb7b339b33007b0775289d03",
+    "source": "sound/soc/snd-soc-core",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-es9218-a9.ko",
+    "sha256": "aa66789cce2c261e052a66843d7d18a17f89cf7f218441f18c6374d7209077f6",
+    "source": "scripts/mainline/audio",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-lpass-macro-common.ko",
+    "sha256": "508022513dbd739adf4a72ab042f61276e25b458dfeac0be49073af21e51f6ee",
+    "source": "sound/soc/codecs/snd-soc-lpass-macro-common",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-lpass-rx-macro.ko",
+    "sha256": "0c24cdb1320621b9cd0d00a793a40d90d7bce290539bce2737047658f9112819",
+    "source": "sound/soc/codecs/lpass-rx-macro",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-lpass-tx-macro.ko",
+    "sha256": "876dd43286debbfaa242f80042afacc594f8807cba2e94706cdf63f135b2ea12",
+    "source": "sound/soc/codecs/lpass-tx-macro",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-lpass-va-macro.ko",
+    "sha256": "7f4617f51cb3b335516001b074bb3c4338ca822e3d204f4e4f249ae3d75c227d",
+    "source": "sound/soc/codecs/lpass-va-macro",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-qcom-common.ko",
+    "sha256": "fd71e63d5d1e7ea07afd239022fd177904b5341d63835c12e96389020e259910",
+    "source": "sound/soc/qcom/snd-soc-qcom-common",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-qcom-sdw.ko",
+    "sha256": "acd5063e64dfba49b218d9429edace118e16a3b9a84dce88d335e7c735484738",
+    "source": "sound/soc/qcom/snd-soc-qcom-sdw",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-sm8250.ko",
+    "sha256": "28ee6e18a5f614847503a43884623a51d52d73f12b3aa3e3a778b4ac19ad76e1",
+    "source": "sound/soc/qcom/snd-soc-sm8250",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-wcd-classh.ko",
+    "sha256": "b8c362e06d7965dc1ce38682b18e862ff3d2bf16cadf706a18eebaf28d7fe6f4",
+    "source": "sound/soc/codecs/snd-soc-wcd-classh",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-wcd-common.ko",
+    "sha256": "49d3ed9e9826a4227f8c8cb327baf7dfc1f94056bea5916f93cf630d03d601f5",
+    "source": "sound/soc/codecs/snd-soc-wcd-common",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-wcd-mbhc.ko",
+    "sha256": "7cc67d01818767e0436be87ba1f40915bdec3cb73a56787dbeabeae1b2762edb",
+    "source": "sound/soc/codecs/snd-soc-wcd-mbhc",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-wcd937x-sdw.ko",
+    "sha256": "c4a1c47897faf40011e01db22e01095876794b01d43d7d41ae246eada2427376",
+    "source": "sound/soc/codecs/wcd937x-sdw",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-soc-wcd937x.ko",
+    "sha256": "a43556fa82fd992ba76243ecceb5359cb4c9aca2be3e9e5c9cd9c53a51c6f2a4",
+    "source": "sound/soc/codecs/wcd937x",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd-timer.ko",
+    "sha256": "96bcd78082b2134938fdab985be937045b4e02f2e57c51cee698a50b26f76a27",
+    "source": "sound/core/snd-timer",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/snd.ko",
+    "sha256": "4bfb38d9c9cf250de32dea4fffe70eef40745fae956a837410f19a47cea86d20",
+    "source": "sound/core/snd",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/soundwire-bus.ko",
+    "sha256": "9d5b765631f37a422313ee83d3bc08c84e7b3deb5c436d968617b3474390e95e",
+    "source": "drivers/soundwire/soundwire-bus",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/soundwire-qcom.ko",
+    "sha256": "0f5a390c71dafd892da353a10a8b199f5f7855149ed46231c761ce89cda2cf4d",
+    "source": "drivers/soundwire/qcom",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/tc358767.ko",
+    "sha256": "28b859d6aa504d6bab71e72764de92721720b0fe027d6b7ebd0d1ae52c824ebc",
+    "source": "rc1/module-inputs/bridge-r99 (R99 final addendum-gpio; not R93 bridge snapshots)",
+    "build_status": "exact R99 source snapshots recovered with installed output/source hashes; full clean-source/toolchain rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/ubwc_config.ko",
+    "sha256": "b238375160658e501dd7c2cdec25df21e68830ec1b40e7daec108aaf620ac712",
+    "source": "drivers/soc/qcom/ubwc_config",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/v4l2-async.ko",
+    "sha256": "3f11fe68b3c9ad1094e12def0ebb18771460649c36621726486211a8ff1d6884",
+    "source": "drivers/media/v4l2-core/v4l2-async",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/v4l2-cci.ko",
+    "sha256": "10bfdac0ce075a82551d008ae7d331230a70f592c008e1327bf82e12dbf1ffab",
+    "source": "drivers/media/v4l2-core/v4l2-cci",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/v4l2-fwnode.ko",
+    "sha256": "f67f3708ee88989bef141a5c4aae48b4e5115f0eb88668e6044baa3066978984",
+    "source": "drivers/media/v4l2-core/v4l2-fwnode",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/v4l2-mem2mem.ko",
+    "sha256": "94cd1176476434ff40986b72ea9c31386e916b10794179968dae9f9a7e63c5c0",
+    "source": "drivers/media/v4l2-core/v4l2-mem2mem",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/venus-core.ko",
+    "sha256": "6c9873aef1414f93fd38fea4b4d66652c98cc0ee81b748f67aef3b903499e527",
+    "source": "drivers/media/platform/qcom/venus",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/venus-dec.ko",
+    "sha256": "9f12e29e9593bb1ae5760b5f605fb180f41a7558d142f9056fe79a84d31a4040",
+    "source": "drivers/media/platform/qcom/venus",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/venus-enc.ko",
+    "sha256": "bb5d235a8be749ce4ac62674b16b7229056e9223e622f310318d6b01f31c6524",
+    "source": "drivers/media/platform/qcom/venus",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/videobuf2-common.ko",
+    "sha256": "e7e572f638d5925ec98fa315e1944c0c728d17a88b7b40976e4b99df6010e9c4",
+    "source": "drivers/media/common/videobuf2/videobuf2-common",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/videobuf2-dma-contig.ko",
+    "sha256": "2e0b3c9bb0823dae72ac795767833aab4af5700c72092efd9616a3d6856f1204",
+    "source": "drivers/media/common/videobuf2/videobuf2-dma-contig",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/videobuf2-dma-sg.ko",
+    "sha256": "32192bd4343fe07d3606450c9148f3ed677bc78d7b8ead728574e5bae393278d",
+    "source": "drivers/media/common/videobuf2/videobuf2-dma-sg",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/videobuf2-memops.ko",
+    "sha256": "4d6e5386c6e4251ef55c1ad6039a94d580ff25cde522f168e15bdf425c641781",
+    "source": "drivers/media/common/videobuf2/videobuf2-memops",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/videobuf2-v4l2.ko",
+    "sha256": "6e215fc6ad0315ae1054a862cfa5e02475f8fb64e1447c274400415b77f613b1",
+    "source": "drivers/media/common/videobuf2/videobuf2-v4l2",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  },
+  {
+    "installed_path": "vendor/lib/modules/videodev.ko",
+    "sha256": "2a3124bf77246629549f192a52b86841ad43840a55f65ff336a43d9a53590e0f",
+    "source": "drivers/media/v4l2-core",
+    "build_status": "shipping binary retained; full clean-source rebuild pending"
+  }
+]

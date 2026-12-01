@@ -1,0 +1,9 @@
+# LOS24 persistent candidate; initialization is a separate decision.
+# REAL shared userdata/metadata: destructive trial explicitly approved 2026-10-22.
+# Metadata/data options copied from stock vendor /etc/fstab.default lines43/45.
+# Stock source retained in stock-fstab.default; direct by-name alias for mainline.
+system             /system      ext4    ro,barrier=1                      wait,slotselect,logical,first_stage_mount
+vendor             /vendor      ext4    ro,barrier=1                      wait,slotselect,logical,first_stage_mount
+/dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev,discard wait,check,formattable
+/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt wait,latemount,check,formattable,quota,reservedsize=128M,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0,metadata_encryption=aes-256-xts:wrappedkey_v0,keydirectory=/metadata/vold/metadata_encryption,checkpoint=fs
+/dev/block/by-name/misc /misc emmc defaults defaults

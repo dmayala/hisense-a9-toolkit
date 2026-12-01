@@ -11,7 +11,7 @@ Hisense A9 (HLTE556N, Snapdragon 662 / SM6115) E Ink phone.
 
 Nothing here ships Hisense or Qualcomm firmware. Scripts expect the stock
 firmware package and backups under `$A9_DATA` (see `scripts/a9-env.sh`).
-Related: hisense-a9-patcher, hisense-a9-kernel, hisense-a9-twrp.
+Related: hisense-a9-patcher, hisense-a9-kernel, android_device_hisense_HLTE556N (TWRP tree, branch `public`).
 
 Licence: Apache-2.0 (LICENSE). Kernel patches under `scripts/mainline/` are
 GPL-2.0, like the kernel they modify. See NOTICE.

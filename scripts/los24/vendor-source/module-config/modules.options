@@ -1,0 +1,3 @@
+msm.ko separate_gpu_kms=1
+qcom_q6v5_pas.ko a9_adsp_manual_start=1
+fastrpc.ko a9_sensor_fastrpc=1

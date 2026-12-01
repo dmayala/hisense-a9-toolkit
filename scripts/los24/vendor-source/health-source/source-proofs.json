@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "storage": {
+    "public_url": "https://android.googlesource.com/device/google/cuttlefish",
+    "historical_revision": "43c11096d09793b80680ee4483184e7cb399a460",
+    "selected_revision": "283645aacf6cdb56cc31a9362f54d412dbc132a1",
+    "removal_revision": "252b7f11b394de850fe58a03479583c277739609",
+    "merge_base_command": [
+      "git",
+      "merge-base",
+      "43c11096d09793b80680ee4483184e7cb399a460",
+      "283645aacf6cdb56cc31a9362f54d412dbc132a1"
+    ],
+    "observed_merge_base": "43c11096d09793b80680ee4483184e7cb399a460",
+    "remote": "aosp https://android.googlesource.com/device/google/cuttlefish",
+    "historical_all_eight_files_unmodified": true
+  },
+  "health": {
+    "binary_reference": "provenance/patch-health.py",
+    "binary_input_sha256": "fba610876392af015e5a966c7c9ad16990ddc32f45116407da50e018685e82d5",
+    "old_patched_sha256": "13e186d508283150b0c9c4908114181478dec7cb46db66da60c51dd514653908",
+    "binary_reference_executed": false,
+    "site_mapping": [
+      {
+        "name": "UpdateHealthInfo",
+        "r7_virtual_address": "0x3e970",
+        "r7_action": "ret",
+        "r7_branch_target": null,
+        "source_action": "remove fake override, inherit base Health",
+        "base_source": "source-declarations/hardware_interfaces__health_aidl_default_Health.cpp"
+      },
+      {
+        "name": "getChargeCounterUah",
+        "r7_virtual_address": "0x3ea00",
+        "r7_action": "tail branch to base Health",
+        "r7_branch_target": "0x413c0",
+        "source_action": "remove fake override, inherit base Health",
+        "base_source": "source-declarations/hardware_interfaces__health_aidl_default_Health.cpp"
+      },
+      {
+        "name": "getCurrentNowMicroamps",
+        "r7_virtual_address": "0x3ea30",
+        "r7_action": "tail branch to base Health",
+        "r7_branch_target": "0x41590",
+        "source_action": "remove fake override, inherit base Health",
+        "base_source": "source-declarations/hardware_interfaces__health_aidl_default_Health.cpp"
+      },
+      {
+        "name": "getCurrentAverageMicroamps",
+        "r7_virtual_address": "0x3ea60",
+        "r7_action": "tail branch to base Health",
+        "r7_branch_target": "0x415a0",
+        "source_action": "remove fake override, inherit base Health",
+        "base_source": "source-declarations/hardware_interfaces__health_aidl_default_Health.cpp"
+      },
+      {
+        "name": "getCapacity",
+        "r7_virtual_address": "0x3ea90",
+        "r7_action": "tail branch to base Health",
+        "r7_branch_target": "0x415b0",
+        "source_action": "remove fake override, inherit base Health",
+        "base_source": "source-declarations/hardware_interfaces__health_aidl_default_Health.cpp"
+      },
+      {
+        "name": "getChargeStatus",
+        "r7_virtual_address": "0x3eac0",
+        "r7_action": "tail branch to base Health",
+        "r7_branch_target": "0x41790",
+        "source_action": "remove fake override, inherit base Health",
+        "base_source": "source-declarations/hardware_interfaces__health_aidl_default_Health.cpp"
+      },
+      {
+        "name": "getBatteryHealthData",
+        "r7_virtual_address": "0x3eaf0",
+        "r7_action": "tail branch to base Health",
+        "r7_branch_target": "0x41b30",
+        "source_action": "remove fake override, inherit base Health",
+        "base_source": "source-declarations/hardware_interfaces__health_aidl_default_Health.cpp"
+      }
+    ],
+    "unchanged_main": true,
+    "unchanged_health_config_loop_watchdog_defaults": true,
+    "new_binary_byte_identity_claim": false,
+    "qualification": "SOURCE_ONLY; native ABI and runtime not tested"
+  }
+}

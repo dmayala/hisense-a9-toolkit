@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "toolkit": "/public/toolkit",
+  "source_component_sha256": "REPLACE_WITH_SOURCE_COMPONENT_SHA256",
+  "source_files": {
+    "/public/device/extract-files.py": "REPLACE_WITH_SHA256",
+    "/public/device/proprietary/rc1-vendor-inventory.json": "REPLACE_WITH_SHA256",
+    "/public/device/proprietary/rc1h3-owner-inputs.json": "REPLACE_WITH_SHA256"
+  },
+  "reference_inventory": "/share/build/rc1m-vendor-reference-r2/inventory.json",
+  "reference_inventory_sha256": "REPLACE_WITH_ACCEPTED_INVENTORY_SHA256",
+  "los": {
+    "source": "/share/build/los24",
+    "build_out": "/share/build/los24/out-rc1-user",
+    "completion": "/share/build/los24-rc1/toshiro/system-build.json",
+    "source_manifest": "/share/build/los24-rc1/toshiro/source-manifest.xml",
+    "expected_inputs": {"copy": "EXACT_R4_BUILD_INPUT_IDENTITY_OBJECT"}
+  },
+  "kernel": {
+    "completion": "/share/build/los24-rc1g-kenpachi-r5/result.json",
+    "release_policy": "compiled-default-zero-paired-tuple",
+    "expected_source_commit": "REPLACE_WITH_PINNED_RC1G_TOOLKIT_COMMIT",
+    "source_lock": "/private/rc1g-inputs-r5.json"
+  },
+  "owner": {"backup": "/owner/golden-backup", "device": "/public/device"},
+  "firmware": {
+    "base": "/completed/public-linux-firmware-20250917-r2",
+    "root": "/completed/public-linux-firmware-20250917-r2/files",
+    "completion": "/completed/public-linux-firmware-20250917-r2/receipt.json",
+    "archive_sha256": "120575b756915a11e736f599316a756b6a29a76d6135ad86208868b21c58fb75",
+    "notice_files": {"texts/LICENSE.qcom": "REPLACE_WITH_VERIFIED_SHA256", "texts/qcom/NOTICE.txt": "REPLACE_WITH_VERIFIED_SHA256", "texts/WHENCE.adreno": "REPLACE_WITH_VERIFIED_SHA256", "texts/WHENCE.ath10k": "REPLACE_WITH_VERIFIED_SHA256"}
+  },
+  "foss_bundle": null,
+  "project_bundle": null,
+  "module_overrides": {},
+  "tools": {
+    "debugfs": {"path": "/pinned/host/debugfs", "sha256": "REPLACE_WITH_SHA256"},
+    "mke2fs": {"path": "/pinned/host/mke2fs", "sha256": "REPLACE_WITH_SHA256"},
+    "e2fsck": {"path": "/pinned/host/e2fsck", "sha256": "REPLACE_WITH_SHA256"},
+    "modinfo": {"path": "/pinned/host/modinfo", "sha256": "REPLACE_WITH_SHA256"},
+    "lpunpack": {"path": "/pinned/host/lpunpack", "sha256": "REPLACE_WITH_SHA256"},
+    "mcopy": {"path": "/pinned/host/mcopy", "sha256": "REPLACE_WITH_SHA256"},
+    "patchelf": {"path": "/pinned/host/patchelf", "sha256": "REPLACE_WITH_SHA256"},
+    "cc": {"path": "/pinned/host/cc", "sha256": "REPLACE_WITH_SHA256"},
+    "readelf": {"path": "/pinned/host/readelf", "sha256": "REPLACE_WITH_SHA256"},
+    "owner_python": {"path": "/pinned/python-with-unicorn-pyelftools-numpy/bin/python3", "sha256": "REPLACE_WITH_SHA256"},
+    "host_loader": {"path": "/pinned/glibc/lib/ld-linux-x86-64.so.2", "sha256": "REPLACE_WITH_SHA256"}
+  },
+  "libselinux": {"path": "/pinned/libselinux/lib/libselinux.so", "sha256": "REPLACE_WITH_SHA256"}
+}

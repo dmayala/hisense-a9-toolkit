@@ -96,9 +96,9 @@ class Tests(unittest.TestCase):
             with patch.dict(os.environ,A9_SWEEP_DRAIN='1',A9_BTRY_HOLD='7200',
                             A9_BTRY_OWNER_END=str(time.monotonic()+7200),A9_SWEEP_HVENC_QUALIFY='1',
                             A9_SWEEP_PIN_LIFECYCLE='fresh-disposable-formatted-b'):
-                long=s.Sweep();self.assertEqual(long.drain_reserved,3900)
+                long=s.Sweep();self.assertEqual(long.drain_reserved,4800)
                 self.assertAlmostEqual(long.pin_end-long.qualification_end,240)
-                self.assertAlmostEqual(long.qualification_end-long.end,3900)
+                self.assertAlmostEqual(long.qualification_end-long.end,4800)
                 with patch.object(m,'Native',side_effect=AssertionError('charging touched')):m.run(long)
                 self.assertEqual(long.end,long.qualification_end)
                 self.assertEqual(long.results[m.ROW]['evidence']['wifi_prerequisite'],0)
@@ -272,7 +272,7 @@ else:
             n=m.Native(); tracker=object(); n.watchdog=tracker
             routed=[]
             def native(source):
-                self.assertNotRegex(source, r'\b(svc|input|settings|cmd|dumpsys|setprop)\b')
+                self.assertNotRegex(source, r'\b(svc|input|settings|cmd|dumpsys)\b')
                 if source.startswith('model='):
                     return 'unsupported_counter 0\ncounter_kind 1\nboot 00000000-0000-0000-0000-000000000000\ncapacity 71\ncounter 0\ncontrol 2\n'
                 return 'DRAIN_CLOCK 20 10 1\ncapacity 71\ncharge_counter 0\ncharge_full_design 4000000\nusb_present 1\ninput_paused 1\ncharging 0\ncounter_sample_ms 1\ncounter_elapsed_ms 1\ncounter_wakeups 0\n'

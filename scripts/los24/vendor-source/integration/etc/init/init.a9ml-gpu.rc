@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on post-fs-data && property:ro.vendor.a9ml.gpu=1
+    mkdir /mnt/a9-wifi 0700 root root
+    mkdir /mnt/a9-wifi/firmware 0755 root root
+    exec_start a9ml_wifi_firmware
+    exec_start a9ml_gpu_setup
+
+on early-boot && property:ro.vendor.a9ml.gpu=1
+    exec_start a9ml_gpu_select
+    setprop ro.hardware.egl angle
+    exec_start a9ml_gles_version
+    setprop ro.opengles.version 196609
+
+service a9ml_gpu_setup /system/bin/sh /vendor/bin/a9ml-gpu.sh setup
+    seclabel u:r:a9ml_gpu:s0
+    user root
+    group root system graphics
+
+    oneshot
+    disabled
+    timeout_period 120
+
+service a9ml_gpu_select /system/bin/sh /vendor/bin/a9ml-gpu.sh select
+    seclabel u:r:a9ml_gpu:s0
+    user root
+    group root system graphics
+
+    oneshot
+    disabled
+    timeout_period 120
+
+service a9ml_gles_version /system/bin/sh /vendor/bin/a9ml-gles-version.sh
+    seclabel u:r:a9ml_gpu:s0
+    user root
+    group root
+
+    oneshot
+    disabled
+    timeout_period 5

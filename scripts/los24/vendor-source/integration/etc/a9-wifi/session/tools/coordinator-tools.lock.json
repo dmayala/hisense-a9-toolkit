@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "name": "iw",
+      "version": "6.17",
+      "alias": "public-source-build:RC1-J-iw-6.17",
+      "store": "public-source-build:RC1-J-iw-6.17",
+      "bytes": 643912,
+      "sha256": "6a6951202b0e1120e7ba05fc57d7faec60790ede5614b5477c79fa386002703b",
+      "abi": "aarch64-linux-musl-static",
+      "provenance": {
+        "kind": "user-supplied-cached-static-nix-store-output"
+      }
+    }
+  ]
+}

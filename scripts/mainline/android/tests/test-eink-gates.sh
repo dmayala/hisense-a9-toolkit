@@ -22,7 +22,7 @@ mk() {   # mk <dir> <a9_eink.enable initial Y|N>
   echo "$2" > $M/a9_eink/parameters/enable; echo N > $M/fp9929a/parameters/allow_power_on
   echo N > $M/panel_hisense_hlte556n_eink/parameters/enable; echo Y > $M/a9_eink/parameters/init_flash
   echo 20000 > $M/fp9929a/parameters/max_on_ms; echo 1000 > $M/fp9929a/parameters/min_off_ms
-  for f in prefill_frames:4 bin_min:0 bin_max:13 hv_max_ms:60000 hv_hold_ms:3000 pg_dip_policy:1; do echo "${f#*:}" > $M/a9_eink/parameters/${f%%:*}; done
+  for f in prefill_frames:4 bin_min:0 bin_max:13 hv_max_ms:60000 hv_session_max_ms:540000 hv_hold_ms:3000 pg_dip_policy:1; do echo "${f#*:}" > $M/a9_eink/parameters/${f%%:*}; done
   echo 1 > "$M/fp9929a/parameters/pg_dip_policy"
   head -c 64 /dev/zero > "$R/fw/hisense/a9-waveform.bin"; head -c 64 /dev/zero > "$R/fw/hisense/a9-ctrl-template.bin"
   printf 'vendor.a9ml.eink.card=card1\nvendor.a9ml.eink.bins=8-10\n' > "$R/props"
@@ -43,18 +43,18 @@ S
   printf '#!/bin/sh\necho "$@" >> "%s/sleeps"\n' "$R" > "$R/stubs/sleep"
   chmod +x "$R"/stubs/*
 }
-run() { local R=$1; shift; PATH="$R/stubs:$PATH" A9ML_FAULT_DIR="$R/faults" A9ML_SYS="$R/sys" A9ML_PROC="$R/proc" A9ML_KMSG="$R/kmsg" A9ML_FWDIR="$R/fw" "${A9ML_TEST_SHELL:-sh}" "$SCRIPT" "$@"; }
+run() { local R=$1; shift; PATH="$R/stubs:$PATH" A9ML_FAULT_DIR="$R/faults" A9ML_SYS="$R/sys" A9ML_PROC="$R/proc" A9ML_KMSG="$R/kmsg" A9ML_FWDIR="$R/fw" A9ML_VENDOR_FWDIR="$R/vendor/firmware" "${A9ML_TEST_SHELL:-sh}" "$SCRIPT" "$@"; }
 check() { if eval "$2"; then echo "  ok   $1"; else echo "  FAIL $1"; sed 's/^/     kmsg: /' "$R/kmsg" 2>/dev/null; fails=$((fails+1)); fi; }
 
 R=$(mktemp -d); mk "$R" N; M=$R/sys/module
 run "$R" open >/dev/null 2>&1
-check "open with every gate reading N: opens all three, bins 8-10, hv_max 15000, stock-like hv_hold 3000" \
-  '[ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = 111 ] && [ "$(cat $M/a9_eink/parameters/bin_min)-$(cat $M/a9_eink/parameters/bin_max)" = 8-10 ] && [ "$(cat $M/a9_eink/parameters/hv_max_ms)" = 15000 ] && [ "$(cat $M/a9_eink/parameters/hv_hold_ms)" = 3000 ] && grep -q "vendor.a9ml.eink.watch=1" $R/props && grep -q "gates OPEN" $R/kmsg'
+check "open with every gate reading N: opens all three, bins 8-10, hv_max 0, stock-like hv_hold 3000" \
+  '[ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = 111 ] && [ "$(cat $M/a9_eink/parameters/bin_min)-$(cat $M/a9_eink/parameters/bin_max)" = 8-10 ] && [ "$(cat $M/a9_eink/parameters/hv_max_ms)" = 0 ] && [ "$(cat $M/a9_eink/parameters/hv_hold_ms)" = 3000 ] && grep -q "vendor.a9ml.eink.watch=1" $R/props && grep -q "gates OPEN" $R/kmsg'
 check "the open requested one dry-run update (force_clear)" '[ "$(cat $R/sys/devices/platform/eink-display/drm/card1/card1-DSI-1/eink/force_clear)" = 1 ]'
 check "DRM debug reads 0 at the pre-open checkpoint with every gate still N" \
   '[ "$(cat $R/preopen)" = "0 NNN" ] && [ "$(cat $M/drm/parameters/debug)" = 0 ] && grep -q "DRM debug 0x10 -> 0 (read back)" $R/kmsg'
 check "default overwrites stale K=4 and verifies K=12 before the first gate" \
-  '[ "$(cat $R/preopen-prefill)" = 12 ] && [ "$(cat $M/a9_eink/parameters/prefill_frames)" = 12 ] && grep -q "prefill_frames 12 (read back, gates closed)" $R/kmsg'
+  '[ "$(cat $R/preopen-prefill)" = 12 ] && [ "$(cat $M/a9_eink/parameters/prefill_frames)" = 12 ] && grep -q "prefill_frames 12 (read back)" $R/kmsg'
 check "stock PG policy opens without the removed PG timeout parameter" \
   '[ "$(tr "\n" : < $R/preopen-pg)" = 1:1: ] && [ "$(cat $R/preopen)" = "0 NNN" ] && [ ! -e $M/fp9929a/parameters/pg_timeout_ms ]'
 echo Y > $M/a9_eink/parameters/enable; echo Y > $M/fp9929a/parameters/allow_power_on; echo Y > $M/panel_hisense_hlte556n_eink/parameters/enable
@@ -72,7 +72,7 @@ for choice in 0 default; do
   run "$R" open >/dev/null 2>&1
   want=3000; [ "$choice" != 0 ] || want=0
   check "idle hold $choice sets $want without changing absolute HV caps" \
-    '[ "$(cat $M/a9_eink/parameters/hv_hold_ms)" = "$want" ] && [ "$(cat $M/a9_eink/parameters/hv_max_ms)" = 15000 ] && [ "$(cat $M/fp9929a/parameters/max_on_ms)" = 20000 ]'
+    '[ "$(cat $M/a9_eink/parameters/hv_hold_ms)" = "$want" ] && [ "$(cat $M/a9_eink/parameters/hv_max_ms)" = 0 ] && [ "$(cat $M/fp9929a/parameters/max_on_ms)" = 20000 ]'
   run "$R" close >/dev/null 2>&1
   rm -rf "$R"
 done
@@ -80,15 +80,15 @@ done
 R=$(mktemp -d); mk "$R" N; M=$R/sys/module
 rm "$M/drm/parameters/debug"
 run "$R" open >/dev/null 2>&1
-check "missing DRM debug parameter refuses before any drive gate opens" \
-  'grep -q "cannot disable DRM debug before opening drive gates" $R/kmsg && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = NNN ]'
+check "missing diagnostic DRM debug parameter does not prevent opening" \
+  'grep -q "cannot disable DRM debug before opening drive gates" $R/kmsg && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = 111 ]'
 rm -rf "$R"
 
 R=$(mktemp -d); mk "$R" N; M=$R/sys/module
 mkdir "$R/debug-directory"; rm "$M/drm/parameters/debug"; ln -s "$R/debug-directory" "$M/drm/parameters/debug"
 run "$R" open >/dev/null 2>&1
-check "unreadable DRM debug parameter refuses before any drive gate opens" \
-  'grep -q "cannot disable DRM debug before opening drive gates" $R/kmsg && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = NNN ]'
+check "unreadable diagnostic DRM debug parameter does not prevent opening" \
+  'grep -q "cannot disable DRM debug before opening drive gates" $R/kmsg && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = 111 ]'
 rm -rf "$R"
 
 R=$(mktemp -d); mk "$R" N; M=$R/sys/module
@@ -99,8 +99,8 @@ if [ "\$1" = "$M/drm/parameters/debug" ]; then echo 0x10; else exec "$CAT" "\$@"
 S
 chmod +x "$R/stubs/cat"
 run "$R" open >/dev/null 2>&1
-check "DRM debug readback still enabled refuses before any drive gate opens" \
-  'grep -q "cannot disable DRM debug before opening drive gates" $R/kmsg && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = NNN ]'
+check "DRM debug readback failure does not prevent opening" \
+  'grep -q "cannot disable DRM debug before opening drive gates" $R/kmsg && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = 111 ]'
 rm -rf "$R"
 
 for delay in default 123; do
@@ -124,9 +124,23 @@ rm -rf "$R"
 
 R=$(mktemp -d); mk "$R" Y; M=$R/sys/module
 run "$R" open >/dev/null 2>&1
-check "open refused while a9_eink.enable reads Y; nothing else opened" \
-  'grep -q "gate a9_eink/enable is .1. before opening" $R/kmsg && [ "$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = NN ] && grep -q "vendor.a9ml.eink.gate=refused" $R/props'
+check "explicit open completes a partially open gate set" \
+  '[ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = 111 ] && grep -q "vendor.a9ml.eink.gate=open" $R/props'
 rm -rf "$R"
+
+# Missing drive assets are real open-time failures, without a boot latch.
+for asset in a9-waveform.bin a9-ctrl-template.bin; do
+  R=$(mktemp -d); mk "$R" N; M=$R/sys/module
+  rm "$R/fw/hisense/$asset"
+  run "$R" open >/dev/null 2>&1; rc=$?
+  check "missing $asset refuses open without a fault latch" \
+    '[ "$rc" = 1 ] && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = NNN ] && grep -q "vendor.a9ml.eink.gate=refused" "$R/props" && ! grep -q "vendor.a9ml.eink.fault=" "$R/props"'
+  # Installing the missing asset allows another open in the same boot.
+  head -c 64 /dev/zero > "$R/fw/hisense/$asset"
+  run "$R" open >/dev/null 2>&1; rc=$?
+  check "restored $asset allows explicit retry" '[ "$rc" = 0 ] && [ "$(cat $M/a9_eink/parameters/enable)" = 1 ]'
+  rm -rf "$R"
+done
 
 R=$(mktemp -d); mk "$R" N; M=$R/sys/module; sed -i 's/template 1/template 0/' $R/sys/devices/platform/eink-display/drm/card1/card1-DSI-1/eink/status
 run "$R" open >/dev/null 2>&1
@@ -147,8 +161,8 @@ for k in 0 1 33 -1 abc 4junk 0x0c 012 999999999999999999999999999999999999; do
   R=$(mktemp -d); mk "$R" N; M=$R/sys/module
   echo "vendor.a9ml.eink.prefill_frames=$k" >> "$R/props"
   run "$R" open >/dev/null 2>&1; rc=$?
-  check "invalid qualification override '$k' refuses with all gates closed" \
-    '[ "$rc" = 1 ] && grep -q "bad vendor.a9ml.eink.prefill_frames" $R/kmsg && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = NNN ] && [ ! -e "$R/preopen" ] && [ "$(cat $M/a9_eink/parameters/prefill_frames)" = 4 ]'
+  check "invalid prefill override '$k' uses default 12" \
+    '[ "$rc" = 0 ] && grep -q "invalid prefill_frames; using default 12" $R/kmsg && [ "$(cat $R/preopen-prefill)" = 12 ] && [ "$(cat $M/a9_eink/parameters/enable)" = 1 ]'
   rm -rf "$R"
 done
 for failure in missing write read mismatch empty read-error-with-value; do
@@ -181,38 +195,21 @@ S
   rm -rf "$R"
 done
 
-# patch 0039: the rail-fault latch is required, reported and fatal to the session
+# Fault telemetry and historical properties must never veto an explicit open.
 ST=devices/platform/eink-display/drm/card1/card1-DSI-1/eink/status
 R=$(mktemp -d); mk "$R" N; M=$R/sys/module; sed -i '/^rail_fault /d' "$R/sys/$ST"
 run "$R" open >/dev/null 2>&1; rc=$?
-check "open refused when the kernel status lacks rail_fault (no 0039); gates stay N" \
-  '[ "$rc" = 1 ] && grep -q "a9_eink status has no .rail_fault." $R/kmsg && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = NNN ]'
+check "open succeeds with missing diagnostic rail status" \
+  '[ "$rc" = 0 ] && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = 111 ]'
 rm -rf "$R"
 
 R=$(mktemp -d); mk "$R" N; M=$R/sys/module; sed -i 's/^rail_fault 0 rail_faults 0/rail_fault 1 rail_faults 1/' "$R/sys/$ST"
 run "$R" open >/dev/null 2>&1; rc=$?
-check "open refused while a rail fault is latched (never cleared by userspace)" \
-  '[ "$rc" = 1 ] && grep -q "fault present before opening: a9_eink rail_fault 1" $R/kmsg && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = NNN ] && [ ! -e $M/a9_eink/parameters/clear_fault ]'
+check "explicit open ignores historical rail fault without clearing driver state" \
+  '[ "$rc" = 0 ] && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = 111 ] && [ ! -e $M/a9_eink/parameters/clear_fault ]'
 rm -rf "$R"
 
-for src in status kmsg; do
-  R=$(mktemp -d); mk "$R" N; M=$R/sys/module
-  echo Y > $M/a9_eink/parameters/enable; echo Y > $M/fp9929a/parameters/allow_power_on; echo Y > $M/panel_hisense_hlte556n_eink/parameters/enable
-  echo "vendor.a9ml.eink.gate=open" >> "$R/props"
-  if [ $src = status ]; then
-    sed -i 's/^rail_fault 0 rail_faults 0 rail_at_ms 0 rail_getter 0 rail_pg_raw 0/rail_fault 1 rail_faults 1 rail_at_ms 1054681 rail_getter 0 rail_pg_raw 0/' "$R/sys/$ST"
-    want="a9_eink rail_fault 1 (pg_raw 0 getter 0)"
-  else
-    printf '#!/bin/sh\necho "[ 1054.681452] a9-eink eink-display: FP9929A dropped out while the pipeline was on: rail fault latched (getter 0 pg_raw 0 on 1 energized 1 forced 0 emergency 0 pg_valid 1 tx_on 1 gone 0 front_null 1 armed 0 session_ms 2666 since_wf_ms 26 wf_ret 0); write 1 to a9_eink.clear_fault, then a full Clear runs first"\n' > "$R/stubs/dmesg"
-    want="kmsg: a9-eink eink-display: FP9929A dropped out while the pipeline was on: rail fault latched"
-  fi
-  run "$R" watch >/dev/null 2>&1; rc=$?
-  # the gate close itself runs "$0 close" through the Android shebang; the
-  # close path is covered above. Here: detected, latched, never cleared.
-  check "watch ($src): rail fault is a session fault, reason latched, never cleared" \
-    '[ "$rc" = 1 ] && grep -q "vendor.a9ml.eink.gate=faulted" $R/props && grep -qF "vendor.a9ml.eink.fault=$(printf '%s' "$want" | cut -c1-80)" $R/props && grep -qF "$want" $R/kmsg && grep -q "FAULT: .*-> gates closed" $R/kmsg && [ ! -e $M/a9_eink/parameters/clear_fault ]'
-  rm -rf "$R"
-done
+# Watch diagnostics, snapshots and gates are covered by test-stall-recovery.sh.
 
 # GPU rendering uses the same panel checks and gate sequence; no GPU admission
 # helper or guard service is required.
@@ -226,8 +223,48 @@ rm -rf "$R"
 R=$(mktemp -d); mk "$R" N; M=$R/sys/module
 printf 'ro.vendor.a9ml.gpu=1\nvendor.a9ml.eink.fault=rail fault\n' >> "$R/props"
 run "$R" open >/dev/null 2>&1; rc=$?
-check "GPU build still refuses a latched E Ink fault before any gate opens" \
-  '[ "$rc" = 1 ] && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = NNN ] && grep -q "fault latched this boot" "$R/kmsg"'
+check "GPU build ignores a stale userspace fault property" \
+  '[ "$rc" = 0 ] && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = 111 ]'
 rm -rf "$R"
+
+# Exercise the actual init bootstrap commands and firmware bridge fragment.
+# The stub property store models init's conjunction and subsequent gate action.
+auto_init() {
+  local action condition key want
+  action=$(sed -n '/^on property:vendor.a9ml.eink.ready=1 && property:ro.vendor.a9ml.retain=1 /,/^$/p' "$HERE/vendor/etc/init/init.a9ml-eink.rc")
+  [ -n "$action" ] || return 2
+  for condition in $(printf '%s\n' "$action" | head -n1); do
+    case "$condition" in property:*)
+      key=${condition#property:}; want=${key#*=}; key=${key%%=*}
+      [ "$(PATH="$R/stubs:$PATH" getprop "$key")" = "$want" ] || return 0 ;;
+    esac
+  done
+  PATH="$R/stubs:$PATH" sh -c "$(printf '%s\n' "$action" | tail -n+2)" || return 2
+  run "$R" open
+}
+for state in dogfood integ not-ready disabled fault; do
+  R=$(mktemp -d); mk "$R" N; M=$R/sys/module
+  mkdir -p "$R/vendor/firmware/hisense" "$R/bridge"
+  mv "$R/fw/hisense/"* "$R/vendor/firmware/hisense/"
+  retain=1; ready=1; boot=1
+  case "$state" in integ) retain=0 ;; not-ready) ready=0 ;; disabled) boot=0 ;;
+    fault) echo 'vendor.a9ml.eink.fault=rail fault' >> "$R/props" ;; esac
+  printf 'ro.vendor.a9ml.retain=%s\nvendor.a9ml.eink.ready=%s\nro.boot.a9ml.eink=%s\n' "$retain" "$ready" "$boot" >> "$R/props"
+  # Same display bridge code used before module insertion on the phone.
+  sed -n '/^display=/,/^# Bluetooth/p' "$HERE/../wifi/a9ml-wifi-firmware.sh" |
+    sed "s|/mnt/a9-wifi/firmware|$R/bridge|g; s|/vendor/firmware|$R/vendor/firmware|g; s|/data/local/tmp/a9fw|$R/fw|g; /^# Bluetooth/d" > "$R/display-bridge.sh"
+  PATH="$R/stubs:$PATH" sh -c 'fail() { exit 1; }; . "$1"' fixture "$R/display-bridge.sh"
+  target=$R/vendor/firmware/hisense; [ "$retain" = 1 ] || target=$R/fw/hisense
+  check "$state firmware bridge selects the intended private source" '[ "$(readlink "$R/bridge/hisense")" = "$target" ]'
+  auto_init >/dev/null 2>&1; rc=$?
+  if [ "$state" = dogfood ] || [ "$state" = fault ]; then
+    check "$state ready auto-opens with no Data blobs, stock bins/hold and fault watch" \
+      '[ "$rc" = 0 ] && [ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = 111 ] && [ "$(cat $M/a9_eink/parameters/bin_min)-$(cat $M/a9_eink/parameters/bin_max)" = 0-13 ] && [ "$(cat $M/a9_eink/parameters/hv_hold_ms)" = 3000 ] && grep -q "vendor.a9ml.eink.watch=1" "$R/props" && [ ! -s "$R/fw/hisense/a9-waveform.bin" ]'
+  else
+    check "$state never drives the panel via auto-open" \
+      '[ "$(cat $M/a9_eink/parameters/enable)$(cat $M/fp9929a/parameters/allow_power_on)$(cat $M/panel_hisense_hlte556n_eink/parameters/enable)" = NNN ]'
+  fi
+  rm -rf "$R"
+done
 
 [ $fails = 0 ] && echo "test-eink-gates: PASS" || { echo "test-eink-gates: $fails FAILED"; exit 1; }

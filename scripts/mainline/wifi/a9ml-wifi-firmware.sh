@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # Fixed bridge for kernel direct firmware lookup. No storage/device access.
-# E Ink continues to use a9fw/hisense; never replace its directory or path.
+# E Ink uses private vendor firmware in retaining builds, Data in test builds.
 set -eu
 fail() { echo "A9_WIFI_FAULT firmware-lookup $*" >&2; exit 1; }
 [ "$(getprop ro.a9ml.wifi)" = 1 ] || fail build-disabled
@@ -28,12 +28,17 @@ done
 for file in qcom/sm6115/hisense/hlte556n/modem.mdt ath10k/WCN3990/hw1.0/hisense/hlte556n/board.bin regulatory.db regulatory.db.p7s; do
     [ -s "/mnt/a9-wifi/firmware/$file" ] || fail incomplete-tree
 done
-# Display firmware remains supplied privately by the existing E Ink gate flow.
-# The child may not exist yet: consumers request it only when gates are opened.
+# Retaining dogfood carries these user-owned blobs in the private vendor image.
+# Test images keep the existing harness-supplied Data path (possibly absent yet).
+display=/data/local/tmp/a9fw/hisense
+if [ "$(getprop ro.vendor.a9ml.retain)" = 1 ]; then
+    display=/vendor/firmware/hisense
+    [ -s "$display/a9-waveform.bin" ] && [ -s "$display/a9-ctrl-template.bin" ] || fail display-firmware
+fi
 if [ -e /mnt/a9-wifi/firmware/hisense ] || [ -L /mnt/a9-wifi/firmware/hisense ]; then
-    [ -L /mnt/a9-wifi/firmware/hisense ] && [ "$(readlink /mnt/a9-wifi/firmware/hisense)" = /data/local/tmp/a9fw/hisense ] || fail display-target
+    [ -L /mnt/a9-wifi/firmware/hisense ] && [ "$(readlink /mnt/a9-wifi/firmware/hisense)" = "$display" ] || fail display-target
 else
-    ln -s /data/local/tmp/a9fw/hisense /mnt/a9-wifi/firmware/hisense || fail display-link
+    ln -s "$display" /mnt/a9-wifi/firmware/hisense || fail display-link
 fi
 # Bluetooth (WCN3990 BT) firmware, when the vendor ships it.
 if [ -d /vendor/firmware/qca ] && [ ! -L /vendor/firmware/qca ]; then

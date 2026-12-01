@@ -1,0 +1,9 @@
+# A9 drain test inhibitor. Ordinary test boots retain their boot-time lock.
+# The drain releases only this named lock; Android still owns autosuspend.
+on property:vendor.a9ml.drain.suspend=1 && property:ro.a9ml.vendor=1 && property:ro.boot.slot_suffix=_b && property:sys.boot_completed=1
+    write /sys/power/wake_unlock a9ml_test_awake
+    setprop vendor.a9ml.drain.suspend_ready 1
+
+on property:vendor.a9ml.drain.suspend=0 && property:ro.a9ml.vendor=1 && property:ro.boot.slot_suffix=_b
+    write /sys/power/wake_lock a9ml_test_awake
+    setprop vendor.a9ml.drain.suspend_ready 0

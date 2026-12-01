@@ -1,0 +1,47 @@
+{
+  "expected_enum_deltas": [
+    {
+      "type": "::aidl::android::hardware::graphics::common::BufferUsage",
+      "constant": "VENDOR_MASK",
+      "old_bits": 18446744073441116160,
+      "new_bits": 4026531840,
+      "classification": "documented-upstream-frozen-api-correction",
+      "upstream": {
+        "project": "https://github.com/LineageOS/android_hardware_interfaces",
+        "commit": "1d762b4e8661aae603077d17bdfa958c84c91e8c",
+        "old_revision": "711a1acb2f71aa55fb10cd72935e73d915e788f2",
+        "new_revision": "1d762b4e8661aae603077d17bdfa958c84c91e8c",
+        "path": "graphics/common/aidl/aidl_api/android.hardware.graphics.common/1/android/hardware/graphics/common/BufferUsage.aidl",
+        "old_source_sha256": "5e0bbaa063a188a1cc3ba530ed07f67f57119f14bbaf995e7af5cae0f37fdb77",
+        "new_source_sha256": "1d8ac07eabb98bbadb609e75af783d1e83cade2a19d8472e70c0060829888d83"
+      },
+      "scope": "One exact compile-time enum value and inline helpers; all parcelable layouts/backing widths/wire field structure and all other enum values must remain identical."
+    }
+  ],
+  "public_history_verified": true,
+  "source_byte_diff": "Only VENDOR_MASK -268435456\u21924026531840 in frozen V1 BufferUsage.aidl",
+  "ancestor_of_r5": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+  "r7_origin_verified": false,
+  "r7_source_recipe": "scripts/mainline/cameras/android/package.py: Android11 stock vendor then VNDK30 then system fallback; exact selected file origin requires coordinator transport-sources metadata, never inferred from lookup order.",
+  "generator_source": "system/tools/aidl/generate_ndk.cpp: enum source placeholder blank; enum declaration/ToString/enum_values header; parcelable read/write loops fields with enum backing type.",
+  "source_generator_pins": [
+    {
+      "project": "https://android.googlesource.com/platform/system/tools/aidl",
+      "revision": "9a94664f74536bf28010207fd1804b04c6435e2c",
+      "path": "generate_ndk.cpp",
+      "sha256": "fd655a2cf0f342f5c538e7915745e37561f86c0356076e6e712c472012dae2b7"
+    },
+    {
+      "project": "https://android.googlesource.com/platform/system/tools/aidl",
+      "revision": "9a94664f74536bf28010207fd1804b04c6435e2c",
+      "path": "aidl_to_ndk.cpp",
+      "sha256": "04b7c2adcc183fa6dc0b737488fb517773c51c16c37c976a9769d9a576b501b3"
+    }
+  ],
+  "historical_source_recipe_pin": {
+    "path": "scripts/mainline/cameras/android/package.py",
+    "sha256": "3031b623f63c170de992c8780e1310c79c079331837431a7e2e900317576b325",
+    "lookup": "stock vendor Android11 -> VNDK30 -> system fallback except binder/utils/libc++ forcedsystem; order alone is not actualselectedorigin"
+  },
+  "semantic_effect": "C++ enum declaration and inline toString/enum_values constant semantics change. Enum-only generated .cpp is placeholder; field names/types/order/backing widths and parcel read/write structure do not change. No historical binary equality or runtime compatibility asserted."
+}

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+service vendor.imsrcsservice /vendor/bin/imsrcsd
+    setenv LD_LIBRARY_PATH /vendor/lib64/a9-stock-radio:/vendor/lib64:/system/lib64
+    disabled
+    class main
+    user radio
+    group radio vendor_qti_diag log inet wakelock

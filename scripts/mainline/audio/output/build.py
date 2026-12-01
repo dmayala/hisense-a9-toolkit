@@ -106,6 +106,9 @@ def main():
     # effect service + APEX VINTF declarations remain. Same-name APEX rc is
     # ignored by init because this vendor definition is parsed first.
     copy(APEX/'bin/hw/android.hardware.audio.service-aidl.example', 'bin/hw/android.hardware.audio.service-aidl.a9')
+    spec = importlib.util.spec_from_file_location('period', HERE/'build-period.py')
+    period = importlib.util.module_from_spec(spec); spec.loader.exec_module(period)
+    period.patch_primary_service(overlay/'bin/hw/android.hardware.audio.service-aidl.a9', out/'hal-period')
     for lib in (APEX/'lib64').glob('*.so'): copy(lib, 'lib64/a9-audio/'+lib.name)
     spec = importlib.util.spec_from_file_location('fix3', HERE/'build-fix3.py')
     fix3 = importlib.util.module_from_spec(spec); spec.loader.exec_module(fix3)

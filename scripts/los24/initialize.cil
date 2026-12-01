@@ -1,0 +1,19 @@
+; Dedicated initializer journal, separate from vold/TEE key trees.
+(type a9_initialize_metadata_file)
+(roletype object_r a9_initialize_metadata_file)
+(typeattributeset file_type (a9_initialize_metadata_file))
+(typetransition a9ml_rootsh metadata_file dir "a9-los24-initialize" a9_initialize_metadata_file)
+(allow a9ml_rootsh metadata_file (dir (add_name write)))
+(allow a9ml_rootsh a9_initialize_metadata_file (dir (create open read search getattr write add_name)))
+(allow a9ml_rootsh a9_initialize_metadata_file (file (create open read write getattr)))
+; DeviceMapper opens O_RDWR even for table query. Only DM_TABLE_STATUS ioctl;
+; no create/remove/load/message ioctl is granted.
+(allow a9ml_rootsh dm_device (chr_file (open read write getattr ioctl)))
+(allowx a9ml_rootsh dm_device (ioctl chr_file (0xfd0c)))
+(allow a9ml_rootsh hal_keymaster_hwservice (hwservice_manager (find)))
+(allow a9ml_rootsh vold_service (service_manager (find)))
+(allow a9ml_rootsh sysfs (dir (open read search getattr)))
+(allow a9ml_rootsh sysfs (lnk_file (read getattr)))
+(allow a9ml_rootsh metadata_block_device (blk_file (getattr)))
+(allow a9ml_rootsh userdata_block_device (blk_file (getattr)))
+(allow a9ml_rootsh dm_device (blk_file (getattr open read)))

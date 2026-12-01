@@ -139,11 +139,12 @@ static int real_config(const char *path,int broken,int capture) {
     const struct donor_config *(*config)(const struct pcm*)=dlsym(lib,"pcm_get_config");
     assert(real_open && ready && real_close && buffer && config && sizeof(struct donor_config)==64);
     config_mode=1;
-    for(unsigned i=0;i<5;i++){
+    for(unsigned i=0;i<6;i++){
         struct donor_config c={.channels=capture?1:2,.rate=48000,.period_size=i==1?480:1024,.period_count=i==2?2:4};
+        if(i==5){c.period_size=480;c.period_count=2;}
         if(i==3){c.start_threshold=960;c.stop_threshold=1920;}
         struct donor_config original=c;
-        negotiated_period=i==1?480:1440;config_fail=i==4;sw_calls=0;
+        negotiated_period=(i==1 || i==5)?480:1440;config_fail=i==4;sw_calls=0;
         struct pcm *p=real_open(0,capture?1:0,capture?0x10000000u:0,&c);
         if(config_fail){assert(!ready(p) && !sw_calls);real_close(p);puts("PASS config5 HW_PARAMS failure remains failure");continue;}
         if(!ready(p) || sw_calls!=1 || memcmp(&c,&original,sizeof(c))){

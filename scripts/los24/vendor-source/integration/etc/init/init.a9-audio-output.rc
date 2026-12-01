@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+on post-fs-data
+    setprop vendor.a9.audio.ready 0
+    setprop vendor.a9.audio.state waiting-adsp
+
+on property:vendor.a9.sensors.ready=1 && property:vendor.a9.audio.ready=0
+    start vendor.a9-audio-load
+
+service vendor.a9-audio-load /system/bin/sh /vendor/bin/a9-audio-load.sh
+    user root
+    group root system audio
+    seclabel u:r:a9ml_audio:s0
+    disabled
+    oneshot
+
+service vendor.audio-hal-aidl /vendor/bin/hw/android.hardware.audio.service-aidl.a9
+    disabled
+    class hal
+    user audioserver
+    group audio camera drmrpc inet media mediadrm net_bt net_bt_admin net_bw_acct wakelock context_hub
+    capabilities BLOCK_SUSPEND SYS_NICE
+    rlimit rtprio 10 10
+    ioprio rt 4
+    task_profiles ProcessCapacityHigh HighPerformance
+    seclabel u:r:hal_audio_default:s0
+    setenv LD_LIBRARY_PATH /vendor/lib64/a9-audio
+    setenv LD_PRELOAD /vendor/lib64/a9-audio/liba9audioroute.so
+    onrestart restart audioserver
+
+on property:vendor.a9.audio.ready=1
+    restart vendor.audio-hal-aidl
+
+on post-fs-data
+    # Platform owns persist.bluetooth.system_audio_hal.enabled.
+    setprop persist.bluetooth.bluetooth_audio_hal.disabled false
+    setprop persist.bluetooth.a2dp_offload.disabled true
+    setprop persist.bluetooth.leaudio_offload.disabled true

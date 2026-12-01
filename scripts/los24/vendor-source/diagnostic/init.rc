@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: Apache-2.0
+# Diagnostic vendor twin only. Keep normal authentication and release properties.
+service adbd /vendor/bin/a9ml-adbd --root_seclabel=u:r:su:s0 --tim_seclabel=u:r:adbd_tradeinmode:s0
+    override
+    class core
+    socket adbd seqpacket 660 system system
+    disabled
+    seclabel u:r:adbd:s0
+    user root
+    restart_period 1
+
+on property:sys.usb.configfs=1
+    setprop sys.usb.config adb
+    start adbd
+
+on property:vendor.a9.data.ready=1
+    setprop sys.usb.config adb
+    start adbd
+
+on boot
+    setprop sys.usb.config adb
+    start adbd
+
+on property:apexd.status=ready
+    start adbd
+
+on early-init
+    write /dev/kmsg RC1M_DIAG_RC_EARLY_INIT
+
+on post-fs-data
+    write /dev/kmsg RC1M_DIAG_POST_FS_DATA
+    exec_start vendor.rc1m_capture_probe
+    start vendor.rc1m_boot_capture
+
+service vendor.rc1m_boot_capture /system/bin/sh /vendor/bin/rc1m-boot-capture.sh
+    class core
+    disabled
+    oneshot
+    user root
+    group root log readproc
+    capabilities SYSLOG DAC_READ_SEARCH
+    seclabel u:r:a9ml_rootsh:s0
+
+# A failed smoke remains diagnostic evidence; it never requests a reboot.
+service vendor.rc1m_capture_probe /system/bin/sh /vendor/bin/rc1m-boot-capture.sh --probe
+    disabled
+    oneshot
+    timeout_period 10
+    user root
+    group root log readproc
+    capabilities SYSLOG DAC_READ_SEARCH
+    seclabel u:r:a9ml_rootsh:s0

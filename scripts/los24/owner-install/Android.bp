@@ -1,0 +1,18 @@
+// Built in the matching recovery source tree, never installed in Android.
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_binary {
+    name: "a9-owner-lp",
+    srcs: ["owner-lp.cpp"],
+    recovery: true,
+    static_executable: true,
+    cpp_std: "c++20",
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    static_libs: [
+        "liblp", "libbase", "liblog", "libcrypto", "libcrypto_utils",
+        "libsparse", "libext4_utils", "libz", "libcutils",
+    ],
+    stl: "libc++_static",
+}

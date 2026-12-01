@@ -1,0 +1,6 @@
+scripts/mainline/audio/a9-audio-pcm.c
+// SPDX-License-Identifier: GPL-2.0-only
+/* Direct ALSA POC. probe opens/closes only: no HW_PARAMS, PREPARE or samples.
+ * Playback requires an explicit attendance argument. Capture reports aggregate
+ * levels only; it never saves microphone samples or streams them to stdout.
+ */

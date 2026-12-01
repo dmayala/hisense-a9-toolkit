@@ -75,6 +75,10 @@ def boot_diag(out, base, run):
     run([dtc+'fdtput','-t','x',dtb,node,'max-reason','3'],'ramoops-emerg')
     jack=load('integ_jack_dtb',MAIN/'audio/jack/build.py')
     jack.update_dtb(dtb)
+    # Kernel-only INTEG30 diagnostic: preserve all other existing video resources.
+    run([dtc+'dtc','-@','-i',MAIN/'video','-I','dts','-O','dtb','-o',out/'stock-hvenc.dtbo',MAIN/'video/a9-stock-hvenc.dtso'],'stock-hvenc-dtc')
+    run([dtc+'fdtoverlay','-i',dtb,'-o',out/'stock-hvenc.dtb',out/'stock-hvenc.dtbo'],'stock-hvenc-dt-apply')
+    shutil.copyfile(out/'stock-hvenc.dtb',dtb)
     blobs[4]=dtb.read_bytes()
     header=bytearray(raw[:page]);body=bytearray();digest=hashlib.sha1()
     for f,blob in zip(fields,blobs):
@@ -151,6 +155,8 @@ def main(generation=14, extra_required=()):
     ap.add_argument('--release-keys', type=Path, help='external private release signing directory')
     ap.add_argument('--phone-anr-system', '--integ-system', type=Path, default=release_config.integ_system_default(),
                     help='copy/fix v8 SYSTEM persistent-process startup timers; resulting system.img needs coordinator flashing')
+    ap.add_argument('--phone-anr-diagnostics', action='store_true',
+                    help='include server traces for fresh early-boot Phone ANRs in the copied SYSTEM')
     ap.add_argument('--base', type=Path, default=ROOT/f'integ-20261024-{generation-1}')
     ap.add_argument('--fbe', type=Path, default=ROOT/'fbe12-host' if generation==14 else ROOT/f'integ{generation}-host/fbe')
     ap.add_argument('--out', type=Path, default=ROOT/f'integ-20261024-{generation}')
@@ -202,14 +208,25 @@ def main(generation=14, extra_required=()):
         shutil.copyfile(args.kernel/name, out/name)
     boot_diag(out, base, run)
     kernel_record=json.loads((args.kernel/'integ14-kernel.json').read_text())
-    assert kernel_record['all_export_crcs_identical'] and kernel_record['configuration_unchanged']
+    assert kernel_record['existing_export_crcs_identical']
+    console=load('integ_console_config',MAIN/'android/boot-parity/console.py')
+    assert (out/'kernel.config').read_bytes()==console.kernel_config((base/'kernel.config').read_bytes()), 'rebuild kernel for early console level'
+    assert set(kernel_record['added_exports']) <= {'qcom_smmu_nonpixel_domain_ready'}
+    assert kernel_record['nonpixel_backend_export']
+    assert kernel_record['nonpixel_iommu_patch_sha256']==sha(MAIN/'video/sm6115-secure-nonpixel-iommu.patch'), 'rebuild kernel for protected Venus persist'
     assert kernel_record['deadline_source_sha256']==sha(MAIN/'boot-deadline/a9_boot_deadline-wdt.c')
     assert kernel_record['cgroup_nice_patch_sha256']==sha(MAIN/'kernel/patches/0064-cgroup-v1-cap-sys-nice.patch'), 'rebuild kernel for cgroup migration'
     if generation >= 15:
         raw=gzip.decompress((out/'Image.gz').read_bytes())
         for marker in (b'A9_RPMB_GUARD mode=2',b'A9_RPMB_REGISTER phase=',b'A9_QSEE_LOG phase=2',b'A9_RPMB_REJECT reason=',b'A9_RPMB_RESULT command=',b'A9_RPMB_MAP phase='):
             assert marker in raw, marker
-        assert kernel_record['source_commit']==commit, 'rebuild kernel after main changes'
+        if kernel_record.get('validated_source_commit')==commit:
+            for name,digest in kernel_record['validated_input_sha256'].items():
+                assert sha(REPO/name)==digest, 'revalidate kernel input: '+name
+            for name,digest in kernel_record['artifact_sha256'].items():
+                assert sha(args.kernel/name)==digest, 'changed reused kernel artifact: '+name
+        else:
+            assert kernel_record['source_commit']==commit, 'rebuild or revalidate kernel after main changes'
     assert kernel_record['pg_stock_patch_sha256']==sha(MAIN/'kernel/patches/0065-regulator-fp9929a-stock-pg-telemetry.patch'), 'rebuild kernel for stock PG policy'
     msm_record=json.loads((args.msm/'build.json').read_text())
     assert msm_record['module_sha256']==sha(args.msm/'msm.ko')
@@ -235,6 +252,7 @@ def main(generation=14, extra_required=()):
                'bin/a9ml-wrapped-start.sh': HERE/'vendor/bin/a9ml-wrapped-start.sh',
                'etc/init/init.a9ml-wifi-session.rc': MAIN/'wifi/android/s2/s2-session.rc',
                'etc/init/init.a9ml-wifi.rc': MAIN/'wifi/a9-wifi.rc',
+               'etc/init/init.a9ml-debug.rc': MAIN/'android/vendor/etc/init/init.a9ml-debug.rc',
                **{name:MAIN/'cellular/stock/vendor'/name for name in (
                    'etc/init/init.a9ml-stock-radio.rc', 'bin/a9ml-stock-radio-prepare.sh', 'bin/a9ml-cellular-prepare.sh')},
                'lib64/a9-wrapped-stock/liba9-fbe-trace.so': fbe/'liba9-fbe-trace.so'}
@@ -245,6 +263,8 @@ def main(generation=14, extra_required=()):
     battery=load("integ_battery",MAIN/"pmic/battery/module-payload.py")
     battery_paths,battery_record=battery.build(out/"battery",args.kernel)
     payload.update(battery_paths)
+    usb_compat=load('integ_usb_compat',MAIN/'usb/build-compat.py')
+    payload['lib/modules/a9-usb-compat.ko']=usb_compat.build(out/'usb-compat',args.kernel,out/'battery/obj')
     jack=load('integ_jack',MAIN/'audio/jack/build.py')
     jack_paths,jack_record=jack.build(out/'jack')
     assert hashlib.sha256(member(base/'vendor.img',jack.HAL)).hexdigest() in (jack.DONOR_SHA,jack_record['hal_sha256']), 'unrecognized primary HAL donor'
@@ -260,6 +280,7 @@ def main(generation=14, extra_required=()):
     run(['python3','-B',MAIN/'video/qualification/build.py','--out',out/'hvenc-qualification',
          '--encoder-stage',args.encoder_stage,'--exports',args.kernel/'Module.symvers'], 'hvenc-qualification-build')
     parity=load('integ_fbe_config',HERE/'fbe-config.py')
+    stats_rc.write_text(parity.recovery_compatible_rc(stats_rc.read_text()))
     fstab,props=parity.render(member(base/'vendor.img','etc/fstab.hlte556n').decode(),
                              member(base/'vendor.img','build.prop').decode())
     for name,text in [('etc/fstab.hlte556n',fstab),('build.prop',props)]:
@@ -325,8 +346,9 @@ def main(generation=14, extra_required=()):
     for dest in runtime.rglob('*'):
         source = MAIN/dest.relative_to(runtime)
         if dest.is_file() and source.is_file(): shutil.copyfile(source, dest)
-    for name in ('boot-deadline/hold-lease.py', 'reboot/fbe-public-auth.py', 'reboot/rpmb-evidence.py', 'acceptance/crash-evidence.py',
-                 'acceptance/drain.py', 'acceptance/drain-clock.c', 'acceptance/fp-no-dumps.sh',
+    for name in ('boot-deadline/hold-lease.py', 'reboot/fbe-state.sh', 'reboot/fbe-public-auth.py', 'reboot/rpmb-evidence.py', 'acceptance/crash-evidence.py',
+                 'acceptance/drain.py', 'acceptance/drain-clock.c', 'acceptance/unplugged.py',
+                 'acceptance/drain-unplugged.sh', 'acceptance/drain-suspend.sh', 'acceptance/drain-suspend.rc', 'acceptance/fp-no-dumps.sh',
                  'fingerprint/with-display.py'):
         shutil.copyfile(MAIN/name, runtime/name)
     (runtime/'fingerprint/with-display.py').chmod(0o755)
@@ -338,6 +360,7 @@ def main(generation=14, extra_required=()):
     assets = json.loads((out/'acceptance-assets/assets.json').read_text())
     release_config.bundle_acceptance_sources(runtime, out/'acceptance-assets')
     assert 'drain-clock' in assets['assets'] and 'acceptance/drain-clock.c' in assets['sources'], 'rebuild acceptance assets for the standby-drain clock probe'
+    assert all('acceptance/'+name in assets['sources'] for name in ('drain-suspend.sh', 'drain-suspend.rc')), 'rebuild acceptance assets for the drain suspend fix'
     for name, digest in assets['assets'].items(): assert sha(out/'acceptance-assets'/name) == digest, name
     for name, digest in assets['sources'].items(): assert sha(runtime/name) == digest, name
     hook = out/f'onb-integ{generation}.py'
@@ -353,7 +376,7 @@ def main(generation=14, extra_required=()):
         runner.write_text('#!/usr/bin/env bash\nset -euo pipefail\nimage=$(cd -- "$(dirname -- "$0")" && pwd)\n'
                           'export A9_SWEEP_IMAGE="$image" A9_SWEEP_ASSETS="$image/acceptance-assets"\n'
                           'export A9_SECILC="$image/runtime/tools/bin/secilc"\n'
-                          'export A9_SWEEP_HVENC_QUALIFY="${A9_SWEEP_HVENC_QUALIFY:-0}"\n'
+                          f'export A9_SWEEP_HVENC_QUALIFY="${{A9_SWEEP_HVENC_QUALIFY:-{1 if name == "run.sh" else 0}}}"\n'
                           'export A9_SWEEP_HVENC_VARIANTS="${A9_SWEEP_HVENC_VARIANTS:-0}"\n'
                           'export A9_SWEEP_HVENC_CPU_READ="${A9_SWEEP_HVENC_CPU_READ:-}"\n'
                           'export A9_SWEEP_DRAIN="${A9_SWEEP_DRAIN:-0}"\n'
@@ -376,7 +399,7 @@ def main(generation=14, extra_required=()):
     assert not any(p.is_symlink() for p in runtime.rglob('*'))
     hashes = {name:sha(out/name) for name in ['vendor.img', *artifacts, *(['system.img'] if (out/'system.img').is_file() else [])]}
     sources = {str(p.relative_to(MAIN)):sha(p) for p in
-               [Path(__file__), MAIN/'android/check-hal-needed.py', MAIN/'android/check-crash-runtime.py', MAIN/'video/encoder-payload.py', HERE/'fbe-config.py', HERE/'build14-kernel.py', HERE/'build14-msm.py', HERE/'audit-modules.py', MAIN/'boot-deadline/logger.c', MAIN/'boot-deadline/crash-evidence.h', MAIN/'acceptance/crash-evidence.py', MAIN/'boot-deadline/a9_boot_deadline-wdt.c', MAIN/'suspend/build.py', MAIN/'kernel/patches/0063-drm-msm-a9-boot-probe-trace.patch', MAIN/'kernel/patches/0064-cgroup-v1-cap-sys-nice.patch', controller, MAIN/'wifi/audit-opens.awk', HERE/'fbe-trace.c', HERE/'fbe-trace-abi.h']}
+               [Path(__file__), MAIN/'android/check-hal-needed.py', MAIN/'android/check-crash-runtime.py', MAIN/'video/encoder-payload.py', MAIN/'video/a9-stock-hvenc.dtso', MAIN/'video/a9-stock-hvenc.dtsi', MAIN/'video/sm6115-secure-nonpixel-iommu.patch', HERE/'fbe-config.py', HERE/'build14-kernel.py', HERE/'build14-msm.py', HERE/'audit-modules.py', MAIN/'boot-deadline/logger.c', MAIN/'boot-deadline/crash-evidence.h', MAIN/'acceptance/crash-evidence.py', MAIN/'boot-deadline/a9_boot_deadline-wdt.c', MAIN/'suspend/build.py', MAIN/'kernel/patches/0063-drm-msm-a9-boot-probe-trace.patch', MAIN/'kernel/patches/0064-cgroup-v1-cap-sys-nice.patch', controller, MAIN/'wifi/audit-opens.awk', HERE/'fbe-trace.c', HERE/'fbe-trace-abi.h']}
     sources.update(encoder_record['source_sha256'])
     if phone_anr:
         sources.update({'phone-anr/'+name:digest for name,digest in phone_anr['sources'].items()})
@@ -385,7 +408,7 @@ def main(generation=14, extra_required=()):
         sources.update({str(p.relative_to(MAIN)):sha(p) for p in
             [MAIN/'build-integrated.py',*(MAIN/'release').glob('*')] if p.is_file()})
     sources.update({str(p.relative_to(MAIN)):sha(p)
-                    for directory in (MAIN/'credentials', MAIN/'qseecom/diagnostics', MAIN/'android/boot-parity')
+                    for directory in (MAIN/'credentials', MAIN/'qseecom/diagnostics', MAIN/'android/boot-parity', MAIN/'boot-control')
                     for p in directory.rglob('*')
                     if p.is_file() and '__pycache__' not in p.parts})
     sources.update({str(p.relative_to(MAIN)):sha(p) for p in payload.values() if MAIN in p.parents})

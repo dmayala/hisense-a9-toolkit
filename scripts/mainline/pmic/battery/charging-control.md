@@ -25,6 +25,48 @@ vote differs from the cached public SMB5 source's 100000. USB reset/configuratio
 can subsequently vote a lower/higher USB51 limit. Type-C Rp and QC have other
 branches; this implementation does not port them.
 
+### R119: OCP and detected QC sources
+
+The stock APSD table at `0xffffff80097006a0` maps OCP (`0x02`) to USB_DCP
+(type5), just like DCP (`0x08`). Both use the board DCP ICL vote at
+`0xffffff8008a324e4`. R119 fixes the fallback's missing OCP case: it now
+reports USB type DCP and selects `dcp_ua` (2 A on this board), rather than
+UNKNOWN/100 mA. This is an input ceiling; AICL and actual load still determine
+the delivered/net battery current.
+
+Stock's QC entries are **0x28 / 0x48**, including DCP bit3, with separate
+HVDCP types12/13. `smblib_get_apsd_result` at `0xffffff8008a32248` requires
+APSD done, matches exact results, then promotes any non-HVDCP3 result to
+HVDCP2 when APSD_STATUS bit1 (QC_CHARGER) is set. Bare 0x20/0x40 without
+that status flag are not recognized completed results. The shared decoder
+now preserves these stock rules for classification and input policy.
+
+Stock skips its ordinary ICL switch for HVDCP at `0xffffff8008a323f0` and
+uses a separate timeout vote at `0xffffff8008a34638..6bc`: QC2's configured
+HVDCP limit or QC3's 3 A. The fallback maps detected HVDCP2/3 to its available
+USB DCP type. R121 fixes the missing admission condition: **keep QC at 100 mA
+until APSD_STATUS bit6 (HVDCP_CHECK_TIMEOUT) is set**, then cap them at the
+existing board DCP limit. This applies to exact HVDCP results and every result
+promoted by QC_CHARGER, including SDP/FLOAT with an existing USB vote. The
+polling fallback uses a conservative 100 mA before timeout rather than trying
+to reconstruct stock's prior voter state. It requests no higher VBUS, changes
+no QC authentication and does not import stock's 3 A vote. No QC/PD
+negotiation parity is implied.
+
+R120's F2 describes an inherited exception: writable INPUT_CURRENT_LIMIT can
+request 900 mA for an ordinary SDP or enumerated FLOAT, using the stock USB51
+encoding. R121 leaves that contract unchanged; it does not claim a universal
+SDP 500 mA maximum. R120's stale status negative-control recipe (F3) is now
+maintained in `test-status-negative.py`, which copies `input-policy.h` and
+requires the actual live CHARGING runtime assertion, not a compiler failure.
+
+Battery `current_now` is net cell current: positive into the battery,
+negative on discharge. The sampler negates signed native QG current once;
+it does not report USB input current. A connected charger with a 100 mA
+input ceiling may still leave the battery supplying the rest of the load.
+Offline stock evidence, signed-source pins, host regressions and delivery
+instructions are in `runs/los24/r119-charge-status.md`.
+
 REA/Ghidra 12.1.4 analyzed exact ARM64 excerpts preserving the Image addresses:
 
 | Procedure | Excerpt SHA256 | Evidence |
@@ -110,6 +152,9 @@ a physical charger test.
 
 No phone access, full image build or hardware validation was performed by this
 worker. This is BC1.2 control, not full stock QC/PD/Rp/parallel-charger parity.
-Polling remains 1 Hz; the existing suspend path still stops battery charging
-and invalidates sampled SOC across a long gap. Long-term charging and Android
+R125 supersedes the stop-during-suspend limitation: attached charging retains
+its hardware selectors, charger/fault IRQs wake the CPU, and an attached-only
+one-second RTC alarm services the remaining software safety and watchdog work.
+The battery module and charger DT IRQ properties must ship together; see
+[README.md](README.md). Long-term charging, actual IRQ wake delivery and Android
 USB resume behavior remain coordinator tests.

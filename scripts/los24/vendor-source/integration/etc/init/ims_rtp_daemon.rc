@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+
+service vendor.ims_rtp_daemon /vendor/bin/ims_rtp_daemon
+    setenv LD_PRELOAD /vendor/lib64/a9-stock-radio/liba9-rtp-getline.so
+    setenv LD_LIBRARY_PATH /vendor/lib64/a9-stock-radio:/vendor/lib64:/system/lib64
+    disabled
+    class main
+    user radio
+    group radio vendor_qti_diag inet log

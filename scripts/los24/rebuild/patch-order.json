@@ -1,0 +1,44 @@
+[
+  {
+    "project": "frameworks/av",
+    "source": "recipe:patches/frameworks-av-rc1.patch",
+    "sha256": "90948696e5700255ad890deff9d439c03ab878573f65e4e9afc563cdd7dae9b2",
+    "phase": "r4-complete-source-delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "recipe:patches/frameworks-base-rc1.patch",
+    "sha256": "bf819b6dbf68d62eda43c7abe44bf8896045a5edfbef2e1b8089b3c5cfa8d3ab",
+    "phase": "r5-complete-coupled-source-delta"
+  },
+  {
+    "project": "packages/apps/Settings",
+    "source": "recipe:patches/packages-apps-Settings-rc1.patch",
+    "sha256": "f15e2483f7fe4bfcbdfe648f370202db7125ff1e1d1aecb3ebb38059057d8bd3",
+    "phase": "r4-complete-source-delta"
+  },
+  {
+    "project": "packages/modules/HealthFitness",
+    "source": "recipe:patches/packages-modules-HealthFitness-rc1.patch",
+    "sha256": "0a04fad8a15dbbfd25fe1558d117889bfcb65a86d05c1f77122c9721efefd2ca",
+    "phase": "r4-complete-source-delta"
+  },
+  {
+    "project": "packages/modules/Permission",
+    "source": "recipe:patches/packages-modules-Permission-rc1.patch",
+    "sha256": "a800d13c9b4ee8bc350f11c4ccec663c724d99f98ce5ccdf2438b5671b5263ba",
+    "phase": "r4-complete-source-delta"
+  },
+  {
+    "project": "frameworks/native",
+    "source": "recipe:patches/frameworks-native-rc1.patch",
+    "sha256": "ba2cf94a0e5237e06dae3bca468cbe309556d5e2cd5403ecdfe7176a130fa8d0",
+    "phase": "r5-complete-coupled-source-delta"
+  },
+  {
+    "project": "vendor/lineage",
+    "source": "toolkit:scripts/los24/release/lineage-common.patch",
+    "sha256": "ce04271b545106be5a98f81aa81e34154a51e244fbd4ed920053af7e2a1bcf07",
+    "phase": "vanilla-user-release-packages"
+  }
+]

@@ -38,7 +38,8 @@ def prepare_source(out, source=None):
     # link before writing, including when reusing the old watchdog source.
     run(['cp', '-as', (source or BASE / 'kernel').resolve(), src], out / 'kernel-links.log')
     for name in ('drivers/watchdog/qcom-wdt.c', 'drivers/clk/qcom/gcc-sm6115.c',
-                 'drivers/usb/dwc3/dwc3-qcom-legacy.c', 'drivers/misc/fastrpc.c'):
+                 'drivers/usb/dwc3/dwc3-qcom-legacy.c', 'drivers/usb/dwc3/core.c', 'drivers/usb/dwc3/debugfs.c',
+                 'drivers/misc/fastrpc.c'):
         path = src / name
         data = path.read_bytes()
         path.unlink()
@@ -59,6 +60,8 @@ def prepare_source(out, source=None):
     if 'a9_sensor_fastrpc' not in (src / 'drivers/misc/fastrpc.c').read_text():
         raise RuntimeError('integrated FastRPC source must retain the S1 gate')
     for patch, label in [(HERE.parent / 'usb/dwc3-sm6115-restore-qscratch.patch', 'usb-qscratch'),
+                         (HERE.parent / 'usb/dwc3-propagate-gadget-resume-error.patch', 'usb-resume-error'),
+                         (HERE.parent / 'usb/dwc3-read-only-software-state.patch', 'usb-software-state'),
                          (HERE.parent / 'sensors/fastrpc-restore-context.patch', 'fastrpc-restore')]:
         command = ['git', 'apply', '--unidiff-zero']
         check = sp.run([*command, '--check', patch], cwd=src, capture_output=True)
@@ -281,6 +284,8 @@ def package(out, vendor=True):
              HERE / 'a9ml-suspend.c', HERE / 'qcom-wdt-a9-s2idle-guard.patch',
              HERE.parent / 'video/sm6115-vcodec-hw-trigger.patch',
              HERE.parent / 'usb/dwc3-sm6115-restore-qscratch.patch',
+             HERE.parent / 'usb/dwc3-propagate-gadget-resume-error.patch',
+             HERE.parent / 'usb/dwc3-read-only-software-state.patch',
              HERE.parent / 'sensors/fastrpc-restore-context.patch', fresh_fastrpc,
              MAIN / 'scripts/mainline/android/refresh-integrated-vendor.py']
     (out / 'artifacts.json').write_text(json.dumps({

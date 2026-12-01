@@ -46,7 +46,7 @@ def main():
              '+bitexact','-map_metadata','-1','-movflags','+faststart',out/(name+'.mp4')],name+'-fixture')
         check=validation.inspect(out/(name+'.mp4'),20,'h264' if name=='avc' else 'hevc')
         assert check['host_mp4_ok']==1,check
-    sources=[HERE/'qualify.c',HERE/'build.py',HERE/'validation.py',HERE/'extract.py',HERE/'run.py',HERE/'variants.py',
+    sources=[HERE/'qualify.c',HERE/'build.py',HERE/'validation.py',HERE/'extract.py',HERE/'verdict.py',HERE/'run.py',HERE/'variants.py',
              HERE.parent/'sm6115-encoder-diag.patch',HERE.parent/'stock-firmware.lock.json']
     sources.extend(sorted((HERE.parent/'codec2/patches').glob('*.patch')))
     manifest=dict(schema=1,synthetic_only=True,hardware_tested=False,

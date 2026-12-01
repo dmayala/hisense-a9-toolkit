@@ -1,0 +1,35 @@
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -2970,6 +2970,23 @@
+ 	dwc3_writel(dwc, DWC3_DCFG, reg);
+ }
+ 
++/* Opt-in SM6115 trial: match stock gadget setup's pipelined transaction limit. */
++static void dwc3_sm6115_stock_gsbuscfg1(struct dwc3 *dwc)
++{
++	u32 reg;
++
++	if (dwc->dr_mode != USB_DR_MODE_PERIPHERAL ||
++	    !DWC3_VER_IS_WITHIN(DWC3, 270A, ANY) || !dwc->dev->parent ||
++	    !of_device_is_compatible(dwc->dev->parent->of_node,
++				    "qcom,sm6115-dwc3"))
++		return;
++
++	reg = dwc3_readl(dwc, DWC3_GSBUSCFG1);
++	reg &= ~0x0f00;
++	reg |= 0x0e00;
++	dwc3_writel(dwc, DWC3_GSBUSCFG1, reg);
++}
++
+ static int __dwc3_gadget_start(struct dwc3 *dwc)
+ {
+ 	struct dwc3_ep		*dep;
+@@ -3001,6 +3018,8 @@
+ 		reg &= ~DWC31_GRXTHRCFG_PKTCNTSEL;
+ 
+ 	dwc3_writel(dwc, DWC3_GRXTHRCFG, reg);
++
++	dwc3_sm6115_stock_gsbuscfg1(dwc);
+ 
+ 	dwc3_gadget_setup_nump(dwc);
+ 

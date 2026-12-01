@@ -29,10 +29,9 @@ on property:init.svc.logd=stopped && property:ro.a9ml.vendor=1
 on post-fs-data && property:ro.a9ml.vendor=1
     start a9ml_rootsh
 
-# Keep boot diagnostics, then avoid synchronous UART backlog flushing at resume.
-# Like the A6L port, change only console_loglevel; /dev/kmsg retains all levels.
-on property:sys.boot_completed=1 && property:ro.a9ml.vendor=1
-    write /proc/sys/kernel/printk 1
+# The Android kernel now starts with console_loglevel=1. Vendor init cannot
+# write this generic proc node under the enforcing policy. Kernel diagnostics
+# remain available through /dev/kmsg, the boot logger and panic kmsg_dump.
 
 # Wrapped-data boot starts adbd before /data and APEX classpath derivation.
 # init has loaded /data/system/environ/classpath by zygote-start. Refresh adbd

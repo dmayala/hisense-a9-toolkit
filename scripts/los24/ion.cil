@@ -1,0 +1,5 @@
+; A9 QSEE compatibility transport uses legacy ION, independently of dma_heap.
+; Keep the vendor's requirement explicit when the platform drops /dev/ion.
+(allow tee ion_device (chr_file (getattr open read write ioctl map)))
+(allow hal_keymaster_default ion_device (chr_file (getattr open read write ioctl map)))
+(allow hal_gatekeeper_default ion_device (chr_file (getattr open read write ioctl map)))

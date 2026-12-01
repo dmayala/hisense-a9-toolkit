@@ -1,0 +1,18 @@
+--- a/src/freedreno/vulkan/tu_image.cc
++++ b/src/freedreno/vulkan/tu_image.cc
+@@ -528,6 +528,15 @@
+    bool is_mutable = false;
+    /* Force to either use tiled layout or linear for all mip layers. */
+    bool force_disable_linear_fallback = false;
++
++#ifdef VK_USE_PLATFORM_ANDROID_KHR
++   /* The Android gralloc fallback supplies an explicit pitch but no modifier.
++    * Match freedreno GLES: an imported buffer with unknown layout is linear.
++    * Internal images have no plane_layouts and keep their optimal layout.
++    */
++   if (plane_layouts && modifier == DRM_FORMAT_MOD_INVALID)
++      modifier = DRM_FORMAT_MOD_LINEAR;
++#endif
+ 
+    /* use linear tiling if requested */
+    if (pCreateInfo->tiling == VK_IMAGE_TILING_LINEAR) {

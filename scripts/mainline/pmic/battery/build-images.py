@@ -14,7 +14,7 @@ ROOT = Path(os.environ.get('A9_BATTERY_OUT', str(Path.home()/'A9-build/mainline/
 BASE = Path.home()/'A9-build/mainline/demo-integrated-20261019'
 R4 = Path.home()/'A9-build/mainline/integrated-latency-v3-runtime-probe-r4-20261019'
 MAIN = HERE.parents[3]
-DTC = Path('/nix/store/hmiqb4x74j3a3dqxdz4l8zl8wihsvx9g-dtc-1.7.2/bin')
+DTC = Path('/nix/store/yaiai057d2syqi8g5rnajklffq8f8jah-dtc-1.7.2/bin')
 ENV = dict(os.environ, PATH=':'.join(json.loads((BASE/'source.json').read_text())['tools'])+':'+os.environ['PATH'])
 
 
@@ -107,6 +107,7 @@ def main():
     dtb.write_bytes(blobs[4])
     charger = find_compatible(dtb, [b'hisense,hlte556n-pmi632-power', b'hisense,hlte556n-pmi632-battery'])
     sp.run([str(DTC/'fdtput'), '-t', 's', str(dtb), charger, 'compatible', 'hisense,hlte556n-pmi632-battery'], check=True)
+    sp.run(['python3', '-I', HERE/'wake-irqs.py', '--dtb', dtb, '--node', charger, '--tools', DTC], check=True)
     for prop, value in [('qcom,usb-icl-ua', 2000000), ('qcom,float-icl-ua', 900000)]:
         sp.run([str(DTC/'fdtput'), '-t', 'u', str(dtb), charger, prop, str(value)], check=True)
     # Existing built-in DWC3 vbus_draw passes enumeration/reset/suspend votes.

@@ -86,11 +86,14 @@ def apply_phone_startup_fix(out, args, run):
     """A framework repair needs SYSTEM; boot/vendor alone cannot carry it."""
     source = args.phone_anr_system
     if source is None:
+        if getattr(args, 'phone_anr_diagnostics', False):
+            raise ValueError('--phone-anr-diagnostics requires --phone-anr-system')
         return None
     if args.release and source.resolve() != args.release_system.resolve():
         raise ValueError('--phone-anr-system must match --release-system for a release build')
     target = out / 'phone-anr'
-    run(['python3', '-B', HERE / 'phone-anr/build.py', '--system', source,
+    recipe = 'diagnostics.py' if getattr(args, 'phone_anr_diagnostics', False) else 'build.py'
+    run(['python3', '-B', HERE / 'phone-anr' / recipe, '--system', source,
          '--out', target], 'phone-anr.log')
     shutil.move(target / 'system.img', out / 'system.img')
     if args.release:
@@ -191,6 +194,8 @@ def main():
                         help='external private release key directory; prepare APEX keys before building')
     parser.add_argument('--phone-anr-system', '--integ-system', type=Path, default=integ_system_default(),
                         help='copy and fix the current v8 SYSTEM startup timer lifecycle; must also flash the resulting system.img')
+    parser.add_argument('--phone-anr-diagnostics', action='store_true',
+                        help='with --phone-anr-system: include server traces for fresh early-boot Phone ANRs; not an ANR repair')
     updates = parser.add_mutually_exclusive_group()
     updates.add_argument('--update-vibration', type=Path, help='incrementally replace vibration in an existing integrated pair')
     updates.add_argument('--update-suspend', type=Path, help='add suspend observability and watchdogd handoff to an existing integrated pair')

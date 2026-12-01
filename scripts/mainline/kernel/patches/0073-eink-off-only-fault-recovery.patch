@@ -1,0 +1,178 @@
+From: A9 development <dmayala@users.noreply.github.com>
+Subject: [PATCH] E Ink: allow off-only recovery of PMIC and DPU faults
+
+Keep immediate emergency rail removal and ordered power sequences. Preserve
+user permission gates, clear transient errors only after consumer shutdown,
+and let the display worker retry with backoff and a full Clear. No voltage,
+VCOM, waveform, temperature or discharge interval changes.
+
+--- a/drivers/regulator/fp9929a.c
++++ b/drivers/regulator/fp9929a.c
+@@ -37,9 +37,9 @@
+  *  - hard on-time limit: fp9929a.max_on_ms (1..600000, default 20000), counted
+  *    from the moment PWRUP is first raised (so it also covers a power-up
+  *    that stalls, e.g. in I2C). If the rails are still energized that long
+- *    afterwards, the work below runs the stock power-down and LATCHES a
+- *    fault: every power-up returns -EIO until the consumer completes a
+- *    normal disable, or 1 is written to
++ *    afterwards, the work below runs the stock power-down and records a
++ *    recoverable fault: every power-up returns -EIO until the consumer completes a
++ *    recovery, or 1 is written to
+  *    /sys/module/fp9929a/parameters/clear_fault. If a power-up is still
+  *    running (holding the lock), the work drops the pins itself under the
+  *    gate lock and that power-up fails instead of raising VCOM-EN;
+@@ -56,12 +56,12 @@
+  *  - panic: the notifier drives VCOM-EN low, waits 50 ms and drives PWRUP low
+  *    unconditionally, also in the middle of a power-up.
+  *  - emergency off: fp9929a_emergency_off() (exported; any context, also
+- *    hardirq/hrtimer: no lock, no sleep) closes the gate, LATCHES an
++ *    hardirq/hrtimer: no lock, no sleep) records an
+  *    emergency fault, drives VCOM-EN low at once and queues a highpri work
+  *    that 50 ms later, under the gate lock but without fp->lock (the caller
+  *    may be the one stuck holding it), drops VCOM-EN again and PWRUP. While
+  *    latched every power-up fails with -EIO, at entry and at every gate
+- *    check; only writing 1 to clear_fault clears it (-EBUSY while the drop
++ *    check; off-only consumer recovery or clear_fault clears it (-EBUSY while the drop
+  *    is still pending). For the a9_eink frame-progress interlock.
+  *  - power-good: sampled for logging only, as stock active_mode does.
+  *    Low, absent or unreadable PG never affects power-up, refresh or retry.
+@@ -878,7 +878,7 @@
+ 	WRITE_ONCE(fp->energized, false);
+ 	mutex_unlock(&fp9929a_gate_lock);
+ 	atomic_dec(&fp9929a_emerg_busy);
+-	dev_crit(fp->dev, "emergency off: PWRUP dropped; power-up refused until clear_fault\n");
++	dev_crit(fp->dev, "emergency off: PWRUP dropped; ready for consumer recovery\n");
+ }
+ 
+ /**
+@@ -886,9 +886,8 @@
+  * @why: reason, logged
+  *
+  * Callable from hardirq/hrtimer context: takes no lock and does not sleep
+- * (TLMM GPIOs do not sleep, as for the panic notifier). Closes the gate,
+- * latches the emergency fault (power-ups fail with -EIO until 1 is written
+- * to clear_fault), drives VCOM-EN low immediately and queues the PWRUP drop
++ * (TLMM GPIOs do not sleep, as for the panic notifier). Records an
++ * emergency (power-ups fail with -EIO until off-only consumer recovery), drives VCOM-EN low immediately and queues the PWRUP drop
+  * 50 ms later on system_highpri_wq. Repeated calls do not postpone it.
+  */
+ static void fp9929a_do_emergency_off(const char *why, bool starvation)
+@@ -900,7 +899,8 @@
+ 		atomic_cmpxchg(&fp9929a_emerg, 0, 2);
+ 	else
+ 		atomic_set(&fp9929a_emerg, 1);
+-	WRITE_ONCE(allow_power_on, false);
++	/* Emergency state already prevents every pin raise. Preserve the user's
++	 * permission: an explicit allow_power_on=0 must never be auto-reopened. */
+ 	if (!fp) {
+ 		pr_crit("fp9929a: emergency off (%s): no device bound, gate closed\n", why);
+ 		return;
+@@ -958,6 +958,49 @@
+ }
+ EXPORT_SYMBOL_GPL(fp9929a_recover_starvation);
+ 
++/* General consumer recovery, after its renderer and DRM pipeline stopped.
++ * No power-up, GPIO writes, gate changes or discharge timestamp changes.
++ * Device lock pins devm state; lock order remains device -> fp -> gate.
++ * A failed shutdown keeps returning busy; the consumer retries with backoff.
++ */
++int fp9929a_recover(struct device_node *np)
++{
++	struct i2c_client *client = of_find_i2c_device_by_node(np);
++	struct fp9929a *fp;
++	int ret = -ENODEV;
++
++	if (!client)
++		return ret;
++	device_lock(&client->dev);
++	if (!client->dev.driver || strcmp(client->dev.driver->name, "fp9929a"))
++		goto put;
++	fp = i2c_get_clientdata(client);
++	if (!fp)
++		goto put;
++	mutex_lock(&fp->lock);
++	mutex_lock(&fp9929a_gate_lock);
++	if (READ_ONCE(fp9929a_inst) != fp || client->dev.of_node != np)
++		goto unlock;
++	ret = -EBUSY;
++	if (fp->on || fp->energized || atomic_read(&fp9929a_inflight) ||
++	    atomic_read(&fp9929a_emerg_busy) ||
++	    gpiod_get_value_cansleep(fp->vcom_en) != 0 ||
++	    gpiod_get_value_cansleep(fp->pwrup) != 0)
++		goto unlock;
++	fp->forced_off = false;
++	WRITE_ONCE(fp->expired, false);
++	atomic_set(&fp9929a_emerg, 0);
++	ret = 0;
++unlock:
++	mutex_unlock(&fp9929a_gate_lock);
++	mutex_unlock(&fp->lock);
++put:
++	device_unlock(&client->dev);
++	put_device(&client->dev);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(fp9929a_recover);
++
+ /* Explicit consumer acknowledgement of a completed watchdog shutdown only.
+  * Unlike clear_fault this never clears an emergency, advances the manual
+  * clear generation, changes a gate, or drives a pin. The consumer must first
+--- a/include/linux/regulator/fp9929a.h
++++ b/include/linux/regulator/fp9929a.h
+@@ -61,6 +61,11 @@
+  * No gate, generation, emergency, pin or discharge-interval changes.
+  */
+ int fp9929a_watchdog_recover(struct device_node *np);
++/* Consumer joined renderer, DPMS-off completed: clear all transient faults
++ * only with rails/pins off and no power-up/emergency work in flight.
++ * Never changes permission gates or min_off_ms; 0 success, -EBUSY retry.
++ */
++int fp9929a_recover(struct device_node *np);
+ /*
+  * Read-only: VCOM_SETTING (reg 0x02) now, and the code this driver programs.
+  * -EAGAIN when the rails are off, -EPROBE_DEFER while unbound. Never writes;
+@@ -82,6 +87,7 @@
+ 
+ static inline int fp9929a_watchdog_kick(struct device_node *np) { return -ENODEV; }
+ static inline int fp9929a_watchdog_recover(struct device_node *np) { return -ENODEV; }
++static inline int fp9929a_recover(struct device_node *np) { return -ENODEV; }
+ 
+ static inline int fp9929a_read_vcom(struct device_node *np, u8 *now, u8 *programmed)
+ {
+--- a/drivers/gpu/drm/msm/msm_atomic.c
++++ b/drivers/gpu/drm/msm/msm_atomic.c
+@@ -13,8 +13,7 @@
+ #include "msm_gem.h"
+ #include "msm_kms.h"
+ 
+-/* Boot latch: wait_flush is void, so these errors do not reach the DRM
+- * return value. Recovery may read but never acknowledge this hard stop. */
++/* wait_flush is void: preserve its errors until consumer shutdown. */
+ static atomic_t msm_a9_wait_fault = ATOMIC_INIT(0);
+ 
+ void msm_a9_commit_fault(void)
+@@ -27,6 +26,14 @@
+ 	return atomic_read(&msm_a9_wait_fault);
+ }
+ EXPORT_SYMBOL_GPL(msm_a9_commit_faulted);
++
++/* Consumer only, after its producer/commits joined, DPMS-off succeeded and
++ * PMIC rails are confirmed off. A fresh modeset must precede any new drive. */
++void msm_a9_commit_recover(void)
++{
++	atomic_set(&msm_a9_wait_fault, 0);
++}
++EXPORT_SYMBOL_GPL(msm_a9_commit_recover);
+ 
+ /*
+  * Helpers to control vblanks while we flush.. basically just to ensure
+--- a/drivers/gpu/drm/msm/msm_kms.h
++++ b/drivers/gpu/drm/msm/msm_kms.h
+@@ -25,6 +25,7 @@
+ /* DPU completion failures are not returned by the void wait_flush hook. */
+ void msm_a9_commit_fault(void);
+ bool msm_a9_commit_faulted(void);
++void msm_a9_commit_recover(void);
+ 
+ struct msm_kms_funcs {
+ 	/* hw initialization: */

@@ -1,0 +1,11 @@
+--- a/gpt-utils/Android.bp
++++ b/gpt-utils/Android.bp
+@@ -6,7 +6,7 @@
+ cc_library {
+     name: "libgptutils.qti",
+     export_include_dirs: ["."],
+-    header_libs: ["generated_kernel_headers"],
++    // Generic Linux UAPI comes from the pinned bionic libc dependency.
+     recovery_available: true,
+     shared_libs: [
+         "libcutils",

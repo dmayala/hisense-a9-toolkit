@@ -1,0 +1,250 @@
+--- a/drivers/gpu/drm/bridge/tc358767.c
++++ b/drivers/gpu/drm/bridge/tc358767.c
+@@ -29,0 +30 @@
++#include <linux/of_graph.h>
+@@ -404,0 +406,2 @@
++	int a9_init_status, a9_id_ret, a9_last_ret;
++	u32 a9_starts, a9_failures, a9_failed_writes, a9_id, a9_init_us;
+@@ -1474 +1477,5 @@
+-
++	ktime_t start = ktime_get();
++
++	tc->a9_starts++;
++	tc->a9_failed_writes = 0;
++	WRITE_ONCE(tc->a9_init_status, -EINPROGRESS);
+@@ -1477,3 +1484,6 @@
+-		int r = regmap_read(tc->regmap, TC_IDREG, &id);
+-
+-		dev_info(tc->dev, "before init sequence: ID read %d, ID 0x%04x\n", r, id);
++		int r = regmap_read_bypassed(tc->regmap, TC_IDREG, &id);
++
++		tc->a9_id_ret = r;
++		tc->a9_id = id;
++
++		dev_info(tc->dev, "before init sequence: uncached ID read %d, ID 0x%04x\n", r, id);
+@@ -1490,0 +1501 @@
++			tc->a9_failed_writes++;
+@@ -1496 +1507,9 @@
+-	regcache_mark_dirty(tc->regmap);
++	regcache_drop_region(tc->regmap, 0, PLL_DBG);
++	if (err)
++		tc->a9_failures++;
++	tc->a9_init_us = min_t(s64, ktime_us_delta(ktime_get(), start), U32_MAX);
++	tc->a9_last_ret = err;
++	smp_store_release(&tc->a9_init_status, err);
++	dev_info(tc->dev, "a9-init: start %u failures %u failed_writes %u ret %d id_ret %d elapsed_us %u\n",
++		 tc->a9_starts, tc->a9_failures, tc->a9_failed_writes, err,
++		 tc->a9_id_ret, tc->a9_init_us);
+@@ -1544,0 +1564,2 @@
++	if (tc->init_seq)
++		smp_store_release(&tc->a9_init_status, -ENODATA);
+@@ -1641 +1662,2 @@
+-		tc_main_link_disable(tc);
++		if (!tc->init_seq)
++			tc_main_link_disable(tc);
+@@ -2014,0 +2037,39 @@
++
++/* Passive result of the last board-table start; never issues I2C. */
++int tc358767_a9_stream_status(struct device_node *panel);
++int tc358767_a9_stream_status(struct device_node *panel)
++{
++	struct device_node *np = of_graph_get_remote_node(panel, 0, 0);
++	struct drm_bridge *bridge;
++	struct tc_data *tc;
++	int ret = -ENODEV;
++
++	if (!np)
++		return ret;
++	bridge = of_drm_find_and_get_bridge(np);
++	of_node_put(np);
++	if (!bridge)
++		return ret;
++	if (bridge->funcs == &tc_dpi_bridge_funcs) {
++		tc = bridge_to_tc(bridge);
++		if (tc->init_seq && READ_ONCE(tc->a9_starts))
++			ret = smp_load_acquire(&tc->a9_init_status);
++	}
++	drm_bridge_put(bridge);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(tc358767_a9_stream_status);
++
++static ssize_t a9_init_show(struct device *dev, struct device_attribute *attr, char *buf)
++{
++	struct tc_data *tc = dev_get_drvdata(dev);
++
++	return sysfs_emit(buf, "starts %u failures %u stream_ret %d last_ret %d failed_writes %u id_ret %d id 0x%x init_us %u\n",
++		READ_ONCE(tc->a9_starts), READ_ONCE(tc->a9_failures),
++		smp_load_acquire(&tc->a9_init_status), READ_ONCE(tc->a9_last_ret),
++		READ_ONCE(tc->a9_failed_writes),
++		READ_ONCE(tc->a9_id_ret), READ_ONCE(tc->a9_id), READ_ONCE(tc->a9_init_us));
++}
++static DEVICE_ATTR_RO(a9_init);
++static struct attribute *tc_a9_attrs[] = { &dev_attr_a9_init.attr, NULL };
++static const struct attribute_group tc_a9_group = { .attrs = tc_a9_attrs };
+@@ -2553,0 +2615,3 @@
++/* Supplied by the paired A9 panel module. */
++extern int a9_eink_panel_pre_start(struct device_node *np, bool session);
++
+@@ -2622,0 +2687,7 @@
++	/* Board-mode reset is owned by the panel but keeps the old probe pulse. */
++	if (tc->init_seq) {
++		ret = a9_eink_panel_pre_start(tc->panel_bridge->of_node, false);
++		if (ret)
++			return dev_err_probe(dev, ret, "A9 bridge probe reset\n");
++	}
++
+@@ -2624 +2695,2 @@
+-	tc->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
++	tc->reset_gpio = tc->init_seq ? NULL :
++		devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
+@@ -2691 +2763 @@
+-	if (!tc->reset_gpio) {
++	if (!tc->reset_gpio && !tc->init_seq) {
+@@ -2740,0 +2813,7 @@
++	if (tc->init_seq) {
++		ret = devm_device_add_group(dev, &tc_a9_group);
++		if (ret) {
++			drm_bridge_remove(&tc->bridge);
++			return ret;
++		}
++	}
+--- a/drivers/gpu/drm/panel/panel-hisense-hlte556n-eink.c
++++ b/drivers/gpu/drm/panel/panel-hisense-hlte556n-eink.c
+@@ -37 +37,3 @@
+- * prepare = lines up, 10 ms, FP9929A on; unprepare = FP9929A off, mux low.
++ * pre-start = reset low, lines up, 10 ms, reset high BEFORE DSI host;
++ * prepare = FP9929A on AFTER DSI host;
++ * unprepare = reset low, FP9929A off, mux low.
+@@ -49,0 +52,2 @@
++#include <linux/of_graph.h>
++#include <linux/of_platform.h>
+@@ -59,0 +64,4 @@
++
++static bool stock_reset = true;
++module_param(stock_reset, bool, 0644);
++MODULE_PARM_DESC(stock_reset, "Reset bridge around each panel power session as stock does (default Y)");
+@@ -65 +73,2 @@
+-	struct gpio_desc *xon, *power, *xoe, *mode, *mux;
++	struct gpio_desc *xon, *power, *xoe, *mode, *mux, *reset;
++	bool reset_active, start_staged;
+@@ -101,0 +111,48 @@
++/* Called before DSI host startup, not from the late DRM panel prepare.
++ * session=false preserves the original TC probe reset, without enabling HV.
++ * session=true stages the stock power-on prefix; PMIC remains in prepare.
++ */
++static int a9_eink_pre_start(struct a9_eink *a9, bool session)
++{
++	int ret;
++
++	if (a9->powered)
++		return -EBUSY;
++	a9->start_staged = false;
++	if (!session) {
++		ret = gpiod_direction_output(a9->reset, 0);
++		if (ret)
++			return ret;
++		gpiod_set_value_cansleep(a9->reset, 1);
++		usleep_range(5000, 10000);
++		return 0;
++	}
++	if (!READ_ONCE(enable))
++		return -EPERM;
++	a9->reset_active = READ_ONCE(stock_reset);
++	if (a9->reset_active) {
++		ret = gpiod_direction_output(a9->reset, 0);
++		if (ret)
++			return ret;
++		a9_lines(a9, 1);
++		if (a9->mux)
++			gpiod_direction_output(a9->mux, 1);
++		usleep_range(10000, 10010);
++		ret = gpiod_direction_output(a9->reset, 1);
++		if (ret) {
++			if (a9->mux)
++				gpiod_set_value_cansleep(a9->mux, 0);
++			return ret;
++		}
++	} else {
++		/* Release a previous Y session before host start, without a pulse. */
++		ret = gpiod_direction_output(a9->reset, 1);
++		if (ret)
++			return ret;
++	}
++	a9->start_staged = true;
++	dev_info(a9->dev, "pre-start: stock_reset %d staged before DSI host; no HV\n",
++		 a9->reset_active);
++	return 0;
++}
++
+@@ -107,3 +164 @@
+-	if (!enable) {
+-		dev_warn(a9->dev,
+-			 "refusing to power the E Ink panel: boot with panel_hisense_hlte556n_eink.enable=1\n");
++	if (!READ_ONCE(enable))
+@@ -111,7 +166,15 @@
+-	}
+-
+-	a9_lines(a9, 1);
+-	if (a9->mux)
+-		gpiod_direction_output(a9->mux, 1);
+-	usleep_range(10000, 10010);
+-
++	/* A missing pre-host stage must never be repaired by resetting live DSI. */
++	if (!a9->start_staged) {
++		dev_err(a9->dev, "prepare refused: missing pre-host reset stage\n");
++		return -EPIPE;
++	}
++	a9->start_staged = false;
++	if (!a9->reset_active) {
++		/* N: original daily lines/settle after host start, no session reset. */
++		a9_lines(a9, 1);
++		if (a9->mux)
++			gpiod_direction_output(a9->mux, 1);
++		usleep_range(10000, 10010);
++	}
++	dev_info(a9->dev, "prepare: stock_reset %d pre-staged; FP9929A next\n",
++		 a9->reset_active);
+@@ -120,0 +184,2 @@
++		if (a9->reset_active)
++			gpiod_set_value_cansleep(a9->reset, 0);
+@@ -132,0 +198 @@
++	a9->start_staged = false;
+@@ -133,0 +200,5 @@
++		/* Stock post_unprepare asserts bridge reset before FP sleep. */
++		if (a9->reset_active)
++			gpiod_set_value_cansleep(a9->reset, 0);
++		dev_info(a9->dev, "unprepare: stock_reset %d; FP9929A off, then mux low\n",
++			 a9->reset_active);
+@@ -171,0 +243 @@
++	struct device_node *bridge;
+@@ -205,0 +278,10 @@
++	/* Existing bridge reset-gpios, no DT/boot update. TC leaves it to us. */
++	bridge = of_graph_get_remote_node(dev->of_node, 0, 0);
++	if (!bridge)
++		return -ENODEV;
++	a9->reset = devm_fwnode_gpiod_get_index(dev, of_fwnode_handle(bridge),
++					       "reset", 0, GPIOD_ASIS, "a9-bridge-reset");
++	of_node_put(bridge);
++	if (IS_ERR(a9->reset))
++		return dev_err_probe(dev, PTR_ERR(a9->reset), "bridge reset gpio\n");
++
+@@ -242,0 +325,18 @@
++/* Paired transport/bridge API. No global device pointer or probe-side HV. */
++int a9_eink_panel_pre_start(struct device_node *np, bool session);
++int a9_eink_panel_pre_start(struct device_node *np, bool session)
++{
++	struct platform_device *pdev = of_find_device_by_node(np);
++	int ret = -ENODEV;
++
++	if (!pdev)
++		return ret;
++	device_lock(&pdev->dev);
++	if (pdev->dev.driver == &a9_eink_driver.driver)
++		ret = a9_eink_pre_start(platform_get_drvdata(pdev), session);
++	device_unlock(&pdev->dev);
++	put_device(&pdev->dev);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(a9_eink_panel_pre_start);
++

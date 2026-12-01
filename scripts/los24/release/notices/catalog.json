@@ -1,0 +1,1417 @@
+{
+  "schema": 1,
+  "texts": [
+    {
+      "name": "kernel/deprecated/0BSD",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/deprecated/0BSD",
+      "sha256": "6b50bcee8c2f90c73558dee62e444dde54f3cea86ccfcea84aa8be60005e67b4",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/deprecated/0BSD"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/deprecated/CC0-1.0",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/deprecated/CC0-1.0",
+      "sha256": "c8a97e7369419869e2d60eab21a9f13bf293bfc33aed0de3c459644a8edd0c80",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/deprecated/CC0-1.0"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/deprecated/GFDL-1.1",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/deprecated/GFDL-1.1",
+      "sha256": "8f13a0664b7e0f30d7a9001f3ecd87d3dea7964559d08337ca1a4b129d9e0e0d",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/deprecated/GFDL-1.1"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/deprecated/GFDL-1.2",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/deprecated/GFDL-1.2",
+      "sha256": "e43e6da62a83b8bf96819ff1226151da373cb87f165cd538f405978a0a8c6b7a",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/deprecated/GFDL-1.2"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/deprecated/GPL-1.0",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/deprecated/GPL-1.0",
+      "sha256": "e72efc63ce52380f374733ec7a733f5c11efa3c1f2b0cb48a9c355868ee5b09c",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/deprecated/GPL-1.0"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/deprecated/ISC",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/deprecated/ISC",
+      "sha256": "cbdf535b99a9f4cb208c5495c6dd9a1f84104d83c03f8f0d98ee7a0c43805388",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/deprecated/ISC"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/deprecated/Linux-OpenIB",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/deprecated/Linux-OpenIB",
+      "sha256": "8ae20d34c2a74c85ae2760dd0034baf18e44bee3289b9b3a4fe46768b4ea2cd6",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/deprecated/Linux-OpenIB"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/deprecated/X11",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/deprecated/X11",
+      "sha256": "21115f2385035c1ceeda8820b7f050c89a30418457a5e2a5c6091f2545d40e44",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/deprecated/X11"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/deprecated/Zlib",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/deprecated/Zlib",
+      "sha256": "3b42160485d3d596ff8a4956958c4360dc55f1e2414c964aef0ad2d3c2a92abb",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/deprecated/Zlib"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/dual/Apache-2.0",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/dual/Apache-2.0",
+      "sha256": "7e4d3fba250d15e9e0afa380d4b611828fa2560cc8fdebe95bcf2f01a487de12",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/dual/Apache-2.0"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/dual/CC-BY-4.0",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/dual/CC-BY-4.0",
+      "sha256": "84d5ad08940d29065d8a6f062effa4204c2235c9f2487aa53748ed0a0a6cce86",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/dual/CC-BY-4.0"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/dual/CDDL-1.0",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/dual/CDDL-1.0",
+      "sha256": "490abf7869e4638fbb43df99a20e5683224617a6bf9ffd06971cb02b153e53c1",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/dual/CDDL-1.0"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/dual/MPL-1.1",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/dual/MPL-1.1",
+      "sha256": "ccbda1d2f0cfef821f39e1880aae9213c7933e07713ee638ad1fb02547c0b97b",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/dual/MPL-1.1"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/dual/copyleft-next-0.3.1",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/dual/copyleft-next-0.3.1",
+      "sha256": "28386705873e5eacf16b5d34dd06e58737a2c5a3622acda380a0f236c0a6d02a",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/dual/copyleft-next-0.3.1"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/exceptions/GCC-exception-2.0",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/exceptions/GCC-exception-2.0",
+      "sha256": "0dca50b78073055447d02e8f6ae4fa94c1d0e6d7fbb4c874c9db5eb960c8b3d4",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/exceptions/GCC-exception-2.0"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/exceptions/Linux-syscall-note",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/exceptions/Linux-syscall-note",
+      "sha256": "8e378ab93586eb55135d3bc119cce787f7324f48394777d00c34fa3d0be3303f",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/exceptions/Linux-syscall-note"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/preferred/BSD-2-Clause",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/preferred/BSD-2-Clause",
+      "sha256": "6313108c23efffa36948f8b2cff1560a5935373b527b0e1a837cc77e6ed1bacd",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/preferred/BSD-2-Clause"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/preferred/BSD-3-Clause",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/preferred/BSD-3-Clause",
+      "sha256": "7a83b1aeb460458db9a4bd521d7f237c45b1650f6e60ea5ffc71e49472454de3",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/preferred/BSD-3-Clause"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/preferred/BSD-3-Clause-Clear",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/preferred/BSD-3-Clause-Clear",
+      "sha256": "3f8a01d020e77c045e364c4681ee78c591041b7a38aa61972f689f4bc4cb5088",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/preferred/BSD-3-Clause-Clear"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/preferred/GPL-2.0",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/preferred/GPL-2.0",
+      "sha256": "8780e78a1a737e127f25a65f6d95269bffd36158dc261114de7859b490bfc5aa",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/preferred/GPL-2.0"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/preferred/LGPL-2.0",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/preferred/LGPL-2.0",
+      "sha256": "967792c8a6a57bbbc123a69fff6c3020af80b04623916b82ba721b0347e64433",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/preferred/LGPL-2.0"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/preferred/LGPL-2.1",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/preferred/LGPL-2.1",
+      "sha256": "fe482a156acd576ecc147de2b0bee8e97b7adb461afb11efaf4022b9e8e9a229",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/preferred/LGPL-2.1"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "kernel/preferred/MIT",
+      "path": "scripts/mainline/kernel/rc1/LICENSES/preferred/MIT",
+      "sha256": "323c587d0ccf10e376f8bf9a7f31fb4ca6078105194b42e0b1e0ee2bc9bde71f",
+      "source": {
+        "project": "Linux",
+        "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "path": "LICENSES/preferred/MIT"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "fonts/AtkinsonHyperlegible-OFL.txt",
+      "path": "scripts/los24/release/notices/texts/fonts/AtkinsonHyperlegible-OFL.txt",
+      "sha256": "f32d22b3908fcad2c86a74000614ec22e6a7f66ea7e867e616026a27aebdc143",
+      "source": {
+        "project": "device",
+        "path": "overlay-eink/fonts/OFL.txt",
+        "commit": "ce667ed4522126542ac179b5c9e54a280a758c90"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "fonts/Literata-OFL.txt",
+      "path": "scripts/los24/release/notices/texts/fonts/Literata-OFL.txt",
+      "sha256": "72ef68216a08669b2a977fe788a4aea6114636adbbe0bc6aa9192f63f8d400d0",
+      "source": {
+        "project": "device",
+        "path": "overlay-eink/fonts/Literata-OFL.txt",
+        "commit": "ce667ed4522126542ac179b5c9e54a280a758c90"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "integration/LICENSE-APACHE-2.0",
+      "path": "scripts/los24/release/notices/texts/integration/LICENSE-APACHE-2.0",
+      "sha256": "c427184344677d52cca709de947a42ea868894549b68772ff97f6c86a30046c8",
+      "source": {
+        "project": "device",
+        "path": "gsi/licenses/LICENSE-APACHE-2.0",
+        "commit": "ce667ed4522126542ac179b5c9e54a280a758c90"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "integration/LICENSE-MIT",
+      "path": "scripts/los24/release/notices/texts/integration/LICENSE-MIT",
+      "sha256": "f6f9a51f5452a899d848cf20f78f0949b5346bdfa3d1abb6cbf38c64b331ba08",
+      "source": {
+        "project": "device",
+        "path": "gsi/licenses/LICENSE-MIT",
+        "commit": "ce667ed4522126542ac179b5c9e54a280a758c90"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "mesa3d/LICENSE",
+      "path": "scripts/los24/release/notices/texts/mesa3d/LICENSE",
+      "sha256": "e3fc82324e3b87f0cb8ae5763c4874c7add7c6e0521e563a62aff978071da704",
+      "source": {
+        "project": "mesa3d",
+        "commit": "875160ed32cc5bc32777fa04870a0a57ed38c987",
+        "path": "LICENSE",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "mesa3d/docs/license.rst",
+      "path": "scripts/los24/release/notices/texts/mesa3d/docs/license.rst",
+      "sha256": "0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615",
+      "source": {
+        "project": "mesa3d",
+        "commit": "875160ed32cc5bc32777fa04870a0a57ed38c987",
+        "path": "docs/license.rst",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "mesa3d/licenses/Apache-2.0",
+      "path": "scripts/los24/release/notices/texts/mesa3d/licenses/Apache-2.0",
+      "sha256": "7e4d3fba250d15e9e0afa380d4b611828fa2560cc8fdebe95bcf2f01a487de12",
+      "source": {
+        "project": "mesa3d",
+        "commit": "875160ed32cc5bc32777fa04870a0a57ed38c987",
+        "path": "licenses/Apache-2.0",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "mesa3d/licenses/BSL-1.0",
+      "path": "scripts/los24/release/notices/texts/mesa3d/licenses/BSL-1.0",
+      "sha256": "9b9fea7520a816107fcac2598b7c0155222f16bc430e989706b22f4367f1df7d",
+      "source": {
+        "project": "mesa3d",
+        "commit": "875160ed32cc5bc32777fa04870a0a57ed38c987",
+        "path": "licenses/BSL-1.0",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "mesa3d/licenses/GPL-1.0-or-later",
+      "path": "scripts/los24/release/notices/texts/mesa3d/licenses/GPL-1.0-or-later",
+      "sha256": "8ff76f1528e6e4e9400c0f6b1f2d19d4979aaac3bcc44bb707a55389132825c4",
+      "source": {
+        "project": "mesa3d",
+        "commit": "875160ed32cc5bc32777fa04870a0a57ed38c987",
+        "path": "licenses/GPL-1.0-or-later",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "mesa3d/licenses/GPL-2.0-only",
+      "path": "scripts/los24/release/notices/texts/mesa3d/licenses/GPL-2.0-only",
+      "sha256": "6667ad4063569cd53b13500550d93fcd3dc11bcf82c5514296af013a0b720ba5",
+      "source": {
+        "project": "mesa3d",
+        "commit": "875160ed32cc5bc32777fa04870a0a57ed38c987",
+        "path": "licenses/GPL-2.0-only",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "mesa3d/licenses/MIT",
+      "path": "scripts/los24/release/notices/texts/mesa3d/licenses/MIT",
+      "sha256": "323c587d0ccf10e376f8bf9a7f31fb4ca6078105194b42e0b1e0ee2bc9bde71f",
+      "source": {
+        "project": "mesa3d",
+        "commit": "875160ed32cc5bc32777fa04870a0a57ed38c987",
+        "path": "licenses/MIT",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "mesa3d/licenses/SGI-B-2.0",
+      "path": "scripts/los24/release/notices/texts/mesa3d/licenses/SGI-B-2.0",
+      "sha256": "686bf035a1fd22076416fd3b90370ac67771e884bf57f55693d51f8ce7c710a7",
+      "source": {
+        "project": "mesa3d",
+        "commit": "875160ed32cc5bc32777fa04870a0a57ed38c987",
+        "path": "licenses/SGI-B-2.0",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "mesa3d/licenses/exceptions/Linux-Syscall-Note",
+      "path": "scripts/los24/release/notices/texts/mesa3d/licenses/exceptions/Linux-Syscall-Note",
+      "sha256": "9b4084655174654608fd037e9ddb4feeadfada01cd042e9c17b05aa7105b2b9f",
+      "source": {
+        "project": "mesa3d",
+        "commit": "875160ed32cc5bc32777fa04870a0a57ed38c987",
+        "path": "licenses/exceptions/Linux-Syscall-Note",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "libcamera/LICENSE",
+      "path": "scripts/los24/release/notices/texts/libcamera/LICENSE",
+      "sha256": "9070445837529b5794a486f82838e42db31b0db0e466160333089094e9680cf2",
+      "source": {
+        "project": "libcamera",
+        "commit": "3ab4b94ccdb390661317bdece4acbe0990caeb6c",
+        "path": "LICENSE",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "libcamera/COPYING.rst",
+      "path": "scripts/los24/release/notices/texts/libcamera/COPYING.rst",
+      "sha256": "e1d29c75dddc10752e2f6c2d8e089cb4d5711e7925827268c492290d7b3877b4",
+      "source": {
+        "project": "libcamera",
+        "commit": "3ab4b94ccdb390661317bdece4acbe0990caeb6c",
+        "path": "COPYING.rst",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "libcamera/LICENSES/Apache-2.0.txt",
+      "path": "scripts/los24/release/notices/texts/libcamera/LICENSES/Apache-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source": {
+        "project": "libcamera",
+        "commit": "3ab4b94ccdb390661317bdece4acbe0990caeb6c",
+        "path": "LICENSES/Apache-2.0.txt",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "libcamera/LICENSES/BSD-3-Clause.txt",
+      "path": "scripts/los24/release/notices/texts/libcamera/LICENSES/BSD-3-Clause.txt",
+      "sha256": "e11af671c491efac2f94c1d752bea92f4308ca2450c7d11e582e4b48c40e4de1",
+      "source": {
+        "project": "libcamera",
+        "commit": "3ab4b94ccdb390661317bdece4acbe0990caeb6c",
+        "path": "LICENSES/BSD-3-Clause.txt",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "libcamera/LICENSES/GPL-2.0+.txt",
+      "path": "scripts/los24/release/notices/texts/libcamera/LICENSES/GPL-2.0+.txt",
+      "sha256": "606aa26338f69ce178f1cbc648b7574aec4b5bbaeb20f4df36ff49010cb8fbbd",
+      "source": {
+        "project": "libcamera",
+        "commit": "3ab4b94ccdb390661317bdece4acbe0990caeb6c",
+        "path": "LICENSES/GPL-2.0-or-later.txt",
+        "qualification": "available source text, matching retained vendor binary recipe unproved",
+        "selected_via_symlink": "LICENSES/GPL-2.0+.txt",
+        "symlink_blob_sha256": "7bd50cbfc9edaaf655b4c71de488ec3edc6c65f085389f062d2783df2676c976"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "libcamera/LICENSES/GPL-2.0-only.txt",
+      "path": "scripts/los24/release/notices/texts/libcamera/LICENSES/GPL-2.0-only.txt",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "source": {
+        "project": "libcamera",
+        "commit": "3ab4b94ccdb390661317bdece4acbe0990caeb6c",
+        "path": "LICENSES/GPL-2.0-only.txt",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "libcamera/LICENSES/GPL-2.0-or-later.txt",
+      "path": "scripts/los24/release/notices/texts/libcamera/LICENSES/GPL-2.0-or-later.txt",
+      "sha256": "606aa26338f69ce178f1cbc648b7574aec4b5bbaeb20f4df36ff49010cb8fbbd",
+      "source": {
+        "project": "libcamera",
+        "commit": "3ab4b94ccdb390661317bdece4acbe0990caeb6c",
+        "path": "LICENSES/GPL-2.0-or-later.txt",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "libcamera/LICENSES/GPL-2.0.txt",
+      "path": "scripts/los24/release/notices/texts/libcamera/LICENSES/GPL-2.0.txt",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "source": {
+        "project": "libcamera",
+        "commit": "3ab4b94ccdb390661317bdece4acbe0990caeb6c",
+        "path": "LICENSES/GPL-2.0-only.txt",
+        "qualification": "available source text, matching retained vendor binary recipe unproved",
+        "selected_via_symlink": "LICENSES/GPL-2.0.txt",
+        "symlink_blob_sha256": "ad80f2e4afb947abdca7f1c00fc36e5aca71b2bb20f0842581ee101731e4acc7"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "libcamera/LICENSES/LGPL-2.1-or-later.txt",
+      "path": "scripts/los24/release/notices/texts/libcamera/LICENSES/LGPL-2.1-or-later.txt",
+      "sha256": "1ccf09bf2f598308df4bed9cd8e9657dc5cd0973d2800318f2e241486e2edf3f",
+      "source": {
+        "project": "libcamera",
+        "commit": "3ab4b94ccdb390661317bdece4acbe0990caeb6c",
+        "path": "LICENSES/LGPL-2.1-or-later.txt",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "libcamera/LICENSES/Linux-syscall-note.txt",
+      "path": "scripts/los24/release/notices/texts/libcamera/LICENSES/Linux-syscall-note.txt",
+      "sha256": "3f9e477523febab58de8b716ccfbcf02e6ef1c8e7728953905e8558637abe2a9",
+      "source": {
+        "project": "libcamera",
+        "commit": "3ab4b94ccdb390661317bdece4acbe0990caeb6c",
+        "path": "LICENSES/Linux-syscall-note.txt",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "libcamera/LICENSES/MIT.txt",
+      "path": "scripts/los24/release/notices/texts/libcamera/LICENSES/MIT.txt",
+      "sha256": "8f25018489d6fe0dec34a352314c38dc146247b7de65735790f4398a92afa84b",
+      "source": {
+        "project": "libcamera",
+        "commit": "3ab4b94ccdb390661317bdece4acbe0990caeb6c",
+        "path": "LICENSES/MIT.txt",
+        "qualification": "available source text, matching retained vendor binary recipe unproved"
+      },
+      "binary_assignment": "not inferred from the presence of this text"
+    },
+    {
+      "name": "ndk-r27/NOTICE",
+      "path": "/nix/store/f2n16g0sj97brhnfvj6wavpgv0qix94b-android-sdk-ndk-27.0.12077973/libexec/android-sdk/ndk/27.0.12077973/NOTICE",
+      "sha256": "4d5224d1c0b54ffa88b0dc0088191638fdbb7227835095dfb98f7f66b416a323",
+      "source": {
+        "project": "Android NDK27.0.12077973",
+        "kind": "complete immutable SDK runtime/toolchain notices; not a claim all NDK components are linked"
+      }
+    },
+    {
+      "name": "ndk-r27/NOTICE.toolchain",
+      "path": "/nix/store/f2n16g0sj97brhnfvj6wavpgv0qix94b-android-sdk-ndk-27.0.12077973/libexec/android-sdk/ndk/27.0.12077973/NOTICE.toolchain",
+      "sha256": "cbe3237be53c0a819f8df6aac5358fdee848eee3b6571b4e2ca20767ebd7465e",
+      "source": {
+        "project": "Android NDK27.0.12077973",
+        "kind": "complete immutable SDK runtime/toolchain notices; not a claim all NDK components are linked"
+      }
+    },
+    {
+      "name": "owned/scripts/mainline/bluetooth/a9-bt-identity.c",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/mainline/bluetooth/a9-bt-identity.c",
+      "sha256": "169f4e5a75fc933731fb398fd1c5a1bbe34f589d1568896c7238e23cfb6179cf",
+      "source": {
+        "project": "A9",
+        "path": "scripts/mainline/bluetooth/a9-bt-identity.c",
+        "build_receipt": "RC1-A r7 result.json outputs and gate-build.log/mount-build.log",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "owned/scripts/los24/runtime-identity/a9-owner-mount.c",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/los24/runtime-identity/a9-owner-mount.c",
+      "sha256": "35b8de865f1dacd317c28cd0c8e46334202ac9ee4f5fc7e48185ddd4137a1d65",
+      "source": {
+        "project": "A9",
+        "path": "scripts/los24/runtime-identity/a9-owner-mount.c",
+        "build_receipt": "RC1-A r7 result.json outputs and gate-build.log/mount-build.log",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "owned/scripts/mainline/wifi/lifetime.c",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/mainline/wifi/lifetime.c",
+      "sha256": "15eaa27c705e113215a8a658e05d17035558108fbf3649faf59074ccbcb5b705",
+      "source": {
+        "project": "A9",
+        "path": "scripts/mainline/wifi/lifetime.c",
+        "build_receipt": "R128 render-result.json + render-vendor.py",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "owned/scripts/mainline/usb/udc-state-monitor.c",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/mainline/usb/udc-state-monitor.c",
+      "sha256": "907a5f3b2bcb29a9159839a40599889a73a6cd33ede50bb7e1f22d2b76c3a4f9",
+      "source": {
+        "project": "A9",
+        "path": "scripts/mainline/usb/udc-state-monitor.c",
+        "build_receipt": "R128 render-result.json + render-vendor.py",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "owned/scripts/mainline/audio/output/a9-audio-route.c",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/mainline/audio/output/a9-audio-route.c",
+      "sha256": "d22c8ea16533b88bbfb6a0988b57923e6d95ded1a66f17948cfa9866a958bb20",
+      "source": {
+        "project": "A9",
+        "path": "scripts/mainline/audio/output/a9-audio-route.c",
+        "build_receipt": "bridge-r2-full/source.json + overlay.json",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "owned/scripts/mainline/audio/output/a9-audio-memfd.c",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/mainline/audio/output/a9-audio-memfd.c",
+      "sha256": "b7e6736ff24d6f28e813d54c2d7afc709d82db434d65798963ecd99876e26d1e",
+      "source": {
+        "project": "A9",
+        "path": "scripts/mainline/audio/output/a9-audio-memfd.c",
+        "build_receipt": "bridge-r2-full/source.json + overlay.json",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "owned/scripts/mainline/audio/output/a9-audio-period.h",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/mainline/audio/output/a9-audio-period.h",
+      "sha256": "8129035633e0a0c6418b21c44dce6e02c53dab9d82e6322fe982b8e57bb5dd5f",
+      "source": {
+        "project": "A9",
+        "path": "scripts/mainline/audio/output/a9-audio-period.h",
+        "build_receipt": "bridge-r2-full/source.json + overlay.json",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "owned/scripts/mainline/wifi/sandbox.c",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/mainline/wifi/sandbox.c",
+      "sha256": "d09e9cdb1cb870c2fdacd8d04862efc504cb1be6538b80e6fca9f997d230caa2",
+      "source": {
+        "project": "A9",
+        "path": "scripts/mainline/wifi/sandbox.c",
+        "build_receipt": "wifi-build-manifest.json",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "owned/scripts/mainline/wifi/sandbox-policy.h",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/mainline/wifi/sandbox-policy.h",
+      "sha256": "d5a735000e7cdd7a27a7212135eb1ec7dc8f21dbb75d73d11d3651d126829aa5",
+      "source": {
+        "project": "A9",
+        "path": "scripts/mainline/wifi/sandbox-policy.h",
+        "build_receipt": "wifi-build-manifest.json",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "owned/scripts/mainline/wifi/postexec.c",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/mainline/wifi/postexec.c",
+      "sha256": "bfe673347dea06c4465bb036240cc6ccadaecd172448cd376a4714f8cc18cf09",
+      "source": {
+        "project": "A9",
+        "path": "scripts/mainline/wifi/postexec.c",
+        "build_receipt": "wifi-build-manifest.json",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "owned/scripts/mainline/wifi/sha256.h",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/mainline/wifi/sha256.h",
+      "sha256": "dc2399a6085ffc2a3532d973ca3630ebd678839d1dd03ad63b2e3d0b037c7bda",
+      "source": {
+        "project": "A9",
+        "path": "scripts/mainline/wifi/sha256.h",
+        "build_receipt": "wifi-build-manifest.json",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "owned/scripts/mainline/cameras/a9-camcap.c",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/mainline/cameras/a9-camcap.c",
+      "sha256": "acdef6761c2593e42313dfddd86d6f2a0cd4b10784db10bad14ac6c18cae7cd6",
+      "source": {
+        "project": "A9",
+        "path": "scripts/mainline/cameras/a9-camcap.c",
+        "build_receipt": "integrated-build.json",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "owned/scripts/mainline/qseecom/diagnostics/attest-fs.c",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/mainline/qseecom/diagnostics/attest-fs.c",
+      "sha256": "d6818f094dfaac1a8d20aeb965e2ed5b64dcf1701127afa283a043d90d8e3ee9",
+      "source": {
+        "project": "A9",
+        "path": "scripts/mainline/qseecom/diagnostics/attest-fs.c",
+        "build_receipt": "build.json",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "owned/scripts/mainline/qseecom/diagnostics/backend-fs.c",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/mainline/qseecom/diagnostics/backend-fs.c",
+      "sha256": "f7c9da2326b066cfaa08866ca469fb2f59a44848a6ea94412615ea66bb54877d",
+      "source": {
+        "project": "A9",
+        "path": "scripts/mainline/qseecom/diagnostics/backend-fs.c",
+        "build_receipt": "build.json",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "owned/scripts/mainline/qseecom/diagnostics/attest-fs.map",
+      "path": "scripts/los24/release/notices/texts/owned/scripts/mainline/qseecom/diagnostics/attest-fs.map",
+      "sha256": "02af76e5d97f13982c750d75745991402513c8281b3f79c6c3782d53a3b02dea",
+      "source": {
+        "project": "A9",
+        "path": "scripts/mainline/qseecom/diagnostics/attest-fs.map",
+        "build_receipt": "build.json",
+        "qualification": "source hash/revision matched to recorded installed output"
+      }
+    },
+    {
+      "name": "cuttlefish15581820/8cb1278685d2eec16b511069917a0874.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "8cb1278685d2eec16b511069917a0874",
+      "sha256": "aaa09e7f5c70db5c1d8f4493c8b961b353cd23fbb2790a1e6776b5e45d8ff283",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/e6a2c5797fa9142572801c88677232fa.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "e6a2c5797fa9142572801c88677232fa",
+      "sha256": "0e70cd44df06d53c7f792d5e638729f85ad51d69a8198f3a41fce9ceb06ff593",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/3b83ef96387f14655fc854ddc3c6bd57.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "3b83ef96387f14655fc854ddc3c6bd57",
+      "sha256": "d019764445a35388d02cb2b6a4a21cc656a4dc4f9d17a4de4dcdf1db74f5ea7b",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/135624eef03e1f1101b9ba9ac9b5fffd.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "135624eef03e1f1101b9ba9ac9b5fffd",
+      "sha256": "de0ac32bc8c138556cf4d27ad442bb80979e97a87a50e7ff4c13da6502755f22",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/386b770791ed918f805902706b7a5a72.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "386b770791ed918f805902706b7a5a72",
+      "sha256": "b43ebbacd1fe4f150573278dccbf0a2486602813110ff5d0365effae521eaa54",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/9645f39e9db895a4aa6e02cb57294595.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "9645f39e9db895a4aa6e02cb57294595",
+      "sha256": "8d8483a535d67c9b21f8409c43ce0aae0ea5314efb1ed127b04833ad9337916a",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/c1a3ff0b97f199c7ebcfdd4d3fed238e.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "c1a3ff0b97f199c7ebcfdd4d3fed238e",
+      "sha256": "2fd48914312be69be621ba6a30029e36d54f7c365b4d01c723ccc70cfe37691c",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/e832036c59491b20e1665b084eaee6cf.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "e832036c59491b20e1665b084eaee6cf",
+      "sha256": "4d4b8202f0c55dfb64c6472621b167e1ddd7ad82c5b08d1bdd808f8231578f0c",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/c2e38bc8629eac247a73b65c1548b2f0.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "c2e38bc8629eac247a73b65c1548b2f0",
+      "sha256": "cea8e444850bf643beb76aff9b1662eebb9ad024754737f94012ac033e39b410",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/b9257785fc4f3803a4b71b76c1412729.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "b9257785fc4f3803a4b71b76c1412729",
+      "sha256": "6e5c8efdcfd7ac67d3f892a1424fe9bb81adbbc3ddfa477d21138594b1d6b740",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/8c75f2b4df47a77f9445315a9500cd1c.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "8c75f2b4df47a77f9445315a9500cd1c",
+      "sha256": "23e990aa74d15b112695e420a8ef8336b4982a72f0e6baa2a624e037fe0e0cc7",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/eff3f76350f52a99a3df5eec6b79c02a.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "eff3f76350f52a99a3df5eec6b79c02a",
+      "sha256": "6b1c95759b8937b41f28a5ff30dcc562e8f9d098487d74a33fea58c3b131de87",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/37b5762e07f0af8c74ce80a8bda4266b.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "37b5762e07f0af8c74ce80a8bda4266b",
+      "sha256": "fd0d8dc96b1e376c36885c9681490ba9f59a0304a5eac8c464eaa906770b33a5",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/df52c6edb7adc22e533b2bacc3bd3915.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "df52c6edb7adc22e533b2bacc3bd3915",
+      "sha256": "e17498a02a538952da324f48ef59b0ddbcf74122f7738bcaf95a16868d2b360d",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/6e944c6e89aae013d84539db125275ba.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "6e944c6e89aae013d84539db125275ba",
+      "sha256": "c822288d0e7a5a3965530afd5b343e0dacd8ab4511910640d27b31b5983f05dd",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/17789b29cef915d864b4adfdf30fdc2f.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "17789b29cef915d864b4adfdf30fdc2f",
+      "sha256": "9de23643ae11af43cfa1c0613d40538c3810827a5d1a78a2b65713c8a22e0a6f",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/5d73c165a0f9e86a1342f32d19ec5926.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "5d73c165a0f9e86a1342f32d19ec5926",
+      "sha256": "43b0e168db198e346513983b38f680a928ad76084e72c4d4a88c6b663d3f0a14",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/0131a611be3a37729f61e0b26319da57.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "0131a611be3a37729f61e0b26319da57",
+      "sha256": "b5a8733d858b086bf7135514476358972f4be735246c1de648974f8d11587a0a",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/c0c9924c5c63b4834b8b1959816c8e3b.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "c0c9924c5c63b4834b8b1959816c8e3b",
+      "sha256": "afd3c8f4c4f9848af6723b4bfa28e18e785f0e0dd476cc2d218549d777174511",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/a9ccdf13ce0384279e6288a04ea1895c.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "a9ccdf13ce0384279e6288a04ea1895c",
+      "sha256": "2b8ece255c633af86576c006a787ad05e92d914d864e20112c4067ac52e9f0a8",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/578fa9fabdbf1b10a209eed43b898514.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "578fa9fabdbf1b10a209eed43b898514",
+      "sha256": "9910bf4c5ddb4b6f3e432ae8cfae21e310a0d85cae3876a9cb8ea4218f98fc33",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/78659a599b9325da368f2f1eb88f19c7.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "78659a599b9325da368f2f1eb88f19c7",
+      "sha256": "aa13693702606eb0c904d6997ecfab9e02f800ca579ab8fe11ae5c0b1a672e81",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/a9d06b8ff299661d15e261a1a43fe1bd.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "a9d06b8ff299661d15e261a1a43fe1bd",
+      "sha256": "5d8887eb9e320f4c2ba94d2ab18054d47ae91efdf7d7553395140c2c0cab89cd",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/2297f1fc5d91aa55090c2fe11c064a84.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "2297f1fc5d91aa55090c2fe11c064a84",
+      "sha256": "596a711500930b54d73dd89f19f06cc0ebfdc3a5ca4a65c836045a038dbd7099",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/ae212ff39a256df0ae00ddad84b8e4d1.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "ae212ff39a256df0ae00ddad84b8e4d1",
+      "sha256": "4ea4db105a19329ef7e218865809e6102599968018be86c2afbca172186dbed7",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/6e8f86c68c0e1c4e5d3adf6d19cfd31a.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "6e8f86c68c0e1c4e5d3adf6d19cfd31a",
+      "sha256": "bbef7f554901901fa3ca2a872f22d31f3dcc388326a5b72bdc6d361bd5a25b1b",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/6553f4761e321f456cf3df6e01369579.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "6553f4761e321f456cf3df6e01369579",
+      "sha256": "53a64c97c534b3052f2ca29db8198727c4937aa96d895793644514db4dc51a92",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/72f855f00b364ec8bdc025e1a36b39c3.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "72f855f00b364ec8bdc025e1a36b39c3",
+      "sha256": "98cefa82ef8d3d97463297dcb22eea9aad68d48befcc4974c6c5f734df57b44f",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/4a2c3b48b6b64ebe4744e4d0b71befa6.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "4a2c3b48b6b64ebe4744e4d0b71befa6",
+      "sha256": "453c557cade92fc9e1bb21ffe070d79572c72c192aef3f860139a0b69a1d0556",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/1529452d125314f6c85e8988ec036097.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "1529452d125314f6c85e8988ec036097",
+      "sha256": "8f755c911c68efba50fdd989de71cc9067bf791e8307c45633c8ae22607d75d0",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/ad296492125bc71530d06234d9bfebe0.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "ad296492125bc71530d06234d9bfebe0",
+      "sha256": "7754bed83d43f74d1156284cf7d90bbc94bb2b85035ac50b457de1becaaa9bdc",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/6ea91368c1bbdf877159435572b931f5.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "6ea91368c1bbdf877159435572b931f5",
+      "sha256": "515075907577a41b7991207a74f99d0c6bf2d03e0d92ba666d5af8e8f1fb68e3",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/a111d47497d3bb49e04eef71377eb8ba.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "a111d47497d3bb49e04eef71377eb8ba",
+      "sha256": "c8d3db7be34c92bf75845ed0e9297ba5daf82432b5f5863971cead0afa5a9cb2",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/17f20574c0b154d12236d5fbe964f549.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "17f20574c0b154d12236d5fbe964f549",
+      "sha256": "57bf0d99d09d5545f816b823b7d1aba16b76ea841410e41e440711d6d5e3267c",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/c41beda0237e9a68f7a177597a8c88aa.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "c41beda0237e9a68f7a177597a8c88aa",
+      "sha256": "65233b4ecdaf4739efb713f30cc07fd5d2469b3873739db3fe1a4c2ab36533c1",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/b19e74d6f6a81affc1789d12627b7af0.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "b19e74d6f6a81affc1789d12627b7af0",
+      "sha256": "110763b7e54b69ab658eb87ad0f6af7396f4b762b0fda3c67a3ce883ab36749d",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/d5b04755015be901744a78cc30d390d4.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "d5b04755015be901744a78cc30d390d4",
+      "sha256": "4af889469c92769e85c929d365c64b61585cebb1413f4c9478cd2279416d2c1c",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/938d2fbcf65c06a06f9778a816b26c5a.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "938d2fbcf65c06a06f9778a816b26c5a",
+      "sha256": "4068dceee375b7f8749433c93d24e4fd946815df51dc643ece61c60fb1eaabad",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/1890bf89a18f8339491894a0b45428bf.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "1890bf89a18f8339491894a0b45428bf",
+      "sha256": "7c2459af95323f87e0b9df5e188964707f7243beb6b9e27ddac8b4297c53844b",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/72b172d7fd331668694ae8ff7b3521af.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "72b172d7fd331668694ae8ff7b3521af",
+      "sha256": "1d4517a03206b98bff831c5a59ed86e03d559d33b49274bb3599daa0562783fa",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/2909fcf6f09ffff8430463d91c08c4e1.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "2909fcf6f09ffff8430463d91c08c4e1",
+      "sha256": "3f3504853b40fa5feb6c8fac0c48e9766e2b0eb8388b9c7913a94a41bfb8f4bb",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/85553877c1540ed29f793b9a71c1eb6c.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "85553877c1540ed29f793b9a71c1eb6c",
+      "sha256": "5059cee0ad68abd66c78d1d9852fdd30f29083eaf91d7595bcfbec7a28e6951e",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/4b365c2155d66e550e1447075d6744a5.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "4b365c2155d66e550e1447075d6744a5",
+      "sha256": "6d34d87d9cf802ab5e9bd6c321a0f8d3abf1cdd0c8edd5fe8620a0e82e71ad4e",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/464282cfb405b005b9637f11103a7325.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "464282cfb405b005b9637f11103a7325",
+      "sha256": "d7e28714ebee6f413132ba8fe8ef36e1241cdfd57365ce6ae16b3c8950559aaf",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "cuttlefish15581820/5adc94605a1f7a797a9a834adbe335e3.txt",
+      "container_path": "/home/user/A9-build/mainline/android/dl/cf_arm64_x/tf/VENDOR/etc/NOTICE.xml.gz",
+      "container_sha256": "36a3fe3cd03eaa4af7765c285233508db3e286b2781dd9dfe3de6340a9ea10fe",
+      "content_id": "5adc94605a1f7a797a9a834adbe335e3",
+      "sha256": "e13a4595d0a7a136b8ac01c1b9641b8429cb2e743b17befced8eeb5a1fe6110a",
+      "source": {
+        "project": "AOSP Cuttlefish15581820",
+        "target_files_sha256": "c39a1a06f16648623f97171c297fce00b9ff1e8539b3aefd83ceb6634b1d43cb",
+        "notice_path": "VENDOR/etc/NOTICE.xml.gz",
+        "xml_formfeeds_presented_as_newlines": true
+      }
+    },
+    {
+      "name": "kernel/COPYING",
+      "path": "scripts/los24/release/notices/texts/kernel/COPYING",
+      "sha256": "fb5a425bd3b3cd6071a3a9aff9909a859e7c1158d54d32e07658398cd67eb6a0",
+      "source": {
+        "project": "Linux",
+        "path": "COPYING",
+        "upstream_commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+        "qualification": "copied read-only from RC1-G r2 public-source materialization; build qualification pending"
+      }
+    },
+    {
+      "name": "project/NOTICE",
+      "path": "scripts/los24/release/notices/texts/project/NOTICE",
+      "sha256": "9c479ee176b362cf97d1f87e3ebf5e5d7ae7cf11a46e4db32edbb2ade7717b7a",
+      "source": {
+        "project": "Hisense A9 release integration",
+        "authorization": "RC1-H3 coordinator project-licence assignment"
+      }
+    },
+    {
+      "name": "public-linux-firmware/LICENSE.qcom",
+      "path": "scripts/los24/release/notices/texts/public-linux-firmware/LICENSE.qcom",
+      "sha256": "be904cd28cb292b80cdb6cf412ab0d9159d431671e987ad433c1f62e0988a9bc",
+      "source": {
+        "tag": "20250917",
+        "url": "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-20250917.tar.xz",
+        "archive_sha256": "120575b756915a11e736f599316a756b6a29a76d6135ad86208868b21c58fb75",
+        "member": "LICENSE.qcom"
+      }
+    },
+    {
+      "name": "public-linux-firmware/qcom/NOTICE.txt",
+      "path": "scripts/los24/release/notices/texts/public-linux-firmware/qcom/NOTICE.txt",
+      "sha256": "fa43e1b9a13b341a07adca9dbe73d0f9072d7966fdfe811c01f0dd2872d7309a",
+      "source": {
+        "tag": "20250917",
+        "url": "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-20250917.tar.xz",
+        "archive_sha256": "120575b756915a11e736f599316a756b6a29a76d6135ad86208868b21c58fb75",
+        "member": "qcom/NOTICE.txt"
+      }
+    },
+    {
+      "name": "public-linux-firmware/WHENCE.adreno",
+      "path": "scripts/los24/release/notices/texts/public-linux-firmware/WHENCE.adreno",
+      "sha256": "f907fcd833143cdeb9b9dc2911cae6f3bf76d8328064c8f51a0c46ad9e49b446",
+      "source": {
+        "tag": "20250917",
+        "url": "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-20250917.tar.xz",
+        "archive_sha256": "120575b756915a11e736f599316a756b6a29a76d6135ad86208868b21c58fb75",
+        "member": "WHENCE.adreno"
+      }
+    },
+    {
+      "name": "public-linux-firmware/WHENCE.ath10k",
+      "path": "scripts/los24/release/notices/texts/public-linux-firmware/WHENCE.ath10k",
+      "sha256": "f97589be776f41d3ecebd2f2666b3f2773564ef275127c0e8cb5ef75f7e7e19c",
+      "source": {
+        "tag": "20250917",
+        "url": "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-20250917.tar.xz",
+        "archive_sha256": "120575b756915a11e736f599316a756b6a29a76d6135ad86208868b21c58fb75",
+        "member": "WHENCE.ath10k"
+      }
+    }
+  ],
+  "unresolved_components": [
+    {
+      "component": "explicit policy exceptions",
+      "paths": [
+        "/vendor/bin/diag-router",
+        "/vendor/bin/qrtr-lookup",
+        "/vendor/bin/rmtfs",
+        "/vendor/bin/tqftpserv",
+        "/vendor/etc/a9-wifi/session/tools/iw",
+        "/vendor/firmware/regulatory.db",
+        "/vendor/firmware/regulatory.db.p7s",
+        "/vendor/lib64/a9-camera/libcamera.so",
+        "/vendor/lib64/egl/libEGL_mesa.so",
+        "/vendor/lib64/egl/libGLESv1_CM_mesa.so",
+        "/vendor/lib64/egl/libGLESv2_mesa.so",
+        "/vendor/lib64/hw/camera.default.so",
+        "/vendor/lib64/hw/vulkan.adreno.so",
+        "/vendor/lib64/libcamera/ipa/ipa_soft_simple.so",
+        "/vendor/lib64/libgallium_dri.so",
+        "/vendor/libexec/libcamera/soft_ipa_proxy",
+        "/vendor/share/libcamera/ipa/simple/hi556.yaml",
+        "/vendor/share/libcamera/ipa/simple/hi846.yaml",
+        "/vendor/share/libcamera/ipa/simple/imx576_a6l.yaml",
+        "/vendor/share/libcamera/ipa/simple/s5k3t1.yaml",
+        "/vendor/share/libcamera/ipa/simple/uncalibrated.yaml"
+      ],
+      "gap": "not classifiable as kernel/LOS producer/owner OEM/project Apache; coordinator decision required"
+    }
+  ],
+  "font_policy": "both exact OFL texts and installed font consumers are checked in final SYSTEM",
+  "generated_system_notice": "AOSP Makefile default enabled unless DISABLE_NOTICE_XML_GENERATION is nonempty; all3 final XMLs and native target-files bytes must match",
+  "no_blanket_relicensing": true,
+  "owner_supplied_policy": "RC1-D selected owner inputs are not redistributed; provenance in owner-inputs.json; no claim to license them; public archive hash gate must PASS independently",
+  "rc1h3_policy": "Four distribution buckets; pending RC1-G and native LOS compliance are release dependencies, not reconstructed per-file archaeology",
+  "public_linux_firmware": {
+    "tag": "20250917",
+    "archive_sha256": "120575b756915a11e736f599316a756b6a29a76d6135ad86208868b21c58fb75",
+    "status": "verified-upstream-collection"
+  }
+}

@@ -1,0 +1,1086 @@
+{
+  "schema": 1,
+  "input_sha256": "2478b0dff0c9002d2e93e4bfd8e0cc85f2e6a2b0383fef8a28c2b884bc7ffca0",
+  "input_rows": 71,
+  "complete_rows": 70,
+  "base_source_commit": "d083c71efbcbd7fa44dbc4da53c4a622eb61074c",
+  "base_vendor_sha256": "65f4097e6c86492f277b985f72dbc2c247cfd3222d8e7fd0f704ab354da4e35c",
+  "hardware_baseline": "Coordinator confirms MPSS AVC gone, hotspot works, station reconnects; worker performed no device action",
+  "categories": {
+    "a": "expected/optional/security-boundary; keep denied",
+    "b": "minimal typed read/metadata access; exact-path gaps explicitly held",
+    "c": "stop or correct the initiating source access"
+  },
+  "counts": {
+    "a": 38,
+    "b": 23,
+    "c": 10
+  },
+  "build_run": false,
+  "policy_compiled": false,
+  "rows": [
+    {
+      "id": 1,
+      "hits": 310,
+      "subject": "a9ml_gpu",
+      "target": "default_prop",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "u:object_r:default_prop:s0",
+      "category": "b",
+      "status": "prepared",
+      "reason": "Mesa optional option fallback reads three unlabeled namespaces. Add read-only labels for debug.mesa., mesa. and vendor.mesa.; preserve default_prop denial. The area-only record does not identify individual keys, so source attribution is an inference, not a per-key runtime trace.",
+      "evidence": "external/mesa3d/src/util/os_misc.c:175-201; vendor_property_contexts; boot8-r4-runtime.cil"
+    },
+    {
+      "id": 2,
+      "hits": 13,
+      "subject": "platform_app",
+      "target": "sysfs",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "uevent",
+      "category": "b",
+      "status": "held-for-resolved-path",
+      "reason": "Functional graphics metadata candidate, but generic sysfs + basename uevent is insufficient to identify a leaf. Existing three DRM uevent labels do not cover the reported file. Keep generic app sysfs reads denied; exact new label requires resolved path from existing coordinator evidence. No guessed genfs path or blanket sysfs grant.",
+      "evidence": "r3/hw-avc-denials.txt; existing a9ml_drm_metadata_reader/genfscon rules; async path request to Claude"
+    },
+    {
+      "id": 3,
+      "hits": 12,
+      "subject": "platform_app",
+      "target": "sysfs",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "uevent",
+      "category": "b",
+      "status": "held-for-resolved-path",
+      "reason": "Functional graphics metadata candidate, but generic sysfs + basename uevent is insufficient to identify a leaf. Existing three DRM uevent labels do not cover the reported file. Keep generic app sysfs reads denied; exact new label requires resolved path from existing coordinator evidence. No guessed genfs path or blanket sysfs grant.",
+      "evidence": "r3/hw-avc-denials.txt; existing a9ml_drm_metadata_reader/genfscon rules; async path request to Claude"
+    },
+    {
+      "id": 4,
+      "hits": 8,
+      "subject": "hal_camera_default",
+      "target": "shell_test_data_file",
+      "class": "dir",
+      "permissions": [
+        "search"
+      ],
+      "object": "tests",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Camera proxy probes outside its vendor resources into shell/test/data-root directories. These are not a legitimate camera resource path. Keep denied; do not expose shell test trees or enumerate /data. IPA vendor module/proxy/config paths are already explicit. Exact probe caller is not established by this dedup file.",
+      "evidence": "integration/etc/init/init.a9-camera.rc:26-28; libcamera ipa_manager.cpp and ipa_proxy.cpp resource fallback code"
+    },
+    {
+      "id": 5,
+      "hits": 8,
+      "subject": "shell",
+      "target": "qemu_sf_lcd_density_prop",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "u:object_r:qemu_sf_lcd_density_prop:s0",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "uiautomator/framework legacy emulator-density fallback is qualification tooling, not production hardware configuration. ro.sf.lcd_density is the actual device configuration; do not expose qemu property to shell merely to silence tests.",
+      "evidence": "framework display configuration fallback; vendor-properties.json ro.sf.lcd_density; supplied comm=uiautomator"
+    },
+    {
+      "id": 6,
+      "hits": 6,
+      "subject": "platform_app",
+      "target": "sysfs",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "uevent",
+      "category": "b",
+      "status": "held-for-resolved-path",
+      "reason": "Functional graphics metadata candidate, but generic sysfs + basename uevent is insufficient to identify a leaf. Existing three DRM uevent labels do not cover the reported file. Keep generic app sysfs reads denied; exact new label requires resolved path from existing coordinator evidence. No guessed genfs path or blanket sysfs grant.",
+      "evidence": "r3/hw-avc-denials.txt; existing a9ml_drm_metadata_reader/genfscon rules; async path request to Claude"
+    },
+    {
+      "id": 7,
+      "hits": 6,
+      "subject": "system_app",
+      "target": "graphics_device",
+      "class": "chr_file",
+      "permissions": [
+        "getattr"
+      ],
+      "object": "/dev/dri/card3",
+      "category": "b",
+      "status": "prepared",
+      "reason": "libdrm/Mesa enumerates card metadata. Admit getattr only for system_app and bootanim on existing graphics_device label; no new device open/read/write/ioctl or DRM-master authority.",
+      "evidence": "external/libdrm/xf86drm.c process_device/drmGetDevices2; boot8-r4-runtime.cil"
+    },
+    {
+      "id": 8,
+      "hits": 6,
+      "subject": "system_app",
+      "target": "graphics_device",
+      "class": "chr_file",
+      "permissions": [
+        "getattr"
+      ],
+      "object": "/dev/dri/card2",
+      "category": "b",
+      "status": "prepared",
+      "reason": "libdrm/Mesa enumerates card metadata. Admit getattr only for system_app and bootanim on existing graphics_device label; no new device open/read/write/ioctl or DRM-master authority.",
+      "evidence": "external/libdrm/xf86drm.c process_device/drmGetDevices2; boot8-r4-runtime.cil"
+    },
+    {
+      "id": 9,
+      "hits": 6,
+      "subject": "system_app",
+      "target": "graphics_device",
+      "class": "chr_file",
+      "permissions": [
+        "getattr"
+      ],
+      "object": "/dev/dri/card1",
+      "category": "b",
+      "status": "prepared",
+      "reason": "libdrm/Mesa enumerates card metadata. Admit getattr only for system_app and bootanim on existing graphics_device label; no new device open/read/write/ioctl or DRM-master authority.",
+      "evidence": "external/libdrm/xf86drm.c process_device/drmGetDevices2; boot8-r4-runtime.cil"
+    },
+    {
+      "id": 10,
+      "hits": 5,
+      "subject": "untrusted_app",
+      "target": "sysfs",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "uevent",
+      "category": "b",
+      "status": "held-for-resolved-path",
+      "reason": "Functional graphics metadata candidate, but generic sysfs + basename uevent is insufficient to identify a leaf. Existing three DRM uevent labels do not cover the reported file. Keep generic app sysfs reads denied; exact new label requires resolved path from existing coordinator evidence. No guessed genfs path or blanket sysfs grant.",
+      "evidence": "r3/hw-avc-denials.txt; existing a9ml_drm_metadata_reader/genfscon rules; async path request to Claude"
+    },
+    {
+      "id": 11,
+      "hits": 5,
+      "subject": "untrusted_app",
+      "target": "sysfs",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "uevent",
+      "category": "b",
+      "status": "held-for-resolved-path",
+      "reason": "Functional graphics metadata candidate, but generic sysfs + basename uevent is insufficient to identify a leaf. Existing three DRM uevent labels do not cover the reported file. Keep generic app sysfs reads denied; exact new label requires resolved path from existing coordinator evidence. No guessed genfs path or blanket sysfs grant.",
+      "evidence": "r3/hw-avc-denials.txt; existing a9ml_drm_metadata_reader/genfscon rules; async path request to Claude"
+    },
+    {
+      "id": 12,
+      "hits": 5,
+      "subject": "init",
+      "target": "a9ml_rootsh",
+      "class": "process",
+      "permissions": [
+        "noatsecure"
+      ],
+      "object": null,
+      "category": "a",
+      "status": "expected-probe-suppressed",
+      "reason": "Init tests noatsecure while transitioning to fixed shell services. Keep AT_SECURE and the denial; apply exact init-to-domain dontaudit as init_daemon_domain normally does. These scripts do not require inherited loader variables. No noatsecure allow.",
+      "evidence": "integration init service definitions; system/sepolicy/public/te_macros init_daemon_domain; existing sensors treatment"
+    },
+    {
+      "id": 13,
+      "hits": 3,
+      "subject": "vendor_init",
+      "target": "kmsg_device",
+      "class": "chr_file",
+      "permissions": [
+        "ioctl"
+      ],
+      "object": "/dev/kmsg",
+      "category": "c",
+      "status": "prepared",
+      "reason": "a9-camera-load redirects stdout to /dev/kmsg then runs diagnostic ls -l. Toybox ls invokes isatty/terminal_size on stdout (TCGETS). Replace only the diagnostic listing with shell node-name output; keep kmsg terminal ioctl denied.",
+      "evidence": "integration/bin/a9-camera-load; scripts/mainline/cameras/camera-load.sh; external/toybox/toys/posix/ls.c:594-608"
+    },
+    {
+      "id": 14,
+      "hits": 2,
+      "subject": "a9ml_eink",
+      "target": "a9ml_eink",
+      "class": "cap_userns",
+      "permissions": [
+        "sys_ptrace"
+      ],
+      "object": null,
+      "category": "c",
+      "status": "prepared",
+      "reason": "EInk setup enumerates /proc to select kernel worker scheduling; hidepid falls back to a ptrace capability probe. Add supplementary readproc only to a9ml_eink_setup, using the existing proc group path. Do not grant SYS_PTRACE or change scheduler behavior.",
+      "evidence": "integration/bin/a9ml-eink.sh:173; init.a9ml-eink.rc; paired kernel fs/proc/base.c has_pid_permissions/in_group_p"
+    },
+    {
+      "id": 15,
+      "hits": 2,
+      "subject": "vendor_init",
+      "target": "bluetooth_prop",
+      "class": "property_service",
+      "permissions": [
+        "set"
+      ],
+      "object": "persist.bluetooth.system_audio_hal.enabled",
+      "category": "c",
+      "status": "prepared",
+      "reason": "Core Bluetooth property is attempted from both vendor build.prop and vendor audio init. Remove both writes and retain the framework-owned effective/default value; no new vendor_init setter. Existing other Bluetooth vendor configuration remains.",
+      "evidence": "vendor-properties.json; init.a9-audio-output.rc; core bluetooth_prop owner"
+    },
+    {
+      "id": 16,
+      "hits": 2,
+      "subject": "hal_camera_default",
+      "target": "shell_data_file",
+      "class": "dir",
+      "permissions": [
+        "search"
+      ],
+      "object": "tmp",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Camera proxy probes outside its vendor resources into shell/test/data-root directories. These are not a legitimate camera resource path. Keep denied; do not expose shell test trees or enumerate /data. IPA vendor module/proxy/config paths are already explicit. Exact probe caller is not established by this dedup file.",
+      "evidence": "integration/etc/init/init.a9-camera.rc:26-28; libcamera ipa_manager.cpp and ipa_proxy.cpp resource fallback code"
+    },
+    {
+      "id": 17,
+      "hits": 2,
+      "subject": "shell",
+      "target": "qemu_sf_lcd_density_prop",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "u:object_r:qemu_sf_lcd_density_prop:s0",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "uiautomator/framework legacy emulator-density fallback is qualification tooling, not production hardware configuration. ro.sf.lcd_density is the actual device configuration; do not expose qemu property to shell merely to silence tests.",
+      "evidence": "framework display configuration fallback; vendor-properties.json ro.sf.lcd_density; supplied comm=uiautomator"
+    },
+    {
+      "id": 18,
+      "hits": 2,
+      "subject": "hal_camera_default",
+      "target": "system_data_root_file",
+      "class": "dir",
+      "permissions": [
+        "read"
+      ],
+      "object": "/",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Camera proxy probes outside its vendor resources into shell/test/data-root directories. These are not a legitimate camera resource path. Keep denied; do not expose shell test trees or enumerate /data. IPA vendor module/proxy/config paths are already explicit. Exact probe caller is not established by this dedup file.",
+      "evidence": "integration/etc/init/init.a9-camera.rc:26-28; libcamera ipa_manager.cpp and ipa_proxy.cpp resource fallback code"
+    },
+    {
+      "id": 19,
+      "hits": 2,
+      "subject": "bootanim",
+      "target": "a9ml_sysfs_eink_uevent",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "uevent",
+      "category": "b",
+      "status": "prepared",
+      "reason": "BootAnimation loads Mesa and needs the already precisely labelled EInk DRM uevent. Include bootanim in existing metadata-reader attribute. No generic sysfs read grant.",
+      "evidence": "existing genfscon /devices/platform/eink-display/uevent; boot8-r4-runtime.cil"
+    },
+    {
+      "id": 20,
+      "hits": 2,
+      "subject": "vendor_stock_rild",
+      "target": "system_suspend_hwservice",
+      "class": "hwservice_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "android.system.suspend::ISystemSuspend",
+      "category": "a",
+      "status": "keep-denied-compatibility-gap",
+      "reason": "Stock RIL asks for legacy HIDL SystemSuspend; selected modern system exports the AIDL service only. An allow would not supply the missing HIDL endpoint. Keep denied; actual legacy wakelock compatibility may need a separately scoped implementation if call/suspend tests show a failure. Do not infer radio power correctness from this denial.",
+      "evidence": "system/hardware/interfaces/suspend/aidl/default/main.cpp:159-166 exports AIDL only; policy-before.json"
+    },
+    {
+      "id": 21,
+      "hits": 2,
+      "subject": "vendor_stock_rild",
+      "target": "hal_secure_element_hwservice",
+      "class": "hwservice_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "android.hardware.secure_element::ISecureElement",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Optional legacy secure-element lookup has no backing service in the selected vendor manifest. A find permission does not implement it; keep unavailable feature denied.",
+      "evidence": "accepted r3 vendor VINTF manifests; no secure-element service declaration"
+    },
+    {
+      "id": 22,
+      "hits": 2,
+      "subject": "untrusted_app",
+      "target": "untrusted_app",
+      "class": "netlink_route_socket",
+      "permissions": [
+        "bind"
+      ],
+      "object": null,
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Firefox probes a restricted route-netlink bind. Android intentionally denies this for untrusted apps (record identifies platform bug b/155595000). Keep platform boundary; no app netlink exception.",
+      "evidence": "supplied platform bug tag; system/sepolicy app policy"
+    },
+    {
+      "id": 23,
+      "hits": 1,
+      "subject": "vendor_init",
+      "target": "vendor_userdir_file",
+      "class": "dir",
+      "permissions": [
+        "write"
+      ],
+      "object": "vendor_de",
+      "category": "c",
+      "status": "prepared",
+      "reason": "Vendor fingerprint init attempts to create a dump/user directory under the platform-owned /data/vendor_de parent. Remove parent-level mkdir/restorecon operations, retain module/service and fpdata setup beneath user0. Vold creates user roots and FingerprintUpdateActiveUserClient creates/restores fpdata before HAL activation. Existing no-fingerprint-dumps policy stays denied.",
+      "evidence": "init.a9-fingerprint.rc; system/vold/Utils.cpp BuildDataVendorDePath; FingerprintUpdateActiveUserClient.java:85-108"
+    },
+    {
+      "id": 24,
+      "hits": 1,
+      "subject": "init",
+      "target": "sysfs",
+      "class": "file",
+      "permissions": [
+        "write"
+      ],
+      "object": "discard_max_bytes",
+      "category": "a",
+      "status": "keep-denied-unresolved-leaf",
+      "reason": "Core init optional block-discard tuning hits a generic sysfs file. Default queue limits remain; no evidence of a functional mount/I/O failure. Do not grant init write to all sysfs. A future exact block-queue label requires the resolved leaf, absent here; core init source is outside this vendor-only patch.",
+      "evidence": "system/core/rootdir/init.rc:1200-1201; supplied denial omits resolved queue path"
+    },
+    {
+      "id": 25,
+      "hits": 1,
+      "subject": "vendor_init",
+      "target": "userdebug_or_eng_prop",
+      "class": "property_service",
+      "permissions": [
+        "set"
+      ],
+      "object": "ro.secure",
+      "category": "c",
+      "status": "prepared",
+      "reason": "User security properties belong to the system build. Remove vendor build.prop entries, retain platform user values and all setter denials. No debug/authentication relaxation.",
+      "evidence": "vendor-properties.json; actual accepted system ro.build.type=user; platform userdebug_or_eng/build property labels"
+    },
+    {
+      "id": 26,
+      "hits": 1,
+      "subject": "vendor_init",
+      "target": "build_prop",
+      "class": "property_service",
+      "permissions": [
+        "set"
+      ],
+      "object": "ro.force.debuggable",
+      "category": "c",
+      "status": "prepared",
+      "reason": "User security properties belong to the system build. Remove vendor build.prop entries, retain platform user values and all setter denials. No debug/authentication relaxation.",
+      "evidence": "vendor-properties.json; actual accepted system ro.build.type=user; platform userdebug_or_eng/build property labels"
+    },
+    {
+      "id": 27,
+      "hits": 1,
+      "subject": "vendor_init",
+      "target": "userdebug_or_eng_prop",
+      "class": "property_service",
+      "permissions": [
+        "set"
+      ],
+      "object": "ro.debuggable",
+      "category": "c",
+      "status": "prepared",
+      "reason": "User security properties belong to the system build. Remove vendor build.prop entries, retain platform user values and all setter denials. No debug/authentication relaxation.",
+      "evidence": "vendor-properties.json; actual accepted system ro.build.type=user; platform userdebug_or_eng/build property labels"
+    },
+    {
+      "id": 28,
+      "hits": 1,
+      "subject": "vendor_init",
+      "target": "build_prop",
+      "class": "property_service",
+      "permissions": [
+        "set"
+      ],
+      "object": "ro.adb.secure",
+      "category": "c",
+      "status": "prepared",
+      "reason": "User security properties belong to the system build. Remove vendor build.prop entries, retain platform user values and all setter denials. No debug/authentication relaxation.",
+      "evidence": "vendor-properties.json; actual accepted system ro.build.type=user; platform userdebug_or_eng/build property labels"
+    },
+    {
+      "id": 29,
+      "hits": 1,
+      "subject": "vendor_init",
+      "target": "default_prop",
+      "class": "property_service",
+      "permissions": [
+        "set"
+      ],
+      "object": "rild.libpath",
+      "category": "c",
+      "status": "prepared",
+      "reason": "Remove the already rejected legacy rild.libpath vendor property. This release starts fixed qcrild binaries with explicit private library search paths, not the legacy generic rild launcher. No default_prop setter is granted.",
+      "evidence": "vendor-properties.json; integration/etc/init/qcrild.rc fixed binary/LD_LIBRARY_PATH"
+    },
+    {
+      "id": 30,
+      "hits": 1,
+      "subject": "vendor_init",
+      "target": "system_prop",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "persist.sys.phh.prefer_hw_codecs",
+      "category": "c",
+      "status": "prepared",
+      "reason": "Remove the obsolete PHH prefer_hw_codecs property trigger. The same init file unconditionally selects HIDL already, so a denied cross-partition trigger read has no purpose.",
+      "evidence": "integration/etc/init/init.a9ml-video.rc; canonical codec2 init source"
+    },
+    {
+      "id": 31,
+      "hits": 1,
+      "subject": "tee",
+      "target": "vndbinder_device",
+      "class": "chr_file",
+      "permissions": [
+        "read"
+      ],
+      "object": "vndbinder",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Stock qseecomd probes the old vendor Binder device; full open/read/write/ioctl are absent in current policy and the selected keymaster/gatekeeper path is HIDL. No demonstrated function depends on this optional vendor service. Do not grant a new Binder transport just from one denied read; listener/FBE/attestation failures would require separate evidence.",
+      "evidence": "policy-before.json; init.a9-wrapped-keymaster.rc HIDL keymaster interfaces; accepted release FBE path"
+    },
+    {
+      "id": 32,
+      "hits": 1,
+      "subject": "tee",
+      "target": "properties_device",
+      "class": "dir",
+      "permissions": [
+        "read"
+      ],
+      "object": "__properties__",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Property-directory enumeration is not a required named property read. Keep tee from listing the complete property namespace; existing labelled property permissions stay unchanged. Exact legacy caller is unknown.",
+      "evidence": "tclass=dir read on properties_device; no property name or functional failure supplied"
+    },
+    {
+      "id": 33,
+      "hits": 1,
+      "subject": "system_suspend",
+      "target": "sysfs_android_usb",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "wakeup_count",
+      "category": "b",
+      "status": "prepared",
+      "reason": "SystemSuspend scans /sys/class/wakeup and reads USB wakeup-source statistics. Grant read/open/getattr to sysfs_android_usb files only, without USB control writes or changes to suspend policy. One rule covers the ten observed counters.",
+      "evidence": "system/hardware/interfaces/suspend/aidl/default main.cpp kSysClassWakeup; SystemSuspend wakeup statistics; policy-before.json"
+    },
+    {
+      "id": 34,
+      "hits": 1,
+      "subject": "system_suspend",
+      "target": "sysfs_android_usb",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "total_time_ms",
+      "category": "b",
+      "status": "prepared",
+      "reason": "SystemSuspend scans /sys/class/wakeup and reads USB wakeup-source statistics. Grant read/open/getattr to sysfs_android_usb files only, without USB control writes or changes to suspend policy. One rule covers the ten observed counters.",
+      "evidence": "system/hardware/interfaces/suspend/aidl/default main.cpp kSysClassWakeup; SystemSuspend wakeup statistics; policy-before.json"
+    },
+    {
+      "id": 35,
+      "hits": 1,
+      "subject": "system_suspend",
+      "target": "sysfs_android_usb",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "prevent_suspend_time_ms",
+      "category": "b",
+      "status": "prepared",
+      "reason": "SystemSuspend scans /sys/class/wakeup and reads USB wakeup-source statistics. Grant read/open/getattr to sysfs_android_usb files only, without USB control writes or changes to suspend policy. One rule covers the ten observed counters.",
+      "evidence": "system/hardware/interfaces/suspend/aidl/default main.cpp kSysClassWakeup; SystemSuspend wakeup statistics; policy-before.json"
+    },
+    {
+      "id": 36,
+      "hits": 1,
+      "subject": "system_suspend",
+      "target": "sysfs_android_usb",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "name",
+      "category": "b",
+      "status": "prepared",
+      "reason": "SystemSuspend scans /sys/class/wakeup and reads USB wakeup-source statistics. Grant read/open/getattr to sysfs_android_usb files only, without USB control writes or changes to suspend policy. One rule covers the ten observed counters.",
+      "evidence": "system/hardware/interfaces/suspend/aidl/default main.cpp kSysClassWakeup; SystemSuspend wakeup statistics; policy-before.json"
+    },
+    {
+      "id": 37,
+      "hits": 1,
+      "subject": "system_suspend",
+      "target": "sysfs_android_usb",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "max_time_ms",
+      "category": "b",
+      "status": "prepared",
+      "reason": "SystemSuspend scans /sys/class/wakeup and reads USB wakeup-source statistics. Grant read/open/getattr to sysfs_android_usb files only, without USB control writes or changes to suspend policy. One rule covers the ten observed counters.",
+      "evidence": "system/hardware/interfaces/suspend/aidl/default main.cpp kSysClassWakeup; SystemSuspend wakeup statistics; policy-before.json"
+    },
+    {
+      "id": 38,
+      "hits": 1,
+      "subject": "system_suspend",
+      "target": "sysfs_android_usb",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "last_change_ms",
+      "category": "b",
+      "status": "prepared",
+      "reason": "SystemSuspend scans /sys/class/wakeup and reads USB wakeup-source statistics. Grant read/open/getattr to sysfs_android_usb files only, without USB control writes or changes to suspend policy. One rule covers the ten observed counters.",
+      "evidence": "system/hardware/interfaces/suspend/aidl/default main.cpp kSysClassWakeup; SystemSuspend wakeup statistics; policy-before.json"
+    },
+    {
+      "id": 39,
+      "hits": 1,
+      "subject": "system_suspend",
+      "target": "sysfs_android_usb",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "expire_count",
+      "category": "b",
+      "status": "prepared",
+      "reason": "SystemSuspend scans /sys/class/wakeup and reads USB wakeup-source statistics. Grant read/open/getattr to sysfs_android_usb files only, without USB control writes or changes to suspend policy. One rule covers the ten observed counters.",
+      "evidence": "system/hardware/interfaces/suspend/aidl/default main.cpp kSysClassWakeup; SystemSuspend wakeup statistics; policy-before.json"
+    },
+    {
+      "id": 40,
+      "hits": 1,
+      "subject": "system_suspend",
+      "target": "sysfs_android_usb",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "event_count",
+      "category": "b",
+      "status": "prepared",
+      "reason": "SystemSuspend scans /sys/class/wakeup and reads USB wakeup-source statistics. Grant read/open/getattr to sysfs_android_usb files only, without USB control writes or changes to suspend policy. One rule covers the ten observed counters.",
+      "evidence": "system/hardware/interfaces/suspend/aidl/default main.cpp kSysClassWakeup; SystemSuspend wakeup statistics; policy-before.json"
+    },
+    {
+      "id": 41,
+      "hits": 1,
+      "subject": "system_suspend",
+      "target": "sysfs_android_usb",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "active_time_ms",
+      "category": "b",
+      "status": "prepared",
+      "reason": "SystemSuspend scans /sys/class/wakeup and reads USB wakeup-source statistics. Grant read/open/getattr to sysfs_android_usb files only, without USB control writes or changes to suspend policy. One rule covers the ten observed counters.",
+      "evidence": "system/hardware/interfaces/suspend/aidl/default main.cpp kSysClassWakeup; SystemSuspend wakeup statistics; policy-before.json"
+    },
+    {
+      "id": 42,
+      "hits": 1,
+      "subject": "system_suspend",
+      "target": "sysfs_android_usb",
+      "class": "file",
+      "permissions": [
+        "read"
+      ],
+      "object": "active_count",
+      "category": "b",
+      "status": "prepared",
+      "reason": "SystemSuspend scans /sys/class/wakeup and reads USB wakeup-source statistics. Grant read/open/getattr to sysfs_android_usb files only, without USB control writes or changes to suspend policy. One rule covers the ten observed counters.",
+      "evidence": "system/hardware/interfaces/suspend/aidl/default main.cpp kSysClassWakeup; SystemSuspend wakeup statistics; policy-before.json"
+    },
+    {
+      "id": 43,
+      "hits": 1,
+      "subject": "crash_dump",
+      "target": "vold",
+      "class": "process",
+      "permissions": [
+        "ptrace"
+      ],
+      "object": null,
+      "category": "a",
+      "status": "keep-denied-investigate-crash-separately",
+      "reason": "Keep crash_dump from ptracing vold, which handles encryption/key material. A tombstone attempt can indicate a separate vold fault; the denial is not its cause and allowing ptrace is not a fix. Coordinator should correlate existing crash evidence if relevant.",
+      "evidence": "platform crash_dump/vold security boundary; supplied row has no crash cause"
+    },
+    {
+      "id": 44,
+      "hits": 1,
+      "subject": "init",
+      "target": "a9ml_video",
+      "class": "process",
+      "permissions": [
+        "noatsecure"
+      ],
+      "object": null,
+      "category": "a",
+      "status": "expected-probe-suppressed",
+      "reason": "Init tests noatsecure while transitioning to fixed shell services. Keep AT_SECURE and the denial; apply exact init-to-domain dontaudit as init_daemon_domain normally does. These scripts do not require inherited loader variables. No noatsecure allow.",
+      "evidence": "integration init service definitions; system/sepolicy/public/te_macros init_daemon_domain; existing sensors treatment"
+    },
+    {
+      "id": 45,
+      "hits": 1,
+      "subject": "init",
+      "target": "a9ml_usb",
+      "class": "process",
+      "permissions": [
+        "noatsecure"
+      ],
+      "object": null,
+      "category": "a",
+      "status": "expected-probe-suppressed",
+      "reason": "Init tests noatsecure while transitioning to fixed shell services. Keep AT_SECURE and the denial; apply exact init-to-domain dontaudit as init_daemon_domain normally does. These scripts do not require inherited loader variables. No noatsecure allow.",
+      "evidence": "integration init service definitions; system/sepolicy/public/te_macros init_daemon_domain; existing sensors treatment"
+    },
+    {
+      "id": 46,
+      "hits": 1,
+      "subject": "init",
+      "target": "a9ml_audio",
+      "class": "process",
+      "permissions": [
+        "noatsecure"
+      ],
+      "object": null,
+      "category": "a",
+      "status": "expected-probe-suppressed",
+      "reason": "Init tests noatsecure while transitioning to fixed shell services. Keep AT_SECURE and the denial; apply exact init-to-domain dontaudit as init_daemon_domain normally does. These scripts do not require inherited loader variables. No noatsecure allow.",
+      "evidence": "integration init service definitions; system/sepolicy/public/te_macros init_daemon_domain; existing sensors treatment"
+    },
+    {
+      "id": 47,
+      "hits": 1,
+      "subject": "mediaswcodec",
+      "target": "ion_device",
+      "class": "chr_file",
+      "permissions": [
+        "getattr"
+      ],
+      "object": "/dev/ion",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Legacy ION heap-detection metadata probes in modern codecs. Mainline uses DMA-BUF heaps; no ION content/I/O access is needed by the selected path. Keep denied unless a concrete allocator failure identifies an actual dependency.",
+      "evidence": "selected mainline DMA-BUF/gralloc source; optional /dev/ion getattr only"
+    },
+    {
+      "id": 48,
+      "hits": 1,
+      "subject": "bootanim",
+      "target": "graphics_device",
+      "class": "chr_file",
+      "permissions": [
+        "getattr"
+      ],
+      "object": "/dev/dri/card3",
+      "category": "b",
+      "status": "prepared",
+      "reason": "libdrm/Mesa enumerates card metadata. Admit getattr only for system_app and bootanim on existing graphics_device label; no new device open/read/write/ioctl or DRM-master authority.",
+      "evidence": "external/libdrm/xf86drm.c process_device/drmGetDevices2; boot8-r4-runtime.cil"
+    },
+    {
+      "id": 49,
+      "hits": 1,
+      "subject": "bootanim",
+      "target": "graphics_device",
+      "class": "chr_file",
+      "permissions": [
+        "getattr"
+      ],
+      "object": "/dev/dri/card2",
+      "category": "b",
+      "status": "prepared",
+      "reason": "libdrm/Mesa enumerates card metadata. Admit getattr only for system_app and bootanim on existing graphics_device label; no new device open/read/write/ioctl or DRM-master authority.",
+      "evidence": "external/libdrm/xf86drm.c process_device/drmGetDevices2; boot8-r4-runtime.cil"
+    },
+    {
+      "id": 50,
+      "hits": 1,
+      "subject": "bootanim",
+      "target": "graphics_device",
+      "class": "chr_file",
+      "permissions": [
+        "getattr"
+      ],
+      "object": "/dev/dri/card1",
+      "category": "b",
+      "status": "prepared",
+      "reason": "libdrm/Mesa enumerates card metadata. Admit getattr only for system_app and bootanim on existing graphics_device label; no new device open/read/write/ioctl or DRM-master authority.",
+      "evidence": "external/libdrm/xf86drm.c process_device/drmGetDevices2; boot8-r4-runtime.cil"
+    },
+    {
+      "id": 51,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "ion_device",
+      "class": "chr_file",
+      "permissions": [
+        "getattr"
+      ],
+      "object": "/dev/ion",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Legacy ION heap-detection metadata probes in modern codecs. Mainline uses DMA-BUF heaps; no ION content/I/O access is needed by the selected path. Keep denied unless a concrete allocator failure identifies an actual dependency.",
+      "evidence": "selected mainline DMA-BUF/gralloc source; optional /dev/ion getattr only"
+    },
+    {
+      "id": 52,
+      "hits": 1,
+      "subject": "platform_app",
+      "target": "ion_device",
+      "class": "chr_file",
+      "permissions": [
+        "getattr"
+      ],
+      "object": "/dev/ion",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Legacy ION heap-detection metadata probes in modern codecs. Mainline uses DMA-BUF heaps; no ION content/I/O access is needed by the selected path. Keep denied unless a concrete allocator failure identifies an actual dependency.",
+      "evidence": "selected mainline DMA-BUF/gralloc source; optional /dev/ion getattr only"
+    },
+    {
+      "id": 53,
+      "hits": 1,
+      "subject": "system_app",
+      "target": "hal_lineage_touch_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.touch.ITouchscreenGesture/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 54,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_touch_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.touch.IStylusMode/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 55,
+      "hits": 1,
+      "subject": "system_app",
+      "target": "hal_lineage_touch_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.touch.IKeySwapper/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 56,
+      "hits": 1,
+      "subject": "system_app",
+      "target": "hal_lineage_touch_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.touch.IKeyDisabler/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 57,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_touch_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.touch.IHighTouchPollingRate/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 58,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_touch_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.touch.IGloveMode/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 59,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_livedisplay_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.livedisplay.ISunlightEnhancement/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 60,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_livedisplay_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.livedisplay.IReadingEnhancement/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 61,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_livedisplay_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.livedisplay.IPictureAdjustment/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 62,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_livedisplay_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.livedisplay.IDisplayModes/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 63,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_livedisplay_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.livedisplay.IDisplayColorCalibration/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 64,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_livedisplay_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.livedisplay.IColorEnhancement/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 65,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_livedisplay_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.livedisplay.IColorBalance/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 66,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_livedisplay_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.livedisplay.IAutoContrast/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 67,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_livedisplay_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.livedisplay.IAntiFlicker/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 68,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_livedisplay_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.livedisplay.IAdaptiveBacklight/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 69,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_health_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.health.IFastCharge/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 70,
+      "hits": 1,
+      "subject": "system_server",
+      "target": "hal_lineage_health_service",
+      "class": "service_manager",
+      "permissions": [
+        "find"
+      ],
+      "object": "vendor.lineage.health.IChargingControl/default",
+      "category": "a",
+      "status": "keep-denied",
+      "reason": "Framework/Settings probes optional Lineage touch/livedisplay/health interfaces absent from the selected vendor VINTF services. A manager find allow would not create these HALs. A9-specific features use their existing services; do not add blanket Lineage HAL access to suppress availability checks.",
+      "evidence": "accepted r3 source-tree/etc/vintf; optional interface names in this record; no backing service"
+    },
+    {
+      "id": 71,
+      "hits": 1,
+      "subject": null,
+      "target": null,
+      "class": null,
+      "permissions": [],
+      "object": null,
+      "category": "a",
+      "status": "insufficient-evidence",
+      "reason": "Truncated input contains no permission, subject, target or class. Retain as an unclassifiable evidence artifact; this is not a conclusion that an unknown access is harmless. Never generate policy from it.",
+      "evidence": "last line of supplied deduplicated file"
+    }
+  ]
+}

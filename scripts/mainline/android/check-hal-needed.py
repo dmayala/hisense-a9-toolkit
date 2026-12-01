@@ -70,7 +70,7 @@ class Image:
  def read(self,p):return self.debug('cat '+p)
  def names(self,p):
   t=self.debug('ls -p '+p).decode(errors='replace')
-  return sorted(r[5] for line in t.splitlines() if len(r:=line.split('/'))>=7 and r[5] not in ('.','..'))
+  return sorted(r[5] for line in t.splitlines() if len(r:=line.split('/'))>=7 and r[5] not in ('','.','..'))
 
 class Files:
  def __init__(self,out):self.mounts={};self.apexes=[];self.platform_apexes=[];self.out=out
@@ -160,14 +160,14 @@ class Audit:
    p=self.find(name,[apex+'/'+lib,apex+'/'+lib+'/bionic'])
    if p:return p
   return None
- def check(self,root,ldpaths):
+ def check(self,root,ldpaths,root_context="vendor"):
   initial=self.elf(root)
   if initial is None:raise ValueError('HAL root is not ELF: '+root)
   lib='lib64' if initial['abi'][0]==2 else 'lib';seen=set();errors=[]
   paths=[norm(p.replace('${LIB}',lib)) for p in ldpaths]
   paths=[p for p in paths if p.startswith(('/vendor/','/odm/'))]
   if root.startswith('/apex/'):paths.insert(0,'/'.join(root.split('/')[:3])+'/'+lib)
-  paths+=['/odm/'+lib,'/vendor/'+lib,'/vendor/'+lib+'/hw','/vendor/'+lib+'/egl']
+  defaults=['/odm/'+lib,'/vendor/'+lib,'/vendor/'+lib+'/hw','/vendor/'+lib+'/egl']
   def visit(path,context):
    row=self.elf(path)
    if row is None:errors.append(dict(root=root,parent=path,error='not_elf'));return
@@ -181,7 +181,7 @@ class Audit:
     errors.append(dict(root=root,parent=row['path'],error='outside_vendor_namespace'));return
    runpaths=[norm(p) for p in runpaths]
    if context=='vendor':
-    local=paths+[p for p in runpaths if p.startswith(('/vendor/','/odm/','/apex/'))]
+    local=paths+[p for p in runpaths if p.startswith(('/vendor/','/odm/','/apex/'))]+defaults
    elif context=='vndk':
     local=[self.vndk['prefix']+'/'+lib]
    else:
@@ -195,7 +195,7 @@ class Audit:
     if target is None and (context=='platform' or name in self.llndk or name in ('libdl_android.so','ld-android.so')):target=self.platform(name,lib);next_context='platform'
     if target is None:errors.append(dict(root=root,parent=row['path'],needed=name,error='missing_in_namespace',namespace=context));continue
     self.edges.append(dict(root=root,parent=row['path'],needed=name,resolved=target,namespace=next_context));visit(target,next_context)
-  visit(root,'vendor');self.failures+=errors
+  visit(root,root_context);self.failures+=errors
   return dict(root=root,ld_library_path=ldpaths,objects=len(seen),missing=len(errors))
 
 def services(fs,rcs):
@@ -211,13 +211,16 @@ def services(fs,rcs):
    if not line[0].isspace():
     commit();a=shlex.split(line);current=None;name=None
     if a[:1]==['service'] and len(a)>=3:
-     name=a[1];current=dict(exe=a[2],paths=[],rc=p,override=False)
+     name=a[1];current=dict(exe=a[2],args=a[3:],paths=[],preloads=[],rc=p,override=False)
    elif current:
     a=shlex.split(line)
     if a==['override']:current['override']=True
     if a[:2]==['setenv','LD_LIBRARY_PATH']:
      if len(a)!=3:raise ValueError('invalid LD_LIBRARY_PATH: '+p)
      current['paths']=a[2].split(':')
+    if a[:2]==['setenv','LD_PRELOAD']:
+     if len(a)!=3:raise ValueError('invalid LD_PRELOAD: '+p)
+     current['preloads']=a[2].replace(' ',':').split(':')
   commit()
  return result
 

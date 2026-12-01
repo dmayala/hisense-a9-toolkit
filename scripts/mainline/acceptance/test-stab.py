@@ -30,7 +30,7 @@ class Stab(unittest.TestCase):
             '  at com.android.server.powerstats.PowerStatsHALWrapper.getPowerStats(Power.java:12345)\n'
             '"PRIVATE_THREAD" prio=5 tid=777\n'
             '  at android.os.MessageQueue.nativePollOnce(Native method)\n'
-            'PRIVATE_PAYLOAD\n'+'x'*270000+'\n')
+            'PRIVATE_PAYLOAD\n'+'x'*1050000+'\n')
         (anr/'anr_PRIVATE_TIME').write_text('Cmd line: com.android.phone PRIVATE_ARG\n"main" tid=99\n'
             '  at com.android.internal.telephony.RIL.getRadioProxy(RIL.java:12345)\n'
             'Cmd line: system_server\n"android.fg" tid=77\n'
@@ -116,6 +116,7 @@ class Stab(unittest.TestCase):
     def test_statistics_start_precedes_framework_and_is_packaged(self):
         main=HERE.parent; early=(main/'android/early-stats.rc').read_text()
         trace=queue.replay([early],{})
+        self.assertLess(trace.index('start vendor.power-default'),trace.index('event zygote-start'))
         self.assertLess(trace.index('start vendor.power.stats-default'),trace.index('event zygote-start'))
         self.assertLess(trace.index('start vendor.memtrack-default'),trace.index('event zygote-start'))
         memtrack=Path('/home/user/A9-build/mainline/android/dl/cf_arm64_x/apex/com.android.hardware.memtrack/root')
@@ -124,6 +125,9 @@ class Stab(unittest.TestCase):
         self.assertNotIn('interface aidl android.hardware.memtrack.IMemtrack/default',memrc)
         apex=Path('/home/user/A9-build/mainline/android/dl/cf_arm64_x/apex/com.android.hardware.power/root')
         rc=(apex/'etc/com.android.hardware.power.rc').read_text()
+        self.assertIn('service vendor.power-default ',rc)
+        self.assertNotIn('interface aidl android.hardware.power.IPower/default',rc)
+        self.assertIn('IPower/default',(apex/'etc/vintf/android.hardware.power.xml').read_text())
         self.assertIn('service vendor.power.stats-default ',rc)
         self.assertNotIn('interface aidl android.hardware.power.stats.IPowerStats/default',rc)
         self.assertIn('IPowerStats/default',(apex/'etc/vintf/android.hardware.power.stats.xml').read_text())
@@ -134,6 +138,10 @@ class Stab(unittest.TestCase):
         inherited=b'on boot\n    start existing_service\n'
         first=pack.early_stats(inherited)
         self.assertTrue(first.startswith(inherited))
+        # Reusing an integ38 vendor must refresh the action, not retain the
+        # previous statistics-only version under the same packaging marker.
+        old=first.replace(b'    start vendor.power-default\n',b'')
+        self.assertEqual(pack.early_stats(old),first)
         self.assertEqual(pack.early_stats(first),first)
         tail=b'\non shutdown\n    stop existing_service\n'
         self.assertEqual(pack.early_stats(first+tail),first+tail)

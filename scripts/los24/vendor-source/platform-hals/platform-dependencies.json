@@ -1,0 +1,2632 @@
+{
+  "files": [
+    {
+      "bytes": 2281,
+      "path": "Android.bp",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "32bf5d5e9e591a16873394e50e0adba16ccd4951917d2041767c8253cc8122ea"
+    },
+    {
+      "bytes": 11358,
+      "path": "NOTICE",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "bytes": 1407,
+      "path": "sensors/aidl/Android.bp",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "d264d0ca5f975502e04b8ec50569c0cdb7f8c430194dcb9960765472c0b9b30e"
+    },
+    {
+      "bytes": 1590,
+      "path": "thermal/aidl/Android.bp",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "744eb642c146f2c81787268e89294f22e95da21d5bb5db74b919c56e20a9aaad"
+    },
+    {
+      "bytes": 1730,
+      "path": "vibrator/aidl/Android.bp",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "ce71a302b6d4f65e5b68b31162c0858a5149c92f8ed8aa34fa635f3cf984085a"
+    },
+    {
+      "bytes": 1467,
+      "path": "usb/gadget/aidl/Android.bp",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "a0ef617b60b94a56586223c75b38d8ba85593ff9c54150d820cdf4bb9f1de303"
+    },
+    {
+      "bytes": 12672,
+      "path": "radio/aidl/Android.bp",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "9d152b6ca18be438a1a5b793e5874fbb8a100b83b086671b96b3d9531db54a35"
+    },
+    {
+      "bytes": 1354,
+      "path": "common/aidl/Android.bp",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "e07f64c97658d860f4c8afc500c8a33a72e06c7ae9a95d0574bb7b231d2a9ab8"
+    },
+    {
+      "bytes": 1720,
+      "path": "common/fmq/aidl/Android.bp",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "adf8abd99ddc5091e000f03e6d7464166f8b2d68b4db662b1aaef358d4016526"
+    },
+    {
+      "bytes": 41,
+      "path": "sensors/aidl/aidl_api/android.hardware.sensors/3/.hash",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "1f1d289314b033b4ac08d98e44b13bd1c5bfe228765ef3efe6c990286ebaf700"
+    },
+    {
+      "bytes": 3054,
+      "path": "sensors/aidl/aidl_api/android.hardware.sensors/3/android/hardware/sensors/AdditionalInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "a9e47ed3d61d6b8db90d1dae1c1a85bfe24f4ecc3ac1fa912c12123581b36e49"
+    },
+    {
+      "bytes": 1971,
+      "path": "sensors/aidl/aidl_api/android.hardware.sensors/3/android/hardware/sensors/DynamicSensorInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "64d43d92173e487311f5ddb8d90fe3abb63f35bf23ac81358209d4391e7b02fa"
+    },
+    {
+      "bytes": 4617,
+      "path": "sensors/aidl/aidl_api/android.hardware.sensors/3/android/hardware/sensors/Event.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "3e06252e783614fb1faeb905d95f20fe7b5fb94e48cfad18f1e79b219545420f"
+    },
+    {
+      "bytes": 4453,
+      "path": "sensors/aidl/aidl_api/android.hardware.sensors/3/android/hardware/sensors/ISensors.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "8ecf63b6a28bee2bb9082cc5fa0f3939836da174b629949599b37b0528492c52"
+    },
+    {
+      "bytes": 1936,
+      "path": "sensors/aidl/aidl_api/android.hardware.sensors/3/android/hardware/sensors/ISensorsCallback.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "080dbc469c7ae0ed9e90a1eef1d3e0f188d423fd5341a43a292145b910cf77d2"
+    },
+    {
+      "bytes": 3098,
+      "path": "sensors/aidl/aidl_api/android.hardware.sensors/3/android/hardware/sensors/SensorInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "28f8f9a594f6ae6e4cb4ac498e366f4ab0abc11bd5d0e62e47b79c9949be9779"
+    },
+    {
+      "bytes": 1912,
+      "path": "sensors/aidl/aidl_api/android.hardware.sensors/3/android/hardware/sensors/SensorStatus.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "90459a9fe129e679f8ab585e96cb07a6032871f090d7846568adcc6a10e1b0c1"
+    },
+    {
+      "bytes": 2907,
+      "path": "sensors/aidl/aidl_api/android.hardware.sensors/3/android/hardware/sensors/SensorType.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "2421fb5284641af91e3425782b52dd1e63d60f198f08af65c7f4a5a6f6575669"
+    },
+    {
+      "bytes": 41,
+      "path": "thermal/aidl/aidl_api/android.hardware.thermal/3/.hash",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "6769825d6c0902bda2f68849a640362f2971d69eab56775368bdfdbbbdb33bff"
+    },
+    {
+      "bytes": 1957,
+      "path": "thermal/aidl/aidl_api/android.hardware.thermal/3/android/hardware/thermal/CoolingDevice.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "8d5e3a0726e3d1cae8dc8bd5f4ab0899826fbb6b6d8a0a773b41c86a9d3c1a8b"
+    },
+    {
+      "bytes": 1963,
+      "path": "thermal/aidl/aidl_api/android.hardware.thermal/3/android/hardware/thermal/CoolingType.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "55607fe2a285ee10fba5b014600d493cd09a15109b8b8a6ca75479ff5886b444"
+    },
+    {
+      "bytes": 1911,
+      "path": "thermal/aidl/aidl_api/android.hardware.thermal/3/android/hardware/thermal/ICoolingDeviceChangedCallback.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "0dcbb697a4151f7f020bfd70ffd2b522078cf505ec679f0df14e45a55c30dd22"
+    },
+    {
+      "bytes": 3061,
+      "path": "thermal/aidl/aidl_api/android.hardware.thermal/3/android/hardware/thermal/IThermal.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "bef5a7d0009fccc9730a68b52d3329ef01707b9a265a9ed4d8a82dd6d488a796"
+    },
+    {
+      "bytes": 1989,
+      "path": "thermal/aidl/aidl_api/android.hardware.thermal/3/android/hardware/thermal/IThermalChangedCallback.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "3c79843c15766a1e911dd8d5a5177aa7cbd2fc26c8aa2b75089de9ae5299638b"
+    },
+    {
+      "bytes": 1965,
+      "path": "thermal/aidl/aidl_api/android.hardware.thermal/3/android/hardware/thermal/Temperature.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "1463a88725a8fb9255ed1833b4eea1916a68719e255f8ec90fdec37d62071758"
+    },
+    {
+      "bytes": 1966,
+      "path": "thermal/aidl/aidl_api/android.hardware.thermal/3/android/hardware/thermal/TemperatureThreshold.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "d07e9f0a5e1b3a989f741e93824d9a1bd92d2b9f34b84d734adaa0cf52bed372"
+    },
+    {
+      "bytes": 2146,
+      "path": "thermal/aidl/aidl_api/android.hardware.thermal/3/android/hardware/thermal/TemperatureType.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "50d571a74802ccdad08879ec3c95a12a3ce81b4cdd4552578522c0af775a96be"
+    },
+    {
+      "bytes": 1897,
+      "path": "thermal/aidl/aidl_api/android.hardware.thermal/3/android/hardware/thermal/ThrottlingSeverity.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "e8fc4477de59b59e86fcba3707ddd3c56bf13aafb4874bddc296c23adb5dda82"
+    },
+    {
+      "bytes": 41,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/.hash",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "a592a30d9ea08850960dabea2a247a1e7fef8c184b79741e1ff444b2949b1add"
+    },
+    {
+      "bytes": 1891,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/ActivePwle.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "06056a74ac1e6fead3ad6c5ed3d19f6c2a85534ea39d011048c4c7b7fad66d0b"
+    },
+    {
+      "bytes": 1819,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/Braking.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "d09b0adfd75a14b488a8b555312d80bdc12a824653db8c4ff6b7dc6e94c71294"
+    },
+    {
+      "bytes": 1845,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/BrakingPwle.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "09df2c16cbdaf9af7c877a0b48f21abefae05f74ba3a872490dfa565a62fba80"
+    },
+    {
+      "bytes": 1928,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/CompositeEffect.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "815e466d146da215a6b3c7cf8cf3901adb79047d8c9966a9d1739cd64f6fc939"
+    },
+    {
+      "bytes": 1942,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/CompositePrimitive.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "84607cd13ddf5c690797f227f0f5173d755677a27b60bb565427f2fa5c57769b"
+    },
+    {
+      "bytes": 1850,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/CompositePwleV2.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "b8343cff95197dd0fe39acab7882e6d2cc2b8aeb2efe667d816ee925a3e75f97"
+    },
+    {
+      "bytes": 2189,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/Effect.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "81ace5d9309c38215e41f5b99e01da681bd783051ad12fc89bacf77a18435e91"
+    },
+    {
+      "bytes": 1844,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/EffectStrength.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f5f38f6b028c9b531044d88bff6b3e59f734ea08de677f717789e6244937769f"
+    },
+    {
+      "bytes": 1856,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/FrequencyAccelerationMapEntry.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "615966a63a3c4f355ac0cd4c00d512dce9938b7b94672d5d3c5579d1e131d785"
+    },
+    {
+      "bytes": 1821,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/IVibrationSession.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "54e67b3ab930509c2889f2cf14d6bc9c3d9c147ca61a5652acac0e7b87e07518"
+    },
+    {
+      "bytes": 5580,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/IVibrator.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "80f864dc8fe1ae339e2f3dcf149a39f5d1952c96148a94ae9cf9caeffa4b51f2"
+    },
+    {
+      "bytes": 1817,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/IVibratorCallback.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "7f7a3f87207923fa5a2f85480c039772ec61b9d8fa9e95fffd9dc9e5dac58544"
+    },
+    {
+      "bytes": 2750,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/IVibratorManager.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "8086a62074958690a6369599020e9ab077f7817fa832212bd7821793b9a261b1"
+    },
+    {
+      "bytes": 1877,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/PrimitivePwle.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "af2871535b58e159e7dfe678d7e44ecf25f0c98a445b5ee344c9d94ed9f5907e"
+    },
+    {
+      "bytes": 1846,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/PwleV2Primitive.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "3a4ae48cc2ee39d5f2e93d6d4f18234481953665cb44f60e766b262f7def865d"
+    },
+    {
+      "bytes": 1967,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/VendorEffect.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "632533b052c9e0824fe3156e4ada929e643ec6286bf23e89171418d2cec2ab83"
+    },
+    {
+      "bytes": 1831,
+      "path": "vibrator/aidl/aidl_api/android.hardware.vibrator/3/android/hardware/vibrator/VibrationSessionConfig.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "189a978f2cfb675a7c8811b601fc0354277025684ad1d57edf5b210257656e3a"
+    },
+    {
+      "bytes": 41,
+      "path": "usb/gadget/aidl/aidl_api/android.hardware.usb.gadget/1/.hash",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "5b698a46f9f8d1829768bd752ba3742ebb63e04924929f6e8238a7c511cd5f41"
+    },
+    {
+      "bytes": 2157,
+      "path": "usb/gadget/aidl/aidl_api/android.hardware.usb.gadget/1/android/hardware/usb/gadget/GadgetFunction.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "18fb26bea10cbe9da115bc1143d1c25070368fecbfcedfed4a5f6677c6306fc6"
+    },
+    {
+      "bytes": 2266,
+      "path": "usb/gadget/aidl/aidl_api/android.hardware.usb.gadget/1/android/hardware/usb/gadget/IUsbGadget.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "50ac81642f9bc4e3372c22f4073e1287106474c4082e0faa6e912349326526be"
+    },
+    {
+      "bytes": 2227,
+      "path": "usb/gadget/aidl/aidl_api/android.hardware.usb.gadget/1/android/hardware/usb/gadget/IUsbGadgetCallback.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f2ebed67ea4d59a76addb8fe1d28cc048a31a6fd16a3ff581bd46dd743f7ff6a"
+    },
+    {
+      "bytes": 1913,
+      "path": "usb/gadget/aidl/aidl_api/android.hardware.usb.gadget/1/android/hardware/usb/gadget/Status.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "73a70a730780deebfe2d289d758a15b22ce126bbcef0877e5f6ec227364917bf"
+    },
+    {
+      "bytes": 2027,
+      "path": "usb/gadget/aidl/aidl_api/android.hardware.usb.gadget/1/android/hardware/usb/gadget/UsbSpeed.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "ba0a4508abee176ef3b14652ec5afe6c94e1b9a0b2fe02b43202f777cf924898"
+    },
+    {
+      "bytes": 41,
+      "path": "common/aidl/aidl_api/android.hardware.common/2/.hash",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "5cd1df05b160665bdd2b5ed5d800cc8308ddb9ccd8c9eb33a8b2f2dfaeac57eb"
+    },
+    {
+      "bytes": 1813,
+      "path": "common/aidl/aidl_api/android.hardware.common/2/android/hardware/common/Ashmem.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "7774bdcbd4b31c4cfcfc2a35ad1caa60fb7e0ba3f33247e43bc679bc0526333b"
+    },
+    {
+      "bytes": 1848,
+      "path": "common/aidl/aidl_api/android.hardware.common/2/android/hardware/common/MappableFile.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "37e571f98c75f7567f1c9e7ea22baf1d1280024d2b872294dc161a09c3efe834"
+    },
+    {
+      "bytes": 1823,
+      "path": "common/aidl/aidl_api/android.hardware.common/2/android/hardware/common/NativeHandle.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "bda89ace51cfb22a84c6a9d6836776a459706debb2f2a4f398a768fcc5935976"
+    },
+    {
+      "bytes": 82,
+      "path": "common/fmq/aidl/aidl_api/android.hardware.common.fmq/1/.hash",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "b0289060d1a53b809d156876230f3b91531f1398fe2854e7dee686bcc42eb56d"
+    },
+    {
+      "bytes": 1844,
+      "path": "common/fmq/aidl/aidl_api/android.hardware.common.fmq/1/android/hardware/common/fmq/GrantorDescriptor.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "c145ef26b647c7a97cec2920a86ececdf27aa0d1e914e097e9ea118708b38c96"
+    },
+    {
+      "bytes": 1941,
+      "path": "common/fmq/aidl/aidl_api/android.hardware.common.fmq/1/android/hardware/common/fmq/MQDescriptor.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "2813e2c45aab90989d6f406e8eb685344faee855c63496d0960362d9262d34bd"
+    },
+    {
+      "bytes": 1811,
+      "path": "common/fmq/aidl/aidl_api/android.hardware.common.fmq/1/android/hardware/common/fmq/SynchronizedReadWrite.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "848607eacd112b661a0e5231d99ebf4a0359f71ffc68e2e8418240897203d180"
+    },
+    {
+      "bytes": 1809,
+      "path": "common/fmq/aidl/aidl_api/android.hardware.common.fmq/1/android/hardware/common/fmq/UnsynchronizedWrite.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "ccc156468a9d4186db3b5cfcde016a6a2b912a0beaf228e3a9272230bfd2d7a8"
+    },
+    {
+      "bytes": 41,
+      "path": "radio/aidl/aidl_api/android.hardware.radio/4/.hash",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "7a4ba364d16bcf77891d1e5b6230a1de619780761916e1442cad91096487f498"
+    },
+    {
+      "bytes": 1963,
+      "path": "radio/aidl/aidl_api/android.hardware.radio/4/android/hardware/radio/AccessNetwork.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "329f57dd2573632098f93d4107e40fbb5e1414c1ca3c7e8a0ce9be1ea1e8731a"
+    },
+    {
+      "bytes": 3835,
+      "path": "radio/aidl/aidl_api/android.hardware.radio/4/android/hardware/radio/RadioAccessFamily.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f983b23c826585c2e57dd5af9a2c067345ab87f560365eef5be84d821d0a1062"
+    },
+    {
+      "bytes": 2106,
+      "path": "radio/aidl/aidl_api/android.hardware.radio/4/android/hardware/radio/RadioConst.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "2a9031b9788ebc5f06ed645a33630ce045208e552ea2024c961bda2af361c2a1"
+    },
+    {
+      "bytes": 4025,
+      "path": "radio/aidl/aidl_api/android.hardware.radio/4/android/hardware/radio/RadioError.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "c270a7493e24a9abc1adb8af3eaf97fd9e099fa716e8188ac589c29bff20da71"
+    },
+    {
+      "bytes": 1881,
+      "path": "radio/aidl/aidl_api/android.hardware.radio/4/android/hardware/radio/RadioIndicationType.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f299dc43c5f4997212765fe1bf9bc60e9b28fa26f2718b03affa279224ff9f5b"
+    },
+    {
+      "bytes": 2026,
+      "path": "radio/aidl/aidl_api/android.hardware.radio/4/android/hardware/radio/RadioResponseInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f175339079f125d4cf237af9e59b1b240f9e61d7a60febdf256226df0a6c9344"
+    },
+    {
+      "bytes": 2052,
+      "path": "radio/aidl/aidl_api/android.hardware.radio/4/android/hardware/radio/RadioResponseInfoModem.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "370533d0f6ae3596178e38780de337a37f4f2c28d35778a9d45c55ecc011f307"
+    },
+    {
+      "bytes": 1892,
+      "path": "radio/aidl/aidl_api/android.hardware.radio/4/android/hardware/radio/RadioResponseType.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "90ed071d9035b93e3fe240f03376774d310372c4813dec7a5080e7a1a24db567"
+    },
+    {
+      "bytes": 2605,
+      "path": "radio/aidl/aidl_api/android.hardware.radio/4/android/hardware/radio/RadioTechnology.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "87284ae5bc4556c70291d177132ea7513fed00667dbe10c15b59f18bbeb340cb"
+    },
+    {
+      "bytes": 1929,
+      "path": "radio/aidl/aidl_api/android.hardware.radio/4/android/hardware/radio/RadioTechnologyFamily.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "da0bb5f530ff4627719f46215ff453044357f20b4563e83178fe0f5ee6d603ea"
+    },
+    {
+      "bytes": 41,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.config/4/.hash",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "efc7f4b7fc8d11d4f606e1b4453f6daed69706cdde8e820293eab5bc37cc5b7d"
+    },
+    {
+      "bytes": 3186,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.config/4/android/hardware/radio/config/IRadioConfig.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "09141ee447313ffa9f108ca7aab168ea19cee8873be4d61e7be29b23318f4985"
+    },
+    {
+      "bytes": 2041,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.config/4/android/hardware/radio/config/IRadioConfigIndication.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "c9d201f79c40c88f7baa5592f6213a1377424722440b8731202f9ae7b555c30c"
+    },
+    {
+      "bytes": 3013,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.config/4/android/hardware/radio/config/IRadioConfigResponse.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "de36eaa891c23c35abc93a6b194e0e26a4246c2f751198612a717608b1f8c0d9"
+    },
+    {
+      "bytes": 1895,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.config/4/android/hardware/radio/config/MultipleEnabledProfilesMode.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "7d5c0b3f84b1691def4e9eef46c3b6f1d37f2839736891e57694f45668bf1481"
+    },
+    {
+      "bytes": 2029,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.config/4/android/hardware/radio/config/PhoneCapability.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "cc7b99712b05f2af8255ec742d006155526336ec14715bb47a64135b96cc7909"
+    },
+    {
+      "bytes": 1886,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.config/4/android/hardware/radio/config/SimPortInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "c37cfbf15283ec75c4d8cbba39d7e82a00601cfbe5d9a7b9ffacdcaf88a83a1b"
+    },
+    {
+      "bytes": 2073,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.config/4/android/hardware/radio/config/SimSlotStatus.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "57f42ee640a17cec96eccc6a63e974a5adf851d43e7cd014800f32cc2e90402c"
+    },
+    {
+      "bytes": 1911,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.config/4/android/hardware/radio/config/SimType.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "9dfe49327b002016de8eceb8519e4e193eb2d55a5bd3984308d4a7e907783b44"
+    },
+    {
+      "bytes": 1956,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.config/4/android/hardware/radio/config/SimTypeInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "d5049d0d9e09777039da3ebfc1a1b0e01bd7b0e7d609bf14b3c887175098602d"
+    },
+    {
+      "bytes": 1867,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.config/4/android/hardware/radio/config/SlotPortMapping.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "323bec97984478cfe3b6eff46309cee072150f8ecf41a350f1e4bf3242dfc042"
+    },
+    {
+      "bytes": 41,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/.hash",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "545495dbd6aee980c0894a23db511f5057ace730d762ab6e52adc6aa49e80587"
+    },
+    {
+      "bytes": 1900,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/ApnAuthType.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "d388759a5821f704c1a7889b8053c783af6e9d194ebdfb6fc3ea644e9e77a8a2"
+    },
+    {
+      "bytes": 2398,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/ApnTypes.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "b8b7e76df64b069060071e27f774522294d80639e34e6f406b6d4ff8be3cf847"
+    },
+    {
+      "bytes": 15276,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/DataCallFailCause.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "b01494ab9934d0d6149969fd5a609fc89334d1df7dee0b17f39fce6374358f98"
+    },
+    {
+      "bytes": 3007,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/DataProfileInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "83b4a7fd16e31e37706c7717b7d769e5032da36c144e447a24052678b0092b2f"
+    },
+    {
+      "bytes": 1892,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/DataRequestReason.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "b1f1d20eac5a3d87c4256bd1d32d79c3fd050aca70bc7caac454ac860e079bb7"
+    },
+    {
+      "bytes": 1981,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/DataThrottlingAction.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "05c10cf45c5e26f6eec4d5ffa7c7bfbf8356d09bcaa34d3f28e3661bfbc39d4b"
+    },
+    {
+      "bytes": 1935,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/EpsQos.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "cda4326f5891880fc5207083d9961bf1f2b9edf3c3ce8a6d6cdeaf23dbbc3bc5"
+    },
+    {
+      "bytes": 3511,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/IRadioData.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "267fdffc72fbf710f447a4178eeeae5e0c3e6003c4dcb9743a2dd75b9063d432"
+    },
+    {
+      "bytes": 2508,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/IRadioDataIndication.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "bcd95a4f698dfd867491670c1f06ac9c15d1d302ce036845f2b6c8860fe220e6"
+    },
+    {
+      "bytes": 3362,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/IRadioDataResponse.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "43b02f2705038851de201393eb831d213ab035364966534fe06ebf460dd91f20"
+    },
+    {
+      "bytes": 2045,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/KeepaliveRequest.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "e03dfe1e5d4e809c02958bdd78aedb9629e30c7fff28532efb282896110154b4"
+    },
+    {
+      "bytes": 1952,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/KeepaliveStatus.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "6b81eb59b7a33562bb47e34224709f20d3b5d66b2ee39b3fdc1011881faef9d6"
+    },
+    {
+      "bytes": 2046,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/LinkAddress.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "b697a4fd5f5bfca2051d37f23f0b7b189ddf74f1f7974164be73127d562fd2a7"
+    },
+    {
+      "bytes": 2223,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/NrQos.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "92f6a969a5e0c54891de177d6fb226c307c1e6b46a36d1a72542ec14de934699"
+    },
+    {
+      "bytes": 1839,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/OsAppId.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "3212f20cb7900bb46f06e444eb353c1be16501b95e0931467579d7301ca7e5e0"
+    },
+    {
+      "bytes": 1890,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/PcoDataInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "895e1ce26b07c598939a4142c012b03a3b39cf643c1dbea47c3e4088a2707502"
+    },
+    {
+      "bytes": 1952,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/PdpProtocolType.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "2ecca11a68ab3b8843429c5d871954853b1b7183c9da02cd8c0e980b5a86a34d"
+    },
+    {
+      "bytes": 1960,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/PortRange.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "19842b17078f06d616fd9ae563218c3e0bb8a78dd6f80a094400b3af2f58c2f6"
+    },
+    {
+      "bytes": 1912,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/Qos.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "45951fd9abe97eb176c48e1227b0763e887dd32e783b068a1fc3d3fe6bb5195f"
+    },
+    {
+      "bytes": 1877,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/QosBandwidth.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "c596394d2fa1d4c9e042dbacb17e5f0c4528d75d87531fd7e2115bc3cda44c4a"
+    },
+    {
+      "bytes": 2520,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/QosFilter.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "fe723430770fccda925f1719de31f11561c1c7d57012402928af1e27251bb75f"
+    },
+    {
+      "bytes": 1857,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/QosFilterIpsecSpi.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "5183afb23482332bcaa1f23b3972022fc3a066f3c1cc787b2208ba14ffeef3bf"
+    },
+    {
+      "bytes": 1862,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/QosFilterIpv6FlowLabel.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "30887bb91ad8050a18ae3360d0a114498a510379f1e01723293ab0953c5bea52"
+    },
+    {
+      "bytes": 1863,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/QosFilterTypeOfService.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "6d69bc461b73cbcfc3a54a5b75daffa47947a624cfcd81457c7c352c2ab7e1a2"
+    },
+    {
+      "bytes": 1937,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/QosSession.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "e28b7044a904209e52c18ec2bd3fa32aa97276cb3e14b00ae0bda1b3e52bac82"
+    },
+    {
+      "bytes": 2184,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/RouteSelectionDescriptor.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "abf264295a972d42bbc9024a9805d0e3e17dcf60db49e2a95c43dde503abd574"
+    },
+    {
+      "bytes": 2955,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/SetupDataCallResult.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "ad7ac6a1fa12ad86a7e923aae39987e7080d7a9ca78431f1fe2369d42b2997db"
+    },
+    {
+      "bytes": 2341,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/SliceInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "dfc7f1c0084e66bbdef20a02fe9d9979d69ae2d458c39dec41a93859e05a6f9a"
+    },
+    {
+      "bytes": 1932,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/SlicingConfig.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "a7f520f8100cee96255bceb3097898a5c1b860d4240022eda3095a2f53903fcc"
+    },
+    {
+      "bytes": 1912,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/TrafficDescriptor.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "94c99e2a2423201361984a9df9a26c41175012398cb7a292cf91a0bb2fd12dd4"
+    },
+    {
+      "bytes": 1993,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.data/4/android/hardware/radio/data/UrspRule.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "fd00f3c328aee6bf0626eb1de265843aee18682a14fbb16751589de52652ea68"
+    },
+    {
+      "bytes": 41,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/.hash",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f72dde10fc2dedcba71c8a5d94d4f2c141eeb6cbdf131491e30e26c0e1daa81c"
+    },
+    {
+      "bytes": 2075,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/CdmaBroadcastSmsConfigInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "651d9970b3f7f12386662824afe2797dd6400021d868e700a8c8d67f2c997ed3"
+    },
+    {
+      "bytes": 1985,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/CdmaSmsAck.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "a1d6ebfe6cb8659500471935f579d0e684a7d5469ed3fc0729f2cf071c6405ae"
+    },
+    {
+      "bytes": 4760,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/CdmaSmsAddress.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "9df4aee44d95c8c346825edc9b9e1b7c3ff9e5b483109f8633d3333a0e46bc74"
+    },
+    {
+      "bytes": 2392,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/CdmaSmsMessage.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "81f4aeaa73c25ab43ecef80e672fb22a5fbc9b313055c07af82d2f04c007a0e7"
+    },
+    {
+      "bytes": 2305,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/CdmaSmsSubaddress.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "46a842eecf972f08ee3427d40b5bfd9412899ff5d685e4f4205e20d46e0cdd62"
+    },
+    {
+      "bytes": 2386,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/CdmaSmsWriteArgs.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "5b7a3f8df2e7141361bfb46b4629580afb76319c71097397a7e2d9bfa4d392ff"
+    },
+    {
+      "bytes": 1946,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/GsmBroadcastSmsConfigInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "01843a8f7832400ac1f37fbfa79c2d91aad0c36fefdb38d4be3ba8a2f226e4b2"
+    },
+    {
+      "bytes": 1864,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/GsmSmsMessage.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "73d1cb72522828997e25f29ef7a23f9aeec88ee2ba761bab08a63b8d00e2e742"
+    },
+    {
+      "bytes": 4416,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/IRadioMessaging.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "1dced4b4a2c2d919db23d8ff27cfb44925b41fb7213500e2e51da4fd425e58d0"
+    },
+    {
+      "bytes": 2628,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/IRadioMessagingIndication.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "1cba6562002bfaa3f317714a89c1c049b9623e1c7dd29416310e28ad9fdc87ca"
+    },
+    {
+      "bytes": 4738,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/IRadioMessagingResponse.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "e84eea55e753a6e1ca7fcd73a353b42df61802555ee296618819a45892540a54"
+    },
+    {
+      "bytes": 2162,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/ImsSmsMessage.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f1a6b7a43a1b5c2880554b9b2a665d3537303ca1f9551fa1610deb7f6b62abea"
+    },
+    {
+      "bytes": 2055,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/SendSmsResult.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "4dd266045defa1835737e5fd2cd253f40bc8aadcd43c2e097b09fbfd83212ec6"
+    },
+    {
+      "bytes": 1920,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/SmsAcknowledgeFailCause.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "8cf93485c7c44d36b92e1be57b9dc2243afa1d25e9b24a57f08a995be2230669"
+    },
+    {
+      "bytes": 2010,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.messaging/4/android/hardware/radio/messaging/SmsWriteArgs.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "3b3892a3a114ec48648374543d3de1c6fae052190b451ff2b7a475e8723d317b"
+    },
+    {
+      "bytes": 41,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/.hash",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "60184145dcbb85ada44358534fa61762f4459cb7329f920d643d778d68d3379b"
+    },
+    {
+      "bytes": 1958,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/ActivityStatsInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "5dd4c151fce94480479401092ab6d39501c1eec377b55dc6859e54e868c0381a"
+    },
+    {
+      "bytes": 2193,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/ActivityStatsTechSpecificInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "a25ef7dafad6276d0c3201d36cd1585ab2ed90ae72aa17e1b43bf60267a890a6"
+    },
+    {
+      "bytes": 1947,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/DeviceStateType.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "00b69154be86c64bb08915dfc2c9a64880ae60d46beb4ae6d8f8560dfa151df6"
+    },
+    {
+      "bytes": 2133,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/HardwareConfig.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "804f541a33c9139dee2f7ee3b1f3f6ceb3b0e6653df8cb849afe90141baff5c5"
+    },
+    {
+      "bytes": 2004,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/HardwareConfigModem.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "04cf04c96133813643f0f7b194651ab06a10438675ecf65e9c5e3923e385991b"
+    },
+    {
+      "bytes": 1852,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/HardwareConfigSim.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "d03a9e7280cc0b349263164a5e5641820c7cbe012bb40350004ff2fffc96232b"
+    },
+    {
+      "bytes": 3443,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/IRadioModem.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "eb2e6340d334be243bf7d0f0ff58f44e742140f5015b172321d60a965bfd2da5"
+    },
+    {
+      "bytes": 2555,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/IRadioModemIndication.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "d910f53ea92b2823eddd1caebbefeae38be0b87e14f983a522fb3d2995f4e494"
+    },
+    {
+      "bytes": 4024,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/IRadioModemResponse.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "fe8498ad81096ef316759aa3a57c3f188123e4b86dce2cc65ac6046d4d52ac63"
+    },
+    {
+      "bytes": 2078,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/ImeiInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "59e693f4a78c0a79b28c2fa615c3fbbc4d9060bcffdf20736bf096fa856ad36a"
+    },
+    {
+      "bytes": 6168,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/NvItem.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "55fce48f1461d79e5f94ffcf089b76ce0d969a2dda562682507ee63aa9a1954e"
+    },
+    {
+      "bytes": 2088,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/NvWriteItem.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "62a9c650f1264919a8cc81bc98a813dc82588dd83f23b1345a63fbbda15980f4"
+    },
+    {
+      "bytes": 2155,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/RadioCapability.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "e626504b18a12ea1220818ae62a7c684cd6c7423a557e9f285c0ff53e841e8b3"
+    },
+    {
+      "bytes": 1881,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/RadioState.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "e6bcc36354ef0fb9f2b5af272d371b561505df22e7a4d8eeae1adb82beceb188"
+    },
+    {
+      "bytes": 2075,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.modem/4/android/hardware/radio/modem/ResetNvType.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "c19a54b74d83da6db60adbbfd542db24b10185dbc1fe0724321861677e4e789c"
+    },
+    {
+      "bytes": 41,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/.hash",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "be939cebb77e10e690a8f4d67e5d9d160fc6350eb6c50083f4b0cfad64b47fda"
+    },
+    {
+      "bytes": 2141,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/AccessTechnologySpecificInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "b18f6a87df564c60182d4f4b1c4869b6f7c284d950a06880c271168af238fc70"
+    },
+    {
+      "bytes": 3957,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/BarringInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "be26b7925bbb3c133309bf3fb91c486a2962659a885ae0f8e169055dfeb62da7"
+    },
+    {
+      "bytes": 1893,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/BarringTypeSpecificInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "eee6dd231d77ecad5d6e1e70a86893882ac19d7584a2cd0a55362d31cbab1d31"
+    },
+    {
+      "bytes": 2478,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/Cdma2000RegistrationInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "36065229cd4c95da60b3e3e7ca964d6912de03fe1acb43f320b559f1da13a167"
+    },
+    {
+      "bytes": 2065,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CdmaRoamingType.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "af097c9ae04467810ceae05833b38504a8d620c654c7550cbae09499a5ea020b"
+    },
+    {
+      "bytes": 1972,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CdmaSignalStrength.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "da5ec73d66263d236fe0d8f4002b3931b190c832f06a6c7ed2c5f62446229d18"
+    },
+    {
+      "bytes": 1900,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellConnectionStatus.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "c55f8d4a355f6ee85d82c8695ff5276a5843f22a6bc82462f7031db1212381a5"
+    },
+    {
+      "bytes": 2235,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellIdentity.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "c4774675eb1c555d1d8c4496b09a275a03560dfd61a42c52886b6ceb8fb50fe7"
+    },
+    {
+      "bytes": 2323,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellIdentityCdma.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "7202cd03b96ba0c5067bf79a81ef4f3e55551d431c82f7ffeedccfd22637ed96"
+    },
+    {
+      "bytes": 1997,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellIdentityGsm.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "b64a2a4c7acf27dae21117e057e6fe41a0fc46500352b158dc4e5aadb918f394"
+    },
+    {
+      "bytes": 2144,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellIdentityLte.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "0545ce5a8b3763e2543e52bc881822f3f909d89b64494b64791bb50da5c36b71"
+    },
+    {
+      "bytes": 2050,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellIdentityNr.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "d351e3682cb4b2882177e843385f2b67a833ddbce7c3fb88213a4b169dd7ebae"
+    },
+    {
+      "bytes": 2079,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellIdentityTdscdma.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "62c2c0316420d3b56957058301b2918220dc93b802281f22aae86420eb1275f4"
+    },
+    {
+      "bytes": 2076,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellIdentityWcdma.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "fbcdee46e3b3282c2045c02a7ef7cee22b412274abe4efe818c908ad6218ba3d"
+    },
+    {
+      "bytes": 2052,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f2466f0e7ac0542e7119e6de769fc840c46e90295473d112b38ee363082fdf52"
+    },
+    {
+      "bytes": 2212,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellInfoCdma.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "dcdc8bde134e4e559d460e23f2722065bdcd5a2f408329783337f7df85f62bd4"
+    },
+    {
+      "bytes": 1964,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellInfoGsm.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "b9f072a80494c251e8f87db138b59f027d24ee4ba07c06a4674f8626a480f8b8"
+    },
+    {
+      "bytes": 1964,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellInfoLte.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "30c98164c20b18b2aa6463684ff578c31a0dea918f714826eaae2600b2d9f761"
+    },
+    {
+      "bytes": 1959,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellInfoNr.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "a7e6f78612a9aad79db20179cf03c5ce59bd4ccfd9c28980b1405983e94ea23c"
+    },
+    {
+      "bytes": 2204,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellInfoRatSpecificInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "237231dc13cd315725b4cffb190cbf43f28a30408b89278a1f55c5569c8c0240"
+    },
+    {
+      "bytes": 1984,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellInfoTdscdma.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "1d8b26a418b23f8711987479ea173f35594013d7682746d4cba14bd954e09f38"
+    },
+    {
+      "bytes": 1974,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellInfoWcdma.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "89e756881d6529c111c74faf1a2fe922dc181ccaeaf4b8598afd0fcf73a0de7b"
+    },
+    {
+      "bytes": 1897,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellularIdentifier.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "6ea73d3a39f2990f80c3090df2c7b68c5438c7ec79b580ac14bc0d4e4d6cb762"
+    },
+    {
+      "bytes": 2132,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/CellularIdentifierDisclosure.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "cf3dc4009bc7af90a1bfabed4c606e36b0ab912dfbd4f1a3aae9823dfe1b9e36"
+    },
+    {
+      "bytes": 1910,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/ClosedSubscriberGroupInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "5a97f037c24c7f457528dd4d0ba07c8792c9c241a4290fa8c0699e18fb3cc9d8"
+    },
+    {
+      "bytes": 2196,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/ConnectionEvent.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "efc7a648c7ade5e1a5126ec23a281ca9014fd6dcb049646cec0b437548f2ff4e"
+    },
+    {
+      "bytes": 1903,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/Domain.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "4f2a6bcb569946f375046d4e5c5b4aacc6968c2391fb9c2337f7c79316555af3"
+    },
+    {
+      "bytes": 1959,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/EmergencyMode.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "59e6877696efdb6cd8857b11219b081409ec3021e1840e8d28b3388fe6b5c6df"
+    },
+    {
+      "bytes": 2026,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/EmergencyNetworkScanTrigger.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "c3ee318edcb9b85dac7175d2657a59e8385e15dee0ba502dc46da7bb4ec91fef"
+    },
+    {
+      "bytes": 2298,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/EmergencyRegResult.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "ed9d3cd7c4a27dfa200be1a70e759a9a836d587db40b1cced6833d4a20c1bb27"
+    },
+    {
+      "bytes": 1913,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/EmergencyScanType.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "5183a45951f6a2b0f61811a8d2e4c3db23a6740e9a86ef7977970e22207d4c42"
+    },
+    {
+      "bytes": 2785,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/EutranBands.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f33d9cf8d94b5b57474aeccd642050d21f7cee164b4447e621e42e87cd8cce7b"
+    },
+    {
+      "bytes": 2318,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/EutranRegistrationInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "929579d7c1d41280ece5fcba252e2342ee9f5a56aad97f2bac583c2ed008dabb"
+    },
+    {
+      "bytes": 2053,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/EvdoSignalStrength.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "16cb403cbdcee04f08060e5c104f74feb8d3c2a0e7f0de77fd43fb0d0406f584"
+    },
+    {
+      "bytes": 2087,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/GeranBands.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "28684ba5d8e49cd7d407888357393d53c90b66296a1351ecf49bf872ff235872"
+    },
+    {
+      "bytes": 1897,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/GsmSignalStrength.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "4653f9af4f4ae938ead3d0b9178f825cc289c363d592f0cd801a2a050eb56694"
+    },
+    {
+      "bytes": 6437,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/IRadioNetwork.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "ba98565c1a978c402dbada196fbe4a3d2bb9af59fd25ebf769d708180992a465"
+    },
+    {
+      "bytes": 4411,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/IRadioNetworkIndication.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "6abd17752a98508be50771abd54456f7337546e6f1f6639b4b4e298d83fa083c"
+    },
+    {
+      "bytes": 8253,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/IRadioNetworkResponse.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "acd1c1d55722229ed62f947f91150d3fb4fed1414a4b35569e81342c8fc21d82"
+    },
+    {
+      "bytes": 2183,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/IndicationFilter.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "7d993b69291eaa352df4d79ae84d6d30e50901735f471628b94a0d3ccfa1785f"
+    },
+    {
+      "bytes": 1903,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/LceDataInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "e0a498287a744cce898da7a5b96c4a6e192c7c25aadc88fef37bb5765e774151"
+    },
+    {
+      "bytes": 1963,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/LinkCapacityEstimate.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "26478769bcf32d7ac73a3f0ffdca94c75129cfdffb6f9708ea1be805baaf3e50"
+    },
+    {
+      "bytes": 1946,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/LteSignalStrength.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f1351f21d622e90d8febba1cf90e47a9c97be47396e7619c8a4deb346be6424e"
+    },
+    {
+      "bytes": 1887,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/LteVopsInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "d30e5b22dd9a0f2077a1c0ae1f9f512737a715fa751401e4612bc2b3bdfdb4a0"
+    },
+    {
+      "bytes": 2255,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/NasProtocolMessage.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "0d78dda419db66b1ddec640f584d3c531d48c9a2b517a55ee7a232deb4c175d7"
+    },
+    {
+      "bytes": 2497,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/NetworkScanRequest.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "d0a49a530b47aaa19f18b79d1e59f2552ed2cd89600c8dba90a51f5a93ae84f9"
+    },
+    {
+      "bytes": 2109,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/NetworkScanResult.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "175c1a6954c835995b6775f600ce5d468c9ae2f907dd28a0acb11e5b2e61ea1f"
+    },
+    {
+      "bytes": 2686,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/NgranBands.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "7a3be3a6ff1060381cd19b9639a8e09662268e3a633c712187831c57f1878c6d"
+    },
+    {
+      "bytes": 1910,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/NrDualConnectivityState.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f6ec78f9cbeed0a39e3e96b227760f29e7d138b56da98eab124693f01238ef23"
+    },
+    {
+      "bytes": 1909,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/NrIndicators.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "0a94a08d005334fdeb5fabb36436518cc464229592c1f0c68423bd157ea4612b"
+    },
+    {
+      "bytes": 2059,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/NrSignalStrength.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "749ca10d4f6d853410fa13f422fec92960af3124450575ab95a6912fd56d275c"
+    },
+    {
+      "bytes": 2525,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/NrVopsInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "dd637178b315760ff3665d2738786c1aee5c73b392e4830778f32f954d4bbf67"
+    },
+    {
+      "bytes": 2042,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/OperatorInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "e6f74ef7cc5b31434bec06cf82535a7cf83bb82c127387b66aa5e7691640014e"
+    },
+    {
+      "bytes": 1944,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/PhoneRestrictedState.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "35c44b57d061492cbd60e53098b3a87b29d5ff33bd34b732686e2bb1b66d28dc"
+    },
+    {
+      "bytes": 2279,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/PhysicalChannelConfig.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "e40219dae3a76457bc36996411429bbe9af87365f1b2715f286989f9e41a17bb"
+    },
+    {
+      "bytes": 2077,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/PhysicalChannelConfigBand.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "6abd0d10ddfd87b3dbd461a8b9993fbf35b82f33126842e83632017714b59eea"
+    },
+    {
+      "bytes": 2022,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/RadioAccessSpecifier.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "ae12ffc4f50ec7e55592004f187108c26ddff8b6c21c9bf7d67fae14aa09bdc7"
+    },
+    {
+      "bytes": 2089,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/RadioAccessSpecifierBands.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "91a7df337488a04bbf9285b089ff31006092ae54392873187b12cd0713a6c27d"
+    },
+    {
+      "bytes": 2278,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/RadioBandMode.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "bebeebc8c8b1de7f01161926c225333c50895644725a15fa0e899642c824f1bf"
+    },
+    {
+      "bytes": 2148,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/RegState.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "bf7b05da56dfc38c58111a0cd94c519616367c0133c346df35110b8c17e2bfe1"
+    },
+    {
+      "bytes": 2357,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/RegStateResult.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "54c87f83dfef032815d5aeeb6784212416443347892e73c19546a87fabf2e84e"
+    },
+    {
+      "bytes": 3910,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/RegistrationFailCause.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "0167981a0cc3bf270d067bac7729ef0696758180e6540b5eeb1d142eb7bd0087"
+    },
+    {
+      "bytes": 2537,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/SecurityAlgorithm.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "51d9bb0db15f80c8223c0e85b8338b7fdfe002744852cd6ec714956f5f2bfac8"
+    },
+    {
+      "bytes": 2238,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/SecurityAlgorithmUpdate.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "ecace9398e3eea0a3282fdc666f186ea0ffcb4df77a1b9ca56552cbb9939a8f5"
+    },
+    {
+      "bytes": 2351,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/SignalStrength.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "d90195f397cf8e6701c388e5f8b73385495cab17f18a66c6152ff8d8031dd8d0"
+    },
+    {
+      "bytes": 2498,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/SignalThresholdInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "69929d7d142e7cc5576430f4d329935f776ddee328f6715344d116d383a1bfe9"
+    },
+    {
+      "bytes": 1906,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/SuppSvcNotification.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "d3746e51cafb394640eae4fd0dc993675603a5cc407b22a9ab528ddf0e5b7d10"
+    },
+    {
+      "bytes": 1892,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/TdscdmaSignalStrength.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "80147fbf16850577eeb245b7a9d98ef2efaba44440c985cb96f5d7da72a56a35"
+    },
+    {
+      "bytes": 1885,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/UsageSetting.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "8eb1d122ca6c10a57716381a38b32060b7d1b49d877da91af45f8a203f694b56"
+    },
+    {
+      "bytes": 2240,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/UtranBands.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "d9103aaf585061379f2b2900c8dd487f76955da8e9b7891c7cb44927cb382e31"
+    },
+    {
+      "bytes": 1902,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.network/4/android/hardware/radio/network/WcdmaSignalStrength.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "b05acb4ea93b0397929511d22f56732b243db0d849710b0e0dcdebd71f277aae"
+    },
+    {
+      "bytes": 41,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/.hash",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "9e5de1c68f8bff617b7da6fcc0e5d2c6f4bcfad8f32ffba09a7ea1c2fe5716c7"
+    },
+    {
+      "bytes": 2649,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/AppStatus.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "9ac1058c3ac44074ceaeb0be8b1584eee082e8e01e09a1b0cb0bcca935781251"
+    },
+    {
+      "bytes": 1937,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/CardPowerState.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "6dffe496df5b1bc20367fdff16b9838946ab58d1a0ba95398a7146a2cafca48d"
+    },
+    {
+      "bytes": 2521,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/CardStatus.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "5b7b4763f6fa8b12416e7ae3936e89ca982417b1bbb165bea2bd5490a6584946"
+    },
+    {
+      "bytes": 2055,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/Carrier.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "bb1f593f287bf7398da4b2f17658882cb6e734141d838e196e9bc10e8df61a5a"
+    },
+    {
+      "bytes": 2066,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/CarrierInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f87bbbf9f9397263cef8ae380fe767c7d856b4e59c3e9b39dadbb58d58147987"
+    },
+    {
+      "bytes": 2581,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/CarrierRestrictions.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "15e9f2f076f0096db496028ee466db8c8780896bd68fd80df0cd4feab2716802"
+    },
+    {
+      "bytes": 1982,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/CdmaSubscriptionSource.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "a2986a1ef63789ce6f2047c5c7bde25a79830cc813a4e6dcdf82a9f4be7d8fbf"
+    },
+    {
+      "bytes": 5497,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/IRadioSim.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "c0b3ea406e6b0fb5dd4a41b9fb5282e1214dec3e5163af45805842977747b780"
+    },
+    {
+      "bytes": 3156,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/IRadioSimIndication.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "e316921d60fd9a17fca50913b3975a142c12dc5fc029ed613f16d2722146865b"
+    },
+    {
+      "bytes": 6549,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/IRadioSimResponse.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "49ecad39fea360777a0a5b76734678bacb4dc69c13149b9b784e7590001bbd6b"
+    },
+    {
+      "bytes": 1936,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/IccIo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "c0663512ec6b1050dfc00cd6e259af86459fc3287fcecb84f208f76cb4623166"
+    },
+    {
+      "bytes": 1868,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/IccIoResult.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f39fbe158c1f7c24c4171a260349e77f50b59dceef258064a7872401db240ae4"
+    },
+    {
+      "bytes": 2021,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/ImsiEncryptionInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "4ce9e0575f18221b1d349caa88a94015f1419928f702361a3e7a289ffdca2611"
+    },
+    {
+      "bytes": 1986,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/PbReceivedStatus.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "787119199368907bcae9e7e129ee6ae53dd7f75676a8534c494e7bfce0d7b903"
+    },
+    {
+      "bytes": 2456,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/PersoSubstate.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "078d8bba20effa68b7130a1cd17667b87ca7a8bed14f296e04bcde6f55a092a9"
+    },
+    {
+      "bytes": 2076,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/PhonebookCapacity.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "36c76da1324e3cefc353a36c230ad174dec6786eafa2dde03f305cfe390f0073"
+    },
+    {
+      "bytes": 1929,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/PhonebookRecordInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "1d263d4415720cc18288345e3456d5456fd748f3838aae2569de5970aa0b2979"
+    },
+    {
+      "bytes": 1946,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/PinState.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "0edec36e3f7e494e98677bfa2d4357be3d8e8831673d5e3cec92143fa96d8962"
+    },
+    {
+      "bytes": 1845,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/Plmn.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "abbc9668d19cb50738205f69043181fd1972e47f784e9aa7be3b657704b5139a"
+    },
+    {
+      "bytes": 2073,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/SelectUiccSub.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "5b30add9fdb0ceb7e744f3a889901b4d6c80bcf30883d14f9370011dcde40fc1"
+    },
+    {
+      "bytes": 1867,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/SessionInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "edf113e78019fc5aa8ceb48e30e03bde78787ddb6cdfcef28912dd3fe0dd2f80"
+    },
+    {
+      "bytes": 1938,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/SimApdu.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "92717881c4500e4f8b9a81f605efd20fef59f202e2a30d695a3b6a69eba1e222"
+    },
+    {
+      "bytes": 2181,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/SimLockMultiSimPolicy.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "c35a9a09e5b6d97e8f3b3fadb5a5d83ea147a16807d1cdbe019f5323100c9002"
+    },
+    {
+      "bytes": 2012,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.sim/4/android/hardware/radio/sim/SimRefreshResult.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "5d17168b8ea2c2e009bc7f1e7960f06b71fe1526ff266a9616d7607997eb502f"
+    },
+    {
+      "bytes": 41,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/.hash",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "4c702245a32f1e4da9280d36d067b43c27e4d29887f02efd4c3d29ec3340e20f"
+    },
+    {
+      "bytes": 1945,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/AudioQuality.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "851700a0a7972842b169e896dd206fd5d88126353c12d3e06e2e3b0e590adf47"
+    },
+    {
+      "bytes": 2619,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/Call.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "50d24e2d4609893d99c348020ffb57fb7dd60a4419d20491541ddf53ca9ae804"
+    },
+    {
+      "bytes": 2093,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/CallForwardInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "8526e0cbd3d706d19dc04a8bf10b03a4bf03688e288b30de08f3d60f40eb690a"
+    },
+    {
+      "bytes": 3691,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/CdmaCallWaiting.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "ad1ac6735a00ce831f0844e26416dff174906c1a0b79c88933fe5f0bb710b5bb"
+    },
+    {
+      "bytes": 2061,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/CdmaDisplayInfoRecord.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "8bb109ba7fb188c0614f3871bc547ecf278256bc18d8d0a59f0a14becc2bcffd"
+    },
+    {
+      "bytes": 3947,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/CdmaInformationRecord.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "5d0918573acad4b2cd10b6543f47d16a990b628497a3366f8cef0170184d10ce"
+    },
+    {
+      "bytes": 2176,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/CdmaLineControlInfoRecord.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "ed325f62f5f0101ae5e49acc44d79e4a2c6bb45e2abacd685bc954c696f33d4f"
+    },
+    {
+      "bytes": 2347,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/CdmaNumberInfoRecord.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "9f5654885447f89d5acef1634452bf5e0c5c79d0c2dd7a35631acfb4dbf3485a"
+    },
+    {
+      "bytes": 2747,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/CdmaOtaProvisionStatus.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "da48eb143aae37c54f78d4c01574fa00de6a360fc490370cd7bf80a1583a7ef7"
+    },
+    {
+      "bytes": 2905,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/CdmaRedirectingNumberInfoRecord.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "268bf32533a9f0d8438a06111fd7ed994366578f054883a62111ac87a07ce68d"
+    },
+    {
+      "bytes": 2137,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/CdmaSignalInfoRecord.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "095289f0f05c717cb64f9ada32c39b6bbbfbd1d2fae3656dfb899be6ea265c7d"
+    },
+    {
+      "bytes": 1990,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/CdmaT53AudioControlInfoRecord.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "ef87bc23fd5a1e4f37184863461ff2dc3a90c2d3cebcaa04819f4f7e7d34b544"
+    },
+    {
+      "bytes": 1907,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/CdmaT53ClirInfoRecord.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "67de4b3039c9976b5cfb1e6fd5aa42f8d1f5fa7225d48fb7bf1aa46d4744854f"
+    },
+    {
+      "bytes": 1915,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/CfData.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "63abfb7130e7da107761a54bb608d1466ce145ea11c2dfcceadcedc4d23cd9fe"
+    },
+    {
+      "bytes": 1937,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/ClipStatus.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "1ec6c141664809aaa9a5cfcef8c0284f056b9599b29c5f69e5b84fd7877af26e"
+    },
+    {
+      "bytes": 1996,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/Dial.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "43958c319a97fbd1c43b0657d751941b2776793ee350e8fb1a3f974b1ff9c3a2"
+    },
+    {
+      "bytes": 1928,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/EmergencyCallRouting.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "2872976cd4f5a9b5e8180f2d492958bf3309ff862e001105dd241674ce3d4813"
+    },
+    {
+      "bytes": 2124,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/EmergencyNumber.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "0d3ab0c0fa3f40794450b1fbd5f553c61e4f5daa7d8cd3322df755dcb35d4a14"
+    },
+    {
+      "bytes": 2099,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/EmergencyServiceCategory.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f108b3470322dbfa86ce53e027f6733fcce933c5680b590b66e0c3dece3814e4"
+    },
+    {
+      "bytes": 4479,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/IRadioVoice.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "b0fe18cdd18a3dc6c0b95d55d5985c3b6f63ed4b4ee48f23958f19ca7ac434af"
+    },
+    {
+      "bytes": 3847,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/IRadioVoiceIndication.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "17c088fa1d53728e2a360c55459b049a7a4af58560c337c0c2a2c6877637af59"
+    },
+    {
+      "bytes": 5602,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/IRadioVoiceResponse.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "d620f32c7caa21e99b8e330295ad66b676c0bd8aa94c497fc2cd43fb02780ce0"
+    },
+    {
+      "bytes": 5365,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/LastCallFailCause.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "eb342e2ec4b6868f106777140513d58dad329ada212ee70af4a151e906631da4"
+    },
+    {
+      "bytes": 1975,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/LastCallFailCauseInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "615980dff1169aed66402d538e59d894a23c24f1c086533026bcd52c87cafb14"
+    },
+    {
+      "bytes": 1922,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/SrvccState.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "f94487384f2103294854b86fd7913b53d20b4a85ae0949f5cccd30025164b49b"
+    },
+    {
+      "bytes": 1914,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/SsInfoData.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "626b84d67a9a121930675f39b07609c000732ea5a9d72fdac4ec241fdf1ba89e"
+    },
+    {
+      "bytes": 3953,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/StkCcUnsolSsResult.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "805c7ebe8f7ba4af6b752e1f0c483b635dce0ed5a9daea8851c078a12f7236b3"
+    },
+    {
+      "bytes": 1866,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/TtyMode.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "389e7d295253e832cb193c66ec05f705bd05a8fd5d369722db6cbde9705fad8c"
+    },
+    {
+      "bytes": 1924,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/UssdModeType.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "14b6ec73df7c5aa7a967e0f602f3be76ae81be4847f390619f2fc43afb36aad1"
+    },
+    {
+      "bytes": 2363,
+      "path": "radio/aidl/aidl_api/android.hardware.radio.voice/4/android/hardware/radio/voice/UusInfo.aidl",
+      "project": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "sha256": "b0bb6a15d0223d486b68880ec62c21dd63984d1edd8837a423c6643d16a1fedf"
+    },
+    {
+      "bytes": 975,
+      "path": "libs/binder/ndk/include_cpp/android/binder_api_level_utils.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "a6e8c5357e08e06ccbaff882d7f9c324868322a653ac4af2be7c9feed3101f73"
+    },
+    {
+      "bytes": 15401,
+      "path": "libs/binder/ndk/include_cpp/android/binder_auto_utils.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "91a7587d9010e2bac7c6d347d78463fa15a193c025eae260c91b17e76ef9631d"
+    },
+    {
+      "bytes": 1723,
+      "path": "libs/binder/ndk/include_cpp/android/binder_enums.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "a4f3b34f5478d5ad820e93eabfa0d5fe82e53a71727ad6f48b5932a043060189"
+    },
+    {
+      "bytes": 13705,
+      "path": "libs/binder/ndk/include_cpp/android/binder_interface_utils.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "6a3437abc3edd1dbec4cc78d3e3360ee457b4bcca26776f13b0e33ad6c9ad666"
+    },
+    {
+      "bytes": 1010,
+      "path": "libs/binder/ndk/include_cpp/android/binder_internal_logging.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "b3dc27d60e3c75629f231f94ab24779af9faeede2c4d605401179265d6d5eea8"
+    },
+    {
+      "bytes": 72223,
+      "path": "libs/binder/ndk/include_cpp/android/binder_parcel_utils.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "159b2f59a84fcf988bd4dc3ced2b58b55de9f8e49681ab96722045ae61f8ec3c"
+    },
+    {
+      "bytes": 5730,
+      "path": "libs/binder/ndk/include_cpp/android/binder_parcelable_utils.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "9c330de3ef09843d69d54116616efb52e7f442fb3bca28dc7d22f26c8f0fb869"
+    },
+    {
+      "bytes": 7497,
+      "path": "libs/binder/ndk/include_cpp/android/binder_to_string.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "23eb9663863013f862ebe8cee5d1ee9ba48e89998b8795a36f0772c1f0d91048"
+    },
+    {
+      "bytes": 19922,
+      "path": "libs/binder/ndk/include_cpp/android/persistable_bundle_aidl.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "a2e82896f45436e31e7425781fd68d40df301f925285a69adf0840fb66768573"
+    },
+    {
+      "bytes": 44066,
+      "path": "libs/binder/ndk/include_ndk/android/binder_ibinder.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "3a185c2a3e6ae42145705a827fbaa6efffcdaa567a55b61250308d5b05084b60"
+    },
+    {
+      "bytes": 2554,
+      "path": "libs/binder/ndk/include_ndk/android/binder_ibinder_jni.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "26565cba489b721240364deb0b042e35dcf282ebd35aa03be051d2ba4d134cb1"
+    },
+    {
+      "bytes": 50100,
+      "path": "libs/binder/ndk/include_ndk/android/binder_parcel.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "9cbd46ab9de85aa996104f2cfc9a1e1cda92b28f29bbf4f29460db677aad2012"
+    },
+    {
+      "bytes": 1516,
+      "path": "libs/binder/ndk/include_ndk/android/binder_parcel_jni.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "87b43db266c2c3e8fcc319eae7288a106264a3d15f5699cb332cb8bd6b63792c"
+    },
+    {
+      "bytes": 9846,
+      "path": "libs/binder/ndk/include_ndk/android/binder_status.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "b8413d75df67857b0ffd7d94c082e0222e360f4e69dd38f695d8d4dcaa1f55d4"
+    },
+    {
+      "bytes": 46824,
+      "path": "libs/binder/ndk/include_ndk/android/persistable_bundle.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "437cbe1ec70c988607e052d37d000c30ebf4274b51823a744326e406c0a4ffc8"
+    },
+    {
+      "bytes": 3324,
+      "path": "libs/binder/ndk/include_platform/android/binder_ibinder_platform.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "29c9bb50d800d9fc581498588a152a89a6ce67f2aeea2b57efc75da41bfb5e27"
+    },
+    {
+      "bytes": 2618,
+      "path": "libs/binder/ndk/include_platform/android/binder_libbinder.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "4a9784bac4bfb857d2f1eeed529f62c158824a598a8518fecf49d3487a175d32"
+    },
+    {
+      "bytes": 17186,
+      "path": "libs/binder/ndk/include_platform/android/binder_manager.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "2b9881819404151e3b055910f002b3635e332238ec37266ade1ed3f000505184"
+    },
+    {
+      "bytes": 1466,
+      "path": "libs/binder/ndk/include_platform/android/binder_parcel_platform.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "f322bdab762a121b557be401be732098715847956b4be24fa1b2ecfb7281d9d1"
+    },
+    {
+      "bytes": 5468,
+      "path": "libs/binder/ndk/include_platform/android/binder_process.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "ec32c380d2b2be11752d781594879f1c1316bf8c2d1a0bb23b9707c0aaf062f3"
+    },
+    {
+      "bytes": 16494,
+      "path": "libs/binder/ndk/include_platform/android/binder_rpc.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "3200094960514816479fea922f7273ab5f6a61969d5b5f60b6701a7bba9bdebb"
+    },
+    {
+      "bytes": 1895,
+      "path": "libs/binder/ndk/include_platform/android/binder_shell.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "9ad33163a5849625869264748224c425980b96581346de55602f8b89733d8821"
+    },
+    {
+      "bytes": 5200,
+      "path": "libs/binder/ndk/include_platform/android/binder_stability.h",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "032326bb327d9f9370b377c5dac584590846591bf045446fad1ac8a92266f38e"
+    },
+    {
+      "bytes": 7762,
+      "path": "libs/binder/ndk/Android.bp",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "09371fcdc36da605ac34fd1738330a37e26ec6a01ecc8ffbaeedd628a236e376"
+    },
+    {
+      "bytes": 10689,
+      "path": "libs/binder/ndk/NOTICE",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "3c892bf5c5ea4bc860eee7aff856e6716d27c6841732e08fec4a88c4b276978d"
+    },
+    {
+      "bytes": 872,
+      "path": "aidl/binder/android/os/PersistableBundle.aidl",
+      "project": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "sha256": "6f6c70a303e5b3f898450d732c0b84957f84b851e1efde69fba7dc1f85594841"
+    },
+    {
+      "bytes": 1399,
+      "path": "include/android-base/chrono_utils.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "a94c5bba7cab60541a20dabaf6ba567cf93ae25a04d9e39a8689f37d1f59e4fe"
+    },
+    {
+      "bytes": 4167,
+      "path": "include/android-base/cmsg.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "bda962099863acfb058aeef0363a1591a936a24a008596a20744d576b1a8b92f"
+    },
+    {
+      "bytes": 2024,
+      "path": "include/android-base/collections.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "53a01e225da54e4951318138d74d61818a2041964715dbb014e130d72bebc2f3"
+    },
+    {
+      "bytes": 2626,
+      "path": "include/android-base/endian.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "6ffaa4f6c6353e2becc9b9d2e9b08684bc28439dd7ba1e09835126ee8309d1b7"
+    },
+    {
+      "bytes": 1087,
+      "path": "include/android-base/errno_restorer.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "bc8ea768464dab76980399911027d82499e6438872a96a85e9d1f872e72e38d6"
+    },
+    {
+      "bytes": 6574,
+      "path": "include/android-base/errors.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "485fc525e16fdee9fdd08e964c353e1313ba8c0d34fcc93f274a460d524b6ca0"
+    },
+    {
+      "bytes": 27496,
+      "path": "include/android-base/expected.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "5672b12523318ece30b20e9baca2616616288998a39051e0fe98f53ce39d6832"
+    },
+    {
+      "bytes": 4033,
+      "path": "include/android-base/file.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "b271cdfb7d03c83e5e725b5b45285b4104acc58d4c453f946408f44eea5be455"
+    },
+    {
+      "bytes": 1087,
+      "path": "include/android-base/format.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "090d07293bbd55a1fe7a3da4a3555df820696b420444cab030c055d70e1e1cb2"
+    },
+    {
+      "bytes": 5347,
+      "path": "include/android-base/function_ref.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "be5afcfbe673d994f80a4d8c62cccb935ef70c9549b22da183981f1faaa413a1"
+    },
+    {
+      "bytes": 1196,
+      "path": "include/android-base/hex.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "5d822b1f5263cd294347966429da7411b7602f2f4a0651df4968115b143af718"
+    },
+    {
+      "bytes": 21546,
+      "path": "include/android-base/logging.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "26286a6090ee5095c38b2c4ceebb32c809cb3ab64524fa3816b40144958851e6"
+    },
+    {
+      "bytes": 5445,
+      "path": "include/android-base/macros.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "ce9f87182ca5b57b45c7baea472893eefa099415a7f3832c87f4b9869f5424bc"
+    },
+    {
+      "bytes": 2804,
+      "path": "include/android-base/mapped_file.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "5bc1a17d3ce5fa9a6b984e46f821bb8573c51af847c6f5b61fb7a137dc422940"
+    },
+    {
+      "bytes": 1178,
+      "path": "include/android-base/memory.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "6a295b3128252ec85f3316f343fc85e78ef46421c063d56345c62800bc63bca0"
+    },
+    {
+      "bytes": 3168,
+      "path": "include/android-base/no_destructor.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "b0eba0b6ec9864d3d637c26081c2bbbe355728ab4364dfa70d4661a69fdce7e6"
+    },
+    {
+      "bytes": 761,
+      "path": "include/android-base/off64_t.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "0a9a2d66fea5f064f3138a9208e8939cc38cfb3a9a60564f5888eb9e3d05d1ae"
+    },
+    {
+      "bytes": 1315,
+      "path": "include/android-base/parsebool.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "0d0a398710ba98d51aab56b7a111ae5d4c8bb9db663af487e0fc4a946684d1b4"
+    },
+    {
+      "bytes": 3036,
+      "path": "include/android-base/parsedouble.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "c9989100c69a44f3997ab8399fedef21513886b8bcdf1024820d0bd596645403"
+    },
+    {
+      "bytes": 4622,
+      "path": "include/android-base/parseint.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "34fef602ce7bdb19841234811fb5746268992c8a383a0b6b1e3e0c1614c56faa"
+    },
+    {
+      "bytes": 1180,
+      "path": "include/android-base/parsenetaddress.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "9f511e7e6e32f7b68bfc27d06f101abf18f8a56e184406f81d38595f9165e62f"
+    },
+    {
+      "bytes": 1727,
+      "path": "include/android-base/process.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "92292dc11ff90a2b65ddd39a601a5f371fef2a6636cf836366d97b3735300ae7"
+    },
+    {
+      "bytes": 6945,
+      "path": "include/android-base/properties.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "08a11fabda054c7dd6fb0cc829f256cb1820126fbe1badaa0f9dcfcd11323fdb"
+    },
+    {
+      "bytes": 2818,
+      "path": "include/android-base/result-gmock.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "ff4c696aa592f454a8b30038fd0ef6e8740a0d7091d48aa6f5d1910d16a2a4f4"
+    },
+    {
+      "bytes": 20778,
+      "path": "include/android-base/result.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "ac82ec681481213d0e116422aa971156e60b8ba36664ac075dd55665ef183cce"
+    },
+    {
+      "bytes": 1860,
+      "path": "include/android-base/scopeguard.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "ae0ad03f8de2f8b1d1a163c9d0d4ce23b1109ea9e7a9ab8d3dd0a9d3c2efb469"
+    },
+    {
+      "bytes": 3982,
+      "path": "include/android-base/silent_death_test.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "e4ffb3d45b2b73cbafbd140c7b3d38c62ae4f80eb55e91f5d153fb86b462e746"
+    },
+    {
+      "bytes": 926,
+      "path": "include/android-base/stringify.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "5b07132f8a38fc1b5ba60a2fe0861f51f02f55b0a5ba1a326d679ff3fa1f184a"
+    },
+    {
+      "bytes": 1434,
+      "path": "include/android-base/stringprintf.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "127525d36c8546925f09a3c2299a744080400b7ee73b64a1e9f8a6b9d27f2917"
+    },
+    {
+      "bytes": 8246,
+      "path": "include/android-base/strings.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "20d97318d295631e524f27a6e600b3337dcf6a12f0545b236eecfcb4e8716cc7"
+    },
+    {
+      "bytes": 4928,
+      "path": "include/android-base/test_utils.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "590041055ab636161700e0fcb42435296e4e2902892e99e0ce2e1835ddb7f14a"
+    },
+    {
+      "bytes": 4566,
+      "path": "include/android-base/thread_annotations.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "1f7e5a90d436f6eecb9e5702b498f9ad3bb3154694690a25ccdcdc6c1d3a0554"
+    },
+    {
+      "bytes": 921,
+      "path": "include/android-base/threads.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "1e44eb939f0884b90e3abaa814905aab4de580761e6c5fb218cb0321e2663e26"
+    },
+    {
+      "bytes": 10662,
+      "path": "include/android-base/unique_fd.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "670ee4419c5f8768121fc8dbcffa88b861e05a5a6e5adfb96dec0746e8c5db84"
+    },
+    {
+      "bytes": 3841,
+      "path": "include/android-base/utf8.h",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "e1a30360ae48a55e130d7bc90cea217c91d49167524a9805623021c104135632"
+    },
+    {
+      "bytes": 6804,
+      "path": "Android.bp",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "2e3f7e52769a44e4b0f7d3c6557776e9d939da2733118574f2b350e63cd3894d"
+    },
+    {
+      "bytes": 12840,
+      "path": "NOTICE",
+      "project": "system/libbase",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "sha256": "e0afbb47be661ce2076d21a1d4dc02caa58b7c215ab7ff9d151b6724be341f77"
+    },
+    {
+      "bytes": 16026,
+      "path": "liblog/include/android/log.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "ee10b13125564cfebd95b2a37e87d3f507b502eb426c6951985abe6299a8a17f"
+    },
+    {
+      "bytes": 1505,
+      "path": "liblog/include/android/log_macros.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "cbfd844fee816e71da866f09325c902861429fb53e0930ae4135bb5d7e037d44"
+    },
+    {
+      "bytes": 1662,
+      "path": "liblog/include/log/event_tag_map.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "b06fe9fdd8ca2cbd436c9052c9416d2b84c8d47c0647bc8122736816f7a31c03"
+    },
+    {
+      "bytes": 4697,
+      "path": "liblog/include/log/log.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "a88a797a352663075686bc6e3bf76675e1606367eaf12efd70f75706b84a595c"
+    },
+    {
+      "bytes": 7561,
+      "path": "liblog/include/log/log_event_list.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "e601c400840d9813f9dd9179026077750f0c11500c85cf6ed25cfd899de757ce"
+    },
+    {
+      "bytes": 869,
+      "path": "liblog/include/log/log_id.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "c905e4e217e2bc389c0ae2d9a489ead7fbe9aef649f7d036bb8688be1ea9dd5d"
+    },
+    {
+      "bytes": 11033,
+      "path": "liblog/include/log/log_main.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "e402f10ca5457d85d231c831ca0daca6ab0dd22b2564dad924c2194e1132fb5c"
+    },
+    {
+      "bytes": 800,
+      "path": "liblog/include/log/log_properties.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "257bc47a353820a54bde02bc5a208bc80a6a6703891ba75677fbe23cef27a80e"
+    },
+    {
+      "bytes": 4782,
+      "path": "liblog/include/log/log_radio.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "b84f5357c3d5cacdd034b28c67a7a3d69ee9d3dae39be9175660ed44afc5edf5"
+    },
+    {
+      "bytes": 4781,
+      "path": "liblog/include/log/log_read.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "9ccb638882c8abc6f30d1e7dd3bcf4eae9c6a904fe7e24e6181b86391058bb5d"
+    },
+    {
+      "bytes": 1099,
+      "path": "liblog/include/log/log_safetynet.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "3381a2b153f0542a47202e0230daf9d30b68b04e970690c2947940dc05312cfa"
+    },
+    {
+      "bytes": 4738,
+      "path": "liblog/include/log/log_system.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "35e31b751960fd45760546baa1e6b1ae5cc0f3c25d5b292c50e1487dd36670f0"
+    },
+    {
+      "bytes": 4593,
+      "path": "liblog/include/log/log_time.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "ba916f8fa49be1db30aeb6cbff4f7323164e0e327cfdecf7e1dc95b7f9491d9c"
+    },
+    {
+      "bytes": 4504,
+      "path": "liblog/include/log/logprint.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "65441d398f34b7ac8f55d609e18fbae3ddd4e962761cc669969f8089eadbbb24"
+    },
+    {
+      "bytes": 850,
+      "path": "liblog/include/log/pmsg_writer.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "562846780229351d337a84d03d74009437dcae373e8815885331da251d991aff"
+    },
+    {
+      "bytes": 4707,
+      "path": "liblog/include/private/android_logger.h",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "db48ce224fae3c3094c96ca4e95e35f4eff95e8326028d493e640058005ee322"
+    },
+    {
+      "bytes": 6450,
+      "path": "liblog/Android.bp",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "6d338a6006e1b7aff334cca19930f45c6c5d7fcd67823591ad0636e29be7c1b4"
+    },
+    {
+      "bytes": 10695,
+      "path": "liblog/NOTICE",
+      "project": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "sha256": "f09747e3bc87e0ec3bdea983b37e18eeda223e01e678f76418a8a731ed8f590f"
+    },
+    {
+      "bytes": 15506,
+      "path": "build/aidl_gen_rule.go",
+      "project": "system/tools/aidl",
+      "revision": "9a94664f74536bf28010207fd1804b04c6435e2c",
+      "sha256": "fa69a2be9b7d723f4f665a365094a276e8c7766c76deb598025814abca7fb31e"
+    },
+    {
+      "bytes": 48853,
+      "path": "build/aidl_interface.go",
+      "project": "system/tools/aidl",
+      "revision": "9a94664f74536bf28010207fd1804b04c6435e2c",
+      "sha256": "6c506e148e1c25810aec57a09c3fc7ad9ace1d29916e40d62ba874c0e555ec8d"
+    },
+    {
+      "bytes": 20569,
+      "path": "build/aidl_interface_backends.go",
+      "project": "system/tools/aidl",
+      "revision": "9a94664f74536bf28010207fd1804b04c6435e2c",
+      "sha256": "246fa653b5e2cd191fc22d4178c0f93b63fee7a5794f7cc562d7595cb8d78b8b"
+    }
+  ],
+  "frozen_interface_hashes": {
+    "common/aidl/aidl_api/android.hardware.common/2/.hash": "c32ddfdeb69c6e4a8a45519e6f9a39c4b66fd99f",
+    "common/fmq/aidl/aidl_api/android.hardware.common.fmq/1/.hash": "6a780550f6e6965d6969fd7964c3ca81b6b0ccdf",
+    "radio/aidl/aidl_api/android.hardware.radio.config/4/.hash": "fc7eeb47f5238e538dead4af7575507920c359f7",
+    "radio/aidl/aidl_api/android.hardware.radio.data/4/.hash": "70713939dbe39fdbd3a294b3a3e3d2842b3bf4eb",
+    "radio/aidl/aidl_api/android.hardware.radio.messaging/4/.hash": "b28416394e6595c08e97c0473855eb05eed1baed",
+    "radio/aidl/aidl_api/android.hardware.radio.modem/4/.hash": "787419262f7c39ea36c0fbe22681bada95d1f97b",
+    "radio/aidl/aidl_api/android.hardware.radio.network/4/.hash": "5867b4f5be491ec815fafea8a3f268b0295427df",
+    "radio/aidl/aidl_api/android.hardware.radio.sim/4/.hash": "fc1a19a4f86a58981158cc8d956763c9d8ace630",
+    "radio/aidl/aidl_api/android.hardware.radio.voice/4/.hash": "576f05d082e9269bcf773b0c9b9112d507ab4b9a",
+    "radio/aidl/aidl_api/android.hardware.radio/4/.hash": "f6e4f3bf2ea241a74ffac5643f8941921f0a2b98",
+    "sensors/aidl/aidl_api/android.hardware.sensors/3/.hash": "b051523be857524c99057b69f253a7d0bd295400",
+    "thermal/aidl/aidl_api/android.hardware.thermal/3/.hash": "4c4fc474c40b64963eb8d78b713b1095fecd72f0",
+    "usb/gadget/aidl/aidl_api/android.hardware.usb.gadget/1/.hash": "cb628c69682659911bca5c1d04042adba7f0de4b",
+    "vibrator/aidl/aidl_api/android.hardware.vibrator/3/.hash": "720a16b521507c378f14c516749ae178a60dfc44"
+  },
+  "frozen_selection": "Explicit V4/V3/V1 modules use frozen source .hash. always_use_unfrozen affects development versions only when g.hashFile is nil; immutable aidl_gen_rule.go records this.",
+  "generated_interfaces": {
+    "gnss": [],
+    "radio": [
+      "android.hardware.radio-V4-ndk",
+      "android.hardware.radio.config-V4-ndk",
+      "android.hardware.radio.data-V4-ndk",
+      "android.hardware.radio.messaging-V4-ndk",
+      "android.hardware.radio.modem-V4-ndk",
+      "android.hardware.radio.network-V4-ndk",
+      "android.hardware.radio.sim-V4-ndk",
+      "android.hardware.radio.voice-V4-ndk"
+    ],
+    "sensors": [
+      "android.hardware.sensors-V3-ndk",
+      "android.hardware.common-V2-ndk",
+      "android.hardware.common.fmq-V1-ndk"
+    ],
+    "thermal": [
+      "android.hardware.thermal-V3-ndk"
+    ],
+    "usb.gadget": [
+      "android.hardware.usb.gadget-V1-ndk"
+    ],
+    "vibrator": [
+      "android.hardware.vibrator-V3-ndk"
+    ]
+  },
+  "projects": {
+    "bionic": {
+      "dest-branch": "refs/heads/lineage-24.0",
+      "groups": "pdk",
+      "name": "LineageOS/android_bionic",
+      "path": "bionic",
+      "revision": "ff3bb041547924ac1a7504e4b3bd3ea18169ca2f",
+      "upstream": "refs/heads/lineage-24.0"
+    },
+    "external/libcxx": {
+      "dest-branch": "refs/tags/android-17.0.0_r1",
+      "groups": "pdk",
+      "name": "platform/external/libcxx",
+      "path": "external/libcxx",
+      "remote": "aosp",
+      "revision": "88894a62bb97313ed9bf79a546f1486de4b2e723",
+      "upstream": "refs/tags/android-17.0.0_r1"
+    },
+    "external/libcxxabi": {
+      "dest-branch": "refs/tags/android-17.0.0_r1",
+      "groups": "pdk",
+      "name": "platform/external/libcxxabi",
+      "path": "external/libcxxabi",
+      "remote": "aosp",
+      "revision": "84450eba5a24fe5b7df77ed1307bfada05b14dc7",
+      "upstream": "refs/tags/android-17.0.0_r1"
+    },
+    "frameworks/native": {
+      "dest-branch": "refs/heads/lineage-24.0",
+      "groups": "pdk,sysui-studio",
+      "name": "LineageOS/android_frameworks_native",
+      "path": "frameworks/native",
+      "revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d"
+    },
+    "hardware/interfaces": {
+      "dest-branch": "refs/heads/lineage-24.0",
+      "groups": "pdk,sysui-studio",
+      "name": "LineageOS/android_hardware_interfaces",
+      "path": "hardware/interfaces",
+      "revision": "13fc23dae0dcd24fc2411d74f54a407999eaf555",
+      "upstream": "refs/heads/lineage-24.0"
+    },
+    "system/libbase": {
+      "dest-branch": "refs/tags/android-17.0.0_r1",
+      "groups": "pdk",
+      "name": "platform/system/libbase",
+      "path": "system/libbase",
+      "remote": "aosp",
+      "revision": "fef4173e19d97cd4b4fc09a06bccbf800d0d3937",
+      "upstream": "refs/tags/android-17.0.0_r1"
+    },
+    "system/logging": {
+      "dest-branch": "refs/heads/lineage-24.0",
+      "groups": "pdk",
+      "name": "LineageOS/android_system_logging",
+      "path": "system/logging",
+      "revision": "336e1707c8258adf1f1c5c5511218b533f3a22e8",
+      "upstream": "refs/heads/lineage-24.0"
+    },
+    "system/tools/aidl": {
+      "dest-branch": "refs/tags/android-17.0.0_r1",
+      "groups": "pdk",
+      "name": "platform/system/tools/aidl",
+      "path": "system/tools/aidl",
+      "remote": "aosp",
+      "revision": "9a94664f74536bf28010207fd1804b04c6435e2c",
+      "upstream": "refs/tags/android-17.0.0_r1"
+    }
+  },
+  "schema": 1,
+  "source_manifest_sha256": "e7aa9ca161e18aeee63413fd0c77789fbca4bca739ad366807b5fdbd73c3376c"
+}

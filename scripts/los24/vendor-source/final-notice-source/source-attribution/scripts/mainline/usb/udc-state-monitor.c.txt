@@ -1,0 +1,4 @@
+scripts/mainline/usb/udc-state-monitor.c
+// SPDX-License-Identifier: Apache-2.0
+// Translate mainline UDC sysfs notifications to Android's legacy state ABI.
+// This process never opens configfs for writing or changes USB functions.

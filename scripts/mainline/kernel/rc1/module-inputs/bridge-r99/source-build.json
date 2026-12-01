@@ -1,0 +1,29 @@
+{
+  "module_build": "R99 final addendum-gpio",
+  "source_snapshots": {
+    "drivers/gpu/drm/bridge/tc358767.c": "9cf96adddd8a28657a5deae559e96273290514f4ee7e208e9b1c972ea2b45995",
+    "drivers/gpu/drm/panel/panel-hisense-hlte556n-eink.c": "0c600af5885c0781693f088a1ae607759fe9801e184b69d89d57d15c2dac33c2"
+  },
+  "source_build_commit": "uncommitted original R99 addendum; recovered exact inputs now versioned in this export",
+  "config_sha256": "50152efcf5a17f232a6340f615689a44a37d5133252d3defc53e4db58503a7f7",
+  "Module_symvers_sha256": "dbda2c7aa43782b57aaf99cbc7e3bfd5f78e288871bf1897dcdebf40cb84be5c",
+  "module_sha256": {
+    "tc358767.ko": "28b859d6aa504d6bab71e72764de92721720b0fe027d6b7ebd0d1ae52c824ebc",
+    "panel-hisense-hlte556n-eink.ko": "d8674d5552f1976262e9f0e788a7513305632607816c4afc1759542df4b3c865"
+  },
+  "toolchain": "GCC 14.3.0 / GNU binutils 2.44; exact portable closure not recorded",
+  "build_recipe": "make -C <reconstructed-kernel> O=<prepared-r93-output> M=<fresh-copy-of-compiled-inputs> ARCH=arm64 CROSS_COMPILE=aarch64-unknown-linux-gnu- HOSTCC=gcc LOCALVERSION=+ -j3 W=1 modules",
+  "status": "source inputs recovered; clean public prepared kernel/toolchain closure and byte-identical rebuild still missing",
+  "compiler_input_files": {
+    "panel-hisense-hlte556n-eink.c": "ca3f14f19a85bdf5eda5a5446369128c52f236bdfac1f3d8259b0092a87c27f9",
+    "tc358767.c": "9cf96adddd8a28657a5deae559e96273290514f4ee7e208e9b1c972ea2b45995",
+    "Makefile": "d72a4d673960c2e745ec9aca22dd03886605b92832f4a8d44b4f6f9bf38f25e7",
+    "fp9929a-published.h": "8598a86b19e6165d7bd69459de90ef0d175b8703efb5ed14468aa37056dc2066"
+  },
+  "panel_include_transform": "replace the single <linux/regulator/fp9929a.h> include with \"fp9929a-published.h\" copied from R90; this produces the recorded compiled panel input",
+  "post_link_command": "aarch64-unknown-linux-gnu-strip --strip-debug -o <output>/<module>.ko <module-directory>/<module>.ko",
+  "original_unstripped_module_sha256": {
+    "tc358767.ko": "f01124d39c7e5caec19bc8b632d7da95a0fc6c84e3d7e92a9d74f77874ec5251",
+    "panel-hisense-hlte556n-eink.ko": "c033af4d5a830a8b54b0f70f06ac41136374610ec73fc02f47ab9bed153b208f"
+  }
+}

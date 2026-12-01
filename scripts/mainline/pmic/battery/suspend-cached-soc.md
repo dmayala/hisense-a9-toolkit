@@ -34,3 +34,17 @@ Actual-source host tests cover cached60% across PM, reference timestamp reset,
 no fabricated sleep charge, independent charge uncertainty, preserved hardware
 errors, unseeded refusal, measured full anchor and suspend failure recovery.
 No hardware qualification or complete gauge-model parity claim.
+
+## R125 attached charging
+
+R125 supersedes the old stop-on-suspend path for attached chargers. Covered
+attached sleep can now reconcile the signed QG FIFO/accumulator integral using
+the existing batch decoder, without counting instantaneous ADC current over
+sleep. The diagnostic collector has priority and is never reset by this path.
+Unplugged sleep, missing coverage and previous counter uncertainty still keep
+cached SOC and the unknown-counter contract described above. The first resumed
+sample can supply the same measured full anchor. This is not a complete stock
+FIFO/OCV/learning implementation.
+
+See [README.md](README.md) for the mandatory PMIC wake IRQs, one-second
+attached-only RTC policy fallback, vendor module rebuild and boot DT repack.

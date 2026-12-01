@@ -49,14 +49,20 @@ public class StopReplay {
         if(group==2) device.callback=false;
         RecordingStop stop=new RecordingStop(session,device,codec,closed);
         stop.start();
-        check(device.entering.await(1,TimeUnit.SECONDS));
+        // The initial configured/idle callback predates this stop. A fresh
+        // readiness notification must follow stopRepeating before close.
+        for(int i=0;i<1000 && stop.phase!=6;i++) Thread.sleep(1);
+        check(stop.phase==6 && device.entering.getCount()==1 && !codec.eos);
+        if(group!=3) stop.ready.countDown();
+        check(device.entering.await(4,TimeUnit.SECONDS));
         check(stop.isAlive() && !codec.eos && stop.phase==3);
         // The caller remains free to drain even while HAL close is blocked.
         device.draining.countDown();
         stop.join(4000);
         check(!stop.isAlive() && session.closed);
-        if(group==0) check(!stop.failed && stop.phase==5 && codec.eos);
+        if(group==0) check(!stop.failed && stop.idle && stop.phase==5 && codec.eos);
         else check(stop.failed && !codec.eos);
+        if(group==3) check(!stop.idle);
         System.out.println("PASS producer-stop group "+group);
     }
 }
@@ -66,7 +72,7 @@ class Stop(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/'StopReplay.java';path.write_text(HARNESS.replace('HELPER',helper))
             sp.run([JAVA/'javac','--release','8',path],check=True,timeout=20)
-            for group in range(3):
+            for group in range(4):
                 with self.subTest(group=group):
-                    sp.run([JAVA/'java','-cp',tmp,'StopReplay',str(group)],check=True,timeout=6)
+                    sp.run([JAVA/'java','-cp',tmp,'StopReplay',str(group)],check=True,timeout=8)
 if __name__=='__main__':unittest.main(verbosity=2)

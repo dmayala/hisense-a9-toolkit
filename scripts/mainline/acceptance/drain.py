@@ -5,6 +5,7 @@ Import is inert. Only the existing B owner may call run(); no lifecycle owner,
 network credentials, raw register writes, forced suspend or battery simulation.
 """
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -182,7 +183,8 @@ else echo control 0; fi
         if d.get('awake') not in ('0', '1'): raise ValueError('wake state')
         if not re.fullmatch(r'-?[0-9]{1,12}', d.get('counter', '')): return None, dict(counter_unavailable=1)
         if not MARGIN_PERCENT < int(d['capacity']) <= 100: return None, dict(battery_margin=0)
-        context = dict(boot=d['boot'], stayon=d['stayon'], awake=int(d['awake']), control=int(d['control']))
+        context = dict(boot=d['boot'], stayon=d['stayon'], awake=int(d['awake']), control=int(d['control']),
+                       suspend_state='/data/local/tmp/a9-drain-suspend-'+secrets.token_hex(8))
         if d.get('counter_kind') == '1': context['counter_kind'] = 1
         self.context = context
         return context, {}
@@ -206,7 +208,20 @@ else echo control 0; fi
 
     def prepare_screen(self):
         self.framework('svc power stayon false\ninput keyevent KEYCODE_SLEEP\n'
-                  '[ "$(settings get global stay_on_while_plugged_in)" = 0 ] || exit 1\n')
+                  '[ "$(settings get global stay_on_while_plugged_in)" = 0 ] || exit 1\n'
+                  'for attempt in 1 2 3 4 5; do\n'
+                  '  dumpsys power | grep -Eq "mWakefulness=(Asleep|Dozing)" && exit 0\n'
+                  '  sleep 1\ndone\nexit 1\n')
+        self.suspend_control('release')
+
+    def suspend_control(self, action):
+        state = self.context.get('suspend_state')
+        if state is None: return  # Detached logger owns its own state/trap.
+        if not re.fullmatch(r'/data/local/tmp/a9-drain-suspend-[0-9a-f]{16}', state):
+            raise ValueError('suspend state')
+        if action not in ('release', 'restore'): raise ValueError('suspend action')
+        self.root('suspend_state='+state+'\n'+(HERE/'drain-suspend.sh').read_text()+
+                  '\ndrain_suspend_'+action+' || exit 1\n')
 
     def snapshot(self):
         path = CONTROLS[self.context['control']]
@@ -249,7 +264,7 @@ done
     def wakeups(self, path):
         # Wakeup attribution is diagnostic. An unavailable debugfs mount or
         # denied read must not prevent a real charge/residency measurement.
-        source = r'''if table=$(head -c 262145 /sys/kernel/debug/wakeup_sources 2>/dev/null); then
+        source = r'''if table=$(head -c 262145 /sys/kernel/debug/wakeup_sources 2>/dev/null) && [ -n "$table" ]; then
     printf '%s\n' "$table"
     exit 0
 fi
@@ -283,6 +298,7 @@ done
 
     def restore(self):
         self.mode(False)                         # Charging first, before UI state.
+        self.suspend_control('restore')
         saved = self.context['stayon']
         if not re.fullmatch(r'(?:null|[0-9]{1,2})', saved): raise ValueError('stayon')
         setting = 'settings delete global stay_on_while_plugged_in' if saved == 'null' else 'settings put global stay_on_while_plugged_in '+saved
@@ -416,17 +432,30 @@ def measure(native, watchdog_factory, out, deadline, now=time.monotonic, sleep=t
         phase = 7
         elapsed = sample['boot_ns']-start['boot_ns']; awake = sample['mono_ns']-start['mono_ns']
         uncertainty = sample['uncertainty_ns']+start['uncertainty_ns']
+        # Retain numeric endpoints before validation. A phase number alone
+        # cannot distinguish clock, charge or QG coverage rejection.
+        private_json(out/'drain-samples.json', dict(start=start, end=sample, samples=samples))
+        result.update(elapsed_ms=elapsed//10**6, awake_ms=awake//10**6,
+                      clock_uncertainty_ns=uncertainty, samples=samples)
         if not DURATION*10**9 <= elapsed <= (DURATION+60)*10**9 or awake < 0 or not -uncertainty <= elapsed-awake <= elapsed+uncertainty:
+            result['validation_error'] = 1
             raise ValueError('clock interval')
         delta = start['charge_counter']-sample['charge_counter']
-        if not 0 <= delta <= start['charge_full_design']: raise ValueError('charging or counter reset')
+        result['charge_delta_uah'] = delta
+        if not 0 <= delta <= start['charge_full_design']:
+            result['validation_error'] = 2
+            raise ValueError('charging or counter reset')
         rate_ns = elapsed
         if native.context.get('counter_kind') == 1:
             covered = sample['counter_sample_ms']-start['counter_sample_ms']
             counter_elapsed = sample['counter_elapsed_ms']-start['counter_elapsed_ms']
+            result.update(counter_kind=1, counter_covered_ms=covered,
+                          counter_elapsed_ms=counter_elapsed,
+                          counter_wakeups=sample['counter_wakeups']-start['counter_wakeups'])
             if (counter_elapsed <= 0 or sample['counter_wakeups'] < start['counter_wakeups']
                     or abs(counter_elapsed-elapsed//10**6) > 1000
                     or not 990*counter_elapsed <= 1000*covered <= 1010*counter_elapsed):
+                result['validation_error'] = 3
                 raise ValueError('incomplete QG sample coverage')
             rate_ns = covered*10**6
             result.update(counter_kind=1, counter_covered_ms=covered,
@@ -442,7 +471,12 @@ def measure(native, watchdog_factory, out, deadline, now=time.monotonic, sleep=t
         result['interrupted'] = 1
         raise
     except Exception:
-        result.update(stage_failed=1, failed_phase=phase)
+        reason = {1: 'wakeup_sources_before', 2: 'watchdog_arm', 3: 'input_pause',
+                  4: 'screen_prepare', 5: 'initial_sample', 6: 'standby_sampling',
+                  7: 'sample_validation'}[phase]
+        reason = {1: 'clock_interval', 2: 'charge_counter',
+                  3: 'qg_coverage'}.get(result.get('validation_error'), reason)
+        result.update(stage_failed=1, failed_phase=phase, failed_reason=reason)
     finally:
         if watchdog is not None:
             primary = restore_attempts(native)
@@ -466,13 +500,29 @@ def run(sweep):
     if sweep.results['12_wifi']['status'] != 'PASS':
         sweep.not_run(ROW, attempted=0, wifi_prerequisite=0); return
     native = Native()
+    deadline = min(sweep.end-300, float(os.environ['A9_BTRY_OWNER_END'])-120)
+    if getattr(sweep, 'drain_mode', 'unplugged') == 'unplugged':
+        spec = importlib.util.spec_from_file_location('unplugged_drain', HERE/'unplugged.py')
+        unplugged = importlib.util.module_from_spec(spec); spec.loader.exec_module(unplugged)
+        result, restored = unplugged.run(sweep, native, deadline)
+        sweep.drain_cleanup_ok = restored
+        if restored and result.get('not_run') in (1, 2, 3):
+            sweep.not_run(ROW, reason={1:'not_unplugged', 2:'insufficient_time', 3:'wifi_prerequisite'}[result['not_run']], **result)
+        else:
+            sweep.put(ROW, result.get('measured') == 1 and restored, **result)
+        return
     context, unavailable = native.inspect()
     if context is None:
         sweep.not_run(ROW, attempted=0, measured=0, **unavailable); return
+    if getattr(sweep, 'drain_mode', '') == 'charge_suspend' and context['control'] not in (2, 3, 4):
+        sweep.not_run(ROW, attempted=0, measured=0, unsupported_control=1); return
     native.install_clock(sweep.assets, sweep)
-    deadline = min(sweep.end-300, float(os.environ['A9_BTRY_OWNER_END'])-120)
     result, restored = measure(native, Watchdog, sweep.out, deadline,
                                restored_callback=lambda okay: setattr(sweep, 'drain_cleanup_ok', okay))
+    result['usb_attached_fallback'] = 1
+    result['usb_stays_attached'] = 1
+    if getattr(sweep, 'drain_mode', '') == 'charge_suspend': result['charge_suspend'] = 1
+    private_json(sweep.out/'drain-result.json', result)
     sweep.drain_cleanup_ok = restored
     sweep.put(ROW, result.get('measured') == 1 and restored, **result)
 

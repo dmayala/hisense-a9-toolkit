@@ -1,0 +1,530 @@
+{
+  "sources": {
+    "build/make/core/packaging/flags.mk": "4ca3bdafa3abb0307a775eb1ed4a1c96f87ffb56393ddf28f1dc53714c045126",
+    "build/soong/compliance/notice.go": "eeab01d94320692f0a7778c397c552422f1bda8c2bcfdcef6edab1acde878b84",
+    "build/make/tools/sbom/gen_notice_xml.py": "9e84c489f26596a215d2288f86894ecd1e0feea45b06b85bfb424c2ed3156c38",
+    "build/make/tools/sbom/compliance_metadata.py": "a94553a20e5a9041e10679e634e051a1e709db7fe23ad688be37191b23e6a54c"
+  },
+  "expected_native_caches": [
+    "out-rc1-user/soong/.intermediates/frameworks/av/media/audio/aconfig/com.android.media.audioserver-aconfig/aconfig-cache.pb",
+    "out-rc1-user/soong/.intermediates/frameworks/base/android.os.vibrator.flags-aconfig/aconfig-cache.pb",
+    "out-rc1-user/soong/.intermediates/frameworks/native/libs/binder/android.os.binder.flags-aconfig/aconfig-cache.pb",
+    "out-rc1-user/soong/.intermediates/system/hardware/interfaces/suspend/aidl/default/suspend_service_flags/aconfig-cache.pb"
+  ],
+  "source_manifest_sha256": "e7aa9ca161e18aeee63413fd0c77789fbca4bca739ad366807b5fdbd73c3376c",
+  "build_receipt_sha256": "5ba266d9dc5aac91d9fe511c9d07166af9adfa396b3b698c3181327f4fe30cb7",
+  "cache_source_inputs": {
+    "frameworks/native/libs/binder/flags.aconfig": {
+      "sha256_observed": "03c1ad701c9970ab5b9390025403c385794a373c45f41ae42fb56d46bd26db66",
+      "project": "frameworks/native",
+      "manifest_revision": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d",
+      "canonical_relative": "frameworks/native/libs/binder/flags.aconfig",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/tools/aconfig/aconfig/config/mainline_beta_namespaces.json": {
+      "sha256_observed": "b8d0f57fa6bcdf28ef119c1b0517a1c1d221a8015553ad423d1452254683f7a5",
+      "project": "build/make",
+      "manifest_revision": "90d006387398ae6899145e6531a304500cfa0f70",
+      "canonical_relative": "build/make/tools/aconfig/aconfig/config/mainline_beta_namespaces.json",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "frameworks/base/core/java/android/os/vibrator/flags.aconfig": {
+      "sha256_observed": "a3238de651ab97ba2c3a213f9f7d307553ce04fa5c887645ccbb7f30ffe10452",
+      "project": "frameworks/base",
+      "manifest_revision": "d26fc8d4b80e7fbfa2a854687796928e7795d280",
+      "canonical_relative": "frameworks/base/core/java/android/os/vibrator/flags.aconfig",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap3a/android.os.vibrator/adaptive_haptics_enabled_flag_values.textproto": {
+      "sha256_observed": "d020d35d3f80d5aff9110ad66ab41c55cb55d1c412817924c6dc272ced05c24f",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap3a/android.os.vibrator/adaptive_haptics_enabled_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap3a/android.os.vibrator/haptic_feedback_vibration_oem_customization_enabled_flag_values.textproto": {
+      "sha256_observed": "57b5997500d258ea3bb4a244c4fa34adb546e8a24e59ecdf11b992cb3e617e0f",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap3a/android.os.vibrator/haptic_feedback_vibration_oem_customization_enabled_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap3a/android.os.vibrator/keyboard_category_enabled_flag_values.textproto": {
+      "sha256_observed": "beba31a3f544c6bc63b06d47e3a41c2b261a3c7b841b81bc6f1f4f9473f56693",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap3a/android.os.vibrator/keyboard_category_enabled_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap3a/android.os.vibrator/use_vibrator_haptic_feedback_flag_values.textproto": {
+      "sha256_observed": "5c8736c2b57d16755f0a2d2ca64b118d934ff2b1102e346d52f53bd1317cb7c5",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap3a/android.os.vibrator/use_vibrator_haptic_feedback_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap4a/android.os.vibrator/adaptive_haptics_enabled_flag_values.textproto": {
+      "sha256_observed": "d020d35d3f80d5aff9110ad66ab41c55cb55d1c412817924c6dc272ced05c24f",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap4a/android.os.vibrator/adaptive_haptics_enabled_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap4a/android.os.vibrator/cancel_by_appops_flag_values.textproto": {
+      "sha256_observed": "34309c515d7156174a1cb54b668f82d2671b66029849371128b26070b85a4a5d",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap4a/android.os.vibrator/cancel_by_appops_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap4a/android.os.vibrator/haptic_feedback_vibration_oem_customization_enabled_flag_values.textproto": {
+      "sha256_observed": "57b5997500d258ea3bb4a244c4fa34adb546e8a24e59ecdf11b992cb3e617e0f",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap4a/android.os.vibrator/haptic_feedback_vibration_oem_customization_enabled_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap4a/android.os.vibrator/keyboard_category_enabled_flag_values.textproto": {
+      "sha256_observed": "beba31a3f544c6bc63b06d47e3a41c2b261a3c7b841b81bc6f1f4f9473f56693",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap4a/android.os.vibrator/keyboard_category_enabled_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap4a/android.os.vibrator/throttle_vibration_params_requests_flag_values.textproto": {
+      "sha256_observed": "c281b6ecba55bda72d5f28dcf8a088eaa229d8f86508294c1a6f8c4d2518daa8",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap4a/android.os.vibrator/throttle_vibration_params_requests_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap4a/android.os.vibrator/use_vibrator_haptic_feedback_flag_values.textproto": {
+      "sha256_observed": "5c8736c2b57d16755f0a2d2ca64b118d934ff2b1102e346d52f53bd1317cb7c5",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap4a/android.os.vibrator/use_vibrator_haptic_feedback_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp1a/android.os.vibrator/adaptive_haptics_enabled_flag_values.textproto": {
+      "sha256_observed": "d020d35d3f80d5aff9110ad66ab41c55cb55d1c412817924c6dc272ced05c24f",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp1a/android.os.vibrator/adaptive_haptics_enabled_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp1a/android.os.vibrator/cancel_by_appops_flag_values.textproto": {
+      "sha256_observed": "34309c515d7156174a1cb54b668f82d2671b66029849371128b26070b85a4a5d",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp1a/android.os.vibrator/cancel_by_appops_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp1a/android.os.vibrator/haptic_feedback_vibration_oem_customization_enabled_flag_values.textproto": {
+      "sha256_observed": "57b5997500d258ea3bb4a244c4fa34adb546e8a24e59ecdf11b992cb3e617e0f",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp1a/android.os.vibrator/haptic_feedback_vibration_oem_customization_enabled_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp1a/android.os.vibrator/keyboard_category_enabled_flag_values.textproto": {
+      "sha256_observed": "beba31a3f544c6bc63b06d47e3a41c2b261a3c7b841b81bc6f1f4f9473f56693",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp1a/android.os.vibrator/keyboard_category_enabled_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp1a/android.os.vibrator/throttle_vibration_params_requests_flag_values.textproto": {
+      "sha256_observed": "c281b6ecba55bda72d5f28dcf8a088eaa229d8f86508294c1a6f8c4d2518daa8",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp1a/android.os.vibrator/throttle_vibration_params_requests_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp1a/android.os.vibrator/use_vibrator_haptic_feedback_flag_values.textproto": {
+      "sha256_observed": "5c8736c2b57d16755f0a2d2ca64b118d934ff2b1102e346d52f53bd1317cb7c5",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp1a/android.os.vibrator/use_vibrator_haptic_feedback_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp2a/android.os.vibrator/fix_audio_coupled_haptics_scaling_flag_values.textproto": {
+      "sha256_observed": "f090853c9e2ee95072119ede3545e4bc746226cb7237b9a2b02c6a647570f6ae",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp2a/android.os.vibrator/fix_audio_coupled_haptics_scaling_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp2a/android.os.vibrator/haptic_feedback_input_source_customization_enabled_flag_values.textproto": {
+      "sha256_observed": "5b5190a17bfde9f86c94338c846e21f3b1bbc3237c95a9e70b4df64cc69ec276",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp2a/android.os.vibrator/haptic_feedback_input_source_customization_enabled_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp2a/android.os.vibrator/load_haptic_feedback_vibration_customization_from_resources_flag_values.textproto": {
+      "sha256_observed": "e563409db56d007ead392d04e4812c13566f23f2393c1528e49531a6326c32ac",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp2a/android.os.vibrator/load_haptic_feedback_vibration_customization_from_resources_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp2a/android.os.vibrator/normalized_pwle_effects_flag_values.textproto": {
+      "sha256_observed": "5ceee84cb1b7fa2972991881d29b3533cd89abb59f5c438aacd5e651a1bc8b0c",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp2a/android.os.vibrator/normalized_pwle_effects_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp2a/android.os.vibrator/primitive_composition_absolute_delay_flag_values.textproto": {
+      "sha256_observed": "1324eb33aff00943211fe191fd1282604c14bd12c258e92f9f35be6a7c48aab8",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp2a/android.os.vibrator/primitive_composition_absolute_delay_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp2a/android.os.vibrator/vendor_vibration_effects_flag_values.textproto": {
+      "sha256_observed": "52ea27f71ee83ae165f9182fed63db0bd881218e8c3b29eb5b0d3d8175c007f9",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp2a/android.os.vibrator/vendor_vibration_effects_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp2a/android.os.vibrator/vibration_xml_apis_flag_values.textproto": {
+      "sha256_observed": "ff2ed30f71f39aa30c230928058a3ebc29368c5ff8b1917fe8a8af20830571e7",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp2a/android.os.vibrator/vibration_xml_apis_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp3a/android.os.vibrator/fix_external_vibration_system_update_aware_flag_values.textproto": {
+      "sha256_observed": "560eb0cf50ed62b40b651870b2ffac297d83556d0f7de2614f5b26fb472bba9c",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp3a/android.os.vibrator/fix_external_vibration_system_update_aware_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp3a/android.os.vibrator/fix_vibration_thread_callback_handling_flag_values.textproto": {
+      "sha256_observed": "3ad229bf21cdf0513ac73a5648d8b4e8c50b128d019aba6a73be44d55ba020d1",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp3a/android.os.vibrator/fix_vibration_thread_callback_handling_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp4a/android.os.vibrator/haptic_feedback_with_custom_usage_flag_values.textproto": {
+      "sha256_observed": "094124a8177b53286c56c61222b85a5665f85e2095f75836933183a478681d43",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp4a/android.os.vibrator/haptic_feedback_with_custom_usage_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp4a/android.os.vibrator/haptics_scale_v2_enabled_flag_values.textproto": {
+      "sha256_observed": "83fae8fe84735dcdecdc4e76ad9fd2716490b670d35f28e6f592624f8e93f3dc",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp4a/android.os.vibrator/haptics_scale_v2_enabled_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp4a/android.os.vibrator/vibration_pipeline_fix_enabled_flag_values.textproto": {
+      "sha256_observed": "5b119bbba7d027d1624e83b0a4dfbf3da6a37ce7346b5f819d575b42f253d3a9",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp4a/android.os.vibrator/vibration_pipeline_fix_enabled_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp4a/android.os.vibrator/vibration_scale_device_config_enabled_flag_values.textproto": {
+      "sha256_observed": "881a0bca97ea1e380c4f46517de29884de4d957a4c7cc7debefde1afcd6a211b",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp4a/android.os.vibrator/vibration_scale_device_config_enabled_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp4a/android.os.vibrator/vibration_thread_handling_hal_failure_flag_values.textproto": {
+      "sha256_observed": "533a67d3af8007e2a6c1cfc27e4d8e5dad03c081402d4eb1f0d63c3f480e685f",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp4a/android.os.vibrator/vibration_thread_handling_hal_failure_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/cp1a/android.os.vibrator/decouple_frequency_profile_from_resonance_flag_values.textproto": {
+      "sha256_observed": "69ec695d22d46c8eca46751b1b8b8477839433b4e42733257aa0cbb557685a63",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/cp1a/android.os.vibrator/decouple_frequency_profile_from_resonance_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/cp1a/android.os.vibrator/remove_hidl_support_flag_values.textproto": {
+      "sha256_observed": "8c1ae2442652a863e51ed05a7654b1e283dc54be1c7fc773c997a5bc8825f2a6",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/cp1a/android.os.vibrator/remove_hidl_support_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/cp1a/android.os.vibrator/remove_sequential_combination_flag_values.textproto": {
+      "sha256_observed": "0b280ff0899e7c83abc8bda78f41187a746db4bee9da8e98b8f4775e72fdbc47",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/cp1a/android.os.vibrator/remove_sequential_combination_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/cp1a/android.os.vibrator/vibration_scale_bounds_fix_enabled_flag_values.textproto": {
+      "sha256_observed": "7d605e4d2af203205ff3cc46fa233d894c76ef422bdf45fc09bb2d5079f49d88",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/cp1a/android.os.vibrator/vibration_scale_bounds_fix_enabled_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/cp2a/android.os.vibrator/enable_trusted_callers_flag_values.textproto": {
+      "sha256_observed": "547d57b86e47ff25797df4f1bd0d3bdccd7001889372b3f0998ee55326d35f6f",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/cp2a/android.os.vibrator/enable_trusted_callers_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/cp2a/android.os.vibrator/haptic_pcm_generation_flag_values.textproto": {
+      "sha256_observed": "1e605700cef5d8dc3279027774fe6144d07402b4ef854aafdb00ee230483e4dd",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/cp2a/android.os.vibrator/haptic_pcm_generation_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "frameworks/av/media/audio/aconfig/audioserver.aconfig": {
+      "sha256_observed": "667cf89f90e920abf5ab22b5693f6a7dd92d6ce1f39cda4529a2d4380e02525d",
+      "project": "frameworks/av",
+      "manifest_revision": "bf04f19d4512beee3c846535f1ef1b05268c41f4",
+      "canonical_relative": "frameworks/av/media/audio/aconfig/audioserver.aconfig",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap3a/com.android.media.audioserver/direct_track_reprioritization_flag_values.textproto": {
+      "sha256_observed": "1a75a24b46907f9df5bb629312cea45411fd7580845f3946805d215213f81496",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap3a/com.android.media.audioserver/direct_track_reprioritization_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap3a/com.android.media.audioserver/fdtostring_timeout_fix_flag_values.textproto": {
+      "sha256_observed": "e90e1ad071d91df100d48a3998c285e31bb6b39f64b83909b410797351561823",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap3a/com.android.media.audioserver/fdtostring_timeout_fix_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap3a/com.android.media.audioserver/mutex_priority_inheritance_flag_values.textproto": {
+      "sha256_observed": "a88ee169dc641f6eda22a0c1988b75d5a59018af627f6866f11bf67b1903476f",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap3a/com.android.media.audioserver/mutex_priority_inheritance_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap4a/com.android.media.audioserver/direct_track_reprioritization_flag_values.textproto": {
+      "sha256_observed": "1a75a24b46907f9df5bb629312cea45411fd7580845f3946805d215213f81496",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap4a/com.android.media.audioserver/direct_track_reprioritization_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap4a/com.android.media.audioserver/fdtostring_timeout_fix_flag_values.textproto": {
+      "sha256_observed": "e90e1ad071d91df100d48a3998c285e31bb6b39f64b83909b410797351561823",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap4a/com.android.media.audioserver/fdtostring_timeout_fix_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap4a/com.android.media.audioserver/fix_call_audio_patch_flag_values.textproto": {
+      "sha256_observed": "392727f0a359987fcadb35d520ffb586681244eaf77a88ad1b04054bca72e68e",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap4a/com.android.media.audioserver/fix_call_audio_patch_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap4a/com.android.media.audioserver/fix_concurrent_playback_behavior_with_bit_perfect_client_flag_values.textproto": {
+      "sha256_observed": "722e88c75f7fcb4bf02c727aded924b6760e354c503ae3f6b4e7a76c6be4fb88",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap4a/com.android.media.audioserver/fix_concurrent_playback_behavior_with_bit_perfect_client_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/ap4a/com.android.media.audioserver/mutex_priority_inheritance_flag_values.textproto": {
+      "sha256_observed": "a88ee169dc641f6eda22a0c1988b75d5a59018af627f6866f11bf67b1903476f",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/ap4a/com.android.media.audioserver/mutex_priority_inheritance_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp1a/com.android.media.audioserver/direct_track_reprioritization_flag_values.textproto": {
+      "sha256_observed": "1a75a24b46907f9df5bb629312cea45411fd7580845f3946805d215213f81496",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp1a/com.android.media.audioserver/direct_track_reprioritization_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp1a/com.android.media.audioserver/fdtostring_timeout_fix_flag_values.textproto": {
+      "sha256_observed": "e90e1ad071d91df100d48a3998c285e31bb6b39f64b83909b410797351561823",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp1a/com.android.media.audioserver/fdtostring_timeout_fix_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp1a/com.android.media.audioserver/fix_call_audio_patch_flag_values.textproto": {
+      "sha256_observed": "392727f0a359987fcadb35d520ffb586681244eaf77a88ad1b04054bca72e68e",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp1a/com.android.media.audioserver/fix_call_audio_patch_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp1a/com.android.media.audioserver/fix_concurrent_playback_behavior_with_bit_perfect_client_flag_values.textproto": {
+      "sha256_observed": "722e88c75f7fcb4bf02c727aded924b6760e354c503ae3f6b4e7a76c6be4fb88",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp1a/com.android.media.audioserver/fix_concurrent_playback_behavior_with_bit_perfect_client_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp1a/com.android.media.audioserver/mutex_priority_inheritance_flag_values.textproto": {
+      "sha256_observed": "a88ee169dc641f6eda22a0c1988b75d5a59018af627f6866f11bf67b1903476f",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp1a/com.android.media.audioserver/mutex_priority_inheritance_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp2a/com.android.media.audioserver/enable_audio_input_device_routing_flag_values.textproto": {
+      "sha256_observed": "e4256b918065886109699d2b597482a2b3cc2d903bd3a7d056a7b85f8314b2f4",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp2a/com.android.media.audioserver/enable_audio_input_device_routing_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp2a/com.android.media.audioserver/portid_volume_management_flag_values.textproto": {
+      "sha256_observed": "1cb903b4a698c49618bb1e7be08a1d896e3a667f034f246d5a0e0e6155a5ad28",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp2a/com.android.media.audioserver/portid_volume_management_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp2a/com.android.media.audioserver/power_stats_flag_values.textproto": {
+      "sha256_observed": "1ea55233ef713de56f216f7127ed54510bea32d68bbfe29990bd85401259c73b",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp2a/com.android.media.audioserver/power_stats_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp3a/com.android.media.audioserver/conditionally_ignore_preferred_input_device_flag_values.textproto": {
+      "sha256_observed": "ad25d1d65a20371ff5941497ceb1311f7b04090b5dc663c5d9f31b81e719b2f6",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp3a/com.android.media.audioserver/conditionally_ignore_preferred_input_device_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp3a/com.android.media.audioserver/enable_gmap_mode_flag_values.textproto": {
+      "sha256_observed": "71a17bc23b6b1dd0639977c37a31506acbb5d3b5dcb575f6a70defa6596663e1",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp3a/com.android.media.audioserver/enable_gmap_mode_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp3a/com.android.media.audioserver/fix_input_sharing_logic_flag_values.textproto": {
+      "sha256_observed": "e8a5dd9abb92c157ee5ce0f1c8b70da98ba1270f51e901fa454010021512bb82",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp3a/com.android.media.audioserver/fix_input_sharing_logic_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp3a/com.android.media.audioserver/use_bt_sco_for_media_flag_values.textproto": {
+      "sha256_observed": "7444d2104bf9c9565e45bed23b6b81b220fb14b2741486a592b5e5c736636986",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp3a/com.android.media.audioserver/use_bt_sco_for_media_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp4a/com.android.media.audioserver/mmap_pcm_offload_support_flag_values.textproto": {
+      "sha256_observed": "f87e90dbc981b2d318c1af5851e045c3148ebfb5fee2943bf3181e60c9d1909b",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp4a/com.android.media.audioserver/mmap_pcm_offload_support_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp4a/com.android.media.audioserver/remove_stream_suspend_flag_values.textproto": {
+      "sha256_observed": "0c276d8d547b4a823bcad85feead631ecec5d4cf92ee8de896c5c06f5cbc748a",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp4a/com.android.media.audioserver/remove_stream_suspend_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/cp1a/com.android.media.audioserver/enable_strict_port_routing_checks_flag_values.textproto": {
+      "sha256_observed": "ab3b8ad7fdf33149a75462e51f2833b10542c0f33a4a02321282897eb1c997e9",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/cp1a/com.android.media.audioserver/enable_strict_port_routing_checks_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/cp1a/com.android.media.audioserver/optimize_call_routing_flag_values.textproto": {
+      "sha256_observed": "0c4d20d2ba7dfb185d0af7c7bc6c6556af1a338824693c47eda7627fcff620d4",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/cp1a/com.android.media.audioserver/optimize_call_routing_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/cp2a/com.android.media.audioserver/cap_engine_preferred_device_improvement_flag_values.textproto": {
+      "sha256_observed": "6222e7257868fbbd8b57f2d07c54ab71c48389f9377ba0bd3a3a5999841e0102",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/cp2a/com.android.media.audioserver/cap_engine_preferred_device_improvement_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/cp2a/com.android.media.audioserver/mmap_freezer_awareness_flag_values.textproto": {
+      "sha256_observed": "0e21fa0e6a26296a2abba4d1f3a589b176cdf86a03f205d56c652e37a3d64d05",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/cp2a/com.android.media.audioserver/mmap_freezer_awareness_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "system/hardware/interfaces/suspend/aidl/default/flags.aconfig": {
+      "sha256_observed": "701c833698a6321a2261c12bd9570b1530559db80825e072208f4f9f51c1a084",
+      "project": "system/hardware/interfaces",
+      "manifest_revision": "9c3469aa3d4aeec5b2bc8e8ae8fdb4437dab4edb",
+      "canonical_relative": "system/hardware/interfaces/suspend/aidl/default/flags.aconfig",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/bp2a/suspend_service.flags/fast_kernel_wakelock_reporting_flag_values.textproto": {
+      "sha256_observed": "bf7fc3b56a0a81a0f497b219fb376b2ef82520223e30e897f8961660666913b0",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/bp2a/suspend_service.flags/fast_kernel_wakelock_reporting_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/cp1a/suspend_service.flags/fast_kernel_wakelock_reporting_v2_flag_values.textproto": {
+      "sha256_observed": "1972a500ac4fcb67c67c1f28403e8c4303f552540fe57788493d53a5fa363d98",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/cp1a/suspend_service.flags/fast_kernel_wakelock_reporting_v2_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/cp1a/suspend_service.flags/suspend_backoff_observability_flag_values.textproto": {
+      "sha256_observed": "299dc8e0af496f4964462f922165eb63ee53999c2d6f7642c5f7442f99b4f4df",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/cp1a/suspend_service.flags/suspend_backoff_observability_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    },
+    "build/release/aconfig/cp2a/suspend_service.flags/extended_suspend_info_flag_values.textproto": {
+      "sha256_observed": "87d533e7c819229e1e86eaed122e876357d9b389b2311139bed65167a7947a69",
+      "project": "build/release",
+      "manifest_revision": "c85f4aebe46714235599a9bd6430a0fe30c6e8d5",
+      "canonical_relative": "build/release/aconfig/cp2a/suspend_service.flags/extended_suspend_info_flag_values.textproto",
+      "qualification": "observed bytes; SourceGuard must verify selected revision before build"
+    }
+  },
+  "pending": [
+    "final selected producer-to-destination manifest, including unresolved producers",
+    "final vendor aconfig summary and transitive cache provenance for relocated modules",
+    "complete selected license/METADATA closure and staged final compliance DB"
+  ],
+  "schema": 1,
+  "scope": "Native r5-context vendor aconfig recipes; NOTICE requires final selected producer license closure. No generated output credit.",
+  "storage_version": 2,
+  "container": "vendor",
+  "summary_filters": [
+    "container:vendor+state:ENABLED",
+    "container:vendor+permission:READ_WRITE"
+  ],
+  "final_cache_closure_required": true,
+  "notice_recipe": "Stage fresh compliance database from final destination-to-producer and recursive static license closure, reject missing/ambiguous variants or texts, run pinned build/make/tools/sbom/gen_notice_xml.py --partition vendor; never use GSI empty vendor DB or a reference NOTICE."
+}

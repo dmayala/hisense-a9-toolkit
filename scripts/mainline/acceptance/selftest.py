@@ -34,7 +34,7 @@ class Fake(sweep.Sweep):
             probe.parent.mkdir(parents=True); probe.write_bytes(b'INERT HOST FIXTURE')
             (image/'encoder-stage.json').write_text(json.dumps({'probe_sha256': hashlib.sha256(probe.read_bytes()).hexdigest()}))
         os.environ['A9_SWEEP_IMAGE'] = str(image)
-    def run(self, argv, data=None, timeout=20, env=None):
+    def run(self, argv, data=None, timeout=20, env=None, **kwargs):
         argv = list(map(str, argv)); self.calls.append(argv)
         assert all('SECRET_TEST' not in a for a in argv)
         if len(argv) == 4 and argv[1] == 'push' and argv[2].endswith('/encoder-probes/codec2-encode'): return 0, ''
@@ -53,7 +53,7 @@ class Fake(sweep.Sweep):
             return 0, ''.join(f'{k} {v}\n' for k,v in d.items())
         if source == sweep.FP_NO_DUMPS: return 0, 'completed 1\nfiles 0\n'
         if source in (sweep.NATIVE, sweep.HEALTH):
-            return 0, ('thermal_0_mc 32000\nthermal_zones 1\nice_wrapped 1\nwrapped_68 2\nnative_crypto 1\n'
+            return 0, ('thermal_0_mc 32000\nthermal_zones 1\ncrypto_state_read 1\nwrapped_key_68 1\nnative_wrapped_xts 1\n'
                        f'data_f2fs {int(not self.ram_data)}\ndata_mounts 1\ndata_tmpfs {int(self.ram_data)}\n'
                        f'real_data_required 1\ndata_ready {int(not self.ram_data)}\ndata_rc {25 if self.ram_data else 0}\n'
                        f'sensor_ready {int(not self.broken_health)}\naudio_ready {int(not self.broken_health)}\n')
@@ -167,7 +167,7 @@ class Fake(sweep.Sweep):
 class Tests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
-        self.env = patch.dict(os.environ, {'A9_BTRY_LOGS': self.tmp.name, 'A9_SWEEP_SECONDS': '3300', 'A9_SWEEP_PLAY_PACKAGE': 'org.fossify.math'}, clear=True)
+        self.env = patch.dict(os.environ, {'A9_BTRY_LOGS': self.tmp.name, 'A9_SWEEP_SECONDS': '3300', 'A9_SWEEP_HVENC_QUALIFY': '0', 'A9_SWEEP_PLAY_PACKAGE': 'org.fossify.math'}, clear=True)
         self.env.start(); self.addCleanup(self.env.stop)
         self.clock = Clock()
         for attr, value in [('monotonic', self.clock.monotonic), ('sleep', self.clock.sleep)]:
@@ -276,7 +276,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(s.results['01_boot']['evidence']['data_rc'], 25)
         s = Fake(); s.assets_ok = True; s.broken_health = True
         self.assertTrue(s.restart())  # changed boot ID alone is insufficient
-        self.assertEqual(s.results['01_restart']['status'], 'FAIL')
+        self.assertEqual(s.results['01_restart']['status'], 'NOT_RUN')
+        self.assertEqual(s.results['01_restart']['evidence']['health_pending'], 1)
         s.restart_health(True, True)
         self.assertEqual(s.results['01_restart']['status'], 'FAIL')
         self.assertEqual(s.results['01_restart']['evidence']['camera_count'], 0)
@@ -293,6 +294,27 @@ class Tests(unittest.TestCase):
         self.assertEqual(s.signature_changes, dict(tombstones=1, anrs=0, crash_events=0))
         s.bluetooth_start(); s.bt_signature = 'b'*64; s.wait(65); s.bluetooth_end()
         self.assertEqual(s.results['13_bluetooth']['status'], 'FAIL')
+        self.assertEqual(s.results['13_bluetooth']['evidence']['log_signature_changes'], 1)
+        self.assertEqual(s.results['13_bluetooth']['evidence']['framework_crash_count_changes'], 0)
+        self.assertEqual(s.results['13_bluetooth']['evidence']['evidence_losses'], 0)
+        # A failed sample must remain FAIL without being called a proved crash.
+        s = Fake(); s.bluetooth_start(); original = s.shell
+        def lost_bt(source, *args, **kwargs):
+            return (1, '') if source == sweep.play.BLUETOOTH_STATE else original(source, *args, **kwargs)
+        with patch.object(s, 'shell', side_effect=lost_bt): s.monitor(force=True)
+        s.bluetooth_end()
+        self.assertEqual(s.results['13_bluetooth']['status'], 'FAIL')
+        self.assertEqual(s.results['13_bluetooth']['evidence']['evidence_losses'], 1)
+        self.assertEqual(s.results['13_bluetooth']['evidence']['log_signature_changes'], 0)
+        self.assertEqual(s.results['13_bluetooth']['evidence']['framework_crash_count_changes'], 0)
+        s = Fake(); s.bluetooth_start(); original = s.shell
+        def crashed_bt(source, *args, **kwargs):
+            rc, text = original(source, *args, **kwargs)
+            return rc, text.replace('BT_FRAMEWORK_CRASHES 0', 'BT_FRAMEWORK_CRASHES 1')
+        with patch.object(s, 'shell', side_effect=crashed_bt):
+            s.monitor(force=True); s.bluetooth_end()
+        self.assertEqual(s.results['13_bluetooth']['evidence']['framework_crash_count_changes'], 1)
+        self.assertEqual(s.results['13_bluetooth']['evidence']['evidence_losses'], 0)
         s.policy_domains = 'a9ml_rootsh\n'; s.policy()
         self.assertEqual(s.results['26_selinux']['status'], 'FAIL')
         self.assertEqual((s.out/'sweep-permissive-domains.txt').read_text(), 'a9ml_rootsh\n')

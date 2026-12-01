@@ -42,9 +42,7 @@ service wpa_supplicant /system/bin/sh /vendor/bin/a9ml-wifi-android-start.sh sup
     oneshot
 
 # AP is a separate experiment; it is never started during the first STA scan.
-on property:vendor.a9ml.wifi.android.ap=1 && property:vendor.a9ml.wifi.android.ready=1
-    start hostapd
-
+# Hostapd starts lazily for IHostapd/default after the wrapper readiness check.
 service hostapd /system/bin/sh /vendor/bin/a9ml-wifi-android-start.sh hostapd
     interface aidl android.hardware.wifi.hostapd.IHostapd/default
     setenv LD_LIBRARY_PATH /vendor/lib64/a9-wifi/supplicant:/vendor/lib64

@@ -1,0 +1,28 @@
+
+; Boot8-r4: Mesa os_get_android_option tries debug.mesa.*, vendor.mesa.* and
+; mesa.* for public optional graphics configuration. Keep default_prop denied.
+; Legacy/debug names are system-owned; vendor.mesa is vendor-owned. No setter.
+(type a9ml_mesa_system_option_prop) (roletype object_r a9ml_mesa_system_option_prop)
+(typeattributeset property_type (a9ml_mesa_system_option_prop))
+(typeattributeset system_property_type (a9ml_mesa_system_option_prop))
+(typeattributeset system_public_property_type (a9ml_mesa_system_option_prop))
+(type a9ml_mesa_vendor_option_prop) (roletype object_r a9ml_mesa_vendor_option_prop)
+(typeattributeset property_type (a9ml_mesa_vendor_option_prop))
+(typeattributeset vendor_property_type (a9ml_mesa_vendor_option_prop))
+(typeattributeset vendor_public_property_type (a9ml_mesa_vendor_option_prop))
+(typeattributeset a9ml_drm_metadata_reader (a9ml_gpu bootanim_202504))
+(allow a9ml_drm_metadata_reader a9ml_mesa_system_option_prop (file (read open getattr map)))
+(allow a9ml_drm_metadata_reader a9ml_mesa_vendor_option_prop (file (read open getattr map)))
+; Boot animation uses the same static DRM metadata as other Mesa clients.
+; Primary device metadata is not authority to open or become DRM master.
+(allow system_app_202504 graphics_device_202504 (chr_file (getattr)))
+(allow bootanim_202504 graphics_device_202504 (chr_file (getattr)))
+; SystemSuspend enumerates /sys/class/wakeup and reads these USB wakeup stats.
+; Preserve read-only statistics; no USB control or power-state writes.
+(allow system_suspend sysfs_android_usb_202504 (file (read open getattr)))
+; Normal AT_SECURE transitions for scripts without inherited loader variables.
+; Match init_daemon_domain's expected probe handling; do not allow noatsecure.
+(dontaudit init_202504 a9ml_rootsh (process (noatsecure)))
+(dontaudit init_202504 a9ml_video (process (noatsecure)))
+(dontaudit init_202504 a9ml_usb (process (noatsecure)))
+(dontaudit init_202504 a9ml_audio (process (noatsecure)))

@@ -9,6 +9,8 @@ import re
 HERE = Path(__file__).resolve().parent
 MESA = Path(os.environ.get('A9_GPU_WORK', str(Path.home()/'A9-build/mainline/gpu')))/'out/mesa'
 REVISION = 'ddaf85e353442d9d7f192fdcf1823e652e3f2ee3'
+# Exact git diff for mesa-patches/0001-turnip-android-linear-implicit-imports.patch.
+ANDROID_LINEAR_DIFF = 'c7d606827c285050c717a413546f32a56d909bbfce6ef7a4e1c1e1583b7e61f5'
 DRIVER = 'lib64/hw/vulkan.adreno.so'
 GLES = ('lib64/egl/libEGL_mesa.so', 'lib64/egl/libGLESv1_CM_mesa.so',
         'lib64/egl/libGLESv2_mesa.so', 'lib64/libgallium_dri.so')
@@ -47,7 +49,11 @@ def payload(read, props=None, mesa=MESA):
         assert hashlib.sha256((mesa/name).read_bytes()).hexdigest() == digest, name
         sums[name] = digest
     assert DRIVER in sums and all(name in sums for name in GLES), 'build Mesa with Turnip enabled'
-    assert (mesa/'BUILDINFO').read_text().splitlines()[0] == 'mesa mesa-26.2.5 '+REVISION+' dirty=0', 'recheck A610 capabilities for this Mesa revision'
+    buildinfo = (mesa/'BUILDINFO').read_text().splitlines()
+    clean = buildinfo[0] == 'mesa mesa-26.2.5 '+REVISION+' dirty=0'
+    android_linear = (buildinfo[0] == 'mesa mesa-26.2.5 '+REVISION+' dirty=1' and
+                      'mesa-diff '+ANDROID_LINEAR_DIFF in buildinfo)
+    assert clean or android_linear, 'recheck A610 capabilities and Android import patch for this Mesa revision'
     for name in GLES:
         assert hashlib.sha256(read(name)).hexdigest() == sums[name], 'Turnip must come from the installed GLES build: '+name
     result = {DRIVER: (mesa/DRIVER).read_bytes(), 'build.prop': render(props).encode()}

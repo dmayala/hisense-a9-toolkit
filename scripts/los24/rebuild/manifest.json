@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "release": "RC1-L source rebuild, plain visuals",
+  "status": "NOT PROVED; current recipes fail closure",
+  "reference_exports": "reference-exports.json",
+  "lineage_manifest": {
+    "path": "lineage-24-pinned.xml",
+    "sha256": "e02192fbab60649d3638f332b6b292d660c0d024cd256c2120b31c79398a0a5c",
+    "projects": 1239,
+    "repository": "https://github.com/LineageOS/android.git",
+    "manifest_commit": "b51a0c449a3279ca55fb6d4d91d2143e42e2fff5",
+    "repo_tool": {
+      "url": "https://gerrit.googlesource.com/git-repo",
+      "commit": "338ddb7d83ea35d5aef94d3c5d95c74fa3845780"
+    },
+    "note": "r5 actual 1240-project manifest normalized to1239 public Android bases plus eight local deltas/decisions; public Git pin set unchanged from RC1-L outsider fetch r2"
+  },
+  "patch_order": "patch-order.json",
+  "licensed_copies": "copy-inputs.json",
+  "hal_helpers": "hal-helpers.json",
+  "product": {
+    "lunch": "lineage_a9_gsi-cp2a-user",
+    "gapps": false,
+    "plain_look": true,
+    "signing": "published upstream test keys; no private platform/signing input",
+    "visual_policy": "omit unlicensed wallpaper/bootanimation/custom Launcher glyphs; retain hardware RRO and Parts, licensed OFL font binding",
+    "legacy_helper": "a9_eink_server omitted; active source-built mainline backend retained"
+  },
+  "upstream": {
+    "linux": {
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
+      "commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69"
+    },
+    "linux-firmware": {
+      "schema": 1,
+      "bucket": "public-linux-firmware",
+      "tag": "20250917",
+      "upstream": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git",
+      "archive": {
+        "url": "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-20250917.tar.xz",
+        "sha256": "120575b756915a11e736f599316a756b6a29a76d6135ad86208868b21c58fb75",
+        "root": "linux-firmware-20250917",
+        "sha256_authority": "https://cdn.kernel.org/pub/linux/kernel/firmware/sha256sums.asc"
+      },
+      "notice_members": [
+        "LICENSE.qcom",
+        "qcom/NOTICE.txt"
+      ],
+      "files": [
+        {
+          "upstream_path": "qcom/a630_sqe.fw",
+          "sha256": "1c21b527d9183487cc550dabbb3f43e555df5a977a461934fc61f0635a9aa90c",
+          "whence_notice": "WHENCE.adreno",
+          "installed_paths": [
+            "vendor/firmware/a9gpu/qcom/a630_sqe.fw",
+            "vendor/firmware/qcom/a630_sqe.fw"
+          ]
+        },
+        {
+          "upstream_path": "ath10k/WCN3990/hw1.0/qcm2290/firmware-5.bin",
+          "sha256": "80daf4f3a89e6ea8222e45387bb362c854fcd30c02e9da59ca723b39b269cdd2",
+          "bytes": 60,
+          "whence_notice": "WHENCE.ath10k",
+          "installed_paths": [
+            "vendor/firmware/ath10k/WCN3990/hw1.0/hisense/hlte556n/firmware-5.bin"
+          ]
+        }
+      ],
+      "policy": "Coordinator decision: public redistributable linux-firmware; no owner input or private-cache source",
+      "build_entrypoint": "scripts/los24/public-linux-firmware/fetch.py"
+    },
+    "libcamera": {
+      "url": "https://git.libcamera.org/libcamera/libcamera.git",
+      "tag": "v0.7.2",
+      "commit": "191e202178f02430b5942397c70d215cdd2056fa",
+      "dependencies": "toolkit:scripts/mainline/cameras/android/sources.json"
+    },
+    "mesa": {
+      "url": "https://gitlab.freedesktop.org/mesa/mesa.git",
+      "tag": "mesa-26.2.5",
+      "commit": "ddaf85e353442d9d7f192fdcf1823e652e3f2ee3",
+      "patches": "toolkit:scripts/mainline/android/gpu/mesa-patches"
+    },
+    "libdrm": {
+      "url": "https://gitlab.freedesktop.org/mesa/drm.git",
+      "tag": "libdrm-2.4.129",
+      "commit": "a8e5e10a873f67f557dc70e5407af4553f35edd9"
+    },
+    "toolchain": {
+      "nixpkgs_commit": "c0a89c379b4ac67c7b13b051ddbd4e0dbc9b0eaf",
+      "nixpkgs_source_sha256_sri": "sha256-ubcLAcKBDCZjhxw/kH5DL5GdBZQdzLqpkTe7HonvJVs=",
+      "kernel_recipe": "kernel:scripts/mainline/kernel/rc1g/toolchain.nix",
+      "android_prebuilts": "all fixed by1239-project manifest; custom NDK27 closure still needs portable materialization",
+      "repository": "https://github.com/NixOS/nixpkgs.git"
+    }
+  },
+  "owner": {
+    "selection_entries": 659,
+    "installed_paths": 657,
+    "extractor": "device:extract-files.py",
+    "selection": "device:proprietary-files.txt",
+    "input_manifest": "device:proprietary/rc1-vendor-inventory.json",
+    "source_rule": "only that builder phone stock package/backup; no donor images, persist or provisioning inputs"
+  },
+  "audit_entries": [
+    "toolkit:scripts/los24/release/coordinator_release.py",
+    "toolkit:scripts/los24/release/coordinator_user_build.py",
+    "toolkit:scripts/los24/runtime-identity/assemble.py",
+    "kernel:scripts/mainline/kernel/rc1g/build.py",
+    "kernel:scripts/mainline/kernel/rc1g/swap.py",
+    "toolkit:scripts/los24/owner-install/package.py",
+    "toolkit:scripts/los24/owner-install/unpack-owner.py"
+  ],
+  "required_source_updates": {
+    "scripts/mainline/kernel/rc1g/build.py": "23e4675af49f2f56523542778399af494f6357df19535ae95a3480d17b7ad959",
+    "scripts/mainline/kernel/rc1g/prepare.py": "d77b7dfed528b34301f7a534326ed47fbbea4e8970529dcf864c47fba47ca52b",
+    "scripts/mainline/kernel/rc1g/release.config": "6dc46d9e5146e96bd6ab3d009f71e2cf5c5446e4b093e6da58a05ca675839eee",
+    "scripts/los24/public-linux-firmware/inputs.json": "38a77518e9cb5540324e8410e1608d30f0bb9ad47d82db01a9da833f6a2da56e"
+  },
+  "stages": [
+    {
+      "id": "upstream",
+      "inputs": [
+        "exports:five",
+        "upstream:pinned-manifest-and-source-locks"
+      ],
+      "outputs": [
+        "work:android",
+        "work:linux",
+        "work:firmware",
+        "work:libcamera",
+        "work:mesa",
+        "work:libdrm"
+      ],
+      "implementation": "public source materialization + patch order; no private cache"
+    },
+    {
+      "id": "owner",
+      "inputs": [
+        "owner:stock",
+        "device:extract-files.py",
+        "device:proprietary-files.txt"
+      ],
+      "outputs": [
+        "work:owner-forms"
+      ],
+      "implementation": "existing source extractor; original transforms and657 installed comparisons required"
+    },
+    {
+      "id": "system",
+      "inputs": [
+        "work:android",
+        "device:gsi",
+        "toolkit:scripts/los24/release/lineage-common.patch"
+      ],
+      "outputs": [
+        "work:system.img",
+        "work:target-files.zip",
+        "work:otatools.zip"
+      ],
+      "targets": [
+        "systemimage",
+        "target-files-package",
+        "otatools-package",
+        "sepolicy-analyze",
+        "a9-owner-lp"
+      ]
+    },
+    {
+      "id": "kernel",
+      "inputs": [
+        "work:linux",
+        "kernel:scripts/mainline/kernel/rc1g"
+      ],
+      "outputs": [
+        "work:kernel-two-pass"
+      ],
+      "implementation": "RC1-G build.py; freshImage/modules/DTB/DTBO, CRC+two-run checks"
+    },
+    {
+      "id": "vendor-root",
+      "inputs": [
+        "work:owner-forms",
+        "work:android",
+        "work:firmware",
+        "work:libcamera",
+        "work:mesa",
+        "recipe:hal-helpers.json"
+      ],
+      "outputs": [
+        "work:vendor-root"
+      ],
+      "blocker": "no complete producer/transform/install map for all1428 rows; retained R131 prohibited"
+    },
+    {
+      "id": "boot",
+      "inputs": [
+        "work:kernel-two-pass",
+        "work:android-ramdisk"
+      ],
+      "outputs": [
+        "work:boot.img"
+      ],
+      "blocker": "ramdisk/header/SELinux template still inherited from privateR7/R131; replace with source mkbootimg recipe"
+    },
+    {
+      "id": "assembly",
+      "inputs": [
+        "work:vendor-root",
+        "work:boot.img",
+        "work:system.img"
+      ],
+      "outputs": [
+        "work:tuple"
+      ],
+      "implementation": "RC1-A identity delta then H3 release/policy/notices/final checks; legacy image-copy bootstrap refused"
+    },
+    {
+      "id": "owner-install",
+      "inputs": [
+        "work:tuple",
+        "work:source-built-a9-owner-lp"
+      ],
+      "outputs": [
+        "work:owner-local-installer.zip"
+      ],
+      "implementation": "RC1-F package.py; native helper self-test, compatibility/super/slot checks retained"
+    }
+  ],
+  "proof_required": {
+    "all_stages_traced": true,
+    "no_unknown_or_external_reads": true,
+    "all_upstream_materialization_receipts": true,
+    "two_clean_builds": true,
+    "tuple_validation": true,
+    "current_status": "missing producers and external reads forbid a rebuild PASS",
+    "source_api_compatibility_with_device": true
+  },
+  "known_violations": "violations.json",
+  "source_closure": "all current open rows are hard failures, not waivers",
+  "archived_companion_inventory": "companion-patches.json",
+  "patch_target": "Actual r5 coupled framework d26fc8d4/native e0e0ee19 and unchanged other local source pins; plain-look policy intentionally differs from r5 cosmetics; not a byte-identical full public rebuild claim",
+  "patch_preflight": "patch-preflight.json",
+  "required_device_updates": {
+    "gsi/lineage_a9_gsi.mk": "145b5015bbb9429304179619c645e8aa21a4ac7371b0fbd79225f5fdaea28160",
+    "proprietary/rc1-vendor-inventory.json": "c97bd437dcaf16b681725f4e245bea629734a14128f49c76524ccfef85b5380d"
+  },
+  "device_source_layer_commit": "973b65493b1d695285a40e207641b623593c4c0a",
+  "workspace_migrations": [
+    {
+      "manifest_sha256": "234ccd041f81b16e224a9f60c4dbe9e9353b329d731eb93d6293c26cd6b60a3b",
+      "pinned_manifest_sha256": "535f6e30ab47657f775b862cac1eb730226684aa2a84d7051698b01686c481c8",
+      "reason": "replace private HealthFitness commit by public base and published exact delta; resume existing public source plan"
+    }
+  ],
+  "source_reference": "r5-source-reference.json"
+}

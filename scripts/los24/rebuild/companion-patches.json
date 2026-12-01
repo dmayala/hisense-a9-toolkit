@@ -1,0 +1,186 @@
+[
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0001-frontlight-off-in-doze-composition-fallback.patch",
+    "sha256": "4045842641407beccf5e02cdaac940ca499b7284c98f97aa68741a00934758b6",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0002-parts-scroll-hints-without-accessibility.patch",
+    "sha256": "8004506ad716fb3dd9f5237b77295eac2b03b9d15f836cf7ba780e8445bbc57b",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0003-frontlight-publication-counters.patch",
+    "sha256": "393a33d7b033f9671abe345df1e23c6ae99a00643c9418da4932420def4c825f",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0004-reader-keys-normal-audio.patch",
+    "sha256": "396d19c3118a3b4e75dad92dbdc879cf3a747ce1ee2d560f6b05042e1a4c915a",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0005-reader-wake-swipe-keyguard.patch",
+    "sha256": "ad6c860e659c8dd8964cc6aeba113f35a77b79bfd49d7efcd5e6da22e2ffbee3",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/av",
+    "source": "device:gsi/patches/0006-a9-front-camera-orientation.patch",
+    "sha256": "d3c196c466d84f9f7bcb0f9aaad10fc2c9100dbff878c7077a8c63654c4b9414",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0007-command-center-frontlight-card.patch",
+    "sha256": "2e9efa6aee9e36159616fa29d11efb034cc7a422af0f8d9f74cc82208308b6c7",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0008-eink-look-disable-monet.patch",
+    "sha256": "bd97c612043d57981ab09ef168c640139704ddc17a20166e2291223f5a6f6536",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0009-reader-replay-app-focus.patch",
+    "sha256": "7c631a5ca67033a4111e404ecc6ca946699d4edefdb275fae7c3f2af41ee2faa",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0010-eink-lockscreen-canvas.patch",
+    "sha256": "5440443fb7402fdea5125313639465aeabfdb322598a40cd6e5e9896752c0768",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0011-eink-lockscreen-rule-and-shelf.patch",
+    "sha256": "a306cb8e7dc0545e2b5d289d323eb0bf32c627bac460a19c54e20198d856dbcf",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0012-command-center-round-page-dots.patch",
+    "sha256": "3880fc06f1b6113215189f81d61145efe7da3fca4f9cfce91143fbe7185831d0",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "packages/apps/Settings",
+    "source": "device:gsi/patches/0013-a9-about-version-name.patch",
+    "sha256": "88c897b709b6b0677e6d4d96da2c11a0008a06a7394a80c30d91f6a1a99d2a3e",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0014-reader-existing-swipe-keyguard.patch",
+    "sha256": "1bbd1aa215944183454c2a6caf39e210565b542ab6ec71334d3bfdd8cc18fdd0",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0015-public-eink-refresh-api.patch",
+    "sha256": "faa917bdab18758efe92848aaf03553a6b9f1ecf24cdc654951808edaa1c41f9",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0016-reader-app-occlusion-page-cadence.patch",
+    "sha256": "0bbbaeb9c14fd7d8dfe4a6b297082f3fbf97b53e18c923cf5c71080c98cc1edd",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0020-parts-dynamic-refresh-cadence-api.patch",
+    "sha256": "4712db91b7d1db3d0713ded9f06a431c898bd311232c6f38e72c0cd0c76d5c81",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "toolkit",
+    "source": "device:gsi/patches/0021-parts-panel-stats-vendor-membership.patch",
+    "sha256": "2e9be533385f452cf032e6356eb4d9805ced8977660109af6014c1a271a72e1b",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0022-eink-keyguard-no-animations.patch",
+    "sha256": "e09f0ac756ff893c35e99e8751632bacc581fecdcc345f40291a53a25e50deab",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0032-reader-secure-keyguard-paging.patch",
+    "sha256": "969e87da0ba53941920b2e6896fd219e26fe5ef1319d34a5fe497e00d0eeaac3",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0040-dynamic-refresh-touch-drag.patch",
+    "sha256": "2104430544379dae690ac04a02444d63e302a5d8f73d1677b39c3bc9bda57bb5",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0041-eink-aod-off-after-composition.patch",
+    "sha256": "7efe93d301ff3fd095f88c8b9ca494e3eabbc30885f5791102da1b571472fb97",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  },
+  {
+    "project": "frameworks/base",
+    "source": "device:gsi/patches/0042-doze-screen-state-test-context.patch",
+    "sha256": "5acb9cca24080563b81fdc670c09c9d0b72de5f9f8989025858a60ae747a3c5f",
+    "phase": "numbered-companion-series",
+    "application": "apply only when forward check succeeds; verify exact reverse if already present; otherwise refuse, never skip a conflict",
+    "selection": "archival/reference only; do not reapply after complete r4 delta"
+  }
+]

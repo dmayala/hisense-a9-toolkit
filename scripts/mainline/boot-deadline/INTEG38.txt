@@ -1,0 +1,95 @@
+integ38 host investigation, 2026-10-26
+
+Fresh branch fix/integ38-verdict-return-a in
+/home/user/A9-wt/integ38-verdict-return-a from main 1f7d601 (be0e295 plus
+the integ38 delivery record). Host-only; no phone/adb/fastboot/edl/sudo/push.
+Existing dirty detached worktree and main's untracked files are untouched.
+
+HVENC fix
+
+Both boot161 and boot162 captures have probe_seen=0 and no firmware faults.
+The host qualification JSON equals the PASS 18_hardware_encoder evidence:
+native completion, 30-frame Surface encode/mux/decode, host MP4 validation,
+temporary property restoration and cleanup all succeeded. The prior owner
+left saved_hvenc_ok=0 because no captured probe ever selected a boot.
+
+The new verdict uses the encoder row and its independently saved identical
+numeric evidence when all retained boots lack probes. It revalidates native
+counts/status and all qualification prerequisites. It does not manufacture
+probe logs or attach qualification/media to an unprobed boot. Captured probes
+retain precedence: the latest partial/failed probe fails even with PASS host
+evidence. Timeouts, firmware errors/watchdogs, splats and record overflow in
+any retained boot veto success, including an unprobed boot. Extraction failure
+or missing/malformed evidence fails. Existing integ38 replay now passes this
+specific final-verdict check; this is not a new hardware qualification.
+
+Return A: unresolved cause, retained fallback and new evidence capture
+
+integ34: B held7200, pre-return B identity valid. The attempted B-TWRP
+preparation wrote only formatted=1 prepared_before_A=1; no format log was
+opened. It failed before formatting, consumed the repair allowance, and left
+A in recovery. That preparation was reverted in40c74ed. Reapplying it would
+repeat a known failed path.
+
+integ35: B returned fastboot after36s without boot completion. A entered
+recovery, then A's TWRP format succeeded and the retry booted Android.
+integ36/37: B booted, hook returned1 after780/776s respectively; same A
+recovery -> successful A format -> Android retry sequence.
+integ38: B held7200s, restart PASS; same A recovery/format/retry sequence.
+None of integ35-38 needed the in-use metadata-clear/recovery retry.
+
+Each saved mainline boot pair belongs to B. The five pstore archives are
+empty. return-a-repair/format logs contain only control markers and format
+output, with no failed-A kernel, vold/fs_mgr mount failure, recovery reason
+or BCB readback. No separate contemporaneous A boot pull was found under
+/home/user/A9/runs or /home/user/A9-build. The older A bootlog module runs
+from /data/adb and the harness formats shared data before B; its installation
+cannot be assumed to survive. Whether any failed-A log survives on-device is
+unknown. No device read was attempted under the HOST-ONLY instruction.
+
+Consequently B-created metadata/key incompatibility, a stale recovery BCB,
+and A's fstab/key handling cannot be distinguished from this evidence. A
+format also changes metadata and runs the BCB-clear hook, so its success
+does not isolate either mechanism. A first-boot cure is NOT claimed.
+
+Before the existing slot-checked A repair formats data, the runner now saves
+return-a-before-format.log: available previous-kernel/recovery records,
+BCB first2048 bytes as hex, selected boot properties, fstab/mount context and
+separately labelled current recovery kernel/bootloader logs. Each file is
+capped1MiB under a20s command; host output is private and not printed. Missing
+records and capture failure leave the once-only repair in charge. No new
+write, format, reboot or partition operation was added. The user's existing
+phone owner can collect this on a later authorized run; this worker owns none.
+
+12 failed scripts: no acceptance rows
+
+There are11 PID-named scripts and onb-root-failed-command.sh, an exact alias
+of the first failure (3800521). After replacing only the decreasing lease
+duration, all11 scripts are identical hold-lease.py renew() commands, not
+acceptance row commands. PIDs:3800521,3804225,3807940,3811499,3815110,
+3818788,3822245,3825841,3829488,3832956,3836559.
+hold-lease.log has118 renewed=1 and11 renewed=0, each paired with
+failure=root phase=1 rc=1 kind=1 (root-script push transport failure).
+They belong to the keeper's reboot/transport outage; timing alone does not
+establish its exact cause. 01_restart itself passed. No row is relabelled.
+
+Validation
+
+Five focused verdict groups pass (missing probe capture; invalid row/host;
+latest probe precedence; faults despite no probe/later success; bad captures).
+Two complete fake-transport test methods cover four HVENC lifecycles:
+no captured probe with PASS row, earlier probe followed by restart, firmware
+timeout, and later partial probe. All pass.
+Five focused existing A-return groups pass, including capture before format,
+nonfatal capture failure, slot refusal, once-only repair and metadata retry.
+One complete fake FORMAT lifecycle returns A through its repair successfully.
+Shell syntax and git diff whitespace pass. These are inert host checks; no
+actual Android A first-boot success has been demonstrated or fixed.
+
+Private source audit/results:
+/home/user/A9-build/mainline/integ38-harness-host/
+Task checkpoint:
+/home/user/A9/local/agent-continuity/checkpoints/codex-775c8802c257e5e0afd25af1.md
+Shared master untouched; no orchestration transfer, device job, lock, mount,
+admission or pending device cleanup owned. Remaining task: obtain failed-A
+boot/BCB/mount evidence before choosing and host-testing the first-boot fix.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # a9-readback.sh — prove a partition on the phone holds exactly an image.
-# Read-only (root via Magisk su, Android only).
+# Android root via Magisk su; optional root TWRP mode uses only /tmp scratch.
 #
 # fastboot gives no readback, and "OKAY" has lied on this device before
 # (CLAUDE.md rule 3). So after every flash, hash the first <image size> bytes
@@ -11,6 +11,7 @@
 #
 # Usage:
 #   a9-readback.sh <partition> <image>     # MATCH / MISMATCH, exit 0 / 1
+#   a9-readback.sh --recovery-read-only <partition> <image>
 #   a9-readback.sh --golden                # compare system_a/b and boot_a/b with
 #                                          # data/golden.tsv: says GOLDEN LAGS MAIN
 #                                          # when slot A no longer equals the dump
@@ -22,8 +23,27 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=a9-env.sh
 . "$HERE/a9-env.sh"
 
-[ "$(a9_adb_state)" = device ] || { echo "ERROR: phone not in Android (adb device)." >&2; exit 2; }
-[ "$(a9_su id | grep -c 'uid=0')" = 1 ] || { echo "ERROR: su does not work on the phone." >&2; exit 2; }
+# Recovery capture must never use the Android /data/local/tmp fallback. No
+# transitions, mounts or persistent writes in this mode; caller owns the lease.
+RECOVERY=0
+if [ "${1:-}" = --recovery-read-only ]; then RECOVERY=1; shift; fi
+read_shell() {
+  if [ "$RECOVERY" = 1 ]; then "$ADB" shell "$1" </dev/null
+  else a9_su "$1"; fi
+}
+if [ "$RECOVERY" = 1 ]; then
+  # vendor_a: the option-A installer compares the stock recovery vendor it
+  # relies on for TWRP decryption (read-only, same comparison path).
+  case "${1:-}" in system_b|vendor_b|product_b|system_ext_b|vendor_a) ;;
+    *) echo 'ERROR: recovery readback requires a fixed logical B partition or vendor_a.' >&2; exit 2;; esac
+  a9_usb_lock_inherit
+  [ "$(a9_adb_state)" = recovery ] && [ "$(read_shell 'id -u')" = 0 ] \
+    && [ -n "$(read_shell 'getprop ro.twrp.version')" ] \
+    || { echo 'ERROR: root TWRP required.' >&2; exit 2; }
+else
+  [ "$(a9_adb_state)" = device ] || { echo "ERROR: phone not in Android (adb device)." >&2; exit 2; }
+  [ "$(a9_su id | grep -c 'uid=0')" = 1 ] || { echo "ERROR: su does not work on the phone." >&2; exit 2; }
+fi
 
 dev_of() {
   case "$1" in
@@ -32,7 +52,7 @@ dev_of() {
   esac
 }
 # phone_hash <partition> <bytes>
-phone_hash() { a9_su "head -c $2 $(dev_of "$1") | sha256sum" | awk '{print $1}'; }
+phone_hash() { read_shell "head -c $2 $(dev_of "$1") | sha256sum" | awk '{print $1}'; }
 
 if [ "${1:-}" = "--golden" ]; then
   G="$A9_HOME/data/golden.tsv"; lag=0
@@ -61,7 +81,7 @@ PART="${1:-}"; IMG="${2:-}"
 SIZE=$(stat -c %s "$IMG")
 if [ -f "$IMG.sha256" ]; then WANT=$(awk '{print $1}' "$IMG.sha256")
 else WANT=$(sha256sum "$IMG" | awk '{print $1}'); fi
-PSIZE=$(a9_su "blockdev --getsize64 $(dev_of "$PART")")
+PSIZE=$(read_shell "blockdev --getsize64 $(dev_of "$PART")")
 [ -n "$PSIZE" ] && [ "$PSIZE" -ge "$SIZE" ] 2>/dev/null \
   || { echo "MISMATCH $PART: partition is ${PSIZE:-?} bytes, image $SIZE"; exit 1; }
 GOT=$(phone_hash "$PART" "$SIZE")
@@ -82,18 +102,27 @@ echo "-- not byte-identical (normal after a mount); comparing data blocks, ~2 mi
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 DEV=$(dev_of "$PART")
 debugfs -R stats "$IMG" 2>/dev/null > "$W/stats"
-python3 -I - "$IMG" "$W" "$PART" "$DEV" "$ADB" <<'PY2'
+python3 -I - "$IMG" "$W" "$PART" "$DEV" "$ADB" "$RECOVERY" <<'PY2'
 import sys, hashlib, re, subprocess
 img, w, part, dev, adb = sys.argv[1:6]
+recovery = sys.argv[6] == '1'
+def shell(cmd):
+    import shlex
+    return subprocess.run([adb, 'shell', cmd if recovery else 'su -c '+shlex.quote(cmd)],
+                          capture_output=True, stdin=subprocess.DEVNULL, check=True).stdout
 st = open(w + '/stats').read()
 size = __import__('os').path.getsize(img)
 def phone_hashes(start_mib, count, bs_mib):
     # sha256 of `count` chunks of bs_mib MiB starting at start_mib, hashed ON the phone
-    n = size
-    cmd = (f"i=0; while [ $i -lt {count} ]; do dd if={dev} bs={bs_mib << 20} skip=$(( {start_mib // bs_mib} + i )) count=1 2>/dev/null"
-           f" | head -c $(( {n} - ({start_mib} + i * {bs_mib}) * 1048576 )) | sha256sum; i=$((i+1)); done")
-    out = subprocess.run([adb, 'shell', f"su -c '{cmd}'"], capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout
-    return [l.split()[0] for l in out.splitlines() if l.strip()]
+    # Compute byte lengths on the host: mksh arithmetic overflows above 2 GiB.
+    commands = []
+    for i in range(count):
+        limit = min(bs_mib << 20, size-((start_mib+i*bs_mib) << 20))
+        commands.append(f'dd if={dev} bs={bs_mib << 20} skip={start_mib//bs_mib+i} count=1 2>/dev/null | head -c {limit} | sha256sum')
+    out = shell('; '.join(commands)).decode()
+    hashes = [l.split()[0] for l in out.splitlines() if l.strip()]
+    if len(hashes) != count: raise RuntimeError('incomplete readback')
+    return hashes
 def local_hash(start_mib, bs_mib):
     f.seek(start_mib << 20); return hashlib.sha256(f.read(bs_mib << 20)).hexdigest()
 f = open(img, 'rb')
@@ -124,13 +153,23 @@ def is_dir_block(b):
     t = subprocess.run(['debugfs', '-R', f'stat <{r[3]}>', img], capture_output=True, text=True).stdout
     return 'Type: directory' in t
 bad, meta, slack = [], 0, 0
+# mktemp reserves a unique name in recovery RAM; never overwrite another owner.
+remote = shell('mktemp /tmp/a9-readback.XXXXXXXX' if recovery else
+               'echo /data/local/tmp/a9-readback.bin').decode().strip()
+if recovery and not re.fullmatch(r'/tmp/a9-readback\.[A-Za-z0-9]+', remote):
+    raise RuntimeError('unsafe recovery temporary path')
+import atexit
+def cleanup():
+    shell('rm -f '+remote)
+atexit.register(cleanup)
 for i, ph in sorted(phone.items()):
     f.seek(i << 20); chunk = f.read(1 << 20)
     if hashlib.sha256(chunk).hexdigest() == ph: continue
     # never `adb exec-out` a byte stream (a9-backup skill): dd to a file, pull it
-    subprocess.run([adb, 'shell', f"su -c 'dd if={dev} of=/data/local/tmp/a9-readback.bin bs=1048576 skip={i} count=1 2>/dev/null'"], stdin=subprocess.DEVNULL)
-    subprocess.run([adb, 'pull', '/data/local/tmp/a9-readback.bin', w + '/c.bin'], capture_output=True)
+    shell(f'dd if={dev} of={remote} bs=1048576 skip={i} count=1 2>/dev/null')
+    subprocess.run([adb, 'pull', remote, w + '/c.bin'], capture_output=True, check=True)
     got = open(w + '/c.bin', 'rb').read()[:len(chunk)]
+    if len(got) != len(chunk): raise RuntimeError('short readback chunk')
     for j in range(0, len(chunk), 4096):
         if chunk[j:j+4096] != got[j:j+4096]:
             b = (i << 8) + j // 4096
@@ -139,6 +178,7 @@ for i, ph in sorted(phone.items()):
             else: bad.append(b)
 if bad:
     print(f"MISMATCH {part}: {len(bad)} data block(s) differ, first {bad[:8]}"); sys.exit(1)
-subprocess.run([adb, 'shell', "su -c 'rm -f /data/local/tmp/a9-readback.bin'"], stdin=subprocess.DEVNULL)
+cleanup()
+atexit.unregister(cleanup)
 print(f"MATCH {part} = {img.rsplit('/',1)[-1]}: all data blocks identical; {meta} metadata block(s) differ (superblock/inode tables, from mounts), {slack} directory block(s) differ only in unused slack bytes")
 PY2

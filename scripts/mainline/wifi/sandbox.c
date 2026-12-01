@@ -40,6 +40,8 @@ static struct asset assets[]={
     {"tqftpserv","/vendor/bin/tqftpserv",0,{0}},
     {"pd-mapper","/vendor/bin/pd-mapper",0,{0}},
     {"diag-router","/vendor/bin/diag-router",0,{0}},
+    {"mbn-hw-dig","/vendor/firmware/modem_pr/mcfg/configs/mcfg_hw/mbn_hw.dig",32,{0}},
+    {"mbn-sw-dig","/vendor/firmware/modem_pr/mcfg/configs/mcfg_sw/mbn_sw.dig",32,{0}},
 };
 static void fail(const char *s) { perror(s); exit(1); }
 static void need(int ok, const char *s) { if (!ok) { errno=EINVAL; fail(s); } }
@@ -62,7 +64,7 @@ static void load_manifest(void)
     }
     need(!ferror(f),"manifest read"); fclose(f);
     /* Optional pd-mapper is absent in the default kernel-mapper build. */
-    need((seen&0x17f)==0x17f,"incomplete manifest");
+    need((seen&0x77f)==0x77f,"incomplete manifest");
 }
 static int asset_open(unsigned i)
 {
@@ -174,7 +176,7 @@ static void close_unlisted(int mode)
      */
     for(unsigned fd=3;fd<=30;fd++) {
         int keep=fd==30||(mode==0&&(fd>=10&&fd<=16))||
-            (mode==1&&(fd>=20&&fd<=22));
+            (mode==1&&(fd>=20&&fd<=24));
         if(keep) {
             if(begin<fd&&syscall(__NR_close_range,begin,fd-1,0))fail("close fd gap");
             begin=fd+1;
@@ -195,7 +197,7 @@ static void standard_logs(void)
 }
 int main(int argc,char **argv)
 {
-    int mode=-1,seed[4]={-1,-1,-1,-1},execfd=-1,fw=-1,mem=-1,sock=-1,admission=-1;const char *root=NULL;
+    int mode=-1,seed[4]={-1,-1,-1,-1},execfd=-1,fw=-1,dig[2]={-1,-1},mem=-1,sock=-1,admission=-1;const char *root=NULL;
     uid_t uid=65534;
 #ifdef A9_SANDBOX_HOST_TEST
     /* Host-only build: maps namespace-root instead of requiring subuid maps;
@@ -213,7 +215,7 @@ int main(int argc,char **argv)
         if(!strcmp(argv[1],"diag-router")){mode=3;root="/mnt/a9-wifi/diag-router";}
         need(mode>=0,"unknown sandbox role");load_manifest();execfd=asset_open((unsigned)mode+5);
         if(mode==0) { admission=admission_open();for(unsigned i=0;i<4;i++)seed[i]=asset_open(i);mem=memory_open();sock=qrtr_bound(); }
-        if(mode==1)fw=asset_open(4);
+        if(mode==1){fw=asset_open(4);dig[0]=asset_open(9);dig[1]=asset_open(10);}
     }
     standard_logs();
     /* Move fixed inputs above all destination handles before installing any
@@ -225,6 +227,7 @@ int main(int argc,char **argv)
         admission=fcntl(admission,F_DUPFD_CLOEXEC,64);need(admission>=0,"reserve admission policy");
     }
     if(fw>=0){fw=fcntl(fw,F_DUPFD_CLOEXEC,64);if(fw<0)fail("reserve firmware");}
+    if(mode==1)for(int i=0;i<2;i++){int n=fcntl(dig[i],F_DUPFD_CLOEXEC,64);if(n<0)fail("reserve DIG");close(dig[i]);dig[i]=n;}
     /* Reserve inputs first: a previously closed stdin may have been used by
      * asset_open(). Static Bionic also needs all three stdio FDs at startup. */
     int nullfd=open("/dev/null",O_RDONLY|O_NOFOLLOW|O_CLOEXEC);
@@ -239,6 +242,7 @@ int main(int argc,char **argv)
     }
     if(mode==1) {
         at_fd(fw,20,0);
+        at_fd(dig[0],23,0);at_fd(dig[1],24,0);
         int a=open("mcfg.tmp",O_RDWR|O_CREAT|O_EXCL|O_CLOEXEC,0600);if(a<0)fail("RAM mcfg");at_fd(a,21,0);
         int b=open("server_check.txt",O_RDWR|O_CREAT|O_EXCL|O_CLOEXEC,0600);if(b<0)fail("RAM server check");at_fd(b,22,0);
     }

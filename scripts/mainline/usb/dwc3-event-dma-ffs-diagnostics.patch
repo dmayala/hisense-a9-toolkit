@@ -1,0 +1,1131 @@
+From: A9 mainline contributors <dmayala@users.noreply.github.com>
+Subject: [PATCH] A9: opt-in bounded USB event DMA FFS AIO and touch accounting
+
+Apply after ring4364459 and touch0068. Diagnostic only, no transfer, mapping,
+recovery or charging policy change. Fixed storage and numeric read-only output;
+request/context pointers are private lookup keys and never emitted.
+
+diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -9,6 +9,8 @@
+  */
+ 
+ #include <linux/kernel.h>
++#include "a9-evt.h"
++
+ #include <linux/delay.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+@@ -238,6 +240,14 @@
+ 
+ 	dwc3_gadget_del_and_unmap_request(dep, req, status);
+ 	req->status = DWC3_REQUEST_STATUS_COMPLETED;
++	if (dep->number > 1 && !dep->direction && dep->endpoint.desc && usb_endpoint_xfer_bulk(dep->endpoint.desc)) {
++		a9_evt_add(A9_out_givebacks, 1);
++		a9_evt_add(A9_out_completed_bytes, req->request.actual);
++		a9_evt_add(A9_out_zero, !req->request.actual);
++		a9_evt_add(A9_out_short, req->request.actual < req->request.length);
++		a9_evt_add(A9_out_errors, !!req->request.status);
++		a9_evt_history(3, req->request.actual, req->request.length, req->request.status < 0 ? -req->request.status : req->request.status);
++	}
+ 
+ 	spin_unlock(&dwc->lock);
+ 	usb_gadget_giveback_request(&dep->endpoint, &req->request);
+@@ -4602,6 +4612,14 @@
+ 		const union dwc3_event *event)
+ {
+ 	trace_dwc3_event(event->raw, dwc);
++	a9_evt_add(A9_event_parsed_bytes, 4);
++	if (!event->type.is_devspec) {
++		a9_evt_add(A9_event_endpoint, 1);
++	} else if (event->type.type == DWC3_EVENT_TYPE_DEV) {
++		a9_evt_add(A9_event_device, 1);
++		a9_evt_add(A9_event_overflow, event->devt.type == DWC3_DEVICE_EVENT_OVERFLOW);
++		a9_evt_add(A9_event_erratic, event->devt.type == DWC3_DEVICE_EVENT_ERRATIC_ERROR);
++	} else { a9_evt_add(A9_event_unknown, 1); }
+ 
+ 	if (!event->type.is_devspec)
+ 		dwc3_endpoint_interrupt(dwc, &event->depevt);
+@@ -4618,6 +4636,7 @@
+ 	int left;
+ 
+ 	left = evt->count;
++	a9_evt_add(A9_event_process_calls, 1);
+ 
+ 	if (!(evt->flags & DWC3_EVENT_PENDING))
+ 		return IRQ_NONE;
+@@ -4638,10 +4657,12 @@
+ 		 * boundary so I worry about that once we try to handle
+ 		 * that.
+ 		 */
++		a9_evt_add(A9_event_buffer_wraps, evt->lpos + 4 >= evt->length);
+ 		evt->lpos = (evt->lpos + 4) % evt->length;
+ 		left -= 4;
+ 	}
+ 
++	a9_evt_history(8, evt->count, evt->lpos, 0);
+ 	evt->count = 0;
+ 	ret = IRQ_HANDLED;
+ 
+@@ -4692,7 +4713,9 @@
+ 	u32 amount;
+ 	u32 count;
+ 
++	a9_evt_add(A9_irq_calls, 1);
+ 	if (pm_runtime_suspended(dwc->dev)) {
++		a9_evt_add(A9_irq_pm_deferred, 1);
+ 		dwc->pending_events = true;
+ 		/*
+ 		 * Trigger runtime resume. The get() function will be balanced
+@@ -4710,15 +4733,21 @@
+ 	 * irq event handler completes before caching new event to prevent
+ 	 * losing events.
+ 	 */
+-	if (evt->flags & DWC3_EVENT_PENDING)
++	if (evt->flags & DWC3_EVENT_PENDING) {
++		a9_evt_add(A9_irq_pending_skips, 1);
+ 		return IRQ_HANDLED;
++	}
+ 
+ 	count = dwc3_readl(dwc, DWC3_GEVNTCOUNT(0));
+ 	count &= DWC3_GEVNTCOUNT_MASK;
+-	if (!count)
++	if (!count) {
++		a9_evt_add(A9_irq_empty, 1);
+ 		return IRQ_NONE;
++	}
+ 
+ 	if (count > evt->length) {
++		a9_evt_add(A9_irq_invalid_count, 1);
++		a9_evt_add(A9_event_discarded_bytes, count);
+ 		dev_err(dwc->dev, "invalid count(%u) > evt->length(%u)\n",
+ 			count, evt->length);
+ 		/*
+@@ -4736,6 +4765,8 @@
+ 		return IRQ_HANDLED;
+ 	}
+ 
++	a9_evt_add(A9_event_batches, 1);
++	a9_evt_add(A9_event_copied_bytes, count);
+ 	evt->count = count;
+ 	evt->flags |= DWC3_EVENT_PENDING;
+ 
+@@ -4750,6 +4781,7 @@
+ 		memcpy(evt->cache, evt->buf, count - amount);
+ 
+ 	dwc3_writel(dwc, DWC3_GEVNTCOUNT(0), count);
++	a9_evt_add(A9_event_acked_bytes, count);
+ 
+ 	return IRQ_WAKE_THREAD;
+ }
+diff --git a/drivers/usb/dwc3/debugfs.c b/drivers/usb/dwc3/debugfs.c
+--- a/drivers/usb/dwc3/debugfs.c
++++ b/drivers/usb/dwc3/debugfs.c
+@@ -9,6 +9,8 @@
+  */
+ 
+ #include <linux/kernel.h>
++#include "a9-evt.h"
++
+ #include <linux/slab.h>
+ #include <linux/ptrace.h>
+ #include <linux/types.h>
+@@ -20,6 +22,10 @@
+ #include <linux/xarray.h>
+ #include <linux/ktime.h>
+ #include <linux/pm_runtime.h>
++#include <linux/fs.h>
++#include <linux/usb/gadget.h>
++#include <linux/of.h>
++#include <linux/sched.h>
+ 
+ #include <linux/usb/ch9.h>
+ 
+@@ -27,6 +33,169 @@
+ #include "gadget.h"
+ #include "io.h"
+ #include "debug.h"
++
++
++/* A9 event diagnostics: fixed storage; lock never nests into a subsystem lock. */
++#define A9_FUNCTIONFS_MAGIC 0xa647361 /* f_fs.c private superblock magic */
++#define A9_EVT_HISTORY 64
++#define A9_EVT_MAPS 64
++struct a9_evt_row { u64 seq, ns, a, b, c; u32 kind; };
++struct a9_evt_map { const struct usb_request *req; u64 seq, ns; u32 length, original, mapped, iommu; };
++struct a9_evt_aio { const void *ctx; u64 seen, switches, ns; u32 nr, max, global, cached, completed, head, tail; };
++struct a9_evt_data {
++	u64 count[A9_EVT_KEYS], history_seq, map_seq;
++	struct a9_evt_row history[A9_EVT_HISTORY];
++	struct a9_evt_map maps[A9_EVT_MAPS];
++	struct a9_evt_aio aio[3];
++};
++static DEFINE_SPINLOCK(a9_evt_lock);
++static struct a9_evt_data a9_evt;
++static const char *const a9_evt_names[] = {
++#define A9_EVT_NAME(n) #n,
++	A9_EVT_COUNTERS(A9_EVT_NAME)
++#undef A9_EVT_NAME
++};
++void a9_evt_add(enum a9_evt_key key, u64 amount)
++{
++	unsigned long f;
++	spin_lock_irqsave(&a9_evt_lock, f);
++	a9_evt.count[key] += amount;
++	spin_unlock_irqrestore(&a9_evt_lock, f);
++}
++void a9_evt_set(enum a9_evt_key key, u64 value)
++{
++	unsigned long f;
++	spin_lock_irqsave(&a9_evt_lock, f);
++	a9_evt.count[key] = value;
++	spin_unlock_irqrestore(&a9_evt_lock, f);
++}
++static void a9_evt_history_locked(u32 kind, u64 a, u64 b, u64 c)
++{
++	u64 seq = ++a9_evt.history_seq;
++	struct a9_evt_row *r = &a9_evt.history[(seq - 1) % A9_EVT_HISTORY];
++	*r = (struct a9_evt_row){seq, ktime_get_boottime_ns(), a, b, c, kind};
++}
++void a9_evt_history(u32 kind, u64 a, u64 b, u64 c)
++{
++	unsigned long f;
++	spin_lock_irqsave(&a9_evt_lock, f);
++	a9_evt_history_locked(kind, a, b, c);
++	spin_unlock_irqrestore(&a9_evt_lock, f);
++}
++void a9_evt_start(u32 dequeue, u32 resource)
++{
++	unsigned long f;
++	spin_lock_irqsave(&a9_evt_lock, f);
++	a9_evt.count[A9_start_out_givebacks] = a9_evt.count[A9_out_givebacks];
++	a9_evt.count[A9_start_out_completed_bytes] = a9_evt.count[A9_out_completed_bytes];
++	a9_evt.count[A9_start_map_ok] = a9_evt.count[A9_map_ok];
++	a9_evt.count[A9_start_unmap_tracked] = a9_evt.count[A9_unmap_tracked];
++	a9_evt.count[A9_start_event_acked_bytes] = a9_evt.count[A9_event_acked_bytes];
++	a9_evt.count[A9_start_event_parsed_bytes] = a9_evt.count[A9_event_parsed_bytes];
++	a9_evt.count[A9_start_map_outstanding] = a9_evt.count[A9_map_outstanding];
++	a9_evt.count[A9_start_ns] = ktime_get_boottime_ns();
++	a9_evt.count[A9_start_resource] = resource;
++	a9_evt.count[A9_start_origin] = dequeue;
++	a9_evt_history_locked(5, dequeue, resource, 0);
++	spin_unlock_irqrestore(&a9_evt_lock, f);
++}
++bool a9_evt_is_adbd(void)
++{
++	/* The fixed group role is tested only; no task identity is retained/emitted. */
++	return !strcmp(current->group_leader->comm, "adbd");
++}
++bool a9_evt_ffs_file(struct file *file)
++{
++	return file && file_inode(file)->i_sb->s_magic == A9_FUNCTIONFS_MAGIC;
++}
++bool a9_evt_usb_dev(struct device *dev)
++{
++	int i;
++	for (i = 0; dev && i < 3; dev = dev->parent, i++)
++		if (of_device_is_compatible(dev->of_node, "qcom,sm6115-dwc3"))
++			return true;
++	return false;
++}
++void a9_evt_dma(struct usb_request *req, int is_in, bool map, bool iommu)
++{
++	unsigned long f;
++	unsigned int i, free = A9_EVT_MAPS;
++	struct a9_evt_map *r;
++	if (is_in || !req->ep || !req->ep->desc ||
++					!usb_endpoint_xfer_bulk(req->ep->desc))
++		return;
++	spin_lock_irqsave(&a9_evt_lock, f);
++	for (i = 0; i < A9_EVT_MAPS; i++) {
++		if (a9_evt.maps[i].req == req)
++			break;
++		if (!a9_evt.maps[i].req && free == A9_EVT_MAPS)
++			free = i;
++	}
++	if (map) {
++		if (i != A9_EVT_MAPS) { a9_evt.count[A9_map_duplicate]++; goto out; }
++		if (free == A9_EVT_MAPS) { a9_evt.count[A9_map_ledger_overflow]++; goto out; }
++		r = &a9_evt.maps[free];
++		*r = (struct a9_evt_map){req, ++a9_evt.map_seq, ktime_get_boottime_ns(),
++			req->length, req->num_sgs, req->num_mapped_sgs, iommu};
++		a9_evt.count[A9_map_tracked]++;
++		a9_evt.count[A9_map_outstanding]++;
++		a9_evt.count[A9_map_highwater] = max(a9_evt.count[A9_map_highwater], a9_evt.count[A9_map_outstanding]);
++		a9_evt_history_locked(1, r->seq, r->length, r->mapped);
++	} else {
++		if (i == A9_EVT_MAPS) { a9_evt.count[A9_unmap_unmatched]++; goto out; }
++		r = &a9_evt.maps[i];
++		a9_evt_history_locked(2, r->seq, r->length, 0);
++		r->req = NULL;
++		a9_evt.count[A9_unmap_tracked]++;
++		a9_evt.count[A9_map_outstanding]--;
++	}
++out:
++	spin_unlock_irqrestore(&a9_evt_lock, f);
++}
++void a9_evt_aio_snapshot(const void *ctx, u32 channel, u32 nr, u32 max,
++	u32 global, u32 cached, u32 completed, u32 head, u32 tail)
++{
++	unsigned long f;
++	struct a9_evt_aio *r;
++	if (channel > 2) return;
++	spin_lock_irqsave(&a9_evt_lock, f);
++	r = &a9_evt.aio[channel];
++	if (r->ctx && r->ctx != ctx) r->switches++;
++	r->ctx = ctx; r->seen++; r->ns = ktime_get_boottime_ns();
++	r->nr = nr; r->max = max; r->global = global; r->cached = cached;
++	r->completed = completed; r->head = nr ? head % nr : 0; r->tail = tail;
++	spin_unlock_irqrestore(&a9_evt_lock, f);
++}
++static int a9_event_accounting_show(struct seq_file *s, void *unused)
++{
++	struct a9_evt_data *copy;
++	unsigned long f;
++	unsigned int i;
++	copy = kmalloc(sizeof(*copy), GFP_KERNEL);
++	if (!copy) return -ENOMEM;
++	spin_lock_irqsave(&a9_evt_lock, f);
++	*copy = a9_evt;
++	spin_unlock_irqrestore(&a9_evt_lock, f);
++	seq_printf(s, "event_accounting_version=1 history_capacity=%u map_capacity=%u history_total=%llu map_sequence=%llu\n", A9_EVT_HISTORY, A9_EVT_MAPS, copy->history_seq, copy->map_seq);
++	for (i = 0; i < A9_EVT_KEYS; i++)
++		seq_printf(s, "%s=%llu\n", a9_evt_names[i], copy->count[i]);
++	for (i = 0; i < A9_EVT_HISTORY; i++) {
++		struct a9_evt_row *r = &copy->history[i];
++		if (r->seq) seq_printf(s, "history_slot=%u sequence=%llu ns=%llu kind=%u a=%llu b=%llu c=%llu\n", i, r->seq, r->ns, r->kind, r->a, r->b, r->c);
++	}
++	for (i = 0; i < A9_EVT_MAPS; i++) {
++		struct a9_evt_map *r = &copy->maps[i];
++		if (r->req) seq_printf(s, "dma_slot=%u request_sequence=%llu ns=%llu length=%u original_nents=%u mapped_nents=%u iommu_backed=%u\n", i, r->seq, r->ns, r->length, r->original, r->mapped, r->iommu);
++	}
++	for (i = 0; i < 3; i++) {
++		struct a9_evt_aio *r = &copy->aio[i];
++		if (r->seen) seq_printf(s, "aio_slot=%u samples=%llu switches=%llu ns=%llu nr_events=%u max_reqs=%u global_available=%u cached_available=%u completed_events=%u head=%u tail=%u\n", i, r->seen, r->switches, r->ns, r->nr, r->max, r->global, r->cached, r->completed, r->head, r->tail);
++	}
++	kfree(copy);
++	return 0;
++}
++DEFINE_SHOW_ATTRIBUTE(a9_event_accounting);
++/* End A9 event diagnostics. */
+ 
+ #define DWC3_LSP_MUX_UNSELECTED 0xfffff
+ 
+@@ -1019,6 +1188,16 @@
+ 	struct dwc3_cmd_stats *s;
+ 	unsigned long flags;
+ 	bool valid = polls && !(cmd_reg & DWC3_DEPCMD_CMDACT);
++	if (dep->number > 1 && !dep->direction) {
++		if (DWC3_DEPCMD_CMD(cmd) == DWC3_DEPCMD_UPDATETRANSFER) {
++			a9_evt_add(A9_out_updates, 1);
++			a9_evt_history(4, polls, ret < 0 ? -ret : ret, valid ? DWC3_DEPCMD_STATUS(cmd_reg) : 255);
++		}
++		if (DWC3_DEPCMD_CMD(cmd) == DWC3_DEPCMD_STARTTRANSFER && valid && !ret && !DWC3_DEPCMD_STATUS(cmd_reg)) {
++			a9_evt_add(A9_out_starts, 1);
++			a9_evt_start(dep->trb_dequeue, DWC3_DEPCMD_GET_RSC_IDX(cmd_reg));
++		}
++	}
+ 
+ 	xa_lock_irqsave(&dwc3_cmd_records, flags);
+ 	s = xa_load(&dwc3_cmd_records, (unsigned long)dep);
+@@ -1067,6 +1246,14 @@
+ 	s = xa_load(&dwc3_cmd_records, (unsigned long)dep);
+ 	if (!s)
+ 		goto out;
++	if (dep->number > 1 && !dep->direction) {
++		if (kind == DWC3_DIAG_RECLAIM) a9_evt_add(A9_out_reclaims, 1);
++		if (kind == DWC3_DIAG_TRANSFER) {
++			a9_evt_add(A9_out_transfer_events, 1);
++			a9_evt_history(6, value & 255, value >> 8, 0);
++		}
++		if (kind == DWC3_DIAG_RING_RESET) a9_evt_add(A9_out_ring_resets, 1);
++	}
+ 	switch (kind) {
+ 	case DWC3_DIAG_PREPARE:
+ 		s->prepares++;
+@@ -1328,6 +1515,7 @@
+ 	dwc->regset->dev = dwc->dev;
+ 
+ 	root = debugfs_create_dir(dev_name(dwc->dev), usb_debug_root);
++	debugfs_create_file("event_accounting", 0444, root, dwc, &a9_event_accounting_fops);
+ 	dwc->debug_root = root;
+ 	debugfs_create_regset32("regdump", 0444, root, dwc->regset);
+ 	debugfs_create_file("lsp_dump", 0644, root, dwc, &dwc3_lsp_fops);
+diff --git a/drivers/usb/gadget/udc/core.c b/drivers/usb/gadget/udc/core.c
+--- a/drivers/usb/gadget/udc/core.c
++++ b/drivers/usb/gadget/udc/core.c
+@@ -10,6 +10,8 @@
+ #define pr_fmt(fmt)	"UDC core: " fmt
+ 
+ #include <linux/kernel.h>
++#include "../../dwc3/a9-evt.h"
++
+ #include <linux/module.h>
+ #include <linux/device.h>
+ #include <linux/list.h>
+@@ -911,10 +913,15 @@
+ int usb_gadget_map_request_by_dev(struct device *dev,
+ 		struct usb_request *req, int is_in)
+ {
+-	if (req->length == 0)
++	bool diag = !is_in && req->ep && req->ep->desc && usb_endpoint_xfer_bulk(req->ep->desc);
++	if (diag) a9_evt_add(A9_map_calls, 1);
++	if (req->length == 0) {
++		if (diag) a9_evt_add(A9_map_zero, 1);
+ 		return 0;
++	}
+ 
+ 	if (req->sg_was_mapped) {
++		if (diag) a9_evt_add(A9_map_premapped, 1);
+ 		req->num_mapped_sgs = req->num_sgs;
+ 		return 0;
+ 	}
+@@ -922,27 +929,37 @@
+ 	if (req->num_sgs) {
+ 		int     mapped;
+ 
++		if (diag) a9_evt_add(A9_map_sg_calls, 1);
+ 		mapped = dma_map_sg(dev, req->sg, req->num_sgs,
+ 				is_in ? DMA_TO_DEVICE : DMA_FROM_DEVICE);
+ 		if (mapped == 0) {
++			if (diag) a9_evt_add(A9_map_sg_fail, 1);
+ 			dev_err(dev, "failed to map SGs\n");
+ 			return -EFAULT;
+ 		}
+ 
+ 		req->num_mapped_sgs = mapped;
++		if (diag) {
++			a9_evt_add(A9_map_sg_original_nents, req->num_sgs);
++			a9_evt_add(A9_map_sg_mapped_nents, mapped);
++		}
+ 	} else {
+ 		if (is_vmalloc_addr(req->buf)) {
++			if (diag) a9_evt_add(A9_map_invalid_buffer, 1);
+ 			dev_err(dev, "buffer is not dma capable\n");
+ 			return -EFAULT;
+ 		} else if (object_is_on_stack(req->buf)) {
++			if (diag) a9_evt_add(A9_map_invalid_buffer, 1);
+ 			dev_err(dev, "buffer is on stack\n");
+ 			return -EFAULT;
+ 		}
+ 
++		if (diag) a9_evt_add(A9_map_single_calls, 1);
+ 		req->dma = dma_map_single(dev, req->buf, req->length,
+ 				is_in ? DMA_TO_DEVICE : DMA_FROM_DEVICE);
+ 
+ 		if (dma_mapping_error(dev, req->dma)) {
++			if (diag) a9_evt_add(A9_map_single_fail, 1);
+ 			dev_err(dev, "failed to map buffer\n");
+ 			return -EFAULT;
+ 		}
+@@ -950,6 +967,11 @@
+ 		req->dma_mapped = 1;
+ 	}
+ 
++	if (diag) {
++		a9_evt_add(A9_map_ok, 1);
++		a9_evt_set(A9_iommu_usb_filter_match, a9_evt_usb_dev(dev));
++		a9_evt_dma(req, is_in, true, device_iommu_mapped(dev));
++	}
+ 	return 0;
+ }
+ EXPORT_SYMBOL_GPL(usb_gadget_map_request_by_dev);
+@@ -964,19 +986,27 @@
+ void usb_gadget_unmap_request_by_dev(struct device *dev,
+ 		struct usb_request *req, int is_in)
+ {
+-	if (req->length == 0 || req->sg_was_mapped)
++	bool diag = !is_in && req->ep && req->ep->desc && usb_endpoint_xfer_bulk(req->ep->desc);
++	if (diag) a9_evt_add(A9_unmap_calls, 1);
++	if (req->length == 0 || req->sg_was_mapped) {
++		if (diag) a9_evt_add(req->length == 0 ? A9_unmap_zero : A9_unmap_premapped, 1);
+ 		return;
++	}
+ 
+ 	if (req->num_mapped_sgs) {
++		if (diag) a9_evt_add(A9_unmap_sg, 1);
+ 		dma_unmap_sg(dev, req->sg, req->num_sgs,
+ 				is_in ? DMA_TO_DEVICE : DMA_FROM_DEVICE);
+ 
++		if (diag) a9_evt_dma(req, is_in, false, false);
+ 		req->num_mapped_sgs = 0;
+ 	} else if (req->dma_mapped) {
++		if (diag) a9_evt_add(A9_unmap_single, 1);
+ 		dma_unmap_single(dev, req->dma, req->length,
+ 				is_in ? DMA_TO_DEVICE : DMA_FROM_DEVICE);
++		if (diag) a9_evt_dma(req, is_in, false, false);
+ 		req->dma_mapped = 0;
+-	}
++	} else if (diag) { a9_evt_add(A9_unmap_no_mapping, 1); }
+ }
+ EXPORT_SYMBOL_GPL(usb_gadget_unmap_request_by_dev);
+ 
+diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -15,6 +15,8 @@
+ /* #define VERBOSE_DEBUG */
+ 
+ #include <linux/blkdev.h>
++#include "../../dwc3/a9-evt.h"
++
+ #include <linux/dma-buf.h>
+ #include <linux/dma-fence.h>
+ #include <linux/dma-resv.h>
+@@ -751,6 +753,11 @@
+ 
+ /* "Normal" endpoints operations ********************************************/
+ 
++static bool a9_ffs_read(struct ffs_io_data *io)
++{
++	return io->read && io->ffs && !strcmp(io->ffs->dev_name, "adb");
++}
++
+ static void ffs_epfile_io_complete(struct usb_ep *_ep, struct usb_request *req)
+ {
+ 	struct ffs_io_data *io_data = req->context;
+@@ -871,6 +878,8 @@
+ 						   work);
+ 	int ret = io_data->status;
+ 	bool kiocb_has_eventfd = io_data->kiocb->ki_flags & IOCB_EVENTFD;
++	bool diag = a9_ffs_read(io_data);
++	if (diag) a9_evt_add(A9_ffs_worker_enter, 1);
+ 
+ 	if (io_data->read && ret > 0) {
+ 		if (mmget_not_zero(io_data->mm)) {
+@@ -884,16 +893,24 @@
+ 		mmdrop(io_data->mm);
+ 	}
+ 
++	if (diag) {
++		a9_evt_add(A9_ffs_copy_errors, ret < 0 && io_data->status >= 0);
++		a9_evt_add(A9_ffs_aio_complete, 1);
++	}
+ 	io_data->kiocb->ki_complete(io_data->kiocb, ret);
+ 
+-	if (io_data->ffs->ffs_eventfd && !kiocb_has_eventfd)
++	if (io_data->ffs->ffs_eventfd && !kiocb_has_eventfd) {
++		if (diag) a9_evt_add(A9_ffs_eventfd_signals, 1);
+ 		eventfd_signal(io_data->ffs->ffs_eventfd);
++	}
+ 
+ 	usb_ep_free_request(io_data->ep, io_data->req);
++	if (diag) a9_evt_add(A9_ffs_req_frees, 1);
+ 
+ 	if (io_data->read)
+ 		kfree(io_data->to_free);
+ 	ffs_free_buffer(io_data);
++	if (diag) a9_evt_add(A9_ffs_worker_exit, 1);
+ 	kfree(io_data);
+ }
+ 
+@@ -903,6 +920,11 @@
+ 	struct ffs_io_data *io_data = req->context;
+ 	struct ffs_data *ffs = io_data->ffs;
+ 
++	if (a9_ffs_read(io_data)) {
++		a9_evt_add(A9_ffs_usb_callbacks, 1);
++		a9_evt_add(A9_ffs_usb_bytes, req->actual);
++		a9_evt_add(A9_ffs_usb_error, !!req->status);
++	}
+ 	io_data->status = req->status ? req->status : req->actual;
+ 
+ 	INIT_WORK(&io_data->work, ffs_user_copy_worker);
+@@ -1020,14 +1042,21 @@
+ 	char *data = NULL;
+ 	ssize_t ret, data_len = -EINVAL;
+ 	int halt;
++	bool diag = io_data->read && !strcmp(epfile->ffs->dev_name, "adb");
++	if (diag) {
++		a9_evt_add(A9_ffs_read_entries, 1);
++		a9_evt_add(io_data->aio ? A9_ffs_async_reads : A9_ffs_sync_reads, 1);
++	}
+ 
+ 	/* Are we still active? */
+ 	if (WARN_ON(epfile->ffs->state != FFS_ACTIVE))
+ 		return -ENODEV;
+ 
+ 	ep = ffs_epfile_wait_ep(file);
+-	if (IS_ERR(ep))
++	if (IS_ERR(ep)) {
++		if (diag) a9_evt_add(A9_ffs_wait_ep_errors, 1);
+ 		return PTR_ERR(ep);
++	}
+ 
+ 	/* Do we halt? */
+ 	halt = (!io_data->read == !epfile->in);
+@@ -1082,6 +1111,7 @@
+ 
+ 		data = ffs_alloc_buffer(io_data, data_len);
+ 		if (!data) {
++			if (diag) a9_evt_add(A9_ffs_buffer_fail, 1);
+ 			ret = -ENOMEM;
+ 			goto error_mutex;
+ 		}
+@@ -1135,7 +1165,9 @@
+ 		req->context  = io_data;
+ 		req->complete = ffs_epfile_io_complete;
+ 
++		if (diag) a9_evt_add(A9_ffs_queue_attempts, 1);
+ 		ret = usb_ep_queue(ep->ep, req, GFP_ATOMIC);
++		if (diag) a9_evt_add(ret ? A9_ffs_queue_errors : A9_ffs_queue_ok, 1);
+ 		if (ret < 0)
+ 			goto error_lock;
+ 
+@@ -1168,6 +1200,7 @@
+ 			ret = io_data->status;
+ 		goto error_mutex;
+ 	} else if (!(req = usb_ep_alloc_request(ep->ep, GFP_ATOMIC))) {
++		if (diag) a9_evt_add(A9_ffs_req_alloc_fail, 1);
+ 		ret = -ENOMEM;
+ 	} else {
+ 		if (io_data->use_sg) {
+@@ -1183,15 +1216,19 @@
+ 		io_data->buf = data;
+ 		io_data->ep = ep->ep;
+ 		io_data->req = req;
++		if (diag) a9_evt_add(A9_ffs_req_alloc_ok, 1);
+ 		io_data->ffs = epfile->ffs;
+ 
+ 		req->context  = io_data;
+ 		req->complete = ffs_epfile_async_io_complete;
+ 
++		if (diag) a9_evt_add(A9_ffs_queue_attempts, 1);
+ 		ret = usb_ep_queue(ep->ep, req, GFP_ATOMIC);
++		if (diag) a9_evt_add(ret ? A9_ffs_queue_errors : A9_ffs_queue_ok, 1);
+ 		if (ret) {
+ 			io_data->req = NULL;
+ 			usb_ep_free_request(ep->ep, req);
++			if (diag) a9_evt_add(A9_ffs_req_frees, 1);
+ 			goto error_lock;
+ 		}
+ 
+@@ -1208,6 +1245,7 @@
+ error_mutex:
+ 	mutex_unlock(&epfile->mutex);
+ error:
++	if (diag && ret < 0 && ret != -EIOCBQUEUED) a9_evt_add(A9_ffs_io_errors, 1);
+ 	if (ret != -EIOCBQUEUED) /* don't free if there is iocb queued */
+ 		ffs_free_buffer(io_data);
+ 	return ret;
+@@ -3656,7 +3694,7 @@
+ 
+ 	/* Save pointers
+ 	 * d_eps == vlabuf, func->eps used to kfree vlabuf later
+-	*/
++ */
+ 	func->eps             = vla_ptr(vlabuf, d, eps);
+ 	func->interfaces_nums = vla_ptr(vlabuf, d, inums);
+ 
+diff --git a/fs/aio.c b/fs/aio.c
+--- a/fs/aio.c
++++ b/fs/aio.c
+@@ -12,6 +12,8 @@
+ #define pr_fmt(fmt) "%s: " fmt, __func__
+ 
+ #include <linux/kernel.h>
++#include "../drivers/usb/dwc3/a9-evt.h"
++
+ #include <linux/init.h>
+ #include <linux/errno.h>
+ #include <linux/time.h>
+@@ -1108,15 +1110,21 @@
+ {
+ 	struct aio_kiocb *req;
+ 
++	bool diag = a9_evt_is_adbd();
++	if (diag) a9_evt_add(A9_aio_adbd_getreq, 1);
+ 	req = kmem_cache_alloc(kiocb_cachep, GFP_KERNEL);
+-	if (unlikely(!req))
++	if (unlikely(!req)) {
++		if (diag) a9_evt_add(A9_aio_adbd_alloc_fail, 1);
+ 		return NULL;
++	}
+ 
+ 	if (unlikely(!get_reqs_available(ctx))) {
++		if (diag) a9_evt_add(A9_aio_adbd_slots_fail, 1);
+ 		kmem_cache_free(kiocb_cachep, req);
+ 		return NULL;
+ 	}
+ 
++	if (diag) a9_evt_add(A9_aio_adbd_getreq_ok, 1);
+ 	percpu_ref_get(&ctx->reqs);
+ 	req->ki_ctx = ctx;
+ 	INIT_LIST_HEAD(&req->ki_list);
+@@ -1155,6 +1163,7 @@
+ 
+ static inline void iocb_destroy(struct aio_kiocb *iocb)
+ {
++	if (a9_evt_ffs_file(iocb->ki_filp)) a9_evt_add(A9_aio_ffs_destroy, 1);
+ 	if (iocb->ki_eventfd)
+ 		eventfd_ctx_put(iocb->ki_eventfd);
+ 	if (iocb->ki_filp)
+@@ -1196,6 +1205,7 @@
+ 	event = ev_page + pos % AIO_EVENTS_PER_PAGE;
+ 
+ 	*event = iocb->ki_res;
++	if (a9_evt_ffs_file(iocb->ki_filp)) a9_evt_add(A9_aio_ffs_complete, 1);
+ 
+ 	flush_dcache_folio(ctx->ring_folios[pos / AIO_EVENTS_PER_PAGE]);
+ 
+@@ -1232,7 +1242,10 @@
+ 	 * from IRQ context.
+ 	 */
+ 	if (iocb->ki_eventfd)
++		{
++			if (a9_evt_ffs_file(iocb->ki_filp)) a9_evt_add(A9_aio_ffs_eventfd, 1);
+ 		eventfd_signal(iocb->ki_eventfd);
++		}
+ 
+ 	/*
+ 	 * We have to order our ring_info tail store above and test
+@@ -2073,6 +2086,19 @@
+ 	}
+ }
+ 
++static void a9_aio_snapshot(struct kioctx *ctx, unsigned int opcode)
++{
++	unsigned int cpu, cached = 0;
++	struct aio_ring *ring;
++	u32 channel = (opcode == IOCB_CMD_PREAD || opcode == IOCB_CMD_PREADV) ? 1 : 2;
++	if (!a9_evt_is_adbd()) return;
++	for_each_possible_cpu(cpu) cached += READ_ONCE(per_cpu_ptr(ctx->cpu, cpu)->reqs_available);
++	ring = folio_address(ctx->ring_folios[0]);
++	a9_evt_aio_snapshot(ctx, channel, ctx->nr_events, ctx->max_reqs,
++		atomic_read(&ctx->reqs_available), cached, READ_ONCE(ctx->completed_events),
++		READ_ONCE(ring->head), READ_ONCE(ctx->tail));
++}
++
+ static int io_submit_one(struct kioctx *ctx, struct iocb __user *user_iocb,
+ 			 bool compat)
+ {
+@@ -2099,11 +2125,15 @@
+ 		return -EINVAL;
+ 	}
+ 
++	a9_aio_snapshot(ctx, iocb.aio_lio_opcode);
++	if (a9_evt_is_adbd()) a9_evt_add(A9_aio_adbd_submit_one, 1);
+ 	req = aio_get_req(ctx);
+ 	if (unlikely(!req))
+ 		return -EAGAIN;
+ 
+ 	err = __io_submit_one(ctx, &iocb, user_iocb, req, compat);
++	if (a9_evt_is_adbd()) a9_evt_add(err ? A9_aio_adbd_submit_error : A9_aio_adbd_submit_ok, 1);
++	a9_aio_snapshot(ctx, iocb.aio_lio_opcode);
+ 
+ 	/* Done with the synchronous reference */
+ 	iocb_put(req);
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+@@ -19,6 +19,8 @@
+ 
+ #include <linux/acpi.h>
+ #include <linux/arm-smmu-qcom-nonpixel.h>
++#include "../../../usb/dwc3/a9-evt.h"
++
+ #include <linux/acpi_iort.h>
+ #include <linux/bitfield.h>
+ #include <linux/delay.h>
+@@ -480,6 +482,7 @@
+ 	if (!(cfi.fsr & ARM_SMMU_CB_FSR_FAULT))
+ 		return IRQ_NONE;
+ 
++	a9_evt_add(A9_smmu_context_faults, 1);
+ 	ret = report_iommu_fault(&smmu_domain->domain, NULL, cfi.iova,
+ 		cfi.fsynr & ARM_SMMU_CB_FSYNR0_WNR ? IOMMU_FAULT_WRITE : IOMMU_FAULT_READ);
+ 
+@@ -510,6 +513,7 @@
+ 
+ 	if (!gfsr)
+ 		return IRQ_NONE;
++	a9_evt_add(A9_smmu_global_faults, 1);
+ 
+ 	if (__ratelimit(&rs)) {
+ 		if (IS_ENABLED(CONFIG_ARM_SMMU_DISABLE_BYPASS_BY_DEFAULT) &&
+diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+--- a/drivers/iommu/iommu.c
++++ b/drivers/iommu/iommu.c
+@@ -7,6 +7,8 @@
+ #define pr_fmt(fmt)    "iommu: " fmt
+ 
+ #include <linux/amba/bus.h>
++#include "../usb/dwc3/a9-evt.h"
++
+ #include <linux/device.h>
+ #include <linux/kernel.h>
+ #include <linux/bits.h>
+@@ -2944,6 +2946,7 @@
+ 		ret = domain->handler(domain, dev, iova, flags,
+ 						domain->handler_token);
+ 
++	a9_evt_add(A9_iommu_report_faults, 1);
+ 	trace_io_page_fault(dev, iova, flags);
+ 	return ret;
+ }
+diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+--- a/drivers/iommu/dma-iommu.c
++++ b/drivers/iommu/dma-iommu.c
+@@ -9,6 +9,8 @@
+  */
+ 
+ #include <linux/acpi_iort.h>
++#include "../usb/dwc3/a9-evt.h"
++
+ #include <linux/atomic.h>
+ #include <linux/crash_dump.h>
+ #include <linux/device.h>
+@@ -1409,7 +1411,7 @@
+  * impedance-matching, to be able to hand off a suitably-aligned list,
+  * but still preserve the original offsets and sizes for the caller.
+  */
+-int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg, int nents,
++static int a9_iommu_dma_map_sg_impl(struct device *dev, struct scatterlist *sg, int nents,
+ 		enum dma_data_direction dir, unsigned long attrs)
+ {
+ 	struct iommu_domain *domain = iommu_get_dma_domain(dev);
+@@ -1506,6 +1508,7 @@
+ 
+ 	iova = iommu_dma_alloc_iova(domain, iova_len, dma_get_mask(dev), dev);
+ 	if (!iova) {
++		if (dir == DMA_FROM_DEVICE && a9_evt_usb_dev(dev)) a9_evt_add(A9_iommu_iova_alloc_fail, 1);
+ 		ret = -ENOMEM;
+ 		goto out_restore_sg;
+ 	}
+@@ -1514,13 +1517,16 @@
+ 	 * We'll leave any physical concatenation to the IOMMU driver's
+ 	 * implementation - it knows better than we do.
+ 	 */
++	if (dir == DMA_FROM_DEVICE && a9_evt_usb_dev(dev)) a9_evt_add(A9_iommu_iova_alloc_ok, 1);
+ 	ret = iommu_map_sg(domain, iova, sg, nents, prot, GFP_ATOMIC);
+ 	if (ret < 0 || ret < iova_len)
+ 		goto out_free_iova;
+ 
++	if (dir == DMA_FROM_DEVICE && a9_evt_usb_dev(dev)) a9_evt_add(A9_iommu_iova_map_bytes, iova_len);
+ 	return __finalise_sg(dev, sg, nents, iova);
+ 
+ out_free_iova:
++	if (dir == DMA_FROM_DEVICE && a9_evt_usb_dev(dev)) a9_evt_add(A9_iommu_iova_rollback, 1);
+ 	iommu_dma_free_iova(domain, iova, iova_len, NULL);
+ out_restore_sg:
+ 	__invalidate_sg(sg, nents);
+@@ -1530,7 +1536,7 @@
+ 	return ret;
+ }
+ 
+-void iommu_dma_unmap_sg(struct device *dev, struct scatterlist *sg, int nents,
++static void a9_iommu_dma_unmap_sg_impl(struct device *dev, struct scatterlist *sg, int nents,
+ 		enum dma_data_direction dir, unsigned long attrs)
+ {
+ 	dma_addr_t end = 0, start;
+@@ -1576,8 +1582,31 @@
+ 		end = sg_dma_address(tmp) + sg_dma_len(tmp);
+ 	}
+ 
+-	if (end)
++	if (end) {
+ 		__iommu_dma_unmap(dev, start, end - start);
++		if (dir == DMA_FROM_DEVICE && a9_evt_usb_dev(dev)) a9_evt_add(A9_iommu_iova_unmap_bytes, end - start);
++	}
++}
++
++int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg, int nents,
++	enum dma_data_direction dir, unsigned long attrs)
++{
++	bool diag = dir == DMA_FROM_DEVICE && a9_evt_usb_dev(dev);
++	int ret;
++	if (diag) a9_evt_add(A9_iommu_map_sg_calls, 1);
++	ret = a9_iommu_dma_map_sg_impl(dev, sg, nents, dir, attrs);
++	if (diag) {
++		a9_evt_add(ret > 0 ? A9_iommu_map_sg_ok : A9_iommu_map_sg_fail, 1);
++		a9_evt_set(A9_iommu_last_map_errno, ret < 0 ? -ret : 0);
++	}
++	return ret;
++}
++void iommu_dma_unmap_sg(struct device *dev, struct scatterlist *sg, int nents,
++	enum dma_data_direction dir, unsigned long attrs)
++{
++	bool diag = dir == DMA_FROM_DEVICE && a9_evt_usb_dev(dev);
++	a9_iommu_dma_unmap_sg_impl(dev, sg, nents, dir, attrs);
++	if (diag) a9_evt_add(A9_iommu_unmap_sg_calls, 1);
+ }
+ 
+ static void __iommu_dma_free(struct device *dev, size_t size, void *cpu_addr)
+diff --git a/drivers/input/touchscreen/atmel_mxt_ts.c b/drivers/input/touchscreen/atmel_mxt_ts.c
+--- a/drivers/input/touchscreen/atmel_mxt_ts.c
++++ b/drivers/input/touchscreen/atmel_mxt_ts.c
+@@ -11,6 +11,8 @@
+  */
+ 
+ #include <linux/acpi.h>
++#include "../../usb/dwc3/a9-evt.h"
++
+ #include <linux/dmi.h>
+ #include <linux/module.h>
+ #include <linux/init.h>
+@@ -799,6 +801,11 @@
+ 			break;
+ 	}
+ 
++	a9_evt_add(A9_touch_hsync_calls, 1);
++	a9_evt_add(error ? A9_touch_hsync_errors : A9_touch_hsync_ok, 1);
++	a9_evt_add(A9_touch_hsync_writes, i);
++	a9_evt_set(A9_touch_last_errno, error < 0 ? -error : error);
++	a9_evt_set(A9_touch_last_status, status);
+ 	/* Limit logging only; every matching T6 report runs the stock recovery. */
+ 	dev_warn_ratelimited(&data->client->dev,
+ 			    "A9_MXT_HSYNC_LOST T6=0x%02x recovery=%u/%zu ret=%d\n",
+@@ -1738,6 +1745,10 @@
+ {
+ 	if (data->input_dev) {
+ 		input_unregister_device(data->input_dev);
++		if (of_machine_is_compatible("hisense,hlte556n")) {
++			a9_evt_add(A9_touch_input_unregistered, 1);
++			a9_evt_set(A9_touch_input_live, 0);
++		}
+ 		data->input_dev = NULL;
+ 	}
+ }
+@@ -2258,6 +2269,11 @@
+ 	input_set_drvdata(input_dev, data);
+ 
+ 	error = input_register_device(input_dev);
++	if (!error && of_machine_is_compatible("hisense,hlte556n")) {
++		a9_evt_add(A9_touch_input_registered, 1);
++		a9_evt_set(A9_touch_input_live, 1);
++		pr_info("A9_MXT_DIAG input_registered=1\n");
++	}
+ 	if (error) {
+ 		dev_err(dev, "Error %d registering input device\n", error);
+ 		goto err_free_mem;
+@@ -3249,7 +3265,7 @@
+ 	{ }
+ };
+ 
+-static int mxt_probe(struct i2c_client *client)
++static int mxt_probe_impl(struct i2c_client *client)
+ {
+ 	struct mxt_data *data;
+ 	int error;
+@@ -3394,8 +3410,24 @@
+ 	return error;
+ }
+ 
++static int mxt_probe(struct i2c_client *client)
++{
++	int ret;
++	bool a9 = of_machine_is_compatible("hisense,hlte556n");
++	if (a9) a9_evt_add(A9_touch_probe_enter, 1);
++	ret = mxt_probe_impl(client);
++	if (a9) {
++		a9_evt_add(ret ? A9_touch_probe_error : A9_touch_probe_ok, 1);
++		a9_evt_set(A9_touch_last_probe_errno, ret < 0 ? -ret : ret);
++		if (!ret) a9_evt_set(A9_touch_bound, 1);
++		pr_info("A9_MXT_DIAG probe_errno=%u\n", ret < 0 ? -ret : ret);
++	}
++	return ret;
++}
++
+ static void mxt_remove(struct i2c_client *client)
+ {
++	a9_evt_set(A9_touch_bound, 0);
+ 	struct mxt_data *data = i2c_get_clientdata(client);
+ 
+ 	disable_irq(data->irq);
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -9,6 +9,7 @@
+  */
+ 
+ #include <linux/clk.h>
++#include "a9-evt.h"
+ #include <linux/version.h>
+ #include <linux/module.h>
+ #include <linux/kernel.h>
+@@ -564,6 +565,8 @@
+ 		return 0;
+ 
+ 	evt = dwc->ev_buf;
++	a9_evt_add(A9_event_resets, 1);
++	a9_evt_history(7, evt->lpos, evt->count, 0);
+ 	evt->lpos = 0;
+ 	dwc3_writel(dwc, DWC3_GEVNTADRLO(0),
+ 		    lower_32_bits(evt->dma));
+@@ -575,6 +578,7 @@
+ 	/* Clear any stale event */
+ 	reg = dwc3_readl(dwc, DWC3_GEVNTCOUNT(0));
+ 	dwc3_writel(dwc, DWC3_GEVNTCOUNT(0), reg);
++	a9_evt_add(A9_event_discarded_bytes, reg & DWC3_GEVNTCOUNT_MASK);
+ 	return 0;
+ }
+ 
+@@ -595,6 +599,8 @@
+ 
+ 	evt = dwc->ev_buf;
+ 
++	a9_evt_add(A9_event_cleanup, 1);
++	a9_evt_history(9, evt->lpos, evt->count, 0);
+ 	evt->lpos = 0;
+ 
+ 	dwc3_writel(dwc, DWC3_GEVNTADRLO(0), 0);
+@@ -605,6 +611,7 @@
+ 	/* Clear any stale event */
+ 	reg = dwc3_readl(dwc, DWC3_GEVNTCOUNT(0));
+ 	dwc3_writel(dwc, DWC3_GEVNTCOUNT(0), reg);
++	a9_evt_add(A9_event_discarded_bytes, reg & DWC3_GEVNTCOUNT_MASK);
+ }
+ 
+ static void dwc3_core_num_eps(struct dwc3 *dwc)
+diff --git a/drivers/usb/dwc3/a9-evt.h b/drivers/usb/dwc3/a9-evt.h
+--- /dev/null
++++ b/drivers/usb/dwc3/a9-evt.h
+@@ -0,0 +1,147 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/* OPT-IN A9 diagnostic image only. No exports, allocation, addresses or policy. */
++#ifndef A9_EVT_H
++#define A9_EVT_H
++#include <linux/types.h>
++struct usb_request;
++struct file;
++struct device;
++#define A9_EVT_COUNTERS(X) \
++	X(irq_calls) \
++	X(irq_pm_deferred) \
++	X(irq_pending_skips) \
++	X(irq_empty) \
++	X(irq_invalid_count) \
++	X(event_batches) \
++	X(event_copied_bytes) \
++	X(event_acked_bytes) \
++	X(event_parsed_bytes) \
++	X(event_buffer_wraps) \
++	X(event_process_calls) \
++	X(event_resets) \
++	X(event_discarded_bytes) \
++	X(event_device) \
++	X(event_endpoint) \
++	X(event_unknown) \
++	X(event_overflow) \
++	X(event_erratic) \
++	X(out_transfer_events) \
++	X(out_reclaims) \
++	X(out_updates) \
++	X(out_starts) \
++	X(out_givebacks) \
++	X(out_completed_bytes) \
++	X(out_zero) \
++	X(out_short) \
++	X(out_errors) \
++	X(map_calls) \
++	X(map_zero) \
++	X(map_premapped) \
++	X(map_sg_calls) \
++	X(map_sg_fail) \
++	X(map_single_calls) \
++	X(map_single_fail) \
++	X(map_invalid_buffer) \
++	X(map_ok) \
++	X(map_sg_original_nents) \
++	X(map_sg_mapped_nents) \
++	X(unmap_calls) \
++	X(unmap_zero) \
++	X(unmap_premapped) \
++	X(unmap_sg) \
++	X(unmap_single) \
++	X(unmap_no_mapping) \
++	X(map_duplicate) \
++	X(unmap_unmatched) \
++	X(map_ledger_overflow) \
++	X(map_tracked) \
++	X(unmap_tracked) \
++	X(map_outstanding) \
++	X(map_highwater) \
++	X(iommu_map_sg_calls) \
++	X(iommu_map_sg_ok) \
++	X(iommu_map_sg_fail) \
++	X(iommu_unmap_sg_calls) \
++	X(smmu_context_faults) \
++	X(smmu_global_faults) \
++	X(iommu_report_faults) \
++	X(ffs_read_entries) \
++	X(ffs_async_reads) \
++	X(ffs_sync_reads) \
++	X(ffs_wait_ep_errors) \
++	X(ffs_buffer_fail) \
++	X(ffs_req_alloc_fail) \
++	X(ffs_req_alloc_ok) \
++	X(ffs_req_frees) \
++	X(ffs_queue_attempts) \
++	X(ffs_queue_ok) \
++	X(ffs_queue_errors) \
++	X(ffs_usb_callbacks) \
++	X(ffs_usb_error) \
++	X(ffs_usb_bytes) \
++	X(ffs_worker_enter) \
++	X(ffs_worker_exit) \
++	X(ffs_copy_errors) \
++	X(ffs_aio_complete) \
++	X(ffs_eventfd_signals) \
++	X(ffs_io_errors) \
++	X(aio_adbd_getreq) \
++	X(aio_adbd_alloc_fail) \
++	X(aio_adbd_slots_fail) \
++	X(aio_adbd_submit_one) \
++	X(aio_adbd_submit_ok) \
++	X(aio_adbd_submit_error) \
++	X(aio_ffs_complete) \
++	X(aio_ffs_eventfd) \
++	X(touch_probe_enter) \
++	X(touch_probe_ok) \
++	X(touch_probe_error) \
++	X(touch_input_registered) \
++	X(touch_hsync_calls) \
++	X(touch_hsync_ok) \
++	X(touch_hsync_errors) \
++	X(touch_hsync_writes) \
++	X(touch_last_errno) \
++	X(touch_last_status) \
++	X(event_cleanup) \
++	X(out_ring_resets) \
++	X(iommu_last_map_errno) \
++	X(iommu_usb_filter_match) \
++	X(touch_bound) \
++	X(touch_input_live) \
++	X(touch_input_unregistered) \
++	X(touch_last_probe_errno) \
++	X(start_out_givebacks) \
++	X(start_out_completed_bytes) \
++	X(start_map_ok) \
++	X(start_unmap_tracked) \
++	X(start_event_acked_bytes) \
++	X(start_event_parsed_bytes) \
++	X(start_map_outstanding) \
++	X(start_ns) \
++	X(start_resource) \
++	X(start_origin) \
++	X(aio_adbd_getreq_ok) \
++	X(aio_ffs_destroy) \
++	X(iommu_iova_alloc_ok) \
++	X(iommu_iova_alloc_fail) \
++	X(iommu_iova_rollback) \
++	X(iommu_iova_map_bytes) \
++	X(iommu_iova_unmap_bytes)
++enum a9_evt_key {
++#define A9_EVT_ENUM(n) A9_##n,
++	A9_EVT_COUNTERS(A9_EVT_ENUM)
++#undef A9_EVT_ENUM
++	A9_EVT_KEYS
++};
++void a9_evt_add(enum a9_evt_key key, u64 amount);
++void a9_evt_set(enum a9_evt_key key, u64 value);
++void a9_evt_history(u32 kind, u64 a, u64 b, u64 c);
++void a9_evt_start(u32 dequeue, u32 resource);
++void a9_evt_dma(struct usb_request *req, int is_in, bool map, bool iommu);
++bool a9_evt_is_adbd(void);
++bool a9_evt_ffs_file(struct file *file);
++bool a9_evt_usb_dev(struct device *dev);
++void a9_evt_aio_snapshot(const void *ctx, u32 channel, u32 nr, u32 max,
++	u32 global, u32 cached, u32 completed, u32 head, u32 tail);
++#endif

@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+service vendor.a9-bt-hal /vendor/bin/hw/android.hardware.bluetooth-service.default
+    seclabel u:r:hal_bluetooth_default:s0
+    class hal
+    user bluetooth
+    group bluetooth net_bt_admin
+    capabilities NET_ADMIN
+    disabled
+    oneshot
+
+on property:vendor.a9.bt.ready=1
+    start vendor.a9-bt-hal
+
+on property:vendor.a9.bt.ready=0
+    stop vendor.a9-bt-hal

@@ -3,8 +3,10 @@
  * Register evidence and limits are in README.md and drain-stock.md.
  * Optional drain uses volatile QG master hold; no SDAM/calibration writes.
  */
+#include <linux/extcon-provider.h>
 #include <linux/alarmtimer.h>
 #include <linux/iio/consumer.h>
+#include <linux/interrupt.h>
 #include <linux/ktime.h>
 #include <linux/math64.h>
 #include <linux/module.h>
@@ -29,7 +31,7 @@ module_param(initial_soc, int, 0400);
 MODULE_PARM_DESC(initial_soc, "Optional measured starting percentage 0..100; otherwise stock S7 OCV profile seed");
 static bool event_debug;
 module_param(event_debug, bool, 0644);
-MODULE_PARM_DESC(event_debug, "Log actual USB presence/online transitions for suspend diagnosis");
+MODULE_PARM_DESC(event_debug, "Log extra USB online and battery status transitions (cable presence is always logged)");
 
 /* Raw voltage/current/counter noise is available through get_property().
  * Uevents describe changes Android needs, not the 1 Hz sampling clock. */
@@ -48,16 +50,19 @@ struct battery {
 	struct regmap *map;
 	struct iio_channel *therm, *vbus, *die;
 	struct power_supply *bat, *usb;
+	struct extcon_dev *extcon;
+	bool usb_sample_valid;
 	struct mutex lock;
 	struct delayed_work work;
 	struct alarm drain_alarm;
+	struct alarm policy_alarm;
 	struct work_struct drain_work;
 	struct a9_qg_config drain_cfg;
 	s64 drain_raw_ms, drain_last_ms, drain_started_ms;
 	u64 drain_sample_ms;
 	unsigned int drain_wakeups;
 	int drain_start_soc, drain_error;
-	bool drain_user_suspend, drain_held, drain_restore_pending;
+	bool drain_active, drain_user_suspend, drain_held, drain_restore_pending;
 	struct a9_sample s;
 	struct battery_notice bat_notice;
 	struct usb_notice usb_notice;
@@ -65,8 +70,14 @@ struct battery {
 	s64 charge_uams, last_ms;
 	int fcc_uah, last_ua, scale, error, health, status, usb_type;
 	int usb_ua, dcp_ua, float_ua, input_ua, applied_ua, applied_mode;
+	int logged_ua, logged_mode;
+	unsigned int logged_source;
+	bool input_logged, usbin_ov;
 	unsigned int icl_options, icl_override;
 	bool seeded, counter_gap, charge_unknown, stopped, fault, full_anchor, usb_voted;
+	bool removing, sleep_qg, sleep_unknown;
+	int wake_irqs[13];
+	unsigned int nr_wake_irqs;
 };
 
 static int update(struct battery *b, unsigned int reg, unsigned int mask, unsigned int value)
@@ -90,10 +101,10 @@ static int stop(struct battery *b)
 static int sample(struct battery *b, struct a9_sample *s)
 {
 	const unsigned int regs[] = {0x1310, 0x1210, 0x4808, 0x1006, 0x1007,
-		0x100d, 0x1607, 0x1609, 0x1140, 0x1307, 0x1308, 0x4843,
+		0x100b, 0x100d, 0x1607, 0x1609, 0x1140, 0x1307, 0x1308, 0x4843,
 		0x1042, 0x1340, 0x110b, 0x1070, 0x1061, 0x1370};
 	unsigned int *vals[] = {&s->usb, &s->batif, &s->qg, &s->status1,
-		&s->status2, &s->status7, &s->die, &s->conn, &s->otg, &s->apsd,
+		&s->status2, &s->status5, &s->status7, &s->die, &s->conn, &s->otg, &s->apsd,
 		&s->source, &s->qgmode, &s->enabled, &s->suspend, &s->powerpath,
 		&s->fv_raw, &s->fcc_raw, &s->icl_raw};
 	int i, ret, therm_uv, die_mc;
@@ -117,6 +128,12 @@ static int sample(struct battery *b, struct a9_sample *s)
 	if (i == 3)
 		return -EAGAIN;
 	s->uv = div_u64((u64)get_unaligned_le16(raw) * 194637, 1000);
+	/* Native QG is negative on charge. Public current_now is positive into
+	 * the cell, negative on net discharge; this is not USB input current.
+	 * In particular CHARGING with a weak SDP can still be net discharge.
+	 * Never flip/abs this value from APSD type or charger STATUS: SOC and
+	 * CHARGE_COUNTER integrate this same signed cell current.
+	 */
 	s->ua = -div_s64((s64)(s16)get_unaligned_le16(raw + 2) * b->scale, 1000);
 	ret = iio_read_channel_processed(b->therm, &therm_uv);
 	if (ret < 0)
@@ -194,12 +211,45 @@ static int classify(const struct a9_sample *s)
 {
 	if (!(s->usb & BIT(4)) || !(s->apsd & BIT(0)))
 		return POWER_SUPPLY_USB_TYPE_UNKNOWN;
-	switch (s->source & 0x7f) {
+	switch (stock_apsd_source(s->source, s->apsd)) {
 	case BIT(0): return POWER_SUPPLY_USB_TYPE_SDP;
 	case BIT(2): return POWER_SUPPLY_USB_TYPE_CDP;
-	case BIT(3): return POWER_SUPPLY_USB_TYPE_DCP;
+	case 0x02: /* OCP */
+	case 0x08: /* DCP */
+	case 0x28: /* HVDCP2; expose as DCP without QC negotiation. */
+	case 0x48: /* HVDCP3 */
+		return POWER_SUPPLY_USB_TYPE_DCP;
 	default: return POWER_SUPPLY_USB_TYPE_UNKNOWN;
 	}
+}
+
+/* Stock permits data only on SDP/CDP/FLOAT after APSD, never OCP/DCP.
+ * A FLOAT source must be allowed to enumerate to identify a real host.
+ */
+static bool usb_data_present(const struct a9_sample *s)
+{
+	unsigned int source = stock_apsd_source(s->source, s->apsd);
+
+	return (s->usb & BIT(4)) && (s->apsd & BIT(0)) &&
+		(source == 1 || source == 4 || source == 0x10);
+}
+
+/* Only the freezable awake worker calls this. The selected legacy glue writes
+ * QSCRATCH in its notifier without a PM get; never notify from battery PM
+ * callbacks, which can run while the consumer's clocks are off. That glue
+ * initially forces VBUS even when both extcon cables are false. Re-publish on
+ * the existing 1Hz worker to cover deferred probe/rebind with no new timer,
+ * and immediately after resume once all devices and workqueues have thawed.
+ */
+static void publish_usb_data_locked(struct battery *b)
+{
+	int ret;
+
+	if (!b->extcon || !b->usb_sample_valid)
+		return;
+	ret = extcon_set_state_sync(b->extcon, EXTCON_USB, usb_data_present(&b->s));
+	if (ret)
+		dev_warn_ratelimited(b->dev, "USB extcon sync: %d\n", ret);
 }
 
 /* Stock three-state override, not the older public SMB5 boolean helper.
@@ -216,12 +266,28 @@ static int input_mode(struct battery *b, int mode)
 	return ret;
 }
 
+static void log_input_change(struct battery *b, int ua, int mode)
+{
+	unsigned int source = b->s.source & 0x7f;
+
+	if (!b->input_logged || source != b->logged_source ||
+	    ua != b->logged_ua || mode != b->logged_mode) {
+		dev_info(b->dev, "USB source=0x%02x input=%duA mode=%d\n",
+			 source, ua, mode);
+		b->input_logged = true;
+		b->logged_source = source;
+		b->logged_ua = ua;
+		b->logged_mode = mode;
+	}
+}
+
 static int input_policy(struct battery *b)
 {
 	struct a9_sample *s = &b->s;
 	int ua, mode, ret;
-	bool sdp = (s->apsd & 1) && (s->source & 0x7f) == 1;
-	bool floating = (s->apsd & 1) && (s->source & 0x7f) == 0x10;
+	unsigned int source = stock_apsd_source(s->source, s->apsd);
+	bool sdp = source == 1;
+	bool floating = source == 0x10;
 
 	if (b->drain_user_suspend) {
 		b->input_ua = 0;
@@ -246,12 +312,14 @@ static int input_policy(struct battery *b)
 		sdp = true;
 		b->usb_type = POWER_SUPPLY_USB_TYPE_SDP;
 	}
-	ua = stock_input_current(sdp ? 1 : s->source, s->apsd & 1,
+	ua = stock_input_current(sdp ? 1 : source, s->apsd,
 				 b->usb_ua, b->dcp_ua, b->float_ua);
 	mode = ua > 900000 || (floating && !sdp) ? 2 :
 		sdp ? 0 : 1;
-	if (ua == b->applied_ua && mode == b->applied_mode)
+	if (ua == b->applied_ua && mode == b->applied_mode) {
+		log_input_change(b, ua, mode);
 		return 0;
+	}
 	/* Program the ceiling before selecting HC. Keep AICL and BC1.2 enabled. */
 	ret = update(b, 0x1370, 0xff, ua / 50000);
 	if (!ret)
@@ -276,8 +344,7 @@ static int input_policy(struct battery *b)
 		b->input_ua = ua;
 		b->applied_ua = ua;
 		b->applied_mode = mode;
-		dev_info(b->dev, "USB source=0x%02x input=%duA mode=%d\n",
-			 s->source & 0x7f, ua, mode);
+		log_input_change(b, ua, mode);
 	}
 	return ret;
 }
@@ -297,7 +364,7 @@ static int charge_policy(struct battery *b)
 		b->health = POWER_SUPPLY_HEALTH_OVERHEAT;
 	else if (a9_battery_overvoltage(s))
 		b->health = POWER_SUPPLY_HEALTH_OVERVOLTAGE;
-	if (b->drain_user_suspend || b->fault || b->health != POWER_SUPPLY_HEALTH_GOOD || !fcc ||
+	if (!(s->usb & BIT(4)) || b->drain_user_suspend || b->fault || b->health != POWER_SUPPLY_HEALTH_GOOD || !fcc ||
 	    (s->batif & 0x30) || !(s->qg & BIT(0)) || (s->otg & 1) ||
 	    (s->usb & 0x0f))
 		return stop(b);
@@ -347,15 +414,16 @@ static unsigned int changed_supplies(struct battery *b)
 	struct battery_notice *old = &b->bat_notice;
 	struct usb_notice *ou = &b->usb_notice;
 	unsigned int changed = 0;
-	if (event_debug && b->usb_notified &&
-	    (usb.present != ou->present || usb.online != ou->online))
+	/* Preserve cable-edge evidence even with event_debug and dynamic debug off. */
+	if (b->usb_notified && (usb.present != ou->present ||
+	    (event_debug && usb.online != ou->online)))
 		dev_info(b->dev, "A9_USB_POWER present=%d->%d online=%d->%d suspend=0x%x powerpath=0x%x input=%d\n",
 			 ou->present, usb.present, ou->online, usb.online,
 			 b->s.suspend, b->s.powerpath, b->input_ua);
 
 	if (event_debug && b->bat_notified && bat.status != old->status)
-		dev_info(b->dev, "A9_BAT_STATUS status=%d->%d state=%u status7=0x%x enabled=%u online=%d current_ua=%d fault=%d\n",
-			 old->status, bat.status, b->s.status1 & 7, b->s.status7,
+		dev_info(b->dev, "A9_BAT_STATUS status=%d->%d state=%u status5=0x%x status7=0x%x enabled=%u online=%d current_ua=%d fault=%d\n",
+			 old->status, bat.status, b->s.status1 & 7, b->s.status5, b->s.status7,
 			 b->s.enabled & 1, a9_observed_online(&b->s), b->s.ua, b->fault);
 
 	if (!b->bat_notified || bat.status != old->status ||
@@ -377,20 +445,16 @@ static unsigned int changed_supplies(struct battery *b)
 	return changed;
 }
 
-static void poll(struct work_struct *work)
+/* Called with the lock held, including the final pre-sleep and first resumed
+ * sample. The charger retains these hardware selectors while the CPU sleeps. */
+static int refresh_locked(struct battery *b)
 {
-	struct battery *b = container_of(to_delayed_work(work), struct battery, work);
 	struct a9_sample s = {};
 	s64 now = ktime_to_ms(ktime_get_boottime());
 	int ret;
-	unsigned int changed;
 
-	mutex_lock(&b->lock);
-	if (READ_ONCE(b->stopped)) {
-		mutex_unlock(&b->lock);
-		return;
-	}
 	ret = sample(b, &s);
+	b->usb_sample_valid = !ret;
 	if (!ret) {
 		b->s = s;
 		b->usb_type = classify(&s);
@@ -428,7 +492,7 @@ static void poll(struct work_struct *work)
 		b->charge_unknown = true;
 		b->health = POWER_SUPPLY_HEALTH_UNSPEC_FAILURE;
 		stop(b);
-		if (b->drain_user_suspend) {
+		if (b->drain_active) {
 			b->drain_error = ret;
 			drain_restore_locked(b);
 		}
@@ -436,12 +500,32 @@ static void poll(struct work_struct *work)
 	}
 	b->error = ret;
 	b->status = a9_reported_status(&b->s, b->fault);
-	changed = changed_supplies(b);
-	mutex_unlock(&b->lock);
+	return ret;
+}
+
+static void notify_supplies(struct battery *b, unsigned int changed)
+{
 	if (changed & BIT(0))
 		power_supply_changed(b->bat);
 	if (changed & BIT(1))
 		power_supply_changed(b->usb);
+}
+
+static void poll(struct work_struct *work)
+{
+	struct battery *b = container_of(to_delayed_work(work), struct battery, work);
+	unsigned int changed;
+
+	mutex_lock(&b->lock);
+	if (READ_ONCE(b->stopped)) {
+		mutex_unlock(&b->lock);
+		return;
+	}
+	refresh_locked(b);
+	publish_usb_data_locked(b);
+	changed = changed_supplies(b);
+	mutex_unlock(&b->lock);
+	notify_supplies(b, changed);
 	if (!READ_ONCE(b->stopped))
 		queue_delayed_work(system_freezable_wq, &b->work, HZ);
 }
@@ -580,7 +664,15 @@ static void cleanup(void *data)
 {
 	struct battery *b = data;
 
+	WRITE_ONCE(b->removing, true);
 	WRITE_ONCE(b->stopped, true);
+	alarm_cancel(&b->policy_alarm);
+	while (b->nr_wake_irqs) {
+		int irq = b->wake_irqs[--b->nr_wake_irqs];
+
+		disable_irq(irq);
+		disable_irq_wake(irq);
+	}
 	cancel_delayed_work_sync(&b->work);
 	mutex_lock(&b->lock);
 	drain_restore_locked(b);
@@ -591,13 +683,97 @@ static void cleanup(void *data)
 	pm_relax(b->dev);
 }
 
+/* Unlike telemetry uevents, these are physical cable/fault/comparator events.
+ * A bounded event covers queued work; system resume itself runs policy before
+ * returning. Never touch the SPMI bus from an alarm or a suspended IRQ path. */
+static void policy_alarm(struct alarm *alarm, ktime_t now)
+{
+	struct battery *b = container_of(alarm, struct battery, policy_alarm);
+
+	pm_wakeup_event(b->dev, 2000);
+}
+
+static const char * const wake_irq_names[] = {
+	"usbin-plugin", "usbin-src-change", "usbin-ov", "usbin-uv",
+	"chg-state-change", "chgr-error", "bat-temp", "bat-ov",
+	"bat-therm-or-id-missing", "bat-terminal-missing",
+	"temp-change", "wdog-bark", "wdog-snarl",
+};
+
+static irqreturn_t charger_irq(int irq, void *data)
+{
+	struct battery *b = data;
+	unsigned int stat;
+	int ret;
+
+	if (READ_ONCE(b->removing))
+		return IRQ_HANDLED;
+	/* Stock PMI632 has no SW_THERM_REGULATION_WA. Snarl is not a
+	 * charger-source change or watchdog pet request (bark is). Its stock
+	 * status-change reporting is covered by our normal sample/notice path.
+	 * Keep its hardware wake IRQ, with the stock 8s selector, but no extra
+	 * wake vote, input reprogramming or immediate policy work per snarl.
+	 */
+	if (irq == b->wake_irqs[12])
+		return IRQ_HANDLED;
+	mutex_lock(&b->lock);
+	if (irq == b->wake_irqs[2]) {
+		/* Stock handles both edges and distinguishes transient USBOV from
+		 * a real asserted comparator at USBIN INT_RT_STS bit 3. A falling
+		 * or stale IRQ alone is not evidence of a new input-source policy.
+		 * Retain hardware OV protection and run normal policy on real edges
+		 * (or a read failure); never invalidate ICL just for this IRQ.
+		 */
+		ret = regmap_read(b->map, 0x1310, &stat);
+		if (!ret && b->usbin_ov == !!(stat & BIT(3))) {
+			mutex_unlock(&b->lock);
+			return IRQ_HANDLED;
+		}
+		if (!ret)
+			b->usbin_ov = !!(stat & BIT(3));
+	} else {
+		b->applied_ua = -1;
+	}
+	/* Both cable edges invalidate the previous host's enumeration vote. */
+	if (irq == b->wake_irqs[0]) {
+		b->usb_voted = false;
+		b->usb_ua = 500000;
+	}
+	mutex_unlock(&b->lock);
+	pm_wakeup_event(b->dev, 2000);
+	if (!READ_ONCE(b->stopped))
+		mod_delayed_work(system_freezable_wq, &b->work, 0);
+	return IRQ_HANDLED;
+}
+
+static int request_wake_irqs(struct platform_device *pdev, struct battery *b)
+{
+	unsigned int i;
+	int irq, ret;
+
+	for (i = 0; i < ARRAY_SIZE(wake_irq_names); i++) {
+		irq = platform_get_irq_byname(pdev, wake_irq_names[i]);
+		if (irq < 0)
+			return irq;
+		b->wake_irqs[i] = irq;
+		ret = devm_request_threaded_irq(b->dev, irq, NULL, charger_irq,
+				IRQF_ONESHOT, wake_irq_names[i], b);
+		if (ret)
+			return ret;
+		ret = enable_irq_wake(irq);
+		if (ret)
+			return ret;
+		b->nr_wake_irqs++;
+	}
+	return 0;
+}
+
 static int probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	const struct qcom_spmi_pmic *pmic = qcom_pmic_get(dev);
-	/* These are polling telemetry supplies, with no IRQ in this DT node.
-	 * Do not synthesize wakeup events for sampling/uevent bookkeeping.
-	 * Existing physical USB/PMIC IRQ wake policy belongs to its IRQ drivers. */
+	/* Telemetry publication must not create a wake vote. Physical PMIC IRQs
+	 * and the attached-only policy alarm below own the actual wake events. */
 	struct power_supply_config cfg = { .no_wakeup_source = true };
 	struct battery *b;
 	unsigned int type, subtype;
@@ -605,6 +781,7 @@ static int probe(struct platform_device *pdev)
 	 * watchdog charge-disable on bite, no AFP; stock 768-minute safety timer.
 	 * Hardware termination configuration is preserved, not guessed from QG iterm.
 	 */
+	static const unsigned int cables[] = { EXTCON_USB, EXTCON_USB_HOST, EXTCON_NONE };
 	static const u8 hard[] = {0x0c, 0xa0, 0x36, 0xb9};
 	static const u8 soft[] = {0x0f, 0xdc, 0x2a, 0xac};
 	u8 check[4];
@@ -618,6 +795,7 @@ static int probe(struct platform_device *pdev)
 	if (!b)
 		return -ENOMEM;
 	b->dev = dev;
+	b->stopped = true; /* IRQs cannot queue work until probe has completed. */
 	b->usb_ua = 500000;
 	b->applied_ua = -1;
 	b->dcp_ua = 2000000;
@@ -652,6 +830,7 @@ static int probe(struct platform_device *pdev)
 	INIT_DELAYED_WORK(&b->work, poll);
 	INIT_WORK(&b->drain_work, drain_work);
 	alarm_init(&b->drain_alarm, ALARM_BOOTTIME, drain_alarm);
+	alarm_init(&b->policy_alarm, ALARM_BOOTTIME, policy_alarm);
 	ret = devm_device_init_wakeup(dev);
 	if (ret)
 		return ret;
@@ -673,9 +852,12 @@ static int probe(struct platform_device *pdev)
 	if (!ret)
 		ret = update(b, 0x1648, 0x1f, BIT(3));
 	if (!ret)
-		ret = update(b, 0x1653, 0x8f, BIT(7) | 0x03);
+		/* Stock default snarl selector 7 = 8s, not inherited 0 = 62.5ms.
+		 * Retain the existing 16s bark, 8s bite and charge-disable on bite.
+		 */
+		ret = update(b, 0x1653, 0xff, BIT(7) | 0x70 | 0x03);
 	if (!ret)
-		ret = update(b, 0x1651, BIT(7) | BIT(6) | BIT(1), BIT(1));
+		ret = update(b, 0x1651, BIT(7) | BIT(6) | BIT(1), BIT(6) | BIT(1));
 	if (!ret)
 		ret = update(b, 0x10a2, 0x03, 0x02);
 	/* No autonomous SOC comparison against a stale firmware QG_SOC byte. */
@@ -695,9 +877,24 @@ static int probe(struct platform_device *pdev)
 	b->usb = devm_power_supply_register(dev, &usb_desc, &cfg);
 	if (IS_ERR(b->usb))
 		return PTR_ERR(b->usb);
+	/* The legacy consumer also registers USB_HOST. Publish it permanently
+	 * false: this driver implements gadget VBUS notification, not OTG power.
+	 */
+	b->extcon = devm_extcon_dev_allocate(dev, cables);
+	if (IS_ERR(b->extcon))
+		return PTR_ERR(b->extcon);
+	ret = devm_extcon_dev_register(dev, b->extcon);
+	if (ret)
+		return ret;
+	ret = request_wake_irqs(pdev, b);
+	if (ret) {
+		cleanup(b); /* Before devres frees any successfully requested IRQ. */
+		return dev_err_probe(dev, ret, "charger wake IRQs (R125 DT required)\n");
+	}
 	ret = devm_add_action_or_reset(dev, cleanup, b);
 	if (ret)
 		return ret;
+	WRITE_ONCE(b->stopped, false);
 	queue_delayed_work(system_freezable_wq, &b->work, 0);
 	return 0;
 }
@@ -705,18 +902,56 @@ static int probe(struct platform_device *pdev)
 static int suspend(struct device *dev)
 {
 	struct battery *b = dev_get_drvdata(dev);
+	unsigned int changed;
 	int ret;
 
 	WRITE_ONCE(b->stopped, true);
 	cancel_delayed_work_sync(&b->work);
 	mutex_lock(&b->lock);
-	ret = stop(b);
+	/* Recheck all software limits immediately before freezing their worker.
+	 * Do not disable charge-enable or USBIN on an attached, healthy charger.
+	 * Hard hot/cold comparators, FCC/FV/ICL, termination, watchdog bite and
+	 * safety timer remain enabled in hardware. Soft bands, die/connector/OV
+	 * qualification use physical wake IRQs plus a five-second RTC fallback.
+	 * 0x1653=0xf3 selects 8s snarl, 16s bark then 8s bite; 0x1651 enables bark
+	 * and plugin timing, with charge-disable on bite and AFP disabled.
+	 * Healthy refresh pets before sleep and on every resume. Five seconds
+	 * is below even the 8s bite stage, leaving a 3s RTC deadline after 2s
+	 * of other PM work (alarmtimer refuses less than 2s). Longer PM delay
+	 * may still abort suspend safely; do not bypass its wakeup checks.
+	 */
+	ret = refresh_locked(b);
+	if (!ret && (b->s.usb & BIT(4)) && !alarmtimer_get_rtcdev())
+		ret = -ENODEV;
+	if (!ret && !(b->s.usb & BIT(4)))
+		ret = stop(b); /* Preserve the unplugged path; no periodic wake. */
+	b->sleep_unknown = b->charge_unknown || b->counter_gap;
+	b->sleep_qg = false;
+	/* Reuse the volatile batch reader only when no diagnostic collector owns
+	 * QG. Its inactive result fields are otherwise not publicly readable.
+	 */
+	if (!ret && (b->s.usb & BIT(4)) && b->seeded &&
+	    !b->drain_active && !b->drain_held && !b->drain_restore_pending) {
+		b->drain_raw_ms = 0;
+		b->drain_sample_ms = 0;
+		b->sleep_qg = !drain_capture_locked(b, true);
+		if (b->drain_held) {
+			b->fault = true;
+			stop(b);
+			ret = -EIO;
+			drain_arm_locked(b);
+		}
+	}
 	b->counter_gap = true;
 	b->charge_unknown = true;
 	/* Keep the last measured SOC and telemetry; do not create a transport
 	 * error solely for sleep. Existing sample/control errors stay latched. */
 	b->last_ms = 0;
+	if (!ret && (b->s.usb & BIT(4)))
+		alarm_start_timer(&b->policy_alarm, ms_to_ktime(5000), true);
+	changed = changed_supplies(b);
 	mutex_unlock(&b->lock);
+	notify_supplies(b, changed);
 	if (ret) {
 		WRITE_ONCE(b->stopped, false);
 		queue_delayed_work(system_freezable_wq, &b->work, 0);
@@ -727,13 +962,36 @@ static int suspend(struct device *dev)
 static int resume(struct device *dev)
 {
 	struct battery *b = dev_get_drvdata(dev);
+	unsigned int changed;
 
+	alarm_cancel(&b->policy_alarm);
 	mutex_lock(&b->lock);
+	if (b->sleep_qg) {
+		if (!drain_capture_locked(b, false)) {
+			s64 full = (s64)b->fcc_uah * 3600000;
+
+			b->charge_uams = clamp_t(s64, b->charge_uams -
+				div_s64(b->drain_raw_ms * b->scale, 1000), 0, full);
+			b->charge_unknown = b->sleep_unknown;
+		}
+		if (b->drain_held) {
+			b->fault = true;
+			stop(b);
+			drain_arm_locked(b);
+		}
+		b->sleep_qg = false;
+	}
 	b->counter_gap = false;
 	b->last_ms = 0; /* First new sample rebaselines; never integrate sleep. */
-	/* charge_unknown remains until a measured full anchor: no FIFO/OCV
-	 * reconciliation is implemented by this short-suspend cached-SOC POC. */
+	/* Force a fresh APSD/R121 decision even when the final source equals the
+	 * pre-sleep source. Keep lower USB votes; cap inherited SDP votes to the
+	 * stock initial 500mA until the USB stack votes again after resume. */
+	b->applied_ua = -1;
+	b->usb_ua = min(b->usb_ua, 500000);
+	refresh_locked(b);
+	changed = changed_supplies(b);
 	mutex_unlock(&b->lock);
+	notify_supplies(b, changed);
 	WRITE_ONCE(b->stopped, false);
 	queue_delayed_work(system_freezable_wq, &b->work, 0);
 	return 0;
@@ -751,5 +1009,5 @@ static struct platform_driver a9_battery_driver = {
 };
 module_platform_driver(a9_battery_driver);
 MODULE_LICENSE("GPL");
-MODULE_VERSION("r22e");
+MODULE_VERSION("r131");
 MODULE_DESCRIPTION("A9 PMI632 sampled coulomb counter and stock-profile charging POC");

@@ -1,7 +1,11 @@
 # Optional one-hour standby drain
 
+This document describes the **attached-USB diagnostic fallback**. Select it
+explicitly with `A9_SWEEP_DRAIN_MODE=usb-input-suspend`. The requested row now
+defaults to [unplugged measurement](../../../docs/mainline-unplugged-drain.md).
+
 `A9_SWEEP_DRAIN=1` enables row `10_hourly_drain`; the default is0/NOT_RUN.
-This is a later-sweep stage inside the existing b-try owner. It neither starts
+This is a first-row stage inside the existing b-try owner. It neither starts
 a second phone session nor changes the original owner deadline. No phone
 operation was performed to implement or test it.
 
@@ -23,8 +27,10 @@ The new control and gauge need physical qualification in an owned later sweep.
 
 ## Conditions and bound
 
-The stage runs after normal Wi-Fi/check-in/media measurements and before
-Wi-Fi cleanup, warm reboot, optional final HVENC and final PIN lifecycle.
+The stage runs after boot/assets/mute/Wi-Fi prerequisites and before media
+and Play measurements. `A9_SWEEP_DRAIN_FIRST=0` selects the old late order;
+`A9_SWEEP_DRAIN_ONLY=1` returns through the original owner after drain cleanup.
+See [the exact launch](../reboot/DRAIN-STANDALONE.md).
 It requires a passing Wi-Fi row and a live original b-try owner deadline.
 An adequate hold reserves3600 seconds of measurement plus300 seconds for setup
 and restoration. A short hold fails only this row with insufficient_time=1;

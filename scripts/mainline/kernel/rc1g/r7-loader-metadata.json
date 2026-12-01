@@ -1,0 +1,2159 @@
+{
+  "a9-aw86xx.ko": {
+    "alias": [
+      "of:N*T*Cawinic,haptic_hv",
+      "of:N*T*Cawinic,haptic_hvC*"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [
+      "auto_f0:Measure AW8695 resonance at probe (brief calibration buzz)"
+    ],
+    "parmtype": [
+      "auto_f0:bool"
+    ],
+    "sha256": "5da3f8e5689db1ece56656e89de1781dc846c40c401735ec57869645772e149a",
+    "softdep": []
+  },
+  "a9-frontlight.ko": {
+    "alias": [
+      "of:N*T*Chisense,a9-aw99703-frontlight",
+      "of:N*T*Chisense,a9-aw99703-frontlightC*",
+      "of:N*T*Chisense,a9-ktd3137-frontlight",
+      "of:N*T*Chisense,a9-ktd3137-frontlightC*"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "c69d54f18f00eaa18b111966d8a178785743bf6f9260ab40976e13259707bd9e",
+    "softdep": []
+  },
+  "a9-sunwave.ko": {
+    "alias": [
+      "of:N*T*Csunwave,fingerprint",
+      "of:N*T*Csunwave,fingerprintC*"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "e86cd12b2de9c98fff4a3f4bf45775075ee95c459a0c6a626fbb96f1272f171a",
+    "softdep": []
+  },
+  "a9-usb-compat.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [
+      "event_debug:bool"
+    ],
+    "sha256": "eca808c421ff607a25c06b224d267eefb010302fd0ded9f4bdd692965ab222fb",
+    "softdep": []
+  },
+  "a9_eink.ko": {
+    "alias": [
+      "of:N*T*Chisense,hlte556n-eink-display",
+      "of:N*T*Chisense,hlte556n-eink-displayC*"
+    ],
+    "depends": [
+      "panel-hisense-hlte556n-eink,tc358767,msm"
+    ],
+    "firmware": [
+      "hisense/a9-ctrl-template.bin",
+      "hisense/a9-waveform.bin"
+    ],
+    "parm": [
+      "any_mode:Testing: accept any stock mode word in sysfs mode, not only 513/515/518/521",
+      "auto_recovery:Read-only capability: automatic fault recovery with full Clear and capped backoff",
+      "bin_max:Highest temperature bin a real update may run at (0..13, default 13)",
+      "bin_min:Lowest temperature bin a real update may run at (0..13, default 0)",
+      "clear_fault:Write 1 to clear a latched frame-progress or rail fault (write-only); the FP9929A's own fp9929a.clear_fault is separate",
+      "clear_shadow:Initial Clear UI shadow curve (near-black text -> level 0); 0 = stock-compatible Clear bytes. Runtime: eink/clear_shadow",
+      "convert_bounce:Convert the plane through a cached bounce band read in storage order (same output as the direct per-pixel path; the source is write-combined). 0 = direct path, for A/B. Runtime",
+      "damage_prep:Damage-limited prepare: condition, diff and pack only the tiles whose grey changed (bit-identical engine state, tests/damage-equiv). 0 = the reference full pass (default). Runtime",
+      "enable:Send drive frames to the E Ink panel (default: no = dry run)",
+      "flag_6c7:Stock engine byte this+0x6c7 (0 adds 0x100 to the mode word); default 1",
+      "full_input:Stock-style full composed input read and full conditioning, independent of DRM damage (default Y); N restores damage input/prepare policy",
+      "hv_hold_interactive_ms:Idle hold while interacting (a real update ended less than hv_interactive_window_ms after the previous real update); never below hv_hold_ms, clamped to 10000, 0 = off (default 0, opt-in)",
+      "hv_hold_ms:Power the pipeline (HV) down this long after the last update; stock: 2-3 s (default 3000, 0 = right after each update)",
+      "hv_interactive_window_ms:Two real updates this close together count as interaction (default 10000)",
+      "hv_max_ms:Power down between updates after this much continuous HV-on time; 0 = no cap, like stock (default 0)",
+      "hv_session_max_ms:Orderly power-session restart between jobs after this much HV-on time (ms, default 540000; 0 only with renewable watchdog)",
+      "init_flash:Run the stock one-time init flash before the first update (default: yes)",
+      "input_diagnostics:Opt-in numeric input stats; first 4096 samples per device, no reset",
+      "input_rectangles:Opt-in last 128 input rectangle records in debugfs; numeric metadata only, default N",
+      "log_updates:Log one line per real update: mode, steps, bin, rect, frames sent, late_drive, result (default no)",
+      "mask_outside_damage:Partial updates drive nothing outside the damage (not stock; default no)",
+      "pg_dip_policy:Read-only policy ID: 1 = stock PG telemetry only; no wait, dip quota or rate latch",
+      "prefill_frames:Initial ready-slot watermark (2..32, default 12); snapshotted per posted job; capacity remains 32",
+      "prewarm:Cold-start prewarm: 0 = off (default), 1 = a touch-down while the pipeline is off powers it up ahead of the first update (bounded by hv_hold_ms; see prewarm_gap_ms). HV policy: attended review first",
+      "prewarm_gap_ms:After a prewarm that saw no update, no new prewarm for this long (default 10000, clamped 3000..60000)",
+      "skip_same_target:Stock-style no-change skip (composer 0x1a6ee4): a steady job whose grey AND starting levels equal those of the last completed update is dropped before its prepare (it would be prepared as unchanged and send nothing). Default N (review 89: default-on is a separate decision after its A/B) = always prepare, the 0054 behaviour. Runtime",
+      "temp_fallback:Temperature (deg C) used when a sensor gives nothing; the stock composer starts with 28 (default 28)",
+      "trace:SHA-256 every update's frames and keep the inputs in debugfs (always on in dry run)",
+      "transport_format:fourcc of the 448x829 transport buffers: XR24 only (MEASURED lane mapping)",
+      "watchdog_kick_available:Read-only: both renewable watchdog and narrow timeout recovery exports acquired",
+      "zero_test:E3 test: send this many all-zero frames per update instead of the waveform (default 0 = off)"
+    ],
+    "parmtype": [
+      "any_mode:bool",
+      "auto_recovery:bool",
+      "clear_shadow:bool",
+      "convert_bounce:bool",
+      "damage_prep:bool",
+      "enable:bool",
+      "flag_6c7:int",
+      "full_input:bool",
+      "hv_hold_interactive_ms:uint",
+      "hv_hold_ms:uint",
+      "hv_interactive_window_ms:uint",
+      "hv_max_ms:uint",
+      "hv_session_max_ms:uint",
+      "init_flash:bool",
+      "input_diagnostics:bool",
+      "input_rectangles:bool",
+      "log_updates:bool",
+      "mask_outside_damage:bool",
+      "pg_dip_policy:uint",
+      "prewarm:uint",
+      "prewarm_gap_ms:uint",
+      "skip_same_target:bool",
+      "temp_fallback:int",
+      "trace:bool",
+      "transport_format:charp",
+      "watchdog_kick_available:bool",
+      "zero_test:uint"
+    ],
+    "sha256": "3acf1c7209ca2eb25b4292f08228fb1268860c4b9df8187903fa07c28e006ace",
+    "softdep": []
+  },
+  "apr.ko": {
+    "alias": [
+      "of:N*T*Cqcom,apr",
+      "of:N*T*Cqcom,apr-v2",
+      "of:N*T*Cqcom,apr-v2C*",
+      "of:N*T*Cqcom,aprC*",
+      "of:N*T*Cqcom,gpr",
+      "of:N*T*Cqcom,gprC*"
+    ],
+    "depends": [
+      "pdr_interface"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "7221d794516a4c5e7e1c1a53071b4d3c77c02aefb56ca0f39652793215815d3a",
+    "softdep": []
+  },
+  "ath.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "9b9e09e177ad0d2e63bb700a8726705b3fcb22e18e5cb9240dd1e5af72b2950c",
+    "softdep": []
+  },
+  "ath10k_core.ko": {
+    "alias": [],
+    "depends": [
+      "ath"
+    ],
+    "firmware": [],
+    "parm": [
+      "coredump_mask:Bitfield of what to include in firmware crash file",
+      "cryptmode:Crypto mode: 0-hardware, 1-software",
+      "debug_mask:Debugging mask",
+      "frame_mode:Datapath frame mode (0: raw, 1: native wifi (default), 2: ethernet)",
+      "fw_diag_log:Diag based fw log debugging",
+      "skip_otp:Skip otp failure for calibration in testmode",
+      "uart_print:Uart target debugging"
+    ],
+    "parmtype": [
+      "coredump_mask:ulong",
+      "cryptmode:uint",
+      "debug_mask:uint",
+      "frame_mode:uint",
+      "fw_diag_log:bool",
+      "skip_otp:bool",
+      "uart_print:bool"
+    ],
+    "sha256": "636d81fd682baaba5fb93bb0bd6a5d37b3092b092a42a0c80afdb4841f403656",
+    "softdep": []
+  },
+  "ath10k_snoc.ko": {
+    "alias": [
+      "of:N*T*Cqcom,wcn3990-wifi",
+      "of:N*T*Cqcom,wcn3990-wifiC*"
+    ],
+    "depends": [
+      "ath10k_core,qmi_helpers,qcom_common"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "0ac30a6457c8873a31140d2a84565203e467c2fbed632b3b82cb36c822dac829",
+    "softdep": []
+  },
+  "bluetooth.ko": {
+    "alias": [
+      "net-pf-31"
+    ],
+    "depends": [
+      "ecdh_generic,kpp"
+    ],
+    "firmware": [],
+    "parm": [
+      "disable_ertm:Disable enhanced retransmission mode",
+      "disable_esco:Disable eSCO connection creation",
+      "enable_ecred:Enable enhanced credit flow control mode"
+    ],
+    "parmtype": [
+      "disable_ertm:bool",
+      "disable_esco:bool",
+      "enable_ecred:bool"
+    ],
+    "sha256": "7fd50256ec5cfb160f742776d0749d924e554cfb3771c04732cfef1e2bad8d6a",
+    "softdep": []
+  },
+  "btqca.ko": {
+    "alias": [],
+    "depends": [
+      "bluetooth"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "4dbd1dfadb84c0b13aefa78831a0511d74263b86ed9377447cf3fe2f185b10e1",
+    "softdep": []
+  },
+  "cec.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [
+      "debug:debug level (0-2)",
+      "debug_phys_addr:add CEC_CAP_PHYS_ADDR if set"
+    ],
+    "parmtype": [
+      "debug:int",
+      "debug_phys_addr:bool"
+    ],
+    "sha256": "cd43fdbf68f0eec8382fdfaad776db809b4aeba520f006291a126d25bf89efe4",
+    "softdep": []
+  },
+  "dispcc-sm6115.ko": {
+    "alias": [
+      "of:N*T*Cqcom,sm6115-dispcc",
+      "of:N*T*Cqcom,sm6115-dispccC*"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "d0ee37dd96a67f86facca44b4d21ed5d3c356bd9adf3896b47d5855d7c390b00",
+    "softdep": []
+  },
+  "drm_display_helper.ko": {
+    "alias": [],
+    "depends": [
+      "cec"
+    ],
+    "firmware": [],
+    "parm": [
+      "dp_aux_i2c_speed_khz:Assumed speed of the i2c bus in kHz, (1-400, default 10)",
+      "dp_aux_i2c_transfer_size:Number of bytes to transfer in a single I2C over DP AUX CH message, (1-16, default 16)"
+    ],
+    "parmtype": [
+      "dp_aux_i2c_speed_khz:int",
+      "dp_aux_i2c_transfer_size:int"
+    ],
+    "sha256": "9249f302823cccceb8990e3b8c3a3cd28dca9bdfed740fc30570603cf7a3f23d",
+    "softdep": []
+  },
+  "drm_dp_aux_bus.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "5784b3e50dab2858bc35e82a4be9ec84babcf67d455180661225b9ef6bb19f18",
+    "softdep": []
+  },
+  "drm_exec.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "8b765e33e5a92876d860f5a27b7e75bde7d84ec1e6a5a32f73708ca0f5f36904",
+    "softdep": []
+  },
+  "drm_gpuvm.ko": {
+    "alias": [],
+    "depends": [
+      "drm_exec"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "00df55e6639689f980475384dc88c12aee33f8b971697987c2abc4028da2548b",
+    "softdep": []
+  },
+  "dw9714p-a9.ko": {
+    "alias": [
+      "of:N*T*Chisense,a9-dw9714p",
+      "of:N*T*Chisense,a9-dw9714pC*"
+    ],
+    "depends": [
+      "videodev,mc,v4l2-async"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "559de88fd9304f11036167e237fd19ac0b3e83e58ad1894efe015282aa5ec452",
+    "softdep": []
+  },
+  "ecc.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "d28257ef98b49f17d56eeedff09587bc7e187f6d74b3cdd9df6355967226a7cd",
+    "softdep": []
+  },
+  "ecdh_generic.ko": {
+    "alias": [
+      "crypto-ecdh",
+      "ecdh"
+    ],
+    "depends": [
+      "ecc,kpp"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "a717e9a792f9fac6f51c064a3b83bba3f898a37ef5083b30cd9639dd8b6658f3",
+    "softdep": []
+  },
+  "fastrpc.ko": {
+    "alias": [
+      "of:N*T*Cqcom,fastrpc",
+      "of:N*T*Cqcom,fastrpcC*",
+      "of:N*T*Cqcom,kaanapali-fastrpc",
+      "of:N*T*Cqcom,kaanapali-fastrpcC*"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [
+      "a9_sensor_drain_pending:A9 S1 DMA/CB teardown pending; OFFLINE proof requires N",
+      "a9_sensor_fastrpc:A9 S1 admitted ADSP sensor FastRPC driver registration (default off)"
+    ],
+    "parmtype": [
+      "a9_sensor_fastrpc:bool"
+    ],
+    "sha256": "c4719357d810948aae4f1453bbcde0e1c7576b0d4351c7f378a45abb64486677",
+    "softdep": []
+  },
+  "gpu-sched.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [
+      "sched_policy:Specify the scheduling policy for entities on a run-queue, 0 = Round Robin, 1 = FIFO (default), 2 = Fair (experimental)."
+    ],
+    "parmtype": [
+      "sched_policy:int"
+    ],
+    "sha256": "768b28047cd0a0d138fdc1b7d78edfc9cc121c54ac58ac79ee42de10af3a7334",
+    "softdep": []
+  },
+  "hci_uart.ko": {
+    "alias": [
+      "of:N*T*Cqcom,qca2066-bt",
+      "of:N*T*Cqcom,qca2066-btC*",
+      "of:N*T*Cqcom,qca6174-bt",
+      "of:N*T*Cqcom,qca6174-btC*",
+      "of:N*T*Cqcom,qca6390-bt",
+      "of:N*T*Cqcom,qca6390-btC*",
+      "of:N*T*Cqcom,qca9377-bt",
+      "of:N*T*Cqcom,qca9377-btC*",
+      "of:N*T*Cqcom,wcn3950-bt",
+      "of:N*T*Cqcom,wcn3950-btC*",
+      "of:N*T*Cqcom,wcn3988-bt",
+      "of:N*T*Cqcom,wcn3988-btC*",
+      "of:N*T*Cqcom,wcn3990-bt",
+      "of:N*T*Cqcom,wcn3990-btC*",
+      "of:N*T*Cqcom,wcn3991-bt",
+      "of:N*T*Cqcom,wcn3991-btC*",
+      "of:N*T*Cqcom,wcn3998-bt",
+      "of:N*T*Cqcom,wcn3998-btC*",
+      "of:N*T*Cqcom,wcn6750-bt",
+      "of:N*T*Cqcom,wcn6750-btC*",
+      "of:N*T*Cqcom,wcn6855-bt",
+      "of:N*T*Cqcom,wcn6855-btC*",
+      "of:N*T*Cqcom,wcn7850-bt",
+      "of:N*T*Cqcom,wcn7850-btC*",
+      "tty-ldisc-15"
+    ],
+    "depends": [
+      "bluetooth,btqca"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "3441a7275bf7d6810b148b9547e63e291f641cf13d51a2997864761fd666ace4",
+    "softdep": []
+  },
+  "hi556-a9.ko": {
+    "alias": [
+      "of:N*T*Chynix,hi556",
+      "of:N*T*Chynix,hi556C*"
+    ],
+    "depends": [
+      "v4l2-async,videodev,v4l2-cci,v4l2-fwnode,mc"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "75572833a5cec42346cf90d8b0056607ed3abc66571d94e7ffe271e2421e13b3",
+    "softdep": []
+  },
+  "i2c-qcom-cci.ko": {
+    "alias": [
+      "of:N*T*Cqcom,msm8226-cci",
+      "of:N*T*Cqcom,msm8226-cciC*",
+      "of:N*T*Cqcom,msm8916-cci",
+      "of:N*T*Cqcom,msm8916-cciC*",
+      "of:N*T*Cqcom,msm8953-cci",
+      "of:N*T*Cqcom,msm8953-cciC*",
+      "of:N*T*Cqcom,msm8974-cci",
+      "of:N*T*Cqcom,msm8974-cciC*",
+      "of:N*T*Cqcom,msm8996-cci",
+      "of:N*T*Cqcom,msm8996-cciC*",
+      "of:N*T*Cqcom,sdm845-cci",
+      "of:N*T*Cqcom,sdm845-cciC*",
+      "of:N*T*Cqcom,sm8250-cci",
+      "of:N*T*Cqcom,sm8250-cciC*",
+      "of:N*T*Cqcom,sm8450-cci",
+      "of:N*T*Cqcom,sm8450-cciC*"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "9ef61533fab1d4bb038b81e5ed772e87393b0d9bbecd8fde6a34f679ee494504",
+    "softdep": []
+  },
+  "ipa.ko": {
+    "alias": [
+      "of:N*T*Cqcom,milos-ipa",
+      "of:N*T*Cqcom,milos-ipaC*",
+      "of:N*T*Cqcom,msm8998-ipa",
+      "of:N*T*Cqcom,msm8998-ipaC*",
+      "of:N*T*Cqcom,sc7180-ipa",
+      "of:N*T*Cqcom,sc7180-ipaC*",
+      "of:N*T*Cqcom,sc7280-ipa",
+      "of:N*T*Cqcom,sc7280-ipaC*",
+      "of:N*T*Cqcom,sdm845-ipa",
+      "of:N*T*Cqcom,sdm845-ipaC*",
+      "of:N*T*Cqcom,sdx55-ipa",
+      "of:N*T*Cqcom,sdx55-ipaC*",
+      "of:N*T*Cqcom,sdx65-ipa",
+      "of:N*T*Cqcom,sdx65-ipaC*",
+      "of:N*T*Cqcom,sm6350-ipa",
+      "of:N*T*Cqcom,sm6350-ipaC*",
+      "of:N*T*Cqcom,sm8350-ipa",
+      "of:N*T*Cqcom,sm8350-ipaC*",
+      "of:N*T*Cqcom,sm8550-ipa",
+      "of:N*T*Cqcom,sm8550-ipaC*"
+    ],
+    "depends": [
+      "qmi_helpers,qcom_common,mdt_loader"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "3c661a44f53929cb4882aa80c96f7222713e47b2c8e2e8966e57621145ac2ced",
+    "softdep": []
+  },
+  "kpp.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "d7a4ceba710235819939896aa29c4267ed7b2f7554d198dbe365e324852cec04",
+    "softdep": []
+  },
+  "llcc-qcom.ko": {
+    "alias": [
+      "of:N*T*Cqcom,eliza-llcc",
+      "of:N*T*Cqcom,eliza-llccC*",
+      "of:N*T*Cqcom,glymur-llcc",
+      "of:N*T*Cqcom,glymur-llccC*",
+      "of:N*T*Cqcom,hawi-llcc",
+      "of:N*T*Cqcom,hawi-llccC*",
+      "of:N*T*Cqcom,ipq5424-llcc",
+      "of:N*T*Cqcom,ipq5424-llccC*",
+      "of:N*T*Cqcom,kaanapali-llcc",
+      "of:N*T*Cqcom,kaanapali-llccC*",
+      "of:N*T*Cqcom,qcs615-llcc",
+      "of:N*T*Cqcom,qcs615-llccC*",
+      "of:N*T*Cqcom,qcs8300-llcc",
+      "of:N*T*Cqcom,qcs8300-llccC*",
+      "of:N*T*Cqcom,qdu1000-llcc",
+      "of:N*T*Cqcom,qdu1000-llccC*",
+      "of:N*T*Cqcom,sa8775p-llcc",
+      "of:N*T*Cqcom,sa8775p-llccC*",
+      "of:N*T*Cqcom,sar1130p-llcc",
+      "of:N*T*Cqcom,sar1130p-llccC*",
+      "of:N*T*Cqcom,sar2130p-llcc",
+      "of:N*T*Cqcom,sar2130p-llccC*",
+      "of:N*T*Cqcom,sc7180-llcc",
+      "of:N*T*Cqcom,sc7180-llccC*",
+      "of:N*T*Cqcom,sc7280-llcc",
+      "of:N*T*Cqcom,sc7280-llccC*",
+      "of:N*T*Cqcom,sc8180x-llcc",
+      "of:N*T*Cqcom,sc8180x-llccC*",
+      "of:N*T*Cqcom,sc8280xp-llcc",
+      "of:N*T*Cqcom,sc8280xp-llccC*",
+      "of:N*T*Cqcom,sdm670-llcc",
+      "of:N*T*Cqcom,sdm670-llccC*",
+      "of:N*T*Cqcom,sdm845-llcc",
+      "of:N*T*Cqcom,sdm845-llccC*",
+      "of:N*T*Cqcom,sm6350-llcc",
+      "of:N*T*Cqcom,sm6350-llccC*",
+      "of:N*T*Cqcom,sm7150-llcc",
+      "of:N*T*Cqcom,sm7150-llccC*",
+      "of:N*T*Cqcom,sm8150-llcc",
+      "of:N*T*Cqcom,sm8150-llccC*",
+      "of:N*T*Cqcom,sm8250-llcc",
+      "of:N*T*Cqcom,sm8250-llccC*",
+      "of:N*T*Cqcom,sm8350-llcc",
+      "of:N*T*Cqcom,sm8350-llccC*",
+      "of:N*T*Cqcom,sm8450-llcc",
+      "of:N*T*Cqcom,sm8450-llccC*",
+      "of:N*T*Cqcom,sm8550-llcc",
+      "of:N*T*Cqcom,sm8550-llccC*",
+      "of:N*T*Cqcom,sm8650-llcc",
+      "of:N*T*Cqcom,sm8650-llccC*",
+      "of:N*T*Cqcom,sm8750-llcc",
+      "of:N*T*Cqcom,sm8750-llccC*",
+      "of:N*T*Cqcom,x1e80100-llcc",
+      "of:N*T*Cqcom,x1e80100-llccC*"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "8e47b9c0bb095ec9bdf2ad359fd93406020274f09d4bb020e3d21949ea2c7973",
+    "softdep": []
+  },
+  "lpasscc-sm6115.ko": {
+    "alias": [
+      "of:N*T*Cqcom,sm6115-lpassaudiocc",
+      "of:N*T*Cqcom,sm6115-lpassaudioccC*",
+      "of:N*T*Cqcom,sm6115-lpasscc",
+      "of:N*T*Cqcom,sm6115-lpassccC*"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "da9c2842ce13ab37f63374b42299f3757c42179ea3ae843be864bafa2112a4dd",
+    "softdep": []
+  },
+  "mc.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "e878183355b1dfaf175c55bcf3b2881ea4b9944ea152259219a6c47927c2d341",
+    "softdep": []
+  },
+  "mdt_loader.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "f191211a14215396c88694fc13a83d9bdb75a0a4d340c0b513e5e745b3fe7246",
+    "softdep": []
+  },
+  "msm.ko": {
+    "alias": [
+      "of:N*T*Camd,imageon",
+      "of:N*T*Camd,imageonC*",
+      "of:N*T*Cqcom,adreno",
+      "of:N*T*Cqcom,adreno-3xx",
+      "of:N*T*Cqcom,adreno-3xxC*",
+      "of:N*T*Cqcom,adrenoC*",
+      "of:N*T*Cqcom,dsi-ctrl-6g-qcm2290",
+      "of:N*T*Cqcom,dsi-ctrl-6g-qcm2290C*",
+      "of:N*T*Cqcom,dsi-phy-10nm",
+      "of:N*T*Cqcom,dsi-phy-10nm-8998",
+      "of:N*T*Cqcom,dsi-phy-10nm-8998C*",
+      "of:N*T*Cqcom,dsi-phy-10nmC*",
+      "of:N*T*Cqcom,dsi-phy-14nm",
+      "of:N*T*Cqcom,dsi-phy-14nm-2290",
+      "of:N*T*Cqcom,dsi-phy-14nm-2290C*",
+      "of:N*T*Cqcom,dsi-phy-14nm-660",
+      "of:N*T*Cqcom,dsi-phy-14nm-660C*",
+      "of:N*T*Cqcom,dsi-phy-14nm-8953",
+      "of:N*T*Cqcom,dsi-phy-14nm-8953C*",
+      "of:N*T*Cqcom,dsi-phy-14nmC*",
+      "of:N*T*Cqcom,dsi-phy-20nm",
+      "of:N*T*Cqcom,dsi-phy-20nmC*",
+      "of:N*T*Cqcom,dsi-phy-28nm-8226",
+      "of:N*T*Cqcom,dsi-phy-28nm-8226C*",
+      "of:N*T*Cqcom,dsi-phy-28nm-8937",
+      "of:N*T*Cqcom,dsi-phy-28nm-8937C*",
+      "of:N*T*Cqcom,dsi-phy-28nm-8960",
+      "of:N*T*Cqcom,dsi-phy-28nm-8960C*",
+      "of:N*T*Cqcom,dsi-phy-28nm-hpm",
+      "of:N*T*Cqcom,dsi-phy-28nm-hpm-fam-b",
+      "of:N*T*Cqcom,dsi-phy-28nm-hpm-fam-bC*",
+      "of:N*T*Cqcom,dsi-phy-28nm-hpmC*",
+      "of:N*T*Cqcom,dsi-phy-28nm-lp",
+      "of:N*T*Cqcom,dsi-phy-28nm-lpC*",
+      "of:N*T*Cqcom,dsi-phy-7nm",
+      "of:N*T*Cqcom,dsi-phy-7nm-8150",
+      "of:N*T*Cqcom,dsi-phy-7nm-8150C*",
+      "of:N*T*Cqcom,dsi-phy-7nmC*",
+      "of:N*T*Cqcom,eliza-dpu",
+      "of:N*T*Cqcom,eliza-dpuC*",
+      "of:N*T*Cqcom,eliza-mdss",
+      "of:N*T*Cqcom,eliza-mdssC*",
+      "of:N*T*Cqcom,glymur-dp",
+      "of:N*T*Cqcom,glymur-dpC*",
+      "of:N*T*Cqcom,glymur-dpu",
+      "of:N*T*Cqcom,glymur-dpuC*",
+      "of:N*T*Cqcom,glymur-mdss",
+      "of:N*T*Cqcom,glymur-mdssC*",
+      "of:N*T*Cqcom,hdmi-phy-8084",
+      "of:N*T*Cqcom,hdmi-phy-8084C*",
+      "of:N*T*Cqcom,hdmi-phy-8660",
+      "of:N*T*Cqcom,hdmi-phy-8660C*",
+      "of:N*T*Cqcom,hdmi-phy-8960",
+      "of:N*T*Cqcom,hdmi-phy-8960C*",
+      "of:N*T*Cqcom,hdmi-phy-8974",
+      "of:N*T*Cqcom,hdmi-phy-8974C*",
+      "of:N*T*Cqcom,hdmi-phy-8996",
+      "of:N*T*Cqcom,hdmi-phy-8996C*",
+      "of:N*T*Cqcom,hdmi-phy-8998",
+      "of:N*T*Cqcom,hdmi-phy-8998C*",
+      "of:N*T*Cqcom,hdmi-tx-8084",
+      "of:N*T*Cqcom,hdmi-tx-8084C*",
+      "of:N*T*Cqcom,hdmi-tx-8660",
+      "of:N*T*Cqcom,hdmi-tx-8660C*",
+      "of:N*T*Cqcom,hdmi-tx-8960",
+      "of:N*T*Cqcom,hdmi-tx-8960C*",
+      "of:N*T*Cqcom,hdmi-tx-8974",
+      "of:N*T*Cqcom,hdmi-tx-8974C*",
+      "of:N*T*Cqcom,hdmi-tx-8994",
+      "of:N*T*Cqcom,hdmi-tx-8994C*",
+      "of:N*T*Cqcom,hdmi-tx-8996",
+      "of:N*T*Cqcom,hdmi-tx-8996C*",
+      "of:N*T*Cqcom,hdmi-tx-8998",
+      "of:N*T*Cqcom,hdmi-tx-8998C*",
+      "of:N*T*Cqcom,kaanapali-dpu",
+      "of:N*T*Cqcom,kaanapali-dpuC*",
+      "of:N*T*Cqcom,kaanapali-dsi-phy-3nm",
+      "of:N*T*Cqcom,kaanapali-dsi-phy-3nmC*",
+      "of:N*T*Cqcom,kaanapali-mdss",
+      "of:N*T*Cqcom,kaanapali-mdssC*",
+      "of:N*T*Cqcom,kgsl-3d0",
+      "of:N*T*Cqcom,kgsl-3d0C*",
+      "of:N*T*Cqcom,mdp4",
+      "of:N*T*Cqcom,mdp4C*",
+      "of:N*T*Cqcom,mdp5",
+      "of:N*T*Cqcom,mdp5C*",
+      "of:N*T*Cqcom,mdss",
+      "of:N*T*Cqcom,mdss-dsi-ctrl",
+      "of:N*T*Cqcom,mdss-dsi-ctrlC*",
+      "of:N*T*Cqcom,mdssC*",
+      "of:N*T*Cqcom,mdss_mdp",
+      "of:N*T*Cqcom,mdss_mdpC*",
+      "of:N*T*Cqcom,milos-dpu",
+      "of:N*T*Cqcom,milos-dpuC*",
+      "of:N*T*Cqcom,milos-dsi-phy-4nm",
+      "of:N*T*Cqcom,milos-dsi-phy-4nmC*",
+      "of:N*T*Cqcom,milos-mdss",
+      "of:N*T*Cqcom,milos-mdssC*",
+      "of:N*T*Cqcom,msm8917-mdp5",
+      "of:N*T*Cqcom,msm8917-mdp5C*",
+      "of:N*T*Cqcom,msm8937-mdp5",
+      "of:N*T*Cqcom,msm8937-mdp5C*",
+      "of:N*T*Cqcom,msm8953-mdp5",
+      "of:N*T*Cqcom,msm8953-mdp5C*",
+      "of:N*T*Cqcom,msm8996-mdp5",
+      "of:N*T*Cqcom,msm8996-mdp5C*",
+      "of:N*T*Cqcom,msm8998-dpu",
+      "of:N*T*Cqcom,msm8998-dpuC*",
+      "of:N*T*Cqcom,msm8998-mdss",
+      "of:N*T*Cqcom,msm8998-mdssC*",
+      "of:N*T*Cqcom,qcm2290-dpu",
+      "of:N*T*Cqcom,qcm2290-dpuC*",
+      "of:N*T*Cqcom,qcm2290-mdss",
+      "of:N*T*Cqcom,qcm2290-mdssC*",
+      "of:N*T*Cqcom,qcs8300-mdss",
+      "of:N*T*Cqcom,qcs8300-mdssC*",
+      "of:N*T*Cqcom,sa8775p-dp",
+      "of:N*T*Cqcom,sa8775p-dpC*",
+      "of:N*T*Cqcom,sa8775p-dpu",
+      "of:N*T*Cqcom,sa8775p-dpuC*",
+      "of:N*T*Cqcom,sa8775p-dsi-phy-5nm",
+      "of:N*T*Cqcom,sa8775p-dsi-phy-5nmC*",
+      "of:N*T*Cqcom,sa8775p-mdss",
+      "of:N*T*Cqcom,sa8775p-mdssC*",
+      "of:N*T*Cqcom,sar2130p-dpu",
+      "of:N*T*Cqcom,sar2130p-dpuC*",
+      "of:N*T*Cqcom,sar2130p-dsi-phy-5nm",
+      "of:N*T*Cqcom,sar2130p-dsi-phy-5nmC*",
+      "of:N*T*Cqcom,sar2130p-mdss",
+      "of:N*T*Cqcom,sar2130p-mdssC*",
+      "of:N*T*Cqcom,sc7180-dp",
+      "of:N*T*Cqcom,sc7180-dpC*",
+      "of:N*T*Cqcom,sc7180-dpu",
+      "of:N*T*Cqcom,sc7180-dpuC*",
+      "of:N*T*Cqcom,sc7180-mdss",
+      "of:N*T*Cqcom,sc7180-mdssC*",
+      "of:N*T*Cqcom,sc7280-dp",
+      "of:N*T*Cqcom,sc7280-dpC*",
+      "of:N*T*Cqcom,sc7280-dpu",
+      "of:N*T*Cqcom,sc7280-dpuC*",
+      "of:N*T*Cqcom,sc7280-dsi-phy-7nm",
+      "of:N*T*Cqcom,sc7280-dsi-phy-7nmC*",
+      "of:N*T*Cqcom,sc7280-edp",
+      "of:N*T*Cqcom,sc7280-edpC*",
+      "of:N*T*Cqcom,sc7280-mdss",
+      "of:N*T*Cqcom,sc7280-mdssC*",
+      "of:N*T*Cqcom,sc8180x-dp",
+      "of:N*T*Cqcom,sc8180x-dpC*",
+      "of:N*T*Cqcom,sc8180x-dpu",
+      "of:N*T*Cqcom,sc8180x-dpuC*",
+      "of:N*T*Cqcom,sc8180x-edp",
+      "of:N*T*Cqcom,sc8180x-edpC*",
+      "of:N*T*Cqcom,sc8180x-mdss",
+      "of:N*T*Cqcom,sc8180x-mdssC*",
+      "of:N*T*Cqcom,sc8280xp-dp",
+      "of:N*T*Cqcom,sc8280xp-dpC*",
+      "of:N*T*Cqcom,sc8280xp-dpu",
+      "of:N*T*Cqcom,sc8280xp-dpuC*",
+      "of:N*T*Cqcom,sc8280xp-edp",
+      "of:N*T*Cqcom,sc8280xp-edpC*",
+      "of:N*T*Cqcom,sc8280xp-mdss",
+      "of:N*T*Cqcom,sc8280xp-mdssC*",
+      "of:N*T*Cqcom,sdm630-mdp5",
+      "of:N*T*Cqcom,sdm630-mdp5C*",
+      "of:N*T*Cqcom,sdm660-mdp5",
+      "of:N*T*Cqcom,sdm660-mdp5C*",
+      "of:N*T*Cqcom,sdm670-dpu",
+      "of:N*T*Cqcom,sdm670-dpuC*",
+      "of:N*T*Cqcom,sdm670-mdss",
+      "of:N*T*Cqcom,sdm670-mdssC*",
+      "of:N*T*Cqcom,sdm845-dp",
+      "of:N*T*Cqcom,sdm845-dpC*",
+      "of:N*T*Cqcom,sdm845-dpu",
+      "of:N*T*Cqcom,sdm845-dpuC*",
+      "of:N*T*Cqcom,sdm845-mdss",
+      "of:N*T*Cqcom,sdm845-mdssC*",
+      "of:N*T*Cqcom,sm6115-dpu",
+      "of:N*T*Cqcom,sm6115-dpuC*",
+      "of:N*T*Cqcom,sm6115-mdss",
+      "of:N*T*Cqcom,sm6115-mdssC*",
+      "of:N*T*Cqcom,sm6125-dpu",
+      "of:N*T*Cqcom,sm6125-dpuC*",
+      "of:N*T*Cqcom,sm6125-dsi-phy-14nm",
+      "of:N*T*Cqcom,sm6125-dsi-phy-14nmC*",
+      "of:N*T*Cqcom,sm6125-mdss",
+      "of:N*T*Cqcom,sm6125-mdssC*",
+      "of:N*T*Cqcom,sm6150-dpu",
+      "of:N*T*Cqcom,sm6150-dpuC*",
+      "of:N*T*Cqcom,sm6150-dsi-phy-14nm",
+      "of:N*T*Cqcom,sm6150-dsi-phy-14nmC*",
+      "of:N*T*Cqcom,sm6150-mdss",
+      "of:N*T*Cqcom,sm6150-mdssC*",
+      "of:N*T*Cqcom,sm6350-dpu",
+      "of:N*T*Cqcom,sm6350-dpuC*",
+      "of:N*T*Cqcom,sm6350-mdss",
+      "of:N*T*Cqcom,sm6350-mdssC*",
+      "of:N*T*Cqcom,sm6375-dpu",
+      "of:N*T*Cqcom,sm6375-dpuC*",
+      "of:N*T*Cqcom,sm6375-dsi-phy-7nm",
+      "of:N*T*Cqcom,sm6375-dsi-phy-7nmC*",
+      "of:N*T*Cqcom,sm6375-mdss",
+      "of:N*T*Cqcom,sm6375-mdssC*",
+      "of:N*T*Cqcom,sm7150-dpu",
+      "of:N*T*Cqcom,sm7150-dpuC*",
+      "of:N*T*Cqcom,sm7150-mdss",
+      "of:N*T*Cqcom,sm7150-mdssC*",
+      "of:N*T*Cqcom,sm8150-dpu",
+      "of:N*T*Cqcom,sm8150-dpuC*",
+      "of:N*T*Cqcom,sm8150-mdss",
+      "of:N*T*Cqcom,sm8150-mdssC*",
+      "of:N*T*Cqcom,sm8250-dpu",
+      "of:N*T*Cqcom,sm8250-dpuC*",
+      "of:N*T*Cqcom,sm8250-mdss",
+      "of:N*T*Cqcom,sm8250-mdssC*",
+      "of:N*T*Cqcom,sm8350-dp",
+      "of:N*T*Cqcom,sm8350-dpC*",
+      "of:N*T*Cqcom,sm8350-dpu",
+      "of:N*T*Cqcom,sm8350-dpuC*",
+      "of:N*T*Cqcom,sm8350-dsi-phy-5nm",
+      "of:N*T*Cqcom,sm8350-dsi-phy-5nmC*",
+      "of:N*T*Cqcom,sm8350-mdss",
+      "of:N*T*Cqcom,sm8350-mdssC*",
+      "of:N*T*Cqcom,sm8450-dpu",
+      "of:N*T*Cqcom,sm8450-dpuC*",
+      "of:N*T*Cqcom,sm8450-dsi-phy-5nm",
+      "of:N*T*Cqcom,sm8450-dsi-phy-5nmC*",
+      "of:N*T*Cqcom,sm8450-mdss",
+      "of:N*T*Cqcom,sm8450-mdssC*",
+      "of:N*T*Cqcom,sm8550-dpu",
+      "of:N*T*Cqcom,sm8550-dpuC*",
+      "of:N*T*Cqcom,sm8550-dsi-phy-4nm",
+      "of:N*T*Cqcom,sm8550-dsi-phy-4nmC*",
+      "of:N*T*Cqcom,sm8550-mdss",
+      "of:N*T*Cqcom,sm8550-mdssC*",
+      "of:N*T*Cqcom,sm8650-dp",
+      "of:N*T*Cqcom,sm8650-dpC*",
+      "of:N*T*Cqcom,sm8650-dpu",
+      "of:N*T*Cqcom,sm8650-dpuC*",
+      "of:N*T*Cqcom,sm8650-dsi-phy-4nm",
+      "of:N*T*Cqcom,sm8650-dsi-phy-4nmC*",
+      "of:N*T*Cqcom,sm8650-mdss",
+      "of:N*T*Cqcom,sm8650-mdssC*",
+      "of:N*T*Cqcom,sm8750-dpu",
+      "of:N*T*Cqcom,sm8750-dpuC*",
+      "of:N*T*Cqcom,sm8750-dsi-phy-3nm",
+      "of:N*T*Cqcom,sm8750-dsi-phy-3nmC*",
+      "of:N*T*Cqcom,sm8750-mdss",
+      "of:N*T*Cqcom,sm8750-mdssC*",
+      "of:N*T*Cqcom,x1e80100-dp",
+      "of:N*T*Cqcom,x1e80100-dpC*",
+      "of:N*T*Cqcom,x1e80100-dpu",
+      "of:N*T*Cqcom,x1e80100-dpuC*",
+      "of:N*T*Cqcom,x1e80100-mdss",
+      "of:N*T*Cqcom,x1e80100-mdssC*"
+    ],
+    "depends": [
+      "drm_display_helper,gpu-sched,drm_gpuvm,ocmem,llcc-qcom,drm_exec,drm_dp_aux_bus,mdt_loader,ubwc_config"
+    ],
+    "firmware": [],
+    "parm": [
+      "address_space_size:Override for size of processes private GPU address space",
+      "disable_acd:Forcefully disable GPU ACD",
+      "dumpstate:Dump KMS state on errors",
+      "enable_eviction:Enable swappable GEM buffers",
+      "enable_preemption:Enable preemption (A7xx+ only) (1=on , 0=disable, -1=auto (default))",
+      "hang_debug:Dump registers when hang is detected (can be slow!)",
+      "modeset:Use kernel modesetting [KMS] (1=on (default), 0=disable)",
+      "num_hw_submissions:The max # of jobs to write into ringbuffer (default 8)",
+      "prefer_mdp5:Select whether MDP5 or DPU driver should be preferred",
+      "psr_enabled:enable PSR for eDP and DP displays",
+      "rd_full:If true, $debugfs/.../rd will snapshot all buffer contents",
+      "separate_gpu_kms:Use separate DRM device for the GPU (0=single DRM device for both GPU and display (default), 1=two DRM devices)",
+      "skip_gpu:Disable GPU driver register (0=enable GPU driver register (default), 1=skip GPU driver register",
+      "snapshot_debugbus:Include debugbus sections in GPU devcoredump (if not fused off)",
+      "vm_log_shift:Length of VM op log"
+    ],
+    "parmtype": [
+      "address_space_size:ullong",
+      "disable_acd:bool",
+      "dpu_use_virtual_planes:bool",
+      "dumpstate:bool",
+      "enable_eviction:bool",
+      "enable_preemption:int",
+      "hang_debug:bool",
+      "modeset:bool",
+      "num_hw_submissions:uint",
+      "prefer_mdp5:bool",
+      "psr_enabled:bool",
+      "rd_full:bool",
+      "separate_gpu_kms:bool",
+      "skip_gpu:bool",
+      "snapshot_debugbus:bool",
+      "vm_log_shift:uint"
+    ],
+    "sha256": "e3a32ef3ad7ee7ccd27cba1852faf394670b02e00f79b44f56348b625de5cfde",
+    "softdep": []
+  },
+  "ocmem.ko": {
+    "alias": [
+      "of:N*T*Cqcom,msm8226-ocmem",
+      "of:N*T*Cqcom,msm8226-ocmemC*",
+      "of:N*T*Cqcom,msm8974-ocmem",
+      "of:N*T*Cqcom,msm8974-ocmemC*"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "ce0c6b3e7600431a1653a16c0900034d6dde0419a9f1d8364e7a00cd5dfea4dc",
+    "softdep": []
+  },
+  "panel-hisense-hlte556n-eink.ko": {
+    "alias": [
+      "of:N*T*Chisense,hlte556n-eink",
+      "of:N*T*Chisense,hlte556n-einkC*"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [
+      "enable:Allow the E Ink panel to be powered and driven (default: no)",
+      "stock_reset:Reset bridge around each panel power session as stock does (default Y)"
+    ],
+    "parmtype": [
+      "enable:bool",
+      "stock_reset:bool"
+    ],
+    "sha256": "d8674d5552f1976262e9f0e788a7513305632607816c4afc1759542df4b3c865",
+    "softdep": []
+  },
+  "pdr_interface.ko": {
+    "alias": [],
+    "depends": [
+      "qcom_pdr_msg,qmi_helpers"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "0f76afabcfb9bf0243fce1af01b96d5dd1d8ff86f82b8089504df829a48f2f65",
+    "softdep": []
+  },
+  "pinctrl-lpass-lpi.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "4f2ee8ee38d2539af03a58e427718983071ccbdd15419221ffac4c9ceef0d077",
+    "softdep": []
+  },
+  "pinctrl-sm6115-lpass-lpi.ko": {
+    "alias": [
+      "of:N*T*Cqcom,sm6115-lpass-lpi-pinctrl",
+      "of:N*T*Cqcom,sm6115-lpass-lpi-pinctrlC*"
+    ],
+    "depends": [
+      "pinctrl-lpass-lpi"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "fe5e69d1c2e615fd06081218b60a5d45a7c697f07d4042859072dacd1d819850",
+    "softdep": []
+  },
+  "pmi632-a9-torch.ko": {
+    "alias": [
+      "of:N*T*Chisense,a9-pmi632-torch",
+      "of:N*T*Chisense,a9-pmi632-torchC*"
+    ],
+    "depends": [
+      "v4l2-async,videodev,mc"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "171d1157c81faae22ff0947d6e58f595b829634a63d2629714c1ef8503baa650",
+    "softdep": []
+  },
+  "pmi632-battery.ko": {
+    "alias": [
+      "of:N*T*Chisense,hlte556n-pmi632-battery",
+      "of:N*T*Chisense,hlte556n-pmi632-batteryC*"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [
+      "event_debug:Log extra USB online and battery status transitions (cable presence is always logged)",
+      "initial_soc:Optional measured starting percentage 0..100; otherwise stock S7 OCV profile seed"
+    ],
+    "parmtype": [
+      "event_debug:bool",
+      "initial_soc:int"
+    ],
+    "sha256": "3a3a775e07d4ea401edd36631a2aeb558d49bf6a743977f6cb193f10d1ae64a6",
+    "softdep": []
+  },
+  "q6adm.ko": {
+    "alias": [
+      "of:N*T*Cqcom,q6adm",
+      "of:N*T*Cqcom,q6admC*"
+    ],
+    "depends": [
+      "apr,q6core,q6afe,snd-q6dsp-common"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "0a3b36d48dce7d9b2a255bc9963e13cc1ad68c32e2576f0dda273c3ff42ca4d2",
+    "softdep": []
+  },
+  "q6afe-clocks.ko": {
+    "alias": [
+      "of:N*T*Cqcom,q6afe-clocks",
+      "of:N*T*Cqcom,q6afe-clocksC*"
+    ],
+    "depends": [
+      "q6afe,snd-q6dsp-common"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "1f10656cbe897b213768f719b1580970242679625870fbf5f766f72c2f44a772",
+    "softdep": []
+  },
+  "q6afe-dai.ko": {
+    "alias": [
+      "of:N*T*Cqcom,q6afe-dais",
+      "of:N*T*Cqcom,q6afe-daisC*"
+    ],
+    "depends": [
+      "q6afe,snd-pcm,snd-q6dsp-common,snd-soc-core"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "3700b40b8eee85aacc14ae4e673567239930758bae4a7715ad5e7cd09cca04f9",
+    "softdep": []
+  },
+  "q6afe.ko": {
+    "alias": [
+      "of:N*T*Cqcom,q6afe",
+      "of:N*T*Cqcom,q6afeC*"
+    ],
+    "depends": [
+      "apr,q6core"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "d5f5a01e4e1f1ab533b0a5f68ec485ab208b9dbc1c9d08cb2550d13545c38133",
+    "softdep": []
+  },
+  "q6asm-dai.ko": {
+    "alias": [
+      "of:N*T*Cqcom,q6asm-dais",
+      "of:N*T*Cqcom,q6asm-daisC*"
+    ],
+    "depends": [
+      "q6asm,snd-pcm,q6routing,snd-soc-core"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "734bdba5d46cac1024f1511ac8b8f03a457dc793bb084079471fac12ae49e41e",
+    "softdep": []
+  },
+  "q6asm.ko": {
+    "alias": [
+      "of:N*T*Cqcom,q6asm",
+      "of:N*T*Cqcom,q6asmC*"
+    ],
+    "depends": [
+      "apr,q6core,snd-q6dsp-common"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "4a8f40a4127e239014224f177aea040564680335fe56223ea085c02e02c0ae9f",
+    "softdep": []
+  },
+  "q6core.ko": {
+    "alias": [
+      "of:N*T*Cqcom,q6core",
+      "of:N*T*Cqcom,q6coreC*"
+    ],
+    "depends": [
+      "apr"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "ab7b47a2ac0ffe7e1b67a28795eb560c96ffba9c425ad00b876d2bbf3d08b1c8",
+    "softdep": []
+  },
+  "q6routing.ko": {
+    "alias": [
+      "of:N*T*Cqcom,q6adm-routing",
+      "of:N*T*Cqcom,q6adm-routingC*"
+    ],
+    "depends": [
+      "q6adm,snd-soc-core"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "909a5bd5daa772aeaa3dff3e66156114f33572048d283a3307032c48dab83c31",
+    "softdep": []
+  },
+  "qcom-camss.ko": {
+    "alias": [
+      "of:N*T*Cqcom,msm8916-camss",
+      "of:N*T*Cqcom,msm8916-camssC*",
+      "of:N*T*Cqcom,msm8939-camss",
+      "of:N*T*Cqcom,msm8939-camssC*",
+      "of:N*T*Cqcom,msm8953-camss",
+      "of:N*T*Cqcom,msm8953-camssC*",
+      "of:N*T*Cqcom,msm8996-camss",
+      "of:N*T*Cqcom,msm8996-camssC*",
+      "of:N*T*Cqcom,qcm2290-camss",
+      "of:N*T*Cqcom,qcm2290-camssC*",
+      "of:N*T*Cqcom,qcs8300-camss",
+      "of:N*T*Cqcom,qcs8300-camssC*",
+      "of:N*T*Cqcom,sa8775p-camss",
+      "of:N*T*Cqcom,sa8775p-camssC*",
+      "of:N*T*Cqcom,sc7280-camss",
+      "of:N*T*Cqcom,sc7280-camssC*",
+      "of:N*T*Cqcom,sc8280xp-camss",
+      "of:N*T*Cqcom,sc8280xp-camssC*",
+      "of:N*T*Cqcom,sdm660-camss",
+      "of:N*T*Cqcom,sdm660-camssC*",
+      "of:N*T*Cqcom,sdm670-camss",
+      "of:N*T*Cqcom,sdm670-camssC*",
+      "of:N*T*Cqcom,sdm845-camss",
+      "of:N*T*Cqcom,sdm845-camssC*",
+      "of:N*T*Cqcom,sm6115-camss",
+      "of:N*T*Cqcom,sm6115-camssC*",
+      "of:N*T*Cqcom,sm6150-camss",
+      "of:N*T*Cqcom,sm6150-camssC*",
+      "of:N*T*Cqcom,sm6350-camss",
+      "of:N*T*Cqcom,sm6350-camssC*",
+      "of:N*T*Cqcom,sm8250-camss",
+      "of:N*T*Cqcom,sm8250-camssC*",
+      "of:N*T*Cqcom,sm8550-camss",
+      "of:N*T*Cqcom,sm8550-camssC*",
+      "of:N*T*Cqcom,sm8650-camss",
+      "of:N*T*Cqcom,sm8650-camssC*",
+      "of:N*T*Cqcom,x1e80100-camss",
+      "of:N*T*Cqcom,x1e80100-camssC*"
+    ],
+    "depends": [
+      "videobuf2-v4l2,videobuf2-dma-sg,videodev,mc,v4l2-async,videobuf2-common,v4l2-fwnode"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "92590444217074f5906236d970771892100fd4630d1c6d4dd207618c344d5185",
+    "softdep": []
+  },
+  "qcom_common.ko": {
+    "alias": [],
+    "depends": [
+      "qcom_glink_smem"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "c538c0be2d7e5f563d8259b1f52887b5c11395f02d5bd7cded69ab8331191281",
+    "softdep": []
+  },
+  "qcom_glink_smem.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "a7d68d138deeaf5689af2080058bb3b3694a5f5d019a54c5a8c6ca993bc8b784",
+    "softdep": []
+  },
+  "qcom_pd_mapper.ko": {
+    "alias": [
+      "auxiliary:qcom_common.pd-mapper"
+    ],
+    "depends": [
+      "qcom_pdr_msg,qmi_helpers"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "604055f9f34ca439ee5d18e3bbe38301c2d2c436ea140e1f2629f760c3d4e18e",
+    "softdep": []
+  },
+  "qcom_pdr_msg.ko": {
+    "alias": [],
+    "depends": [
+      "qmi_helpers"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "4f26a05ebe504354e9ab13185ca7abce3cdb6dfe479a6b4d5c09057e35c70511",
+    "softdep": []
+  },
+  "qcom_pil_info.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "1263d0cf795eec31a53b0a3605b2dcc516c2f799f8d86867adcc0c718d7f2f4c",
+    "softdep": []
+  },
+  "qcom_q6v5.ko": {
+    "alias": [],
+    "depends": [
+      "qcom_sysmon"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "3d97311c041a2efbd6afc72255b84e7b0fb0661f7fac542a2568ccf0562b374c",
+    "softdep": []
+  },
+  "qcom_q6v5_pas.ko": {
+    "alias": [
+      "of:N*T*Cqcom,eliza-adsp-pas",
+      "of:N*T*Cqcom,eliza-adsp-pasC*",
+      "of:N*T*Cqcom,milos-adsp-pas",
+      "of:N*T*Cqcom,milos-adsp-pasC*",
+      "of:N*T*Cqcom,milos-cdsp-pas",
+      "of:N*T*Cqcom,milos-cdsp-pasC*",
+      "of:N*T*Cqcom,milos-mpss-pas",
+      "of:N*T*Cqcom,milos-mpss-pasC*",
+      "of:N*T*Cqcom,milos-wpss-pas",
+      "of:N*T*Cqcom,milos-wpss-pasC*",
+      "of:N*T*Cqcom,msm8226-adsp-pil",
+      "of:N*T*Cqcom,msm8226-adsp-pilC*",
+      "of:N*T*Cqcom,msm8953-adsp-pil",
+      "of:N*T*Cqcom,msm8953-adsp-pilC*",
+      "of:N*T*Cqcom,msm8974-adsp-pil",
+      "of:N*T*Cqcom,msm8974-adsp-pilC*",
+      "of:N*T*Cqcom,msm8996-adsp-pil",
+      "of:N*T*Cqcom,msm8996-adsp-pilC*",
+      "of:N*T*Cqcom,msm8996-slpi-pil",
+      "of:N*T*Cqcom,msm8996-slpi-pilC*",
+      "of:N*T*Cqcom,msm8998-adsp-pas",
+      "of:N*T*Cqcom,msm8998-adsp-pasC*",
+      "of:N*T*Cqcom,msm8998-slpi-pas",
+      "of:N*T*Cqcom,msm8998-slpi-pasC*",
+      "of:N*T*Cqcom,qcs404-adsp-pas",
+      "of:N*T*Cqcom,qcs404-adsp-pasC*",
+      "of:N*T*Cqcom,qcs404-cdsp-pas",
+      "of:N*T*Cqcom,qcs404-cdsp-pasC*",
+      "of:N*T*Cqcom,qcs404-wcss-pas",
+      "of:N*T*Cqcom,qcs404-wcss-pasC*",
+      "of:N*T*Cqcom,sa8775p-adsp-pas",
+      "of:N*T*Cqcom,sa8775p-adsp-pasC*",
+      "of:N*T*Cqcom,sa8775p-cdsp0-pas",
+      "of:N*T*Cqcom,sa8775p-cdsp0-pasC*",
+      "of:N*T*Cqcom,sa8775p-cdsp1-pas",
+      "of:N*T*Cqcom,sa8775p-cdsp1-pasC*",
+      "of:N*T*Cqcom,sa8775p-gpdsp0-pas",
+      "of:N*T*Cqcom,sa8775p-gpdsp0-pasC*",
+      "of:N*T*Cqcom,sa8775p-gpdsp1-pas",
+      "of:N*T*Cqcom,sa8775p-gpdsp1-pasC*",
+      "of:N*T*Cqcom,sar2130p-adsp-pas",
+      "of:N*T*Cqcom,sar2130p-adsp-pasC*",
+      "of:N*T*Cqcom,sc7180-adsp-pas",
+      "of:N*T*Cqcom,sc7180-adsp-pasC*",
+      "of:N*T*Cqcom,sc7180-mpss-pas",
+      "of:N*T*Cqcom,sc7180-mpss-pasC*",
+      "of:N*T*Cqcom,sc7280-adsp-pas",
+      "of:N*T*Cqcom,sc7280-adsp-pasC*",
+      "of:N*T*Cqcom,sc7280-cdsp-pas",
+      "of:N*T*Cqcom,sc7280-cdsp-pasC*",
+      "of:N*T*Cqcom,sc7280-mpss-pas",
+      "of:N*T*Cqcom,sc7280-mpss-pasC*",
+      "of:N*T*Cqcom,sc7280-wpss-pas",
+      "of:N*T*Cqcom,sc7280-wpss-pasC*",
+      "of:N*T*Cqcom,sc8180x-adsp-pas",
+      "of:N*T*Cqcom,sc8180x-adsp-pasC*",
+      "of:N*T*Cqcom,sc8180x-cdsp-pas",
+      "of:N*T*Cqcom,sc8180x-cdsp-pasC*",
+      "of:N*T*Cqcom,sc8180x-mpss-pas",
+      "of:N*T*Cqcom,sc8180x-mpss-pasC*",
+      "of:N*T*Cqcom,sc8280xp-adsp-pas",
+      "of:N*T*Cqcom,sc8280xp-adsp-pasC*",
+      "of:N*T*Cqcom,sc8280xp-nsp0-pas",
+      "of:N*T*Cqcom,sc8280xp-nsp0-pasC*",
+      "of:N*T*Cqcom,sc8280xp-nsp1-pas",
+      "of:N*T*Cqcom,sc8280xp-nsp1-pasC*",
+      "of:N*T*Cqcom,sdm660-adsp-pas",
+      "of:N*T*Cqcom,sdm660-adsp-pasC*",
+      "of:N*T*Cqcom,sdm660-cdsp-pas",
+      "of:N*T*Cqcom,sdm660-cdsp-pasC*",
+      "of:N*T*Cqcom,sdm845-adsp-pas",
+      "of:N*T*Cqcom,sdm845-adsp-pasC*",
+      "of:N*T*Cqcom,sdm845-cdsp-pas",
+      "of:N*T*Cqcom,sdm845-cdsp-pasC*",
+      "of:N*T*Cqcom,sdm845-slpi-pas",
+      "of:N*T*Cqcom,sdm845-slpi-pasC*",
+      "of:N*T*Cqcom,sdx55-mpss-pas",
+      "of:N*T*Cqcom,sdx55-mpss-pasC*",
+      "of:N*T*Cqcom,sdx75-mpss-pas",
+      "of:N*T*Cqcom,sdx75-mpss-pasC*",
+      "of:N*T*Cqcom,shikra-cdsp-pas",
+      "of:N*T*Cqcom,shikra-cdsp-pasC*",
+      "of:N*T*Cqcom,shikra-lpaicp-pas",
+      "of:N*T*Cqcom,shikra-lpaicp-pasC*",
+      "of:N*T*Cqcom,shikra-mpss-pas",
+      "of:N*T*Cqcom,shikra-mpss-pasC*",
+      "of:N*T*Cqcom,sm6115-adsp-pas",
+      "of:N*T*Cqcom,sm6115-adsp-pasC*",
+      "of:N*T*Cqcom,sm6115-cdsp-pas",
+      "of:N*T*Cqcom,sm6115-cdsp-pasC*",
+      "of:N*T*Cqcom,sm6115-mpss-pas",
+      "of:N*T*Cqcom,sm6115-mpss-pasC*",
+      "of:N*T*Cqcom,sm6350-adsp-pas",
+      "of:N*T*Cqcom,sm6350-adsp-pasC*",
+      "of:N*T*Cqcom,sm6350-cdsp-pas",
+      "of:N*T*Cqcom,sm6350-cdsp-pasC*",
+      "of:N*T*Cqcom,sm6350-mpss-pas",
+      "of:N*T*Cqcom,sm6350-mpss-pasC*",
+      "of:N*T*Cqcom,sm6375-adsp-pas",
+      "of:N*T*Cqcom,sm6375-adsp-pasC*",
+      "of:N*T*Cqcom,sm6375-cdsp-pas",
+      "of:N*T*Cqcom,sm6375-cdsp-pasC*",
+      "of:N*T*Cqcom,sm6375-mpss-pas",
+      "of:N*T*Cqcom,sm6375-mpss-pasC*",
+      "of:N*T*Cqcom,sm8150-adsp-pas",
+      "of:N*T*Cqcom,sm8150-adsp-pasC*",
+      "of:N*T*Cqcom,sm8150-cdsp-pas",
+      "of:N*T*Cqcom,sm8150-cdsp-pasC*",
+      "of:N*T*Cqcom,sm8150-mpss-pas",
+      "of:N*T*Cqcom,sm8150-mpss-pasC*",
+      "of:N*T*Cqcom,sm8150-slpi-pas",
+      "of:N*T*Cqcom,sm8150-slpi-pasC*",
+      "of:N*T*Cqcom,sm8250-adsp-pas",
+      "of:N*T*Cqcom,sm8250-adsp-pasC*",
+      "of:N*T*Cqcom,sm8250-cdsp-pas",
+      "of:N*T*Cqcom,sm8250-cdsp-pasC*",
+      "of:N*T*Cqcom,sm8250-slpi-pas",
+      "of:N*T*Cqcom,sm8250-slpi-pasC*",
+      "of:N*T*Cqcom,sm8350-adsp-pas",
+      "of:N*T*Cqcom,sm8350-adsp-pasC*",
+      "of:N*T*Cqcom,sm8350-cdsp-pas",
+      "of:N*T*Cqcom,sm8350-cdsp-pasC*",
+      "of:N*T*Cqcom,sm8350-mpss-pas",
+      "of:N*T*Cqcom,sm8350-mpss-pasC*",
+      "of:N*T*Cqcom,sm8350-slpi-pas",
+      "of:N*T*Cqcom,sm8350-slpi-pasC*",
+      "of:N*T*Cqcom,sm8450-adsp-pas",
+      "of:N*T*Cqcom,sm8450-adsp-pasC*",
+      "of:N*T*Cqcom,sm8450-cdsp-pas",
+      "of:N*T*Cqcom,sm8450-cdsp-pasC*",
+      "of:N*T*Cqcom,sm8450-mpss-pas",
+      "of:N*T*Cqcom,sm8450-mpss-pasC*",
+      "of:N*T*Cqcom,sm8450-slpi-pas",
+      "of:N*T*Cqcom,sm8450-slpi-pasC*",
+      "of:N*T*Cqcom,sm8550-adsp-pas",
+      "of:N*T*Cqcom,sm8550-adsp-pasC*",
+      "of:N*T*Cqcom,sm8550-cdsp-pas",
+      "of:N*T*Cqcom,sm8550-cdsp-pasC*",
+      "of:N*T*Cqcom,sm8550-mpss-pas",
+      "of:N*T*Cqcom,sm8550-mpss-pasC*",
+      "of:N*T*Cqcom,sm8650-adsp-pas",
+      "of:N*T*Cqcom,sm8650-adsp-pasC*",
+      "of:N*T*Cqcom,sm8650-cdsp-pas",
+      "of:N*T*Cqcom,sm8650-cdsp-pasC*",
+      "of:N*T*Cqcom,sm8650-mpss-pas",
+      "of:N*T*Cqcom,sm8650-mpss-pasC*",
+      "of:N*T*Cqcom,sm8750-mpss-pas",
+      "of:N*T*Cqcom,sm8750-mpss-pasC*",
+      "of:N*T*Cqcom,x1e80100-adsp-pas",
+      "of:N*T*Cqcom,x1e80100-adsp-pasC*",
+      "of:N*T*Cqcom,x1e80100-cdsp-pas",
+      "of:N*T*Cqcom,x1e80100-cdsp-pasC*"
+    ],
+    "depends": [
+      "qcom_common,qcom_q6v5,mdt_loader,qcom_sysmon,qcom_pil_info"
+    ],
+    "firmware": [],
+    "parm": [
+      "a9_adsp_manual_start:Disable ADSP auto-boot/recovery/coredump on Hisense A9 for manual bring-up"
+    ],
+    "parmtype": [
+      "a9_adsp_manual_start:bool"
+    ],
+    "sha256": "73bde8da6404ac480576d09412126719bbfbca049be5cab0b7576e08db4b0c5b",
+    "softdep": []
+  },
+  "qcom_sysmon.ko": {
+    "alias": [],
+    "depends": [
+      "qmi_helpers"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "b4382fd630313bc422840b2db7b396a7c0fd5e4b4cdd7f18e65685912bdcceca",
+    "softdep": []
+  },
+  "qmi_helpers.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "32f8eb0d808b5432c4afb51e7c02075e1a68b97848a1f5861ea48cf789fa4e4c",
+    "softdep": []
+  },
+  "qrtr-smd.ko": {
+    "alias": [
+      "rpmsg:IPCRTR"
+    ],
+    "depends": [
+      "qrtr"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "e9b610c455a641dfdee1f69318c1a0d5e20c6bb2c96981a864a812ef8817796b",
+    "softdep": []
+  },
+  "qrtr.ko": {
+    "alias": [
+      "net-pf-42"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "555f4df83f4dc91a9a96ffc122ca7769b931d161a1ebf52f42a11957e764b52b",
+    "softdep": []
+  },
+  "regmap-sdw.ko": {
+    "alias": [],
+    "depends": [
+      "soundwire-bus"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "5e2b54023a31c1c920e25fd47ae89bcade1fce2885b134f521c0b68f4404a374",
+    "softdep": []
+  },
+  "rmnet.ko": {
+    "alias": [
+      "rtnl-link-rmnet"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "44fd1171bd498a3a5a8fc0c8549a163c284afe000cddab02d0efd57d99a88a57",
+    "softdep": []
+  },
+  "rmtfs_mem.ko": {
+    "alias": [
+      "of:N*T*Cqcom,rmtfs-mem",
+      "of:N*T*Cqcom,rmtfs-memC*"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "880545d06430a713e0ae0c575b01603d7b10128f2de77ab2b4456b8d0d91f9b7",
+    "softdep": []
+  },
+  "s5k3l6-a9.ko": {
+    "alias": [
+      "of:N*T*Csamsung,s5k3l6",
+      "of:N*T*Csamsung,s5k3l6C*"
+    ],
+    "depends": [
+      "v4l2-async,videodev,v4l2-cci,v4l2-fwnode,mc"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "e06379a6d431f9d213261532f55bfab434e8e403952a29788b663ac7124c760f",
+    "softdep": []
+  },
+  "slimbus.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "1e046909dc85938b08917525eb1b7ec65a51fe6f1269d5b23f9f0f69a147c415",
+    "softdep": []
+  },
+  "snd-compress.ko": {
+    "alias": [],
+    "depends": [
+      "snd-pcm,snd"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "f18d2698be70b76ec967da265a82581f0bea4052c1715bdabe755b51d8a365ca",
+    "softdep": []
+  },
+  "snd-pcm-dmaengine.ko": {
+    "alias": [],
+    "depends": [
+      "snd-pcm"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "424aff8f8f841cc233b0edb97264d2836ba255d5566b8ecd4ab6c8290115e6f0",
+    "softdep": []
+  },
+  "snd-pcm.ko": {
+    "alias": [],
+    "depends": [
+      "snd,snd-timer"
+    ],
+    "firmware": [],
+    "parm": [
+      "max_alloc_per_card:Max total allocation bytes per card.",
+      "maximum_substreams:Maximum substreams with preallocated DMA memory.",
+      "preallocate_dma:Preallocate DMA memory when the PCM devices are initialized."
+    ],
+    "parmtype": [
+      "max_alloc_per_card:ulong",
+      "maximum_substreams:int",
+      "preallocate_dma:int"
+    ],
+    "sha256": "e2c1bad5784a8497e416f244fbb54c5b8977f8d34737f4cae8f959fbb0b75974",
+    "softdep": []
+  },
+  "snd-q6dsp-common.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "381724a6863da444974387e5e06b6c5fdc6729777da63643ace8c32b6398cdbf",
+    "softdep": []
+  },
+  "snd-soc-a9-audio.ko": {
+    "alias": [
+      "of:N*T*Chisense,a9-audio-card",
+      "of:N*T*Chisense,a9-audio-cardC*"
+    ],
+    "depends": [
+      "snd-soc-core,snd-soc-qcom-sdw,snd-soc-qcom-common,snd-pcm"
+    ],
+    "firmware": [],
+    "parm": [
+      "lpass_clock_hold:Hold LPASS macro clock votes at card bind (idle power cost; default off)"
+    ],
+    "parmtype": [
+      "lpass_clock_hold:bool"
+    ],
+    "sha256": "8a52016d04b563b627f6dedab98d4568c09023afa60ed397d8ac86efc59bf7cc",
+    "softdep": []
+  },
+  "snd-soc-a9-aw87519.ko": {
+    "alias": [
+      "of:N*T*Chisense,a9-aw87519",
+      "of:N*T*Chisense,a9-aw87519C*"
+    ],
+    "depends": [
+      "snd-soc-core"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "b18542a7324ab29c4d19570a9a087c1649a3426857d14d4c6b89ea4f2969a499",
+    "softdep": []
+  },
+  "snd-soc-core.ko": {
+    "alias": [
+      "platform:soc-audio"
+    ],
+    "depends": [
+      "snd-pcm,snd,snd-pcm-dmaengine,snd-compress"
+    ],
+    "firmware": [],
+    "parm": [
+      "pmdown_time:DAPM stream powerdown time (msecs)",
+      "prealloc_buffer_size_kbytes:Preallocate DMA buffer size (KB)."
+    ],
+    "parmtype": [
+      "pmdown_time:int",
+      "prealloc_buffer_size_kbytes:uint"
+    ],
+    "sha256": "e2ef9e52051e71d3635fb7fb1f3de885d6d8a1b9bb7b339b33007b0775289d03",
+    "softdep": []
+  },
+  "snd-soc-es9218-a9.ko": {
+    "alias": [
+      "i2c:a9-es9218",
+      "of:N*T*Chisense,a9-es9218",
+      "of:N*T*Chisense,a9-es9218C*"
+    ],
+    "depends": [
+      "snd-soc-core,snd,snd-pcm"
+    ],
+    "firmware": [],
+    "parm": [
+      "bringup:allow the root-only selftest attribute (attended bring-up only)"
+    ],
+    "parmtype": [
+      "bringup:bool"
+    ],
+    "sha256": "aa66789cce2c261e052a66843d7d18a17f89cf7f218441f18c6374d7209077f6",
+    "softdep": []
+  },
+  "snd-soc-lpass-macro-common.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "508022513dbd739adf4a72ab042f61276e25b458dfeac0be49073af21e51f6ee",
+    "softdep": []
+  },
+  "snd-soc-lpass-rx-macro.ko": {
+    "alias": [
+      "of:N*T*Cqcom,sc7280-lpass-rx-macro",
+      "of:N*T*Cqcom,sc7280-lpass-rx-macroC*",
+      "of:N*T*Cqcom,sc8280xp-lpass-rx-macro",
+      "of:N*T*Cqcom,sc8280xp-lpass-rx-macroC*",
+      "of:N*T*Cqcom,sm6115-lpass-rx-macro",
+      "of:N*T*Cqcom,sm6115-lpass-rx-macroC*",
+      "of:N*T*Cqcom,sm8250-lpass-rx-macro",
+      "of:N*T*Cqcom,sm8250-lpass-rx-macroC*",
+      "of:N*T*Cqcom,sm8450-lpass-rx-macro",
+      "of:N*T*Cqcom,sm8450-lpass-rx-macroC*",
+      "of:N*T*Cqcom,sm8550-lpass-rx-macro",
+      "of:N*T*Cqcom,sm8550-lpass-rx-macroC*"
+    ],
+    "depends": [
+      "snd-soc-core,snd-soc-lpass-macro-common,snd-pcm"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "0c24cdb1320621b9cd0d00a793a40d90d7bce290539bce2737047658f9112819",
+    "softdep": []
+  },
+  "snd-soc-lpass-tx-macro.ko": {
+    "alias": [
+      "of:N*T*Cqcom,sc7280-lpass-tx-macro",
+      "of:N*T*Cqcom,sc7280-lpass-tx-macroC*",
+      "of:N*T*Cqcom,sc8280xp-lpass-tx-macro",
+      "of:N*T*Cqcom,sc8280xp-lpass-tx-macroC*",
+      "of:N*T*Cqcom,sm6115-lpass-tx-macro",
+      "of:N*T*Cqcom,sm6115-lpass-tx-macroC*",
+      "of:N*T*Cqcom,sm8250-lpass-tx-macro",
+      "of:N*T*Cqcom,sm8250-lpass-tx-macroC*",
+      "of:N*T*Cqcom,sm8450-lpass-tx-macro",
+      "of:N*T*Cqcom,sm8450-lpass-tx-macroC*",
+      "of:N*T*Cqcom,sm8550-lpass-tx-macro",
+      "of:N*T*Cqcom,sm8550-lpass-tx-macroC*"
+    ],
+    "depends": [
+      "snd-soc-core,snd-soc-lpass-macro-common"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "876dd43286debbfaa242f80042afacc594f8807cba2e94706cdf63f135b2ea12",
+    "softdep": []
+  },
+  "snd-soc-lpass-va-macro.ko": {
+    "alias": [
+      "of:N*T*Cqcom,sc7280-lpass-va-macro",
+      "of:N*T*Cqcom,sc7280-lpass-va-macroC*",
+      "of:N*T*Cqcom,sc8280xp-lpass-va-macro",
+      "of:N*T*Cqcom,sc8280xp-lpass-va-macroC*",
+      "of:N*T*Cqcom,sm6115-lpass-va-macro",
+      "of:N*T*Cqcom,sm6115-lpass-va-macroC*",
+      "of:N*T*Cqcom,sm8250-lpass-va-macro",
+      "of:N*T*Cqcom,sm8250-lpass-va-macroC*",
+      "of:N*T*Cqcom,sm8450-lpass-va-macro",
+      "of:N*T*Cqcom,sm8450-lpass-va-macroC*",
+      "of:N*T*Cqcom,sm8550-lpass-va-macro",
+      "of:N*T*Cqcom,sm8550-lpass-va-macroC*"
+    ],
+    "depends": [
+      "snd-soc-core,snd-soc-lpass-macro-common"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "7f4617f51cb3b335516001b074bb3c4338ca822e3d204f4e4f249ae3d75c227d",
+    "softdep": []
+  },
+  "snd-soc-qcom-common.ko": {
+    "alias": [],
+    "depends": [
+      "snd-soc-core,snd"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "fd71e63d5d1e7ea07afd239022fd177904b5341d63835c12e96389020e259910",
+    "softdep": []
+  },
+  "snd-soc-qcom-sdw.ko": {
+    "alias": [],
+    "depends": [
+      "soundwire-bus,snd-soc-core"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "acd5063e64dfba49b218d9429edace118e16a3b9a84dce88d335e7c735484738",
+    "softdep": []
+  },
+  "snd-soc-sm8250.ko": {
+    "alias": [
+      "of:N*T*Cfairphone,fp4-sndcard",
+      "of:N*T*Cfairphone,fp4-sndcardC*",
+      "of:N*T*Cfairphone,fp5-sndcard",
+      "of:N*T*Cfairphone,fp5-sndcardC*",
+      "of:N*T*Cqcom,qrb2210-sndcard",
+      "of:N*T*Cqcom,qrb2210-sndcardC*",
+      "of:N*T*Cqcom,qrb4210-rb2-sndcard",
+      "of:N*T*Cqcom,qrb4210-rb2-sndcardC*",
+      "of:N*T*Cqcom,qrb5165-rb5-sndcard",
+      "of:N*T*Cqcom,qrb5165-rb5-sndcardC*",
+      "of:N*T*Cqcom,sm8250-sndcard",
+      "of:N*T*Cqcom,sm8250-sndcardC*"
+    ],
+    "depends": [
+      "snd-soc-qcom-sdw,snd-soc-qcom-common,snd-soc-core"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "28ee6e18a5f614847503a43884623a51d52d73f12b3aa3e3a778b4ac19ad76e1",
+    "softdep": []
+  },
+  "snd-soc-wcd-classh.ko": {
+    "alias": [],
+    "depends": [
+      "snd-soc-core"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "b8c362e06d7965dc1ce38682b18e862ff3d2bf16cadf706a18eebaf28d7fe6f4",
+    "softdep": []
+  },
+  "snd-soc-wcd-common.ko": {
+    "alias": [],
+    "depends": [
+      "soundwire-bus"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "49d3ed9e9826a4227f8c8cb327baf7dfc1f94056bea5916f93cf630d03d601f5",
+    "softdep": []
+  },
+  "snd-soc-wcd-mbhc.ko": {
+    "alias": [],
+    "depends": [
+      "snd-soc-core"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "7cc67d01818767e0436be87ba1f40915bdec3cb73a56787dbeabeae1b2762edb",
+    "softdep": []
+  },
+  "snd-soc-wcd937x-sdw.ko": {
+    "alias": [
+      "sdw:m0217p010Av*c*"
+    ],
+    "depends": [
+      "snd-soc-wcd-common,regmap-sdw,soundwire-bus"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "c4a1c47897faf40011e01db22e01095876794b01d43d7d41ae246eada2427376",
+    "softdep": []
+  },
+  "snd-soc-wcd937x.ko": {
+    "alias": [
+      "of:N*T*Chisense,a9-wcd937x",
+      "of:N*T*Chisense,a9-wcd937xC*",
+      "of:N*T*Cqcom,wcd9370-codec",
+      "of:N*T*Cqcom,wcd9370-codecC*",
+      "of:N*T*Cqcom,wcd9375-codec",
+      "of:N*T*Cqcom,wcd9375-codecC*"
+    ],
+    "depends": [
+      "snd-soc-core,snd-soc-wcd-common,snd-soc-wcd-mbhc,soundwire-bus,snd-soc-wcd-classh,snd-soc-wcd937x-sdw"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "a43556fa82fd992ba76243ecceb5359cb4c9aca2be3e9e5c9cd9c53a51c6f2a4",
+    "softdep": []
+  },
+  "snd-timer.ko": {
+    "alias": [
+      "char-major-116-33",
+      "devname:snd/timer"
+    ],
+    "depends": [
+      "snd"
+    ],
+    "firmware": [],
+    "parm": [
+      "timer_limit:Maximum global timers in system.",
+      "timer_tstamp_monotonic:Use posix monotonic clock source for timestamps (default)."
+    ],
+    "parmtype": [
+      "timer_limit:int",
+      "timer_tstamp_monotonic:int"
+    ],
+    "sha256": "96bcd78082b2134938fdab985be937045b4e02f2e57c51cee698a50b26f76a27",
+    "softdep": []
+  },
+  "snd.ko": {
+    "alias": [
+      "char-major-116-*"
+    ],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [
+      "cards_limit:Count of auto-loadable soundcards.",
+      "major:Major # for sound driver.",
+      "max_user_ctl_alloc_size:Max allocation size for user controls",
+      "slots:Module names assigned to the slots."
+    ],
+    "parmtype": [
+      "cards_limit:int",
+      "major:int",
+      "max_user_ctl_alloc_size:int",
+      "slots:array of charp"
+    ],
+    "sha256": "4bfb38d9c9cf250de32dea4fffe70eef40745fae956a837410f19a47cea86d20",
+    "softdep": []
+  },
+  "soundwire-bus.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "9d5b765631f37a422313ee83d3bc08c84e7b3deb5c436d968617b3474390e95e",
+    "softdep": []
+  },
+  "soundwire-qcom.ko": {
+    "alias": [
+      "of:N*T*Chisense,a9-audio-soundwire",
+      "of:N*T*Chisense,a9-audio-soundwireC*",
+      "of:N*T*Cqcom,soundwire-v1.3.0",
+      "of:N*T*Cqcom,soundwire-v1.3.0C*",
+      "of:N*T*Cqcom,soundwire-v1.5.1",
+      "of:N*T*Cqcom,soundwire-v1.5.1C*",
+      "of:N*T*Cqcom,soundwire-v1.6.0",
+      "of:N*T*Cqcom,soundwire-v1.6.0C*",
+      "of:N*T*Cqcom,soundwire-v1.7.0",
+      "of:N*T*Cqcom,soundwire-v1.7.0C*",
+      "of:N*T*Cqcom,soundwire-v2.0.0",
+      "of:N*T*Cqcom,soundwire-v2.0.0C*",
+      "of:N*T*Cqcom,soundwire-v3.1.0",
+      "of:N*T*Cqcom,soundwire-v3.1.0C*"
+    ],
+    "depends": [
+      "soundwire-bus,slimbus,snd-soc-core"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "0f5a390c71dafd892da353a10a8b199f5f7855149ed46231c761ce89cda2cf4d",
+    "softdep": []
+  },
+  "tc358767.ko": {
+    "alias": [
+      "i2c:tc358767",
+      "of:N*T*Ctoshiba,tc358767",
+      "of:N*T*Ctoshiba,tc358767C*"
+    ],
+    "depends": [
+      "drm_display_helper,panel-hisense-hlte556n-eink"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [
+      "test:bool"
+    ],
+    "sha256": "28b859d6aa504d6bab71e72764de92721720b0fe027d6b7ebd0d1ae52c824ebc",
+    "softdep": []
+  },
+  "ubwc_config.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "b238375160658e501dd7c2cdec25df21e68830ec1b40e7daec108aaf620ac712",
+    "softdep": []
+  },
+  "v4l2-async.ko": {
+    "alias": [],
+    "depends": [
+      "videodev,mc"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "3f11fe68b3c9ad1094e12def0ebb18771460649c36621726486211a8ff1d6884",
+    "softdep": []
+  },
+  "v4l2-cci.ko": {
+    "alias": [],
+    "depends": [
+      ""
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "10bfdac0ce075a82551d008ae7d331230a70f592c008e1327bf82e12dbf1ffab",
+    "softdep": []
+  },
+  "v4l2-fwnode.ko": {
+    "alias": [],
+    "depends": [
+      "v4l2-async,videodev"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "f67f3708ee88989bef141a5c4aae48b4e5115f0eb88668e6044baa3066978984",
+    "softdep": []
+  },
+  "v4l2-mem2mem.ko": {
+    "alias": [],
+    "depends": [
+      "videobuf2-common,mc,videodev,videobuf2-v4l2"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [
+      "debug:bool"
+    ],
+    "sha256": "94cd1176476434ff40986b72ea9c31386e916b10794179968dae9f9a7e63c5c0",
+    "softdep": []
+  },
+  "venus-core.ko": {
+    "alias": [
+      "of:N*T*Cqcom,msm8916-venus",
+      "of:N*T*Cqcom,msm8916-venusC*",
+      "of:N*T*Cqcom,msm8939-venus",
+      "of:N*T*Cqcom,msm8939-venusC*",
+      "of:N*T*Cqcom,msm8996-venus",
+      "of:N*T*Cqcom,msm8996-venusC*",
+      "of:N*T*Cqcom,msm8998-venus",
+      "of:N*T*Cqcom,msm8998-venusC*",
+      "of:N*T*Cqcom,qcm2290-venus",
+      "of:N*T*Cqcom,qcm2290-venusC*",
+      "of:N*T*Cqcom,sc7180-venus",
+      "of:N*T*Cqcom,sc7180-venusC*",
+      "of:N*T*Cqcom,sc7280-venus",
+      "of:N*T*Cqcom,sc7280-venusC*",
+      "of:N*T*Cqcom,sdm660-venus",
+      "of:N*T*Cqcom,sdm660-venusC*",
+      "of:N*T*Cqcom,sdm845-venus",
+      "of:N*T*Cqcom,sdm845-venus-v2",
+      "of:N*T*Cqcom,sdm845-venus-v2C*",
+      "of:N*T*Cqcom,sdm845-venusC*",
+      "of:N*T*Cqcom,sm6115-venus",
+      "of:N*T*Cqcom,sm6115-venusC*",
+      "of:N*T*Cqcom,sm8250-venus",
+      "of:N*T*Cqcom,sm8250-venusC*"
+    ],
+    "depends": [
+      "videodev,v4l2-mem2mem,videobuf2-common,mdt_loader"
+    ],
+    "firmware": [],
+    "parm": [
+      "a9_stock_hvenc:Stock SM6115 encoder internal buffers (load-time opt-in)"
+    ],
+    "parmtype": [
+      "a9_stock_hvenc:bool"
+    ],
+    "sha256": "6c9873aef1414f93fd38fea4b4d66652c98cc0ee81b748f67aef3b903499e527",
+    "softdep": []
+  },
+  "venus-dec.ko": {
+    "alias": [
+      "of:N*T*Cvenus-decoder",
+      "of:N*T*Cvenus-decoderC*"
+    ],
+    "depends": [
+      "v4l2-mem2mem,videobuf2-v4l2,venus-core,videodev,videobuf2-dma-contig,videobuf2-common"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "9f12e29e9593bb1ae5760b5f605fb180f41a7558d142f9056fe79a84d31a4040",
+    "softdep": []
+  },
+  "venus-enc.ko": {
+    "alias": [
+      "of:N*T*Cvenus-encoder",
+      "of:N*T*Cvenus-encoderC*"
+    ],
+    "depends": [
+      "v4l2-mem2mem,videobuf2-v4l2,venus-core,videodev,videobuf2-dma-contig,videobuf2-common"
+    ],
+    "firmware": [],
+    "parm": [
+      "a9_bidir_buffers:SM6115 encoder: map vb2 buffers bidirectionally like stock (default off)",
+      "a9_mapped_eos:Use mapped EOS on SM6115 FW 6.0.39 (new instances)",
+      "a9_output_size:Send stock output size on SM6115 FW 6.0.39 (new instances)",
+      "a9_stock_work_mode:Use stock AVC/HEVC RC work mode on SM6115 FW 6.0.39 (new instances)"
+    ],
+    "parmtype": [
+      "a9_bidir_buffers:bool",
+      "a9_mapped_eos:bool",
+      "a9_output_size:bool",
+      "a9_stock_work_mode:bool"
+    ],
+    "sha256": "bb5d235a8be749ce4ac62674b16b7229056e9223e622f310318d6b01f31c6524",
+    "softdep": []
+  },
+  "videobuf2-common.ko": {
+    "alias": [],
+    "depends": [
+      "mc"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [
+      "debug:int"
+    ],
+    "sha256": "e7e572f638d5925ec98fa315e1944c0c728d17a88b7b40976e4b99df6010e9c4",
+    "softdep": []
+  },
+  "videobuf2-dma-contig.ko": {
+    "alias": [],
+    "depends": [
+      "videobuf2-memops,videobuf2-common"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "2e0b3c9bb0823dae72ac795767833aab4af5700c72092efd9616a3d6856f1204",
+    "softdep": []
+  },
+  "videobuf2-dma-sg.ko": {
+    "alias": [],
+    "depends": [
+      "videobuf2-memops,videobuf2-common"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [
+      "debug:int"
+    ],
+    "sha256": "32192bd4343fe07d3606450c9148f3ed677bc78d7b8ead728574e5bae393278d",
+    "softdep": []
+  },
+  "videobuf2-memops.ko": {
+    "alias": [],
+    "depends": [
+      "videobuf2-common"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "4d6e5386c6e4251ef55c1ad6039a94d580ff25cde522f168e15bdf425c641781",
+    "softdep": []
+  },
+  "videobuf2-v4l2.ko": {
+    "alias": [],
+    "depends": [
+      "videobuf2-common,videodev,mc"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [
+      "debug:int"
+    ],
+    "sha256": "6e215fc6ad0315ae1054a862cfa5e02475f8fb64e1447c274400415b77f613b1",
+    "softdep": []
+  },
+  "videodev.ko": {
+    "alias": [
+      "char-major-81-*"
+    ],
+    "depends": [
+      "mc"
+    ],
+    "firmware": [],
+    "parm": [],
+    "parmtype": [],
+    "sha256": "2a3124bf77246629549f192a52b86841ad43840a55f65ff336a43d9a53590e0f",
+    "softdep": []
+  }
+}

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+service vendor.graphics.allocator /vendor/bin/hw/android.hardware.graphics.allocator-service.minigbm
+    seclabel u:r:hal_graphics_allocator_default:s0
+    class hal animation
+    user system
+    group graphics drmrpc
+    capabilities SYS_NICE
+    task_profiles ServiceCapacityLow
+    setenv LD_LIBRARY_PATH /vendor/lib64/a9-gralloc:/vendor/lib64

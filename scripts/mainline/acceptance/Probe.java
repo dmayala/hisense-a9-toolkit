@@ -484,8 +484,10 @@ public final class Probe extends Activity {
         final CameraDevice device;
         final MediaCodec encoder;
         final CountDownLatch closed;
+        final CountDownLatch ready = new CountDownLatch(1);
         volatile int phase;
         volatile boolean failed;
+        volatile boolean idle;
         RecordingStop(CameraCaptureSession session, CameraDevice device,
                       MediaCodec encoder, CountDownLatch closed) {
             super("camera-record-stop"); setDaemon(true);
@@ -496,6 +498,13 @@ public final class Probe extends Activity {
             phase = 1;
             try { if (session != null) session.stopRepeating(); }
             catch (Exception error) { failed = true; }
+            // Let the final repeating requests return their Surface buffers
+            // before disconnecting. The caller keeps draining codec output.
+            // Only this stop's onReady callback may satisfy the barrier.
+            phase = 6;
+            try { idle = session == null || ready.await(3, TimeUnit.SECONDS); }
+            catch (InterruptedException error) { Thread.currentThread().interrupt(); }
+            if (!idle) failed = true;
             phase = 2;
             try { if (session != null) session.close(); }
             catch (Exception error) { failed = true; }
@@ -551,6 +560,7 @@ public final class Probe extends Activity {
         CameraDevice[] device = new CameraDevice[1]; CameraCaptureSession[] session = new CameraCaptureSession[1];
         final long[] counters = new long[3]; // frames, AF focused lock, torch FIRED
         CountDownLatch opened = new CountDownLatch(1), configured = new CountDownLatch(1), closed = new CountDownLatch(1);
+        final RecordingStop[] stopCallback = new RecordingStop[1];
         RecordingStop stopping = null;
         try {
             // Video only: no audio track or shutter sound.
@@ -574,6 +584,11 @@ public final class Probe extends Activity {
             device[0].createCaptureSession(Collections.singletonList(surface), new CameraCaptureSession.StateCallback() {
                 public void onConfigured(CameraCaptureSession s) { session[0] = s; configured.countDown(); }
                 public void onConfigureFailed(CameraCaptureSession s) { configured.countDown(); }
+                public void onReady(CameraCaptureSession s) {
+                    synchronized (stopCallback) {
+                        if (stopCallback[0] != null) stopCallback[0].ready.countDown();
+                    }
+                }
             }, h);
             if (!configured.await(15, TimeUnit.SECONDS) || session[0] == null) throw new IOException();
             CaptureRequest.Builder req = device[0].createCaptureRequest(CameraDevice.TEMPLATE_RECORD);
@@ -606,6 +621,7 @@ public final class Probe extends Activity {
                 }
                 if (!sentEos && elapsed >= 12100) {
                     stopping = new RecordingStop(session[0], device[0], encoder, closed);
+                    synchronized (stopCallback) { stopCallback[0] = stopping; }
                     session[0] = null; device[0] = null; sentEos = true;
                     put("camera_stage", 4); put("video_phase", 2); saveResult();
                     stopping.start();
@@ -651,6 +667,7 @@ public final class Probe extends Activity {
         } finally {
             if (stopping == null && device[0] != null) {
                 stopping = new RecordingStop(session[0], device[0], null, closed);
+                synchronized (stopCallback) { stopCallback[0] = stopping; }
                 session[0] = null; device[0] = null; stopping.start();
             }
             try { if (encoderStarted) encoder.stop(); }
@@ -659,6 +676,7 @@ public final class Probe extends Activity {
                 if (stopping != null) {
                     stopping.join(3500);
                     put("camera_stop_phase", stopping.phase); put("camera_stop_error", stopping.failed ? 1 : 0);
+                    put("camera_stop_idle", stopping.idle ? 1 : 0);
                     put("camera_stop_timeout", stopping.isAlive() ? 1 : 0);
                 }
                 try { if (muxerStarted) muxer.stop(); }

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "status": "source-ready; native build/output acceptance pending",
+  "stage_directory": "device/hisense/hlte556n/rc1m-batch2/project-resources",
+  "targets": [
+    "a9_batch2_prefs",
+    "A9Jack",
+    "A9Wifi"
+  ],
+  "outputs": [
+    {
+      "path": "vendor/etc/a9-aod/prefs.jar",
+      "module": "a9_batch2_prefs",
+      "source_module": "a9_batch2_prefs_code",
+      "output": "target/product/generic_arm64/vendor/etc/a9-aod/prefs.jar",
+      "format": "DEX JAR; classes.dex, entry point a9.aod.Preferences",
+      "predicted_metadata": "soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/project-resources/a9_batch2_prefs/android_arm64_armv8-a/meta_lic",
+      "predicted_built_output": "soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/project-resources/a9_batch2_prefs/android_arm64_armv8-a/prefs.jar"
+    },
+    {
+      "path": "vendor/overlay/A9Jack.apk",
+      "module": "A9Jack",
+      "output": "target/product/generic_arm64/vendor/overlay/A9Jack.apk",
+      "format": "resource-only APK",
+      "predicted_metadata": "soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/project-resources/A9Jack/android_common/meta_lic",
+      "predicted_built_output": "soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/project-resources/A9Jack/android_common/signed/A9Jack.apk"
+    },
+    {
+      "path": "vendor/overlay/A9Wifi.apk",
+      "module": "A9Wifi",
+      "output": "target/product/generic_arm64/vendor/overlay/A9Wifi.apk",
+      "format": "resource-only APK",
+      "predicted_metadata": "soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/project-resources/A9Wifi/android_common/meta_lic",
+      "predicted_built_output": "soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/project-resources/A9Wifi/android_common/signed/A9Wifi.apk"
+    }
+  ],
+  "public_certificate": {
+    "project": "build/make",
+    "revision": "90d006387398ae6899145e6531a304500cfa0f70",
+    "certificate": "target/product/security/testkey",
+    "pem_sha256": "a4384ba815b9499a5ce349b4e33c1755278873fe2eac150a068823f526e6dbde",
+    "der_sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+    "policy": "scripts/los24/rebuild/manifest.json product.signing; producer-catalog.json project producer constraints",
+    "required_default_certificate_directory": "build/make/target/product/security"
+  },
+  "native_executed": false,
+  "license_modules": [
+    "a9_batch2_resources_license"
+  ],
+  "coordinator_obligations": [
+    "Stage after batch1 build terminal and under existing LOS lock; do not edit active sources or moving outputs",
+    "Add three targets to unified native invocation; do not run one invocation per output",
+    "Collect generated module/output/license associations from the completed selected output directory",
+    "Validate DEX JAR main method and behavior; verify resource targets, priority, bool values, public signer and vendor-policy idmaps",
+    "Treat output byte changes from pinned compiler/SDK and public certificate as expected, never claim old hashes reproduced",
+    "Collect full native meta_lic/textnotice/listshare closure before distribution acceptance"
+  ],
+  "internal_java_output": {
+    "module": "a9_batch2_prefs_code",
+    "predicted_built_output": "soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/project-resources/a9_batch2_prefs_code/android_common/dex/a9_batch2_prefs_code.jar",
+    "predicted_metadata": "soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/project-resources/a9_batch2_prefs_code/android_common/meta_lic"
+  },
+  "prediction_limit": "Paths are predicted from pinned Soong constructors, not acceptance evidence. Bind actual module-info/Soong metadata after m; reject missing or ambiguous outputs. No .so outputs in this resource batch."
+}

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /* Asynchronous ramdisk logger, spawned before Android first-stage init.
- * Writes only to the existing ext4 PARTNAME=kdebuginfo filesystem. Only mainline/ logs are pruned. Never formats or writes raw blocks.
+ * Writes only to the existing ext4 PARTNAME=kdebuginfo filesystem. Only LOGDIR/ logs are pruned. Never formats or writes raw blocks.
  */
 #define _GNU_SOURCE
 #include <dirent.h>
@@ -30,37 +30,54 @@
 #define STORE BASE "/kdebuginfo"
 #define SYS BASE "/sys"
 #define RECEIPT BASE "/receipt"
+#ifndef LOGDIR
 #define LOGDIR "mainline"
+#endif
 #define KMSG_BUDGET (3U * 1024 * 1024)
 #define DISK_RESERVE (21ULL * 1024 * 1024)
 static int kmsg = -1;
 static int attr = -1;
 static char active_dir[256];
 
-static void label_owned_logs(void)
+/* Policy publication precedes complete_init's labeling of existing inodes.
+ * A successful dyntransition does not mean our procfs/store paths are ready.
+ * Keep the handoff pending until every existing owned log can be relabeled. */
+static bool android_handoff_pending;
+
+static bool label_owned_logs(void)
 {
     const char *label="u:object_r:vendor_data_file:s0";
-    /* Unlike context= at mount time, these operations happen after policy
-     * loads. Relabel only our files; the existing stock files are untouched.
-     * New files use this valid file type and its existing associate rule. */
     int create=open(BASE "/proc/self/attr/fscreate",O_WRONLY|O_CLOEXEC);
-    if (create>=0) {write(create,label,strlen(label));close(create);}
-    setxattr(STORE "/mainline","security.selinux",label,strlen(label),0);
-    setxattr(STORE "/mainline/counter","security.selinux",label,strlen(label),0);
+    if (create<0) return false;
+    bool ready=write(create,label,strlen(label))==(ssize_t)strlen(label);
+    close(create);
+    const char *roots[]={STORE "/" LOGDIR, STORE "/" LOGDIR "/counter"};
+    for (unsigned i=0;i<sizeof(roots)/sizeof(roots[0]);++i)
+        if (setxattr(roots[i],"security.selinux",label,strlen(label),0) && errno!=ENOENT)
+            ready=false;
     if (active_dir[0]) {
-        setxattr(active_dir,"security.selinux",label,strlen(label),0);
+        if (setxattr(active_dir,"security.selinux",label,strlen(label),0)) ready=false;
         const char *names[]={"kernel.log","kernel.early.log","pstore.previous.log","logcat.log","info.txt","qsee_log","qsee_log.prev", "crash-evidence.log", "crash-evidence.log.prev"};
         for (unsigned i=0;i<sizeof(names)/sizeof(names[0]);++i) {
             char path[512];snprintf(path,sizeof(path),"%s/%s",active_dir,names[i]);
-            setxattr(path,"security.selinux",label,strlen(label),0);
+            if (setxattr(path,"security.selinux",label,strlen(label),0) && errno!=ENOENT)
+                ready=false;
         }
     }
+    return ready;
 }
 
 static void adopt_android_domain(void)
 {
     char context[128]={0};
     if (attr<0) return;
+    if (android_handoff_pending) {
+        if (label_owned_logs()) {
+            close(attr);attr=-1;android_handoff_pending=false;
+            dprintf(kmsg,"<5>A9_MAINLINE_LOG Android policy handoff complete\n");
+        }
+        return;
+    }
     lseek(attr,0,SEEK_SET);
     if (read(attr,context,sizeof(context)-1)<=0) return;
     /* A pre-policy exec is SID_INIT, reported as "kernel" until load, then
@@ -80,8 +97,11 @@ static void adopt_android_domain(void)
     const char *next="u:r:a9ml_rootsh:s0";
     lseek(attr,0,SEEK_SET);
     if (write(attr,next,strlen(next))>0) {
-        close(attr);attr=-1;label_owned_logs();
-        dprintf(kmsg,"<5>A9_MAINLINE_LOG Android policy handoff complete\n");
+        android_handoff_pending=true;
+        if (label_owned_logs()) {
+            close(attr);attr=-1;android_handoff_pending=false;
+            dprintf(kmsg,"<5>A9_MAINLINE_LOG Android policy handoff complete\n");
+        }
     }
 }
 
@@ -91,10 +111,13 @@ static int write_all(int fd, const void *buf, size_t len)
 	while (len) {
 		ssize_t n = write(fd, p, len);
 		if (n < 0 && errno == EINTR) continue;
-		if (n < 0 && errno == EACCES) {
-			adopt_android_domain();
-			n = write(fd, p, len);
-		}
+        /* Preserve the current record across the first-policy inode-label
+         * race. Later errors still fail; pending handoff retries last <=5s. */
+        for (unsigned retry=0; n<0 && errno==EACCES && attr>=0 && retry<10; ++retry) {
+            adopt_android_domain();
+            if (android_handoff_pending) poll(NULL,0,500);
+            n = write(fd, p, len);
+        }
 		if (n <= 0) return -1;
 		p += n;
 		len -= (size_t)n;
@@ -189,7 +212,7 @@ static int remove_file(const char *p, const struct stat *s, int t, struct FTW *f
 static void prune(const char *current)
 {
     /* Stay within our own directory, physical walk: never follow symlinks. */
-    const char *root = STORE "/mainline";
+    const char *root = STORE "/" LOGDIR;
     for (;;) {
         tree_bytes = 0;
         nftw(root, count_file, 16, FTW_PHYS);
@@ -389,7 +412,7 @@ static void hang_diagnostics(void)
 static void write_info_header(int fd, const char *name)
 {
     dprintf(fd,"A9_MAINLINE_LOG boot=%s pid=%d\n",name,getpid());
-    dprintf(fd,"early_bytes=%zu early_overruns=%u\n",early_len,early_overruns);
+    dprintf(fd,"early_bytes=%zu early_overruns=%u logdir=%s\n",early_len,early_overruns,LOGDIR);
 }
 
 /* Snapshot the previous boot's console/dmesg/pmsg before ordinary userspace
@@ -452,7 +475,7 @@ static void capture_crashes(const char *dir)
         if (done==child) {
             int rc=expired ? 124 : WIFEXITED(status) ? WEXITSTATUS(status) : 128;
             dprintf(output,"capture_end %d\n",rc);fsync(output);
-            close(output);output=-1;child=-1;next=ts.tv_sec+15;
+            close(output);output=-1;child=-1;next=ts.tv_sec+300;
         } else if (!expired && ts.tv_sec-started>=8) {
             if (kill(-child,SIGKILL)) kill(child,SIGKILL);
             expired=true;
@@ -468,7 +491,7 @@ static void capture_crashes(const char *dir)
     if (ts.tv_sec<next || access(BASE "/proc/1/root/system/bin/sh",X_OK) ||
         access(BASE "/proc/1/root/apex/com.android.runtime/bin/linker64",X_OK)) return;
     output=log_open(dir,"crash-evidence.log");
-    if (output<0) {next=ts.tv_sec+15;return;}
+    if (output<0) {next=ts.tv_sec+300;return;}
     rotate(&output,dir,"crash-evidence.log");
     if (output<0) return;
     dprintf(output,"capture_begin\n");fsync(output);
@@ -487,7 +510,7 @@ static void capture_crashes(const char *dir)
     if (child>0) {setpgid(child,child);started=synced=ts.tv_sec;expired=false;}
     else {
         dprintf(output,"capture_end 125\n");fsync(output);close(output);
-        output=-1;next=ts.tv_sec+15;
+        output=-1;next=ts.tv_sec+300;
     }
 }
 
@@ -503,6 +526,9 @@ static bool critical_kmsg(const char *buf, size_t len)
         "firmware session error", "response timed out", "SMMU fault",
         "Unhandled context fault", "soft lockup", "hard LOCKUP", "blocked for more than",
         "Kernel panic",
+#ifdef A9_LOS24_LOG
+        "A9_RAMDISK_INIT ", "a9ml: ", "a9ml-wrapped: ", "A9_LOS24 ",
+#endif
     };
     for (size_t i=0; i<sizeof(markers)/sizeof(markers[0]); ++i)
         if (memmem(buf,len,markers[i],strlen(markers[i]))) return true;
@@ -587,8 +613,8 @@ int main(int argc, char **argv)
     if (mount(BASE "/device", STORE, "ext4", MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_NOATIME,
               "errors=remount-ro")) return fail("mount");
     adopt_android_domain();
-    if (mkdir_checked(STORE "/mainline")) return fail("mainline");
-    int dir=open(STORE "/mainline", O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW);
+    if (mkdir_checked(STORE "/" LOGDIR)) return fail("mainline");
+    int dir=open(STORE "/" LOGDIR, O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW);
     int counter=openat(dir,"counter", O_RDWR|O_CREAT|O_NOFOLLOW|O_CLOEXEC,0600);
     char text[4096]={0}, name[64], logdir[256];
     if (counter<0) return fail("counter");
@@ -596,7 +622,7 @@ int main(int argc, char **argv)
     unsigned long long n=strtoull(text,NULL,10)+1;
     if (n>9999999999ULL) return fail("counter-overflow");
     snprintf(name,sizeof(name),"boot-%010llu",n);
-    snprintf(logdir,sizeof(logdir),STORE "/mainline/%s",name);
+    snprintf(logdir,sizeof(logdir),STORE "/" LOGDIR "/%s",name);
     snprintf(active_dir,sizeof(active_dir),"%s",logdir);
     adopt_android_domain();
     if (mkdir_checked(logdir)) return fail("boot-dir");

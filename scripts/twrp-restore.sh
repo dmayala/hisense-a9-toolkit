@@ -14,26 +14,36 @@
 #     /data except internal storage first); twrp.sh exit; wait for Android;
 #     compare packages, user apps, accounts, home app and app-data counts with
 #     the backup's reference.
-#   metadata/misc are NOT written: on the same phone without a format since the
-#   backup they are unchanged. After a format (new keys) this restore path is
-#   unproven: see docs/twrp-backup.md.
+#   metadata/misc are NOT written. After a format, boot compatible Android once
+#   to create fresh keys first; see docs/twrp-backup.md for the proven stock path
+#   and docs/mainline-data-restore.md for mainline's required qualification.
 #   --storage: also push internal storage back, from Android via /sdcard (needed
 #   after a format; normally untouched by a restore).
+#   --data-only: restore D, keeping the installed Boot (required for mainline).
+#   --stay: retain TWRP after restore; owner boots B and verifies Android separately.
 #
-# Usage: twrp-restore.sh <name> [--write] [--storage]
+# Successful completion, including --stay, enables any pending Data checkpoint
+# and syncs. Commit failure returns nonzero and retains recovery.
+# Usage: twrp-restore.sh <name> [--write] [--storage] [--data-only] [--stay]
 #
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=a9-env.sh
 . "$HERE/a9-env.sh"
+# shellcheck source=twrp-checkpoint.sh
+. "$HERE/twrp-checkpoint.sh"
 
-NAME=""; WRITE=0; STORAGE=0
+NAME=""; WRITE=0; STORAGE=0; DATA_ONLY=0; STAY=0
 for a in "$@"; do
   case "$a" in --write) WRITE=1 ;; --storage) STORAGE=1 ;;
-    -h|--help) sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --data-only) DATA_ONLY=1 ;; --stay) STAY=1 ;;
+    -h|--help) sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "unknown option $a" >&2; exit 2 ;; *) NAME="$a" ;; esac
 done
+[ "$STAY" = 0 ] || [ "$STORAGE" = 0 ] || { echo '--stay cannot restore --storage through Android; copy it after boot.' >&2; exit 2; }
+parts=DB
+[ "$DATA_ONLY" = 0 ] || parts=D
 OUT="$A9_BACKUPS/twrp/$NAME"
 [ -n "$NAME" ] && [ -d "$OUT" ] || { echo "usage: $0 <name> [--write]; backups: $(ls "$A9_BACKUPS/twrp" 2>/dev/null | tr '\n' ' ')" >&2; exit 2; }
 fail() { echo "FAIL: $*" >&2; exit 1; }
@@ -79,9 +89,9 @@ PY
 else
   echo "  --   backup has no Android reference: platform key NOT checked"
 fi
-[ "$WRITE" = 1 ] || { echo "Check only. Re-run with --write to restore Data + Boot."; exit 0; }
+[ "$WRITE" = 1 ] || { echo "Check only. Re-run with --write to restore $parts."; exit 0; }
 
-a9_usb_lock
+a9_usb_lock_inherit
 a9_run_dir twrp-restore "$NAME"
 exec > >(tee -a "$A9_RUN/log.txt") 2>&1
 echo "== restore $NAME (run $A9_RUN)"
@@ -94,11 +104,17 @@ for _ in $(seq 1 30); do "$ADB" shell 'grep -q "MTP Enabled" /tmp/recovery.log' 
 sleep 3; a9_wait_stable recovery 120 || fail "TWRP adb not stable after MTP start"
 # twrp_cmd <args>: run a TWRP command, once more if adb dropped before it started
 twrp_cmd() {
-  local out; out=$("$ADB" shell "twrp $*" </dev/null 2>&1 | tr -d '\r')
-  case "$out" in *"not found"*|*"no devices"*) a9_wait_stable recovery 120; out=$("$ADB" shell "twrp $*" </dev/null 2>&1 | tr -d '\r') ;; esac
+  local out rc=0
+  out=$("$ADB" shell "twrp $*" </dev/null 2>&1 | tr -d '\r') || rc=$?
+  case "$out" in *"not found"*|*"no devices"*)
+    a9_wait_stable recovery 120 || return 1
+    rc=0; out=$("$ADB" shell "twrp $*" </dev/null 2>&1 | tr -d '\r') || rc=$?
+  ;; esac
   printf '%s\n' "$out"
+  return "$rc"
 }
 "$ADB" shell 'grep -q " /data " /proc/mounts' </dev/null || fail "/data is not mounted (decrypted) in TWRP"
+a9_twrp_checkpoint_guard
 
 BDIR=$(cat "$OUT/reference/twrp-path.txt")
 have=$("$ADB" shell "cd $BDIR 2>/dev/null && for f in *.sha2; do cat \$f; done" </dev/null | tr -d '\r' | awk '{print $1}' | sort | tr '\n' ' ')
@@ -110,9 +126,14 @@ if [ "$have" != "$want" ]; then
 fi
 ok "backup present on the phone: $BDIR"
 
-echo "-- twrp restore $NAME DB (several minutes)"
-twrp_cmd restore "$BDIR" DB | tail -6
+echo "-- twrp restore $NAME $parts (several minutes)"
+twrp_cmd restore "$BDIR" "$parts" | tail -6 || fail "TWRP restore command failed"
 "$ADB" shell 'grep -E "E:|Error|Failed|failed" /tmp/recovery.log | tail -5' </dev/null | tr -d '\r'
+a9_twrp_commit_data || fail "Data checkpoint commit failed; TWRP retained"
+if [ "$STAY" = 1 ]; then
+  echo 'RESULT: restore requested; TWRP retained. Check recovery log, then boot the intended slot and verify Android separately.'
+  exit 0
+fi
 "$HERE/twrp.sh" exit >/dev/null || fail "twrp.sh exit failed"
 a9_wait_boot 900 || fail "Android did not finish booting after the restore: follow the a9-recover skill (ask the user before any wipe)"
 sleep "${A9_SETTLE:-30}"

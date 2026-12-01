@@ -1,0 +1,24 @@
+A9 public-source Codec2 build modifications
+
+Base: Android external/v4l2_codec2 public commit
+ab5dc8dd3e29a932d65c3eda1aefc5a29e0660b3, Chromium BSD notice in src/NOTICE.
+The original fourteen A9 patches from scripts/mainline/video/codec2 are applied
+in lexical order, byte for byte, retaining source notices. Their subjects cover
+Venus discovery, device-backed decoder advertisements, SPS crop, deferred CAPTURE,
+MMAP/CSD input, explicit HIDL buffer pools, retries, Android16 headers/link-check,
+CAPTURE stride, RGB Surface presentation, AVC/HEVC encoding, stall diagnostics,
+negotiated encoder sizeimage and CPU-readable input usage.
+
+The native Soong recipe compiles the original source groups into two private
+libraries and one arm64 HIDL1.2 service. It uses the qualified public platform
+source modules; no historical donor ELF libraries or NDK libc++ namespace edits.
+Upstream Android.bp files are retained under provenance/blueprints with a .txt
+suffix and replaced by the supplied root blueprint to avoid duplicate modules.
+No runtime feature, transport, property default, queue, crop, format, flush or
+buffer ownership logic is removed. Init/XML/seccomp integration stays in the
+existing integration producer and is not installed by this three-output recipe.
+
+No new source license is asserted for the existing A9 patch authors. Source
+copyright/license comments and complete platform dependency notices are retained.
+The generated native license metadata must be collected with each actual output;
+this document and copied notices do not substitute for transitive NOTICE closure.

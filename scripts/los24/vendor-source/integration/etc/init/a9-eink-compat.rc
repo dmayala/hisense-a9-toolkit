@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+service a9_eink_compat /vendor/bin/a9-eink-compat
+    seclabel u:r:a9ml_compat:s0
+    disabled
+    user root
+    group root system
+    restart_period 5
+
+on boot
+    start a9_eink_compat
+
+on property:init.svc.a9_eink_server=running
+    setprop vendor.a9ml.shim.handoff 1
+    stop a9_eink_server
+
+on property:init.svc.a9_eink_server=stopped && property:vendor.a9ml.shim.handoff=1
+    setprop vendor.a9ml.shim.handoff 2
+    start a9_eink_compat

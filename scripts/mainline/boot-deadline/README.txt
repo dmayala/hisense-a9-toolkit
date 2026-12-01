@@ -204,17 +204,50 @@ only when exactly one adb/fastboot transport is attached. Every tool wait is
 bounded. SIGKILL/host death and a fully dead kernel cannot be fixed by a host
 script; deadline coverage requires the kernel timer to remain live.
 
-Return A waits at most480s, ending early if A enters recovery (after a15s
-reboot-disconnect grace). If this run successfully formatted data before B,
-or A entered recovery, one repair is authorized: enter TWRP, require slot A,
-format data, run rebootsystem.sh, adb reboot, then wait once more for A.
-The repair is attempted at most once across all return/log-collection paths;
-its command output is saved in return-a-repair.log. No format occurs solely
-for an ordinary A timeout in a run without FORMAT. Bootloader recovery reboot
-is best effort on this ABL; unavailable USB still returns slot_A=0. If A
+Return A resets the disposable shared filesystem BEFORE its first Android
+boot when this run formatted data and attempted B. Select A in bootloader,
+reboot fastboot, require is-userspace=yes, then use fastbootd's reboot recovery
+to reach A TWRP. Require recovery slot A, use the existing format/metadata
+retry and checked rebootsystem.sh hook, then boot Android A. Preparation entry
+is bounded and attempted once. Failure to enter/verify A recovery spends no
+format allowance and still falls back to the original normal A return.
+
+The Android A wait remains480s, ending early on recovery (after a15s reboot
+grace). An unformatted run does not prepare data; it retains the existing
+one repair only if A enters recovery. A timeout in a formatted run can also
+use its remaining allowance. The allowance is spent at the actual formatter,
+once across all return/log-collection paths, with the original one bounded
+in-use metadata retry. Logs: return-a-prepare.log, return-a-repair.log and
+return-a-format*.log. Unavailable USB still returns slot_A=0. If A
 remains unbootable but TWRP is available, collect kdebuginfo/pstore anyway.
 Missing collected logs in an older return_A_failed run do not establish that
 the early logger failed: the old runner skipped pull_logs when A failed.
+
+Before the A-side format, return-a-before-format.log now keeps a bounded
+private snapshot of BCB bytes, available previous-kernel/recovery logs and
+current recovery context. A capture failure cannot veto the existing repair.
+Integ39 records A's --reason=init_user0_failed rescue and recovery's explicit
+casefold-without-CONFIG_UNICODE mount refusal after successful metadata
+decryption. B creates casefold f2fs; reusing that data across the stock-A
+boundary is unsuitable. The pre-Android format replaces the known failed
+first Android attempt with the same reset that already repairs A. See
+INTEG39.txt for evidence limits and host-only validation.
+
+The hold keeper now probes ordinary-shell slot B / boot_completed before
+pushing a root renewal script, reusing adb_host's bounded offline recovery.
+An absent transport or unfinished B boot reports waiting and does not push,
+create failed-root scripts or refresh a heartbeat. Actual post-readiness root
+errors retain their phase/status reporting. Every renewal still uses the
+original owner's deadline,600s freshness,21600s maximum uptime cap and
+parent-death cleanup; no reboot request is repeated.
+
+HVENC verdict.py selects the latest retained boot containing a probe. When
+neither capture contains a probe, it instead requires this run's PASS encoder
+row, identical hvenc-qualification.json evidence, validated native completion,
+host MP4 success and cleanup/property restoration. Firmware errors, timeouts,
+watchdogs, kernel splats or record overflow in ANY retained boot still fail;
+missing/malformed extraction also fails. Host evidence is not attached to an
+unprobed boot, and an observed partial/failed probe cannot use the fallback.
 
 A9_BTRY_HOLD=N keeps observing B for N additional seconds after completion,
 then requires recent B completion evidence before PASS. Use N=360 for a

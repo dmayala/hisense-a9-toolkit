@@ -1,0 +1,98 @@
+From: A9 mainline integration <dmayala@users.noreply.github.com>
+Subject: [PATCH] fscrypt: retain successful wrapped/native FBE evidence outside logs
+
+Read-only boot-lifetime device latches; no key material, crypto decisions,
+structure layouts or exports change. Apply after 0062.
+
+--- /dev/null
++++ b/fs/crypto/a9-evidence.h
+@@ -0,0 +1,32 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/* Boot-lifetime successful FBE events, independent of printk and loggers.
++ * Values identify only a block device, never a key or user.  No setter is
++ * allowed, including via the kernel command line.  Last successful device
++ * wins; a different device makes the acceptance probe fail closed.
++ */
++#ifndef _FSCRYPT_A9_EVIDENCE_H
++#define _FSCRYPT_A9_EVIDENCE_H
++#include <linux/kdev_t.h>
++#include <linux/moduleparam.h>
++
++static int a9_fbe_reject_set(const char *val, const struct kernel_param *kp)
++{
++	return -EPERM;
++}
++
++static int a9_fbe_device_get(char *buf, const struct kernel_param *kp)
++{
++	dev_t dev = READ_ONCE(*(dev_t *)kp->arg);
++
++	return scnprintf(buf, PAGE_SIZE, "%u:%u\n", MAJOR(dev), MINOR(dev));
++}
++
++static const struct kernel_param_ops a9_fbe_device_ops = {
++	.set = a9_fbe_reject_set,
++	.get = a9_fbe_device_get,
++};
++
++#define A9_FBE_DEVICE(name) \
++	static dev_t name; \
++	module_param_cb(name, &a9_fbe_device_ops, &name, 0400)
++#endif
+--- a/fs/crypto/keyring.c
++++ b/fs/crypto/keyring.c
+@@ -27,6 +27,9 @@
+ #include <linux/unaligned.h>
+ 
+ #include "fscrypt_private.h"
++#include "a9-evidence.h"
++
++A9_FBE_DEVICE(a9_fbe_wrapped_68);
+ 
+ /* The master encryption keys for a filesystem (->s_master_keys) */
+ struct fscrypt_keyring {
+@@ -810,6 +813,12 @@
+ 	    copy_to_user(uarg->key_spec.u.identifier, arg.key_spec.u.identifier,
+ 			 FSCRYPT_KEY_IDENTIFIER_SIZE))
+ 		goto out_wipe_secret;
++	/* Latch only a completed legacy wrapped-key ioctl on a real f2fs device.
++	 * The diagnostic printk above runs BEFORE add_master_key and is weaker.
++	 */
++	if (android_compat && arg.raw_size == 68 && !arg.key_id &&
++	    sb->s_bdev && !strcmp(sb->s_type->name, "f2fs"))
++		WRITE_ONCE(a9_fbe_wrapped_68, sb->s_bdev->bd_dev);
+ 	err = 0;
+ out_wipe_secret:
+ 	wipe_master_key_secret(&secret);
+--- a/fs/crypto/inline_crypt.c
++++ b/fs/crypto/inline_crypt.c
+@@ -21,6 +21,9 @@
+ #include <linux/uio.h>
+ 
+ #include "fscrypt_private.h"
++#include "a9-evidence.h"
++
++A9_FBE_DEVICE(a9_fbe_native_xts);
+ 
+ static unsigned int
+ fscrypt_get_devices(struct super_block *sb,
+@@ -181,6 +184,19 @@
+ 	}
+ 
+ 	prep_key->blk_key = blk_key;
++	/* Successful hardware-wrapped AES-XTS preparation on every device.
++	 * Unlike the once-only implementation log, this follows key setup.
++	 */
++	if (is_hw_wrapped && key_size == 68 && sb->s_bdev &&
++	    crypto_mode == BLK_ENCRYPTION_MODE_AES_256_XTS &&
++	    !strcmp(sb->s_type->name, "f2fs")) {
++		for (i = 0; i < num_devs; i++)
++			if (!blk_crypto_config_supported_natively(devs[i],
++							 &blk_key->crypto_cfg))
++				break;
++		if (num_devs && i == num_devs)
++			WRITE_ONCE(a9_fbe_native_xts, sb->s_bdev->bd_dev);
++	}
+ 	return 0;
+ 
+ fail:

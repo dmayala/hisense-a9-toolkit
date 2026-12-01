@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+
+service vendor.imsdatadaemon /vendor/bin/imsdatadaemon
+    setenv LD_LIBRARY_PATH /vendor/lib64/a9-stock-radio:/vendor/lib64:/system/lib64
+    disabled
+    class main
+    user radio
+    socket ims_datad stream 0660 system radio
+    group radio wifi inet vendor_qti_diag log

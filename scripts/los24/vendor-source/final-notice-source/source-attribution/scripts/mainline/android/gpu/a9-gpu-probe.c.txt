@@ -1,0 +1,34 @@
+scripts/mainline/android/gpu/a9-gpu-probe.c
+/*
+ * a9-gpu-probe -- A9 mainline GPU mode gate (Adreno 610, msm render node,
+ * Mesa freedreno). Run by a9ml-gpu.sh before SurfaceFlinger starts; also
+ * useful by hand on the phone (root shell). runs/gpu.md.
+ *
+ *   a9-gpu-probe info            find the msm render node, open it (this is
+ *                                what makes msm load the SQE + zap firmware and
+ *                                run hw_init), print GPU_ID / CHIP_ID / GMEM;
+ *                                exit 0 only for an A610 that answered
+ *   a9-gpu-probe render [egl_dir] dlopen libEGL_mesa / libGLESv2_mesa from
+ *                                egl_dir (default /vendor/lib64/egl), make a
+ *                                64x64 pbuffer ES2 context, clear it to a known
+ *                                colour, glFinish, read it back; exit 0 only if
+ *                                every pixel matches and GL_RENDERER is freedreno
+ *   a9-gpu-probe dmabuf [egl_dir] the SHARED-BUFFER test (review 27): a dumb
+ *                                buffer on the vkms card exactly as minigbm makes
+ *                                them (width aligned to 64 px, AB24), imported
+ *                                into Mesa as an EGLImage (dma-buf), 8 rounds of:
+ *                                CPU fills it (incl. the row padding) through the
+ *                                vkms mmap; GPU reads it back (CPU->GPU); GPU
+ *                                clears it with a per-round pattern incl. edge
+ *                                columns/rows; native fence fd waited with poll;
+ *                                CPU checks every visible pixel (GPU->CPU) and the
+ *                                padding: stores inside the 16x4 GMEM store band
+ *                                (x < align16(W), y < align4(H)) are counted and
+ *                                allowed, ANY other padding change fails; run for
+ *                                824x64 in 832x64, 820x62 in 832x128 (guard rows)
+ *                                and 808x62 in 832x128 (guard columns + rows)
+ *
+ * Output: one "A9GPU <key> <value>" line per fact, then "A9GPU result PASS|FAIL
+ * <why>". No writes anywhere. Self-contained ioctl definitions (uapi
+ * drm.h / msm_drm.h, stable ABI) so it builds with the bare NDK.
+ */

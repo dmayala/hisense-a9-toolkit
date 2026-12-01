@@ -1,0 +1,1632 @@
+{
+  "blueprint_sha256": "83de6dc6ebd4ae0ba8acd4dd35bb249691e9457f46c05d628c9d72d5ea0467c3",
+  "files": [
+    {
+      "bytes": 19878,
+      "module": "gnss",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/android/gnss-hal/service.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "0b19fd6a409816d83ff168e5aac48660b9c641c250c611039d0a5a6a5dd4a3ab",
+      "stage": "src/scripts/mainline/android/gnss-hal/service.cpp"
+    },
+    {
+      "bytes": 3159,
+      "module": "gnss",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/android/gnss-hal/runtime.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "0b43cad75921aa6c0aa1aaefc9051deb3fa79a81b92123fd432bbedbcaa0b2ac",
+      "stage": "src/scripts/mainline/android/gnss-hal/runtime.cpp"
+    },
+    {
+      "bytes": 455,
+      "module": "gnss",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/android/gnss-hal/runtime.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "631009d0c696f743e5a4a2fc100914fb5f4b61cd625397bd89dbc838790f84b7",
+      "stage": "src/scripts/mainline/android/gnss-hal/runtime.h"
+    },
+    {
+      "bytes": 3896,
+      "module": "gnss",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/android/gnss-hal/wire.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "3658b4c3b8abe44df6327479e1324d741e19e23db5ede00d8ac8c9e013fa9fdb",
+      "stage": "src/scripts/mainline/android/gnss-hal/wire.h"
+    },
+    {
+      "bytes": 1500,
+      "module": "gnss",
+      "observed_spdx": [
+        "Apache-2.0 "
+      ],
+      "path": "scripts/mainline/android/gnss-hal/time-inject.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "f3ab7e0bac54784164ce1db3b571ca6588cc4dbc21e893a5a1e151fb8cf3940c",
+      "stage": "src/scripts/mainline/android/gnss-hal/time-inject.h"
+    },
+    {
+      "bytes": 2288,
+      "module": "gnss",
+      "path": "scripts/mainline/android/gnss-hal/build.py",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "historical-recipe-not-executed",
+      "sha256": "2f5b0c6aa207881623de5017de6df7f5795731bb97cd8acc29a2fb8b3d1f6bd8",
+      "stage": "provenance/scripts/mainline/android/gnss-hal/build.py"
+    },
+    {
+      "bytes": 1852,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/DataPolicy.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "0256acff021c4d6b5bc2feb48a6dc6615eff60958d74dbeba1c778bc6a5e512c",
+      "stage": "src/scripts/mainline/cellular/src/hal/DataPolicy.h"
+    },
+    {
+      "bytes": 61345,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/ModemCore.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "4950dc9acd3cd870232ec96e85bb4e4cf5d73593b14d44b7a9254b141c69ce59",
+      "stage": "src/scripts/mainline/cellular/src/hal/ModemCore.cpp"
+    },
+    {
+      "bytes": 16517,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/ModemCore.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "9c80759c9a36e87334c86354369ed8db05d55d1ed9d05ea335fb34709f4affa5",
+      "stage": "src/scripts/mainline/cellular/src/hal/ModemCore.h"
+    },
+    {
+      "bytes": 15423,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/RadioImpl.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "f72f9c04239c42286c7a6de5053d33b6f66cbbb155eb8862e735ddefade9a08c",
+      "stage": "src/scripts/mainline/cellular/src/hal/RadioImpl.h"
+    },
+    {
+      "bytes": 33848,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/RadioMessagingVoice.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "67cd2bc931ed64d7954ed4457fd9a82983b2dda6ce1be29dc8280318c78a0f6f",
+      "stage": "src/scripts/mainline/cellular/src/hal/RadioMessagingVoice.cpp"
+    },
+    {
+      "bytes": 28338,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/RadioNetworkData.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "b37ad5784ac85395c7c6d4025c9bb056b1c358bc0895399c7d014dfa56194119",
+      "stage": "src/scripts/mainline/cellular/src/hal/RadioNetworkData.cpp"
+    },
+    {
+      "bytes": 31607,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/RadioSimModemConfig.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "12c14d40bb6efe1cb85ab776a63881b572c90ba89d4a7c3d64d4a58bdb04d3dd",
+      "stage": "src/scripts/mainline/cellular/src/hal/RadioSimModemConfig.cpp"
+    },
+    {
+      "bytes": 5659,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/SimNetPolicy.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "0ee5d5b6ec25a165a11b6266602e7f2462cf9ac167ec8efe526896a201d7c4ec",
+      "stage": "src/scripts/mainline/cellular/src/hal/SimNetPolicy.h"
+    },
+    {
+      "bytes": 7348,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/TelephonyFlows.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "7495d446120bb36b7251a441d2d52cacd204d4161636f8a64b297950f4d36c54",
+      "stage": "src/scripts/mainline/cellular/src/hal/TelephonyFlows.h"
+    },
+    {
+      "bytes": 3231,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/TimePolicy.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "f13d4723508c6d8b8100a912e229194b755e24db0e657ac4cf2734e1904103a2",
+      "stage": "src/scripts/mainline/cellular/src/hal/TimePolicy.h"
+    },
+    {
+      "bytes": 3070,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/VoiceMute.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "ad61df1cd1c63e73a9dd7f045adebec5831cd00b0958f80273d677b84044a17a",
+      "stage": "src/scripts/mainline/cellular/src/hal/VoiceMute.cpp"
+    },
+    {
+      "bytes": 1802,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/VoiceMute.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "b3ed3c74b9756a50c33731ecdf2a28f18d31dd133d21928376ef9420ed6c932c",
+      "stage": "src/scripts/mainline/cellular/src/hal/VoiceMute.h"
+    },
+    {
+      "bytes": 10955,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/gen/RadioMessagingBase.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "e7bafaf0283a96ef3537dbcc2e492dde21e81b00c6bfc26cc0053f4dd6a1d6c7",
+      "stage": "src/scripts/mainline/cellular/src/hal/gen/RadioMessagingBase.h"
+    },
+    {
+      "bytes": 15399,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/gen/RadioVoiceBase.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "b54d2558c1e7adc5b1faf3a47e390d3247214a117b266116d46b486c914353be",
+      "stage": "src/scripts/mainline/cellular/src/hal/gen/RadioVoiceBase.h"
+    },
+    {
+      "bytes": 3211,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/hal/service.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "2883aa9123dc8741d68e0c56d83c262b60cdfeadcf4be8055de5203fbd60ee85",
+      "stage": "src/scripts/mainline/cellular/src/hal/service.cpp"
+    },
+    {
+      "bytes": 1149,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/RadioSlotBase.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "a9512f9ad3541fdbd115740985fb15ec09e75d4245e08db93d485b0925268916",
+      "stage": "src/scripts/mainline/cellular/src/minradio/RadioSlotBase.cpp"
+    },
+    {
+      "bytes": 6377,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/ResponseTracker.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "95d03bddc0b86cab0d06b22491943477d076fd98207883364db460cc8eaa71de",
+      "stage": "src/scripts/mainline/cellular/src/minradio/ResponseTracker.cpp"
+    },
+    {
+      "bytes": 1381,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/SlotContext.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "7bc935cac9861b770ad850ad9f02df19636ecb9e3266673b40c6d58f582f1541",
+      "stage": "src/scripts/mainline/cellular/src/minradio/SlotContext.cpp"
+    },
+    {
+      "bytes": 4313,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/config/RadioConfig.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "48170f6f21af780809262a4aa6506387402156cfb4f0153bbbead5a6a7a7c283",
+      "stage": "src/scripts/mainline/cellular/src/minradio/config/RadioConfig.cpp"
+    },
+    {
+      "bytes": 5482,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/data/RadioData.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "c5e6680eba09b22a3c7f94664572441360c0604f944a816fe10ecfce45a2b507",
+      "stage": "src/scripts/mainline/cellular/src/minradio/data/RadioData.cpp"
+    },
+    {
+      "bytes": 1815,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/GuaranteedCallback.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "9d96926f2a26a2e3c38beccd5efad1d3423c79e0cd7cde793263c13313be73ec",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/GuaranteedCallback.h"
+    },
+    {
+      "bytes": 1452,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/RadioSlotBase.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "bba958a7a45d30cf556fddef18265325c54eee26d527b6c47fe401ba57967522",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/RadioSlotBase.h"
+    },
+    {
+      "bytes": 6703,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/ResponseTracker.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "a3a67f550bcb62bd308b080d4ff7889e4036e8bd3e00fa70dbeb8a6773bc4471",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/ResponseTracker.h"
+    },
+    {
+      "bytes": 1231,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/SlotContext.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "2571b9940546de4220d1f26a6a8265d4947626ae8e08599c8f9a36dea41dff16",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/SlotContext.h"
+    },
+    {
+      "bytes": 3309,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/binder_printing.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "28844e85e9fbf5b24c7994bb2ce13c2ece6f54205560dd433b44cc83f951fc19",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/binder_printing.h"
+    },
+    {
+      "bytes": 2640,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/config/RadioConfig.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "d37d39c7f07e93d58569a0854c8f48b4b6e68fa25cd233c44b3c851ec94af316",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/config/RadioConfig.h"
+    },
+    {
+      "bytes": 3933,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/data/RadioData.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "013d12e1c07d1545a54debd9fcc974966d8cd59b3eca33e983d0ed3a4a8db90c",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/data/RadioData.h"
+    },
+    {
+      "bytes": 2361,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/debug.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "1c7cb3a8f4bd8db3ed3807412b6c9065049abe59ffb9bc5af20de3d57c008291",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/debug.h"
+    },
+    {
+      "bytes": 3682,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/modem/RadioModem.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "823dcde939b8a05a674bc699c5dde8218d9424f20aeaf23edac43cca2d17b871",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/modem/RadioModem.h"
+    },
+    {
+      "bytes": 8054,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/network/RadioNetwork.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "b6917a556db778c6696a1175277ae7f84fd86eff540a0151b4426d1592df3b0e",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/network/RadioNetwork.h"
+    },
+    {
+      "bytes": 2115,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/network/RadioNetworkResponseTracker.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "ee982ea427915ea9b8937c0bdb6929369d1710e2824742659debc141b3703e2b",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/network/RadioNetworkResponseTracker.h"
+    },
+    {
+      "bytes": 1736,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/network/structs.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "23e6277ff660c5c037d97a6fd070ccd670cdf3a804c5d31b36dee925645aa9ae",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/network/structs.h"
+    },
+    {
+      "bytes": 1902,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/response.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "df7c107c76a77fd48ff3bdd2343babc9d475f21d74ca7cdb0ba3729fe07aa44e",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/response.h"
+    },
+    {
+      "bytes": 1809,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/sim/App.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "1b0ac70d7b76b850e1fc6e0b05c4f9ecc6a32af44070d90e4ec3047340170abf",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/sim/App.h"
+    },
+    {
+      "bytes": 1866,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/sim/AppManager.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "4f058b960073e2909190de151520d2f57c01268954ac3c37fc79681b2bf449a1",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/sim/AppManager.h"
+    },
+    {
+      "bytes": 2250,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/sim/Filesystem.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "2bd5f13c48f94b2b01a31d8a60917748e550e096a1d43c5b061a1280087c798e",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/sim/Filesystem.h"
+    },
+    {
+      "bytes": 5823,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/sim/IccConstants.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "a733460a3f88de2dd5af37083b63c6402de723daa089bbb821ad53761547e1c8",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/sim/IccConstants.h"
+    },
+    {
+      "bytes": 1801,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/sim/IccUtils.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "8701645712eb896a5b7581236d176a36d2a38d91ac12634c66bbbf4434061721",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/sim/IccUtils.h"
+    },
+    {
+      "bytes": 7607,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/sim/RadioSim.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "bdc9d763b73145b5f9aa2aa2d1af75a5a939973f0bc3898d7414c603b3261f42",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/sim/RadioSim.h"
+    },
+    {
+      "bytes": 1352,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/sim/apps/AraM.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "b6b237a6eb18d3a90d4300871eceb2cb20d534ad87af785d5430e3d0748b1c38",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/sim/apps/AraM.h"
+    },
+    {
+      "bytes": 1442,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/include/libminradio/sim/apps/FilesystemApp.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "21b0f0c9039ec89d56e746fd36bffb1f76b8eb354265e2fa160313a54d65462a",
+      "stage": "src/scripts/mainline/cellular/src/minradio/include/libminradio/sim/apps/FilesystemApp.h"
+    },
+    {
+      "bytes": 7877,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/modem/RadioModem.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "5cebfc254cd1c81ccf76e4f9f852faeed77d38316937ced6d0ea5f738c217ec1",
+      "stage": "src/scripts/mainline/cellular/src/minradio/modem/RadioModem.cpp"
+    },
+    {
+      "bytes": 16175,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/network/RadioNetwork.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "1e18b1c232a94289e8eb7b08492cc82622cfb75973a1180454d2602e13fdecd5",
+      "stage": "src/scripts/mainline/cellular/src/minradio/network/RadioNetwork.cpp"
+    },
+    {
+      "bytes": 2757,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/network/RadioNetworkResponseTracker.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "c120421fff6e17b05a5d2bb38dc89ba2b03cc3dc2d6b1fca91edbcaa7d3fa9e5",
+      "stage": "src/scripts/mainline/cellular/src/minradio/network/RadioNetworkResponseTracker.cpp"
+    },
+    {
+      "bytes": 7116,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/network/structs.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "989ba14e75d89922d56bc30e693f7779a9cdb1453bdaa0630d595ded1834b72d",
+      "stage": "src/scripts/mainline/cellular/src/minradio/network/structs.cpp"
+    },
+    {
+      "bytes": 1452,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/response.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "9794803447dd8b65e5ebe7ef405b631891e5cf4f3ee674cb4aac26d4ac139c3d",
+      "stage": "src/scripts/mainline/cellular/src/minradio/response.cpp"
+    },
+    {
+      "bytes": 1476,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/sim/App.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "6d40dc0d8ce7923c1d0ac3e372bd4cd6e920d4174888a29bcc7ab6ba2de13459",
+      "stage": "src/scripts/mainline/cellular/src/minradio/sim/App.cpp"
+    },
+    {
+      "bytes": 6745,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/sim/AppManager.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "a224aa96a757532abf31c8bfb660df0ec8d8d8fcba623fc4f9930407110152f2",
+      "stage": "src/scripts/mainline/cellular/src/minradio/sim/AppManager.cpp"
+    },
+    {
+      "bytes": 3132,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/sim/Filesystem.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "8010ccc8b29ff6183a8718b3f6aada375f73e3623827ecc7a4cc83d0a7ace2e0",
+      "stage": "src/scripts/mainline/cellular/src/minradio/sim/Filesystem.cpp"
+    },
+    {
+      "bytes": 7826,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/sim/IccUtils.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "ab99a2458af8df057a332942bca1efa4209c5a758040a8612fe3a4622e72eed5",
+      "stage": "src/scripts/mainline/cellular/src/minradio/sim/IccUtils.cpp"
+    },
+    {
+      "bytes": 11347,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/sim/RadioSim.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "823d7aeb6ed28bc4f7facd1acdb4f80e4cd980757dd848a106d606c5632367ce",
+      "stage": "src/scripts/mainline/cellular/src/minradio/sim/RadioSim.cpp"
+    },
+    {
+      "bytes": 3762,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/sim/apps/AraM.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "4cd8c312481192f2a60ae163654305dff18ae753ab1dc18e4846773360890e9f",
+      "stage": "src/scripts/mainline/cellular/src/minradio/sim/apps/AraM.cpp"
+    },
+    {
+      "bytes": 9150,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/sim/apps/FilesystemApp.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "f64a2984cfc9eaf1e1f106bf2c1bea7a72f5fc50e298ec6e0e339efef03b22f6",
+      "stage": "src/scripts/mainline/cellular/src/minradio/sim/apps/FilesystemApp.cpp"
+    },
+    {
+      "bytes": 1948,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/sim/apps/tlv.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "d886c62c94e9021cdefa254a6c402da7941dc7af37bc3de5e2ddb5ef4c5ef2a9",
+      "stage": "src/scripts/mainline/cellular/src/minradio/sim/apps/tlv.cpp"
+    },
+    {
+      "bytes": 1247,
+      "module": "radio",
+      "observed_spdx": [],
+      "path": "scripts/mainline/cellular/src/minradio/sim/apps/tlv.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "01696323ce36bd9593cf1a56c4a9f0249ac8be338f476863302c3722bbc25c2e",
+      "stage": "src/scripts/mainline/cellular/src/minradio/sim/apps/tlv.h"
+    },
+    {
+      "bytes": 6061,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/include/a6lqmi/client.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "ae1498e775a4b51393d2d93854f24fe56b94ee0f39437f2bbb11a2878a1a401d",
+      "stage": "src/scripts/mainline/cellular/src/qmi/include/a6lqmi/client.h"
+    },
+    {
+      "bytes": 9073,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/include/a6lqmi/datacall.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "803c27ed55ae7eb2b25a20acf6b02bfe1cfea64f56ee011e5e5cca4437a593d3",
+      "stage": "src/scripts/mainline/cellular/src/qmi/include/a6lqmi/datacall.h"
+    },
+    {
+      "bytes": 10087,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/include/a6lqmi/ims.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "b067b671a60f8185c7c661eb0110f0cec569c0dfd900dbcdca6cfd925968d6f2",
+      "stage": "src/scripts/mainline/cellular/src/qmi/include/a6lqmi/ims.h"
+    },
+    {
+      "bytes": 6162,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/include/a6lqmi/ims_setup.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "450a1cd2c6dd43fe4d890a6d2a0ed59a612d271fae470918390bf2f198b338d0",
+      "stage": "src/scripts/mainline/cellular/src/qmi/include/a6lqmi/ims_setup.h"
+    },
+    {
+      "bytes": 4252,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/include/a6lqmi/imsdcm_service.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "bb79d8edaf05b2613ff3ca988ab69b8d4053087d98b3b986a923a999f8233231",
+      "stage": "src/scripts/mainline/cellular/src/qmi/include/a6lqmi/imsdcm_service.h"
+    },
+    {
+      "bytes": 949,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/include/a6lqmi/log.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "2ed9042ee31280a1fe0e1ae6141230440ea04adb039101fefc7acbdf1dceb54c",
+      "stage": "src/scripts/mainline/cellular/src/qmi/include/a6lqmi/log.h"
+    },
+    {
+      "bytes": 5507,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/include/a6lqmi/message.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "8beb6f1ba19324c53f6feea957cc9f9b16f773e6fa435664e630254bde1183c5",
+      "stage": "src/scripts/mainline/cellular/src/qmi/include/a6lqmi/message.h"
+    },
+    {
+      "bytes": 6144,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/include/a6lqmi/multisim.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "ce34407bd025cb2bd74004579b0de764d52f76efa4af06d05a382adf3430e35f",
+      "stage": "src/scripts/mainline/cellular/src/qmi/include/a6lqmi/multisim.h"
+    },
+    {
+      "bytes": 2473,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/include/a6lqmi/rmnet.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "a9019a97722fdc29f8dfe0687782cc7071ac2dd955fd73298b564428d23abeb7",
+      "stage": "src/scripts/mainline/cellular/src/qmi/include/a6lqmi/rmnet.h"
+    },
+    {
+      "bytes": 2396,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/include/a6lqmi/server.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "27c64d49af68af2c5457158e2e6a9176a23e721103145f939b66a684e4920cfa",
+      "stage": "src/scripts/mainline/cellular/src/qmi/include/a6lqmi/server.h"
+    },
+    {
+      "bytes": 32328,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/include/a6lqmi/services.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "eaffa5186f4ee8142c52bfb37ada65ab2e9bd9e84c280554b6b850806c57a932",
+      "stage": "src/scripts/mainline/cellular/src/qmi/include/a6lqmi/services.h"
+    },
+    {
+      "bytes": 3810,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/include/a6lqmi/sms.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "df21b3c950ba79e58dfa4b7533f6be49a9d39363bb2fd76b5fbc899b3449d151",
+      "stage": "src/scripts/mainline/cellular/src/qmi/include/a6lqmi/sms.h"
+    },
+    {
+      "bytes": 4466,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/include/a6lqmi/ussd.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "4ea111dc3fc27053d85f37ec97e026f8971d7e5e983fc5f399057ae3319cb716",
+      "stage": "src/scripts/mainline/cellular/src/qmi/include/a6lqmi/ussd.h"
+    },
+    {
+      "bytes": 14057,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/src/client.cc",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "6643f8b86e2c649cbd05683d1b96d5689e6604b37b7a4ff839f60f5861ba26d0",
+      "stage": "src/scripts/mainline/cellular/src/qmi/src/client.cc"
+    },
+    {
+      "bytes": 24305,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/src/datacall.cc",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "c59dde07a51bf02c53d759a81541deec378e62e2c63a7ef13cf5dfe0f9a7ce47",
+      "stage": "src/scripts/mainline/cellular/src/qmi/src/datacall.cc"
+    },
+    {
+      "bytes": 12077,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/src/ims.cc",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "78abbee5347585fd90c4d2e2d583ac578f9e686dd3e3183512485a1b23552d37",
+      "stage": "src/scripts/mainline/cellular/src/qmi/src/ims.cc"
+    },
+    {
+      "bytes": 8335,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/src/ims_setup.cc",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "f52c125f6970c3d4fc46f62dd33248475ef213f9cdf081543180d9ffb6cb9f1e",
+      "stage": "src/scripts/mainline/cellular/src/qmi/src/ims_setup.cc"
+    },
+    {
+      "bytes": 19094,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/src/imsdcm_service.cc",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "4f7835de39a3a677b95f9ad5a6e9dfc4b506ef023fa5fd5b9145d47301429950",
+      "stage": "src/scripts/mainline/cellular/src/qmi/src/imsdcm_service.cc"
+    },
+    {
+      "bytes": 215,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/src/log.cc",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "f1e7086bf5bb5368e5e8215460e8bc39540c1cb20bfe83a0019dd29bd51383a7",
+      "stage": "src/scripts/mainline/cellular/src/qmi/src/log.cc"
+    },
+    {
+      "bytes": 11211,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/src/message.cc",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "3895aac61b821dadeb11dec9830182212c2627f22964de183b0a299fbeb41a1c",
+      "stage": "src/scripts/mainline/cellular/src/qmi/src/message.cc"
+    },
+    {
+      "bytes": 6746,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/src/multisim.cc",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "511e2c999921e781fffbd9762d883af8aeded5c9258511871c7dc5486a3f63e0",
+      "stage": "src/scripts/mainline/cellular/src/qmi/src/multisim.cc"
+    },
+    {
+      "bytes": 3277,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/src/qrtr_transport.cc",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "bdda7d4ea28490f44faa21f40bb4feb7148e24c93bab7dd60f553e45c675dfa7",
+      "stage": "src/scripts/mainline/cellular/src/qmi/src/qrtr_transport.cc"
+    },
+    {
+      "bytes": 7488,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/src/rmnet.cc",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "a98e3259edeca836748af764c099298d98d67bf88514b3941357f040739058ae",
+      "stage": "src/scripts/mainline/cellular/src/qmi/src/rmnet.cc"
+    },
+    {
+      "bytes": 4408,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/src/server.cc",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "3d75bb30cf3c084a2936de5b058f82402a4b7caeaae321ddab6f371b4e769258",
+      "stage": "src/scripts/mainline/cellular/src/qmi/src/server.cc"
+    },
+    {
+      "bytes": 57271,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/src/services.cc",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "860380b57ffb014379ca1c8114aeb2821368b84e73c20bf8122f44be7a74a4e8",
+      "stage": "src/scripts/mainline/cellular/src/qmi/src/services.cc"
+    },
+    {
+      "bytes": 19232,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/src/sms.cc",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "18e13288bda96005b667c3c0a3926b8e65656b71a1a00816fe5a6e528b4b6b7a",
+      "stage": "src/scripts/mainline/cellular/src/qmi/src/sms.cc"
+    },
+    {
+      "bytes": 7729,
+      "module": "radio",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/cellular/src/qmi/src/ussd.cc",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "31eba477014e6015e0986a2a096ab67747d3f885a1810a27fe6d1c060d869c08",
+      "stage": "src/scripts/mainline/cellular/src/qmi/src/ussd.cc"
+    },
+    {
+      "bytes": 6691,
+      "module": "radio",
+      "path": "scripts/mainline/cellular/build.py",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "historical-recipe-not-executed",
+      "sha256": "bd3bba268008bec61797f98bd749296f1ac626cc69e5213bf2733c03dce75012",
+      "stage": "provenance/scripts/mainline/cellular/build.py"
+    },
+    {
+      "bytes": 9991,
+      "module": "sensors",
+      "observed_spdx": [],
+      "path": "scripts/mainline/android/sensors-hal/Sensors.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "42da1a711eb0334ac8c623cf857fe887494cce110aa54ed34ba9f62c6e31b956",
+      "stage": "src/scripts/mainline/android/sensors-hal/Sensors.cpp"
+    },
+    {
+      "bytes": 12377,
+      "module": "sensors",
+      "observed_spdx": [],
+      "path": "scripts/mainline/android/sensors-hal/sensors_core.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "0ee00ba918a6b7086735b1bcd1c6e7fdca1f7202b16bd4caeae0bcb9623a32ad",
+      "stage": "src/scripts/mainline/android/sensors-hal/sensors_core.cpp"
+    },
+    {
+      "bytes": 4802,
+      "module": "sensors",
+      "observed_spdx": [],
+      "path": "scripts/mainline/android/sensors-hal/sensors_core.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "c6ad82b6c1b33a57c9c2cf4b18413afdf5e39f3822a705811ef980986fdf7709",
+      "stage": "src/scripts/mainline/android/sensors-hal/sensors_core.h"
+    },
+    {
+      "bytes": 3528,
+      "module": "sensors",
+      "observed_spdx": [],
+      "path": "scripts/mainline/android/sensors-hal/fmq_writer.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "7e00b97cc6c82d6893cd2195caa0602cebe99af62e4dce6ac10d852644167e76",
+      "stage": "src/scripts/mainline/android/sensors-hal/fmq_writer.cpp"
+    },
+    {
+      "bytes": 1810,
+      "module": "sensors",
+      "observed_spdx": [],
+      "path": "scripts/mainline/android/sensors-hal/fmq_writer.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "c3299f0fba10745817946cfa5e5af5736c216f8e1366a5dc0552e53e1efcb66b",
+      "stage": "src/scripts/mainline/android/sensors-hal/fmq_writer.h"
+    },
+    {
+      "bytes": 16638,
+      "module": "sensors",
+      "observed_spdx": [
+        "GPL-2.0-only"
+      ],
+      "path": "scripts/mainline/sensors/s2-sns.c",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "25500c6f4e3d0e4565fdc16ef328d29ef227bb8652dd4a38bd736806fba82ba8",
+      "stage": "src/scripts/mainline/sensors/s2-sns.c"
+    },
+    {
+      "bytes": 5813,
+      "module": "sensors",
+      "observed_spdx": [
+        "GPL-2.0-only "
+      ],
+      "path": "scripts/mainline/sensors/s2-sns.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "cd4f57f5ecac283d781250a2d716d517d606feee7f7f6cdc28f09dc0e30fa3e8",
+      "stage": "src/scripts/mainline/sensors/s2-sns.h"
+    },
+    {
+      "bytes": 7688,
+      "module": "sensors",
+      "observed_spdx": [
+        "GPL-2.0-only"
+      ],
+      "path": "scripts/mainline/sensors/s2-client.c",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "eb6e517dc33ed5cea22a311f515a6f9e80531403f06a0a2bc10a58346425d10a",
+      "stage": "src/scripts/mainline/sensors/s2-client.c"
+    },
+    {
+      "bytes": 2734,
+      "module": "sensors",
+      "observed_spdx": [
+        "GPL-2.0-only "
+      ],
+      "path": "scripts/mainline/sensors/s2-client.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "daba84a6385d30fcd5a74448c062eff188befa41ebd6834729275c7445247979",
+      "stage": "src/scripts/mainline/sensors/s2-client.h"
+    },
+    {
+      "bytes": 4484,
+      "module": "sensors",
+      "observed_spdx": [
+        "GPL-2.0-only"
+      ],
+      "path": "scripts/mainline/sensors/s2-qrtr.c",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "74490848b1d990055a58a5870b15c182db70afcc287ecbd2366b351c5cca00df",
+      "stage": "src/scripts/mainline/sensors/s2-qrtr.c"
+    },
+    {
+      "bytes": 844,
+      "module": "sensors",
+      "observed_spdx": [
+        "GPL-2.0-only "
+      ],
+      "path": "scripts/mainline/sensors/s2-qrtr.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "4f5b444477511f9e02ad7ef2bee325bbd9499bd4af1528a583bd13ef5d943c7a",
+      "stage": "src/scripts/mainline/sensors/s2-qrtr.h"
+    },
+    {
+      "bytes": 5341,
+      "module": "sensors",
+      "path": "scripts/mainline/android/sensors-hal/build.sh",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "historical-recipe-not-executed",
+      "sha256": "6facaadfbf30d1f2858e4cf857234fcdee76d753abcea36ec93a20f08bc044b0",
+      "stage": "provenance/scripts/mainline/android/sensors-hal/build.sh"
+    },
+    {
+      "bytes": 12402,
+      "module": "thermal",
+      "observed_spdx": [],
+      "path": "scripts/mainline/android/thermal-hal/Thermal.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "0e0b4717d6118e8e11b1b7e84b77db2cc10a96aa77fe0aad657b1f5f5d6855c5",
+      "stage": "src/scripts/mainline/android/thermal-hal/Thermal.cpp"
+    },
+    {
+      "bytes": 14897,
+      "module": "thermal",
+      "observed_spdx": [],
+      "path": "scripts/mainline/android/thermal-hal/thermal_core.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "150bf610405dc64cf9a1ac12f29bc203a5b8299981a1d2afe9f3decc8ca810cc",
+      "stage": "src/scripts/mainline/android/thermal-hal/thermal_core.cpp"
+    },
+    {
+      "bytes": 6271,
+      "module": "thermal",
+      "observed_spdx": [],
+      "path": "scripts/mainline/android/thermal-hal/thermal_core.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "4a4e22cc221643cb03d554b684f6bd65b328fe9974cae3a05bb9bdb587c32c61",
+      "stage": "src/scripts/mainline/android/thermal-hal/thermal_core.h"
+    },
+    {
+      "bytes": 4025,
+      "module": "thermal",
+      "path": "scripts/mainline/android/thermal-hal/build.sh",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "historical-recipe-not-executed",
+      "sha256": "01aa808fa21312ea3c105dfee6926c4ac5e8e906344d3d1d831482c6afd5bf75",
+      "stage": "provenance/scripts/mainline/android/thermal-hal/build.sh"
+    },
+    {
+      "bytes": 654,
+      "module": "usb.gadget",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/usb/service.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "5e45e7466cdb0142db1d571dcbcde5ac45b5a256619a07da828a1c11196ae00b",
+      "stage": "src/scripts/mainline/usb/service.cpp"
+    },
+    {
+      "bytes": 5505,
+      "module": "usb.gadget",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/usb/UsbGadget.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "1f330c5cea35bfc51c5988a517579ec3f8e74a678957e790947056c1d7742cc0",
+      "stage": "src/scripts/mainline/usb/UsbGadget.cpp"
+    },
+    {
+      "bytes": 1602,
+      "module": "usb.gadget",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/usb/UsbGadget.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "1492a9502b51537b4e731df58c008cdd363028fb3fce7ee17624f84776eb8969",
+      "stage": "src/scripts/mainline/usb/UsbGadget.h"
+    },
+    {
+      "bytes": 19312,
+      "module": "usb.gadget",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/usb/gadget_core.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "09a13ffb3fa93d6491b04df006d349c410ef633a3abdad31ee3c95b7dd7987f8",
+      "stage": "src/scripts/mainline/usb/gadget_core.cpp"
+    },
+    {
+      "bytes": 5861,
+      "module": "usb.gadget",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/usb/gadget_core.h",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "header",
+      "sha256": "66e8599119983981ecc304e719fc75405876fe319171ad6cc0e6b7cb79a7554a",
+      "stage": "src/scripts/mainline/usb/gadget_core.h"
+    },
+    {
+      "bytes": 7066,
+      "module": "usb.gadget",
+      "path": "scripts/mainline/usb/build.py",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "historical-recipe-not-executed",
+      "sha256": "9471c944dfb48b4f5cf411532667f7864d0a5c06d288602457eb5e0033501a4b",
+      "stage": "provenance/scripts/mainline/usb/build.py"
+    },
+    {
+      "bytes": 6367,
+      "module": "vibrator",
+      "observed_spdx": [
+        "Apache-2.0"
+      ],
+      "path": "scripts/mainline/vibration/Vibrator.cpp",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "source",
+      "sha256": "c8b808add78f7af78f2af1700a12780f53a3e3f4522727d54137f56c70db1e59",
+      "stage": "src/scripts/mainline/vibration/Vibrator.cpp"
+    },
+    {
+      "bytes": 2297,
+      "module": "vibrator",
+      "path": "scripts/mainline/vibration/build-hal.sh",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "historical-recipe-not-executed",
+      "sha256": "3c0264e44fa72faad9da0436ea8f325bcb22c86f923b66b9447fa918fed723c3",
+      "stage": "provenance/scripts/mainline/vibration/build-hal.sh"
+    },
+    {
+      "bytes": 10045,
+      "path": "scripts/mainline/kernel/rc1/LICENSES/dual/Apache-2.0",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "license-text",
+      "sha256": "7e4d3fba250d15e9e0afa380d4b611828fa2560cc8fdebe95bcf2f01a487de12",
+      "stage": "notices/Apache-2.0"
+    },
+    {
+      "bytes": 18600,
+      "path": "scripts/mainline/kernel/rc1/LICENSES/preferred/GPL-2.0",
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "role": "license-text",
+      "sha256": "8780e78a1a737e127f25a65f6d95269bffd36158dc261114de7859b490bfc5aa",
+      "stage": "notices/GPL-2.0"
+    },
+    {
+      "bytes": 23339,
+      "path": "scripts/los24/release/notices/owned-source-map.json",
+      "repository": "h3-toolkit",
+      "revision": "b50e4c4ab1d0520643293706db0868d8bae2cc39",
+      "role": "project-grant-provenance",
+      "sha256": "aacd8a09f16c5202fc17532bab3eda4d593135a7e09c8022ed99430586a3602c",
+      "stage": "provenance/owned-source-map.json"
+    },
+    {
+      "bytes": 286674,
+      "path": "scripts/los24/release/notices/distribution-policy.json",
+      "repository": "h3-toolkit",
+      "revision": "b50e4c4ab1d0520643293706db0868d8bae2cc39",
+      "role": "project-grant-provenance",
+      "sha256": "953b7beff770a3b222ec24503c5273eb26c9064cdf483b085f6e05f7fcc4d210",
+      "stage": "provenance/distribution-policy.json"
+    }
+  ],
+  "license_note": "H3 project Apache grant covers own wrappers; retained upstream/source SPDX is additive. Sensors links GPL-2.0-only SNS sources. This plan does not certify final combined-work distribution or NOTICE completeness.",
+  "modules": [
+    {
+      "cpp_std": "c++17",
+      "flavor": "gnss",
+      "local_include_dirs": [],
+      "metadata": "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-hals/a9_rc1m_gnss_service/android_vendor_arm64_armv8-a/meta_lic",
+      "name": "a9_rc1m_gnss_service",
+      "native_intermediate": "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-hals/a9_rc1m_gnss_service/android_vendor_arm64_armv8-a/android.hardware.gnss-service.a9",
+      "native_output": "out-rc1-user/target/product/generic_arm64/vendor/bin/hw/android.hardware.gnss-service.a9",
+      "observed_license_kinds": [
+        "Apache-2.0"
+      ],
+      "output_selection": "Hints only: coordinator resolves unique actual arm64 provider, stem and native meta_lic from the fresh module graph; no ambient cache fallback.",
+      "recipe": "scripts/mainline/android/gnss-hal/build.py",
+      "recipe_sha256": "2f5b0c6aa207881623de5017de6df7f5795731bb97cd8acc29a2fb8b3d1f6bd8",
+      "shared_libs": [
+        "libbinder_ndk"
+      ],
+      "srcs": [
+        "src/scripts/mainline/android/gnss-hal/service.cpp",
+        "src/scripts/mainline/android/gnss-hal/runtime.cpp"
+      ],
+      "static_libs": [],
+      "stem": "android.hardware.gnss-service.a9",
+      "stl": "libc++_static",
+      "target": "vendor/bin/hw/android.hardware.gnss-service.a9"
+    },
+    {
+      "cpp_std": "c++20",
+      "flavor": "radio",
+      "local_include_dirs": [
+        "src/scripts/mainline/cellular/src/hal",
+        "src/scripts/mainline/cellular/src/qmi/include",
+        "src/scripts/mainline/cellular/src/minradio/include"
+      ],
+      "metadata": "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-hals/a9_rc1m_radio_service/android_vendor_arm64_armv8-a/meta_lic",
+      "name": "a9_rc1m_radio_service",
+      "native_intermediate": "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-hals/a9_rc1m_radio_service/android_vendor_arm64_armv8-a/android.hardware.radio-service.a9",
+      "native_output": "out-rc1-user/target/product/generic_arm64/vendor/bin/hw/android.hardware.radio-service.a9",
+      "observed_license_kinds": [
+        "Apache-2.0"
+      ],
+      "output_selection": "Hints only: coordinator resolves unique actual arm64 provider, stem and native meta_lic from the fresh module graph; no ambient cache fallback.",
+      "recipe": "scripts/mainline/cellular/build.py",
+      "recipe_sha256": "bd3bba268008bec61797f98bd749296f1ac626cc69e5213bf2733c03dce75012",
+      "shared_libs": [
+        "libbinder_ndk",
+        "liblog",
+        "libbase"
+      ],
+      "srcs": [
+        "src/scripts/mainline/cellular/src/hal/ModemCore.cpp",
+        "src/scripts/mainline/cellular/src/hal/RadioMessagingVoice.cpp",
+        "src/scripts/mainline/cellular/src/hal/RadioNetworkData.cpp",
+        "src/scripts/mainline/cellular/src/hal/RadioSimModemConfig.cpp",
+        "src/scripts/mainline/cellular/src/hal/VoiceMute.cpp",
+        "src/scripts/mainline/cellular/src/hal/service.cpp",
+        "src/scripts/mainline/cellular/src/minradio/RadioSlotBase.cpp",
+        "src/scripts/mainline/cellular/src/minradio/ResponseTracker.cpp",
+        "src/scripts/mainline/cellular/src/minradio/SlotContext.cpp",
+        "src/scripts/mainline/cellular/src/minradio/config/RadioConfig.cpp",
+        "src/scripts/mainline/cellular/src/minradio/data/RadioData.cpp",
+        "src/scripts/mainline/cellular/src/minradio/modem/RadioModem.cpp",
+        "src/scripts/mainline/cellular/src/minradio/network/RadioNetwork.cpp",
+        "src/scripts/mainline/cellular/src/minradio/network/RadioNetworkResponseTracker.cpp",
+        "src/scripts/mainline/cellular/src/minradio/network/structs.cpp",
+        "src/scripts/mainline/cellular/src/minradio/response.cpp",
+        "src/scripts/mainline/cellular/src/minradio/sim/App.cpp",
+        "src/scripts/mainline/cellular/src/minradio/sim/AppManager.cpp",
+        "src/scripts/mainline/cellular/src/minradio/sim/Filesystem.cpp",
+        "src/scripts/mainline/cellular/src/minradio/sim/IccUtils.cpp",
+        "src/scripts/mainline/cellular/src/minradio/sim/RadioSim.cpp",
+        "src/scripts/mainline/cellular/src/minradio/sim/apps/AraM.cpp",
+        "src/scripts/mainline/cellular/src/minradio/sim/apps/FilesystemApp.cpp",
+        "src/scripts/mainline/cellular/src/minradio/sim/apps/tlv.cpp",
+        "src/scripts/mainline/cellular/src/qmi/src/client.cc",
+        "src/scripts/mainline/cellular/src/qmi/src/datacall.cc",
+        "src/scripts/mainline/cellular/src/qmi/src/ims.cc",
+        "src/scripts/mainline/cellular/src/qmi/src/ims_setup.cc",
+        "src/scripts/mainline/cellular/src/qmi/src/imsdcm_service.cc",
+        "src/scripts/mainline/cellular/src/qmi/src/log.cc",
+        "src/scripts/mainline/cellular/src/qmi/src/message.cc",
+        "src/scripts/mainline/cellular/src/qmi/src/multisim.cc",
+        "src/scripts/mainline/cellular/src/qmi/src/qrtr_transport.cc",
+        "src/scripts/mainline/cellular/src/qmi/src/rmnet.cc",
+        "src/scripts/mainline/cellular/src/qmi/src/server.cc",
+        "src/scripts/mainline/cellular/src/qmi/src/services.cc",
+        "src/scripts/mainline/cellular/src/qmi/src/sms.cc",
+        "src/scripts/mainline/cellular/src/qmi/src/ussd.cc"
+      ],
+      "static_libs": [
+        "android.hardware.radio-V4-ndk",
+        "android.hardware.radio.config-V4-ndk",
+        "android.hardware.radio.data-V4-ndk",
+        "android.hardware.radio.messaging-V4-ndk",
+        "android.hardware.radio.modem-V4-ndk",
+        "android.hardware.radio.network-V4-ndk",
+        "android.hardware.radio.sim-V4-ndk",
+        "android.hardware.radio.voice-V4-ndk"
+      ],
+      "stem": "android.hardware.radio-service.a9",
+      "stl": "libc++",
+      "target": "vendor/bin/hw/android.hardware.radio-service.a9"
+    },
+    {
+      "cpp_std": "c++17",
+      "flavor": "sensors",
+      "local_include_dirs": [
+        "src/scripts/mainline/sensors"
+      ],
+      "metadata": "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-hals/a9_rc1m_sensors_service/android_vendor_arm64_armv8-a/meta_lic",
+      "name": "a9_rc1m_sensors_service",
+      "native_intermediate": "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-hals/a9_rc1m_sensors_service/android_vendor_arm64_armv8-a/android.hardware.sensors-service.a9",
+      "native_output": "out-rc1-user/target/product/generic_arm64/vendor/bin/hw/android.hardware.sensors-service.a9",
+      "observed_license_kinds": [
+        "Apache-2.0",
+        "GPL-2.0-only"
+      ],
+      "output_selection": "Hints only: coordinator resolves unique actual arm64 provider, stem and native meta_lic from the fresh module graph; no ambient cache fallback.",
+      "recipe": "scripts/mainline/android/sensors-hal/build.sh",
+      "recipe_sha256": "6facaadfbf30d1f2858e4cf857234fcdee76d753abcea36ec93a20f08bc044b0",
+      "shared_libs": [
+        "libbinder_ndk",
+        "liblog"
+      ],
+      "srcs": [
+        "src/scripts/mainline/android/sensors-hal/Sensors.cpp",
+        "src/scripts/mainline/android/sensors-hal/sensors_core.cpp",
+        "src/scripts/mainline/android/sensors-hal/fmq_writer.cpp",
+        "src/scripts/mainline/sensors/s2-sns.c",
+        "src/scripts/mainline/sensors/s2-client.c",
+        "src/scripts/mainline/sensors/s2-qrtr.c"
+      ],
+      "static_libs": [
+        "android.hardware.sensors-V3-ndk",
+        "android.hardware.common-V2-ndk",
+        "android.hardware.common.fmq-V1-ndk"
+      ],
+      "stem": "android.hardware.sensors-service.a9",
+      "stl": "libc++_static",
+      "target": "vendor/bin/hw/android.hardware.sensors-service.a9"
+    },
+    {
+      "cpp_std": "c++17",
+      "flavor": "thermal",
+      "local_include_dirs": [],
+      "metadata": "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-hals/a9_rc1m_thermal_service/android_vendor_arm64_armv8-a/meta_lic",
+      "name": "a9_rc1m_thermal_service",
+      "native_intermediate": "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-hals/a9_rc1m_thermal_service/android_vendor_arm64_armv8-a/android.hardware.thermal-service.a9",
+      "native_output": "out-rc1-user/target/product/generic_arm64/vendor/bin/hw/android.hardware.thermal-service.a9",
+      "observed_license_kinds": [
+        "Apache-2.0"
+      ],
+      "output_selection": "Hints only: coordinator resolves unique actual arm64 provider, stem and native meta_lic from the fresh module graph; no ambient cache fallback.",
+      "recipe": "scripts/mainline/android/thermal-hal/build.sh",
+      "recipe_sha256": "01aa808fa21312ea3c105dfee6926c4ac5e8e906344d3d1d831482c6afd5bf75",
+      "shared_libs": [
+        "libbinder_ndk",
+        "liblog"
+      ],
+      "srcs": [
+        "src/scripts/mainline/android/thermal-hal/Thermal.cpp",
+        "src/scripts/mainline/android/thermal-hal/thermal_core.cpp"
+      ],
+      "static_libs": [
+        "android.hardware.thermal-V3-ndk"
+      ],
+      "stem": "android.hardware.thermal-service.a9",
+      "stl": "libc++_static",
+      "target": "vendor/bin/hw/android.hardware.thermal-service.a9"
+    },
+    {
+      "cpp_std": "c++17",
+      "flavor": "usb.gadget",
+      "local_include_dirs": [],
+      "metadata": "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-hals/a9_rc1m_usb_gadget_service/android_vendor_arm64_armv8-a/meta_lic",
+      "name": "a9_rc1m_usb_gadget_service",
+      "native_intermediate": "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-hals/a9_rc1m_usb_gadget_service/android_vendor_arm64_armv8-a/android.hardware.usb.gadget-service.a9",
+      "native_output": "out-rc1-user/target/product/generic_arm64/vendor/bin/hw/android.hardware.usb.gadget-service.a9",
+      "observed_license_kinds": [
+        "Apache-2.0"
+      ],
+      "output_selection": "Hints only: coordinator resolves unique actual arm64 provider, stem and native meta_lic from the fresh module graph; no ambient cache fallback.",
+      "recipe": "scripts/mainline/usb/build.py",
+      "recipe_sha256": "9471c944dfb48b4f5cf411532667f7864d0a5c06d288602457eb5e0033501a4b",
+      "shared_libs": [
+        "libbinder_ndk",
+        "liblog"
+      ],
+      "srcs": [
+        "src/scripts/mainline/usb/service.cpp",
+        "src/scripts/mainline/usb/UsbGadget.cpp",
+        "src/scripts/mainline/usb/gadget_core.cpp"
+      ],
+      "static_libs": [
+        "android.hardware.usb.gadget-V1-ndk"
+      ],
+      "stem": "android.hardware.usb.gadget-service.a9",
+      "stl": "libc++_static",
+      "target": "vendor/bin/hw/android.hardware.usb.gadget-service.a9"
+    },
+    {
+      "cpp_std": "c++17",
+      "flavor": "vibrator",
+      "local_include_dirs": [],
+      "metadata": "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-hals/a9_rc1m_vibrator_service/android_vendor_arm64_armv8-a/meta_lic",
+      "name": "a9_rc1m_vibrator_service",
+      "native_intermediate": "out-rc1-user/soong/.intermediates/device/hisense/hlte556n/rc1m-batch2/platform-hals/a9_rc1m_vibrator_service/android_vendor_arm64_armv8-a/android.hardware.vibrator-service.a9",
+      "native_output": "out-rc1-user/target/product/generic_arm64/vendor/bin/hw/android.hardware.vibrator-service.a9",
+      "observed_license_kinds": [
+        "Apache-2.0"
+      ],
+      "output_selection": "Hints only: coordinator resolves unique actual arm64 provider, stem and native meta_lic from the fresh module graph; no ambient cache fallback.",
+      "recipe": "scripts/mainline/vibration/build-hal.sh",
+      "recipe_sha256": "3c0264e44fa72faad9da0436ea8f325bcb22c86f923b66b9447fa918fed723c3",
+      "shared_libs": [
+        "libbinder_ndk",
+        "liblog"
+      ],
+      "srcs": [
+        "src/scripts/mainline/vibration/Vibrator.cpp"
+      ],
+      "static_libs": [
+        "android.hardware.vibrator-V3-ndk"
+      ],
+      "stem": "android.hardware.vibrator-service.a9",
+      "stl": "libc++_static",
+      "target": "vendor/bin/hw/android.hardware.vibrator-service.a9"
+    }
+  ],
+  "schema": 1,
+  "scope": "Six source-identical A9 HALs; source staging only; no historical recipe execution, private cache or runtime qualification.",
+  "stage_relative_root": "device/hisense/hlte556n/rc1m-batch2/platform-hals",
+  "status": "PREPARED_NOT_BUILT",
+  "toolkit_revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96"
+}

@@ -41,8 +41,9 @@ struct a9x_stall_snapshot {
 	u64 phase_ns[DRM_ATOMIC_PROFILE_DONE];
 	u64 frames;
 };
-/* Read-only boot latch exported by msm; no clear API. */
+/* Completion error stays pending until the consumer has shut the pipeline down. */
 bool msm_a9_commit_faulted(void);
+void msm_a9_commit_recover(void);
 
 struct a9x_transport {
 	struct device *dev;		/* ours, for logging */
@@ -95,7 +96,7 @@ struct a9x_transport {
 	u32 stall_return_us;
 	struct a9x_stall_snapshot stall_snapshot;
 	char stall_why[96];		/* message for fp9929a_emergency_off */
-	/* hardirq-safe hook run on a fault (driver: enable := 0); may be NULL */
+	/* hardirq-safe hook: wake the recovery worker; may be NULL */
 	void (*fault)(struct a9x_transport *t);
 	/* stats */
 	u64 frames, late, vbl_skips, commits_failed, stalls;
@@ -151,22 +152,11 @@ void a9r_stop(struct a9_ring *r);
 #define A9X_RECOVERY_CLEAN_MS 600000
 #define A9X_PERIOD_DEFAULT_US 11764	/* 85 Hz, if the mode gave none */
 
-/*
- * Latched by the interlock, failed neutral, or unexpected render-ahead abort;
- * cleared only
- * by writing 1 to a9_eink.clear_fault (a9_eink_guard.c).
- */
+/* Transient containment, cleared by the sole worker only after shutdown.
+ * These block power-up/drive commits during recovery, not for the boot. */
 extern atomic_t a9x_stall_fault;
-/*
- * Rail fault (patch 0039): FP9929A on/PG not valid at an update's start while
- * the pipeline was on. Latched before the power-down; refuses every drive
- * commit, power-up and real update until 1 is written to a9_eink.clear_fault.
- * There is no automatic recovery; after the clear the next real update is a
- * full Clear (force_clear stays set until one completes).
- */
 extern atomic_t a9x_rail_fault;
 
-/* any latched fault: no power-up, no real update, no drive commit */
 static inline bool a9x_fault_latched(void)
 {
 	return atomic_read(&a9x_stall_fault) || atomic_read(&a9x_rail_fault);
@@ -209,6 +199,19 @@ struct a9_input_stats {
 	u32 requested_mode, manual_mode;
 };
 
+/* Input rectangle history only: no pixel bytes, handles or client identity.
+ * Every field is protected by shadow_lock. */
+#define A9_RECT_HISTORY 128
+#define A9_RECT_CLIPS 4
+struct a9_input_rect {
+	u64 seq, ms;
+	u32 raw, count, format, pitch;
+	int access;
+	bool blob, ignore, fb_changed, full, full_input;
+	struct drm_rect src, clips[A9_RECT_CLIPS], bounds;
+	struct a9e_rect changed;
+};
+
 #define A9_DIAG_BUCKETS 5	/* 0-3 ms, 4-15, 16-63, 64+, no waveform yet */
 #define A9_DIAG_PD 12
 /* 0053 pg-settle: hard ceiling of the post-waveform PG settle window (the module parameter is clamped to it) */
@@ -232,6 +235,8 @@ struct a9_eink {
 	/* front side: written by the plane's atomic_update */
 	struct mutex shadow_lock;
 	struct a9_input_stats input; /* shadow_lock, never used by power/drive */
+	struct a9_input_rect rect_history[A9_RECT_HISTORY];
+	u64 rect_seq;
 	atomic_t input_reserved, fence_reserved;
 	u8 *shadow;			/* landscape grey of the latest commit */
 	u8 *convert_scratch;		/* cached bounce band for the plane conversion (under shadow_lock) */
@@ -242,7 +247,10 @@ struct a9_eink {
 	bool clear_req, manual_clear_req, kick, busy, suspending, parked;
 	atomic_t recover_req;		/* 0 idle, 1 queued, 2 worker owns */
 	int recover_ret;
-	unsigned int stall_retries; /* two grants, refilled after10min clean progress */
+	unsigned int stall_retries; /* retained legacy diagnostics */
+	bool recovery_pending;
+	unsigned int recovery_failures; /* saturates at 3: 1/2/5/10 s, no stop */
+	ktime_t recovery_at, recovery_last;
 	u64 stall_grants; /* monotonic receipt, never reset by refill/clear_fault */
 	ktime_t stall_clean_since;
 	u64 stall_clean_soft, stall_clean_hard;
@@ -295,6 +303,10 @@ struct a9_eink {
 		s64 pd_at_us[3]; /* normal shutdown: entry, VCOM-low, PWRUP-low */
 		int pd_pg_raw[3];
 	} rail;
+	/* Worker-owned watchdog drop-outs, rolling 60 s (not PG telemetry). */
+	u64 rail_forced_recovered;
+	ktime_t rail_forced_at[3];
+	unsigned int rail_forced_n;
 	/*
 	 * Patch 0052 (rail-diag): LOG-ONLY. Nothing here is read by any latch,
 	 * gate, shutdown or timing decision. Written by the worker thread only,

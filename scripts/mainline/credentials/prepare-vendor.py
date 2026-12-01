@@ -279,7 +279,16 @@ def prepare(source, target, out, stock_ref=STOCK, secilc=TOOLS / 'secilc', verif
     def current(name):
         return payload[name] if name in payload else read(source, name)
     payload.update(fp_privacy.payload(current))
-    payload.update(compile_policy(source, out, (HERE / 'gatekeeper.cil').read_bytes() + b'\n' +
+    boot_spec = importlib.util.spec_from_file_location('boot_control', MAINLINE / 'boot-control/config.py')
+    boot = importlib.util.module_from_spec(boot_spec); boot_spec.loader.exec_module(boot)
+    payload.update(boot.payload(current, lambda name: read(stock_ref, name)))
+    payload.update(boot.interfaces(vndk_apex, out))
+    time_spec = importlib.util.spec_from_file_location('a9_time', MAINLINE / 'time/build.py')
+    time = importlib.util.module_from_spec(time_spec); time_spec.loader.exec_module(time)
+    payload.update(time.payload(out / 'time', current))
+    payload.update(compile_policy(source, out, (MAINLINE / 'boot-control/boot-control.cil').read_bytes() + b'\n' +
+                                  (MAINLINE / 'time/time.cil').read_bytes() + b'\n' +
+                                  (HERE / 'gatekeeper.cil').read_bytes() + b'\n' +
                                   (HERE / 'persist-ro.cil').read_bytes() + b'\n' +
                                   (DIAGNOSTICS / 'policy.cil').read_bytes() + b'\n' +
                                   (HERE / 'fingerprint-privacy.cil').read_bytes(), secilc))
@@ -300,7 +309,7 @@ def prepare(source, target, out, stock_ref=STOCK, secilc=TOOLS / 'secilc', verif
         fc += b'\n' + line + b'\n'
     payload[contexts] = fc
     hwcontexts = 'etc/selinux/vendor_hwservice_contexts'
-    hc = read(source, hwcontexts)
+    hc = current(hwcontexts)
     line = b'android.hardware.gatekeeper::IGatekeeper u:object_r:hal_gatekeeper_hwservice:s0'
     matches = [l for l in hc.splitlines() if l.split()[:1] == [b'android.hardware.gatekeeper::IGatekeeper']]
     if matches and matches != [line]:
@@ -317,6 +326,10 @@ def prepare(source, target, out, stock_ref=STOCK, secilc=TOOLS / 'secilc', verif
         run([verifier, rc_path], stdout=log, stderr=sp.STDOUT)
         rc_path = out / 'fingerprint-privacy.rc'; rc_path.write_bytes(payload['etc/init/init.a9-fingerprint.rc'])
         run([verifier, rc_path], stdout=log, stderr=sp.STDOUT)
+        rc_path = out / 'boot-control.rc'; rc_path.write_bytes(payload[boot.RC])
+        run([verifier, rc_path], stdout=log, stderr=sp.STDOUT)
+        rc_path = out / 'time.rc'; rc_path.write_bytes(payload[time.RC])
+        run([verifier, rc_path], stdout=log, stderr=sp.STDOUT)
         rc_path = out / 'qseecomd-observer.rc'; rc_path.write_bytes(payload[KEYMASTER_RC])
         run([verifier, rc_path], stdout=log, stderr=sp.STDOUT)
     run(['cp', '--reflink=auto', '--sparse=always', source, target])
@@ -324,6 +337,14 @@ def prepare(source, target, out, stock_ref=STOCK, secilc=TOOLS / 'secilc', verif
         raise ValueError('copied source filesystem is invalid')
     commands = ['rm /' + p for p in removed]
     changed, added, expected = {}, {}, {}
+    # The boot HAL's R ABI libraries are private to its init environment.
+    # Existing integrated images do not yet have this directory.
+    if not exists(source, boot.PRIVATE):
+        label = out / 'boot-private-directory-label'
+        label.write_bytes(b'u:object_r:vendor_file:s0\0')
+        commands += [f'mkdir /{boot.PRIVATE}', f'sif /{boot.PRIVATE} mode 040755',
+                     f'sif /{boot.PRIVATE} uid 0', f'sif /{boot.PRIVATE} gid 0',
+                     f'ea_set -f {label} /{boot.PRIVATE} security.selinux']
     for index, (path, data) in enumerate(sorted(payload.items())):
         present = exists(source, path)
         old = read(source, path) if present else None
@@ -331,17 +352,22 @@ def prepare(source, target, out, stock_ref=STOCK, secilc=TOOLS / 'secilc', verif
             continue
         # All destinations have existing parents on supported integrated vendors.
         parent = str(Path(path).parent)
-        if not exists(source, parent):
+        if parent != boot.PRIVATE and not exists(source, parent):
             raise ValueError('required vendor directory absent: ' + parent)
-        info = meta.metadata(source, path) if present else meta.metadata(source, 'bin/a9ml-eink.sh' if path in (SERVICE, DIAG_BINARY) else 'etc/init/hw/init.hlte556n.rc').copy()
+        info = meta.metadata(source, path) if present else meta.metadata(source, 'bin/a9ml-eink.sh' if path in (SERVICE, DIAG_BINARY, boot.SERVICE, time.BINARY) else 'etc/init/hw/init.hlte556n.rc').copy()
         if not present:
-            info.update(mode='0755' if path in (SERVICE, DIAG_BINARY) else '0644', uid='0', gid='0',
-                        label='u:object_r:hal_gatekeeper_default_exec:s0' if path == SERVICE else
+            info.update(mode='0755' if path in (SERVICE, DIAG_BINARY, boot.SERVICE, time.BINARY) else '0644', uid='0', gid='0',
+                        label='u:object_r:hal_bootctl_default_exec:s0' if path == boot.SERVICE else
+                        'u:object_r:hal_gatekeeper_default_exec:s0' if path == SERVICE else
                         'u:object_r:vendor_file:s0' if path.startswith('lib64/') else 'u:object_r:vendor_configs_file:s0')
+        if path == boot.SERVICE:
+            info.update(mode='0755', label='u:object_r:hal_bootctl_default_exec:s0')
         if path == SERVICE:
             info['label'] = 'u:object_r:hal_gatekeeper_default_exec:s0'
         if path == DIAG_BINARY:
             info['label'] = 'u:object_r:a9_rpmb_diag_exec:s0'
+        if path == time.BINARY:
+            info.update(mode='0755', label='u:object_r:a9_time_exec:s0')
         file = out / ('payload-' + str(index))
         file.write_bytes(data)
         label = out / ('label-' + str(index))
@@ -381,6 +407,8 @@ def prepare(source, target, out, stock_ref=STOCK, secilc=TOOLS / 'secilc', verif
                   diagnostics=dict(binary=DIAG_BINARY, init=DIAG_RC, domain='a9_rpmb_diag', transport='logdw-main-WARN', kernel_input='read-only /dev/kmsg'),
                   attest_observer=dict(library=ATTEST_LIBRARY, init=KEYMASTER_RC, passive=True, schema='A9_SFS_OPEN', event_cap=None),
                   fingerprint_privacy=dict(hal_sha256=sha(payload[fp_privacy.HAL]), stock_user_debug_closed=True, dump_root_type='a9_fp_dump_file'),
+                  boot_control=dict(service=boot.SERVICE, manifest=boot.VINTF, stock_assets_sha256=image_sha(boot.HERE / 'assets.json'), boot_success_owner='vold checkpoint commit / update_verifier', device_tested=False),
+                  wall_time=dict(binary=time.BINARY, init=time.RC, domain='a9_time', source='RTC plus ATS user/TOD offset', rtc_write=False, persist_write=False, device_tested=False),
                   persist_readonly=dict(init=PERSIST_RC, script='bin/a9ml-wrapped-start.sh', fs='ext4', options='ro,noload,nosuid,nodev,noexec', block_readonly=True, relabel=False), image_grown=False, device_tested=False)
     (out / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
     return result

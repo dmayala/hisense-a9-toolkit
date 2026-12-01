@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<manifest version="1.0" type="device">
+    <!-- No gadget HAL: use the platform USB init property protocol. -->
+</manifest>

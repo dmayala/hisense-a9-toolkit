@@ -1,0 +1,18 @@
+// Isolated source modules; HIDL overlay is staged separately.
+soong_namespace {}
+cc_library_shared {
+    name: "a9_legacy_common_v1_ndk_platform",
+    stem: "android.hardware.common-V1-ndk_platform", vendor: true,
+    compile_multilib: "64", relative_install_path: "a9-legacy",
+    licenses: ["Android-Apache-2.0"],
+    whole_static_libs: ["android.hardware.common-V1-ndk"],
+    shared_libs: ["libbinder_ndk"],
+}
+cc_library_shared {
+    name: "a9_legacy_graphics_common_v1_ndk_platform",
+    stem: "android.hardware.graphics.common-V1-ndk_platform", vendor: true,
+    compile_multilib: "64", relative_install_path: "a9-legacy",
+    licenses: ["Android-Apache-2.0"],
+    whole_static_libs: ["android.hardware.graphics.common-V1-ndk"],
+    shared_libs: ["android.hardware.common-V2-ndk", "libbinder_ndk"],
+}

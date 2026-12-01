@@ -1,0 +1,69 @@
+// Staged public HIDL Codec2 source + unchanged A9 Venus patch stack.
+soong_namespace {}
+package {
+    default_applicable_licenses: ["a9_rc1m_codec2_source_license"],
+}
+license {
+    name: "a9_rc1m_codec2_source_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-BSD"],
+    license_text: ["src/NOTICE", "MODIFICATIONS.txt"],
+}
+cc_defaults {
+    name: "a9_rc1m_codec2_source_defaults",
+    vendor: true,
+    compile_multilib: "64",
+    cpp_std: "c++17",
+    stl: "libc++",
+    local_include_dirs: [
+        "src/common/include", "src/components/include",
+        "src/v4l2/include", "src/plugin_store/include",
+    ],
+    header_libs: ["libcodec2_internal", "libgtest_prod_headers"],
+    cflags: [
+        "-Wall", "-Wno-unused-parameter", "-Wno-deprecated-declarations",
+        "-Wno-gnu-designator", "-Wno-implicit-const-int-float-conversion",
+        "-DNO_SHM",
+    ],
+    rtti: false,
+}
+cc_library_shared {
+    name: "a9_rc1m_c2_plugin_store",
+    stem: "libc2plugin_store",
+    relative_install_path: "a9-video",
+    defaults: ["a9_rc1m_codec2_source_defaults", "libcodec2-impl-defaults"],
+    srcs: ["src/plugin_store/*.cpp"],
+    shared_libs: [
+        "android.hardware.graphics.bufferqueue@2.0",
+        "libchrome", "libcutils", "libhardware", "libhidlbase",
+        "libnativewindow", "liblog", "libstagefright_bufferpool@2.0.1",
+        "libstagefright_bufferqueue_helper", "libstagefright_foundation", "libui",
+    ],
+}
+cc_library_shared {
+    name: "a9_rc1m_v4l2_codec2",
+    stem: "libv4l2_codec2",
+    relative_install_path: "a9-video",
+    defaults: ["a9_rc1m_codec2_source_defaults", "libcodec2-hidl-defaults"],
+    srcs: ["src/common/*.cpp", "src/components/*.cpp", "src/v4l2/*.cpp"],
+    shared_libs: [
+        "a9_rc1m_c2_plugin_store",
+        "android.hardware.graphics.common@1.0", "android.hardware.graphics.bufferqueue@2.0",
+        "libchrome", "libcodec2_soft_common", "libcutils", "liblog",
+        "libnativewindow", "libsfplugin_ccodec_utils",
+        "libstagefright_bufferpool@2.0.1", "libstagefright_bufferqueue_helper",
+        "libstagefright_foundation", "libui", "libutils", "libyuv",
+    ],
+}
+cc_binary {
+    name: "a9_rc1m_c2_hidl_service",
+    stem: "android.hardware.media.c2@1.2-service-v4l2-64",
+    relative_install_path: "hw",
+    defaults: ["a9_rc1m_codec2_source_defaults", "hidl_defaults", "libcodec2-hidl-defaults"],
+    srcs: ["src/service/service.cpp"],
+    cflags: ["-DV4L2_CODEC2_SERVICE_V4L2_STORE"],
+    shared_libs: [
+        "a9_rc1m_v4l2_codec2", "a9_rc1m_c2_plugin_store",
+        "libavservices_minijail", "libchrome", "libcutils", "libhidlbase", "liblog", "libutils",
+    ],
+}

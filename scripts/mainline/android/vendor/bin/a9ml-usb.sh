@@ -58,6 +58,7 @@ while :; do
 		configured) android_state=CONFIGURED ;;
 		"not attached") android_state=DISCONNECTED ;;
 		attached|powered|default|addressed) android_state=CONNECTED ;;
+		suspended) android_state=SUSPENDED ;;
 		*) android_state= ;; # Preserve state through suspend or a failed read.
 	esac
 	# HAL composition switches need not change sys.usb.config, and a short

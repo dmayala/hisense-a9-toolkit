@@ -21,6 +21,12 @@
 #include <unistd.h>
 
 #define FRAMES 30
+#ifndef HVENC_WIDTH
+#define HVENC_WIDTH 320
+#endif
+#ifndef HVENC_HEIGHT
+#define HVENC_HEIGHT 240
+#endif
 #define STEP_US INT64_C(100000)
 #define LIMIT (4 * 1024 * 1024)
 static int64_t ms(void) { struct timespec t; if (clock_gettime(CLOCK_MONOTONIC,&t)) return -1; return t.tv_sec*INT64_C(1000)+t.tv_nsec/1000000; }
@@ -129,7 +135,7 @@ static int encode(const char *path,int *identity,int *inputs,struct output *out,
     mark(3,0,0,0);codec=named("c2.v4l2.avc.encoder",identity);if(!codec || !*identity)goto done;
     fmt=AMediaFormat_new();if(!fmt)goto done;
     AMediaFormat_setString(fmt,AMEDIAFORMAT_KEY_MIME,"video/avc");
-    AMediaFormat_setInt32(fmt,AMEDIAFORMAT_KEY_WIDTH,320);AMediaFormat_setInt32(fmt,AMEDIAFORMAT_KEY_HEIGHT,240);
+    AMediaFormat_setInt32(fmt,AMEDIAFORMAT_KEY_WIDTH,HVENC_WIDTH);AMediaFormat_setInt32(fmt,AMEDIAFORMAT_KEY_HEIGHT,HVENC_HEIGHT);
     AMediaFormat_setInt32(fmt,AMEDIAFORMAT_KEY_FRAME_RATE,10);AMediaFormat_setInt32(fmt,AMEDIAFORMAT_KEY_BIT_RATE,300000);
     AMediaFormat_setInt32(fmt,"profile",1);AMediaFormat_setInt32(fmt,"max-bframes",0);
     AMediaFormat_setInt32(fmt,AMEDIAFORMAT_KEY_I_FRAME_INTERVAL,1);AMediaFormat_setInt32(fmt,AMEDIAFORMAT_KEY_COLOR_FORMAT,0x7f000789);
@@ -148,7 +154,7 @@ static int encode(const char *path,int *identity,int *inputs,struct output *out,
     if(!presentation){rc=-19;goto done;}mark(5,1,0,0);
     int64_t deadline=ms()+20000;
     for(int frame=0;frame<FRAMES && ms()<deadline;++frame) {
-        glViewport(0,0,320,240);glDisable(GL_SCISSOR_TEST);glClearColor((frame%10)/10.0f,0.2f,0.7f,1);glClear(GL_COLOR_BUFFER_BIT);
+        glViewport(0,0,HVENC_WIDTH,HVENC_HEIGHT);glDisable(GL_SCISSOR_TEST);glClearColor((frame%10)/10.0f,0.2f,0.7f,1);glClear(GL_COLOR_BUFFER_BIT);
         glEnable(GL_SCISSOR_TEST);glScissor((frame*11)%240,40,80,160);glClearColor(0.9f,0.8f,0.1f,1);glClear(GL_COLOR_BUFFER_BIT);glDisable(GL_SCISSOR_TEST);
         if(glGetError()!=GL_NO_ERROR || !presentation(display,surface,frame*STEP_US*1000)){rc=-20;goto done;}
         if(frame==0)mark(6,0,0,0);

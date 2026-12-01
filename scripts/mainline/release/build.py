@@ -24,7 +24,12 @@ SECURE = {'ro.build.type': 'user', 'ro.build.tags': 'release-keys',
           'ro.debuggable': '0', 'ro.secure': '1', 'ro.adb.secure': '1',
           'ro.force.debuggable': '0'}
 REMOVE_VENDOR = {'etc/adb_keys', 'bin/a9ml-ctl.sh', 'bin/a9ml-deadman.sh'}
-DROP_SERVICES = {'a9ml_rootsh', 'a9ml_deadman', 'phh-remotectl'}
+DROP_SERVICES = {'a9ml_rootsh', 'a9ml_deadman', 'phh-remotectl', 'adbd_system'}
+# Audited integ42 input: resource-only framework RRO built by audio/jack/build.py.
+# A new build's bytes/signature require an explicit audit before release.
+VENDOR_APKS = {'overlay/A9Jack.apk': {
+    'sha256': '5355102b97bd22498fbacd55105c7c9d4908c869f655926517738e6333629fe9',
+    'certificate_sha256': '9a7e34592ef0d03a9685ff147d928ec5f9222082fe4f05d15fb145ae75f4e070'}}
 
 
 def load(name, path):
@@ -94,7 +99,7 @@ def release_rc(text, vendor=False, hardware=False):
             if any(token in command for token in ('/securize_disable', '/adb_keys',
                     '/acm.gs9', '/ncm.gs8', 'a9ml_test_awake', 'stay_on_while_plugged_in')):
                 continue
-            if re.match(r'(?:start|stop) (?:a9ml_rootsh|a9ml_deadman|phh-remotectl)$', command):
+            if re.match(r'(?:start|stop) (?:a9ml_rootsh|a9ml_deadman|phh-remotectl|adbd_system)$', command):
                 continue
             if vendor and command.startswith('exec_background u:r:a9ml_rootsh:s0'):
                 continue
@@ -119,21 +124,74 @@ def check_boot(boot):
         raise ValueError('release requires enforcing in ABL primary cmdline, without debug overrides')
 
 
-def install(source, target, changes, removed, out):
+def secure_adbd(data):
+    """Undo this audited GSI daemon's unconditional authentication disable.
+
+    Its initialized auth_required byte is 1. main clears it at 0xb0608, ignoring
+    ro.adb.secure. NOP only that store; ordinary authenticated transport and the
+    explicit limited trade-in branch remain. Patch the vendor copy, not the
+    signed upstream APEX. The late APEX service executes its bind-mounted copy.
+    """
+    if hashlib.sha256(data).hexdigest() != 'a1d34007c364a9cb8a5255c8e19aea084557988b6f135440540173aed3b7e60b':
+        raise ValueError('strict adbd authentication requires the audited v8 daemon')
+    if data[0xb0608:0xb060c] != bytes.fromhex('1f630639') or data[0x218198] != 1:
+        raise ValueError('unexpected audited adbd instruction/default')
+    fixed = bytearray(data); fixed[0xb0608:0xb060c] = bytes.fromhex('1f2003d5')
+    return bytes(fixed)
+
+
+def metadata(image, path):
+    """Preserve GSI inodes too: optional SELinux label and full ext4 timestamps.
+
+    The vendor refresh helper requires labelled, whole-second timestamps; the
+    audited SYSTEM also contains unlabelled files with nanosecond timestamps.
+    """
+    text = meta.debug(image, 'stat /'+path)
+    if 'Type: regular' not in text:
+        raise ValueError('replacement requires an existing regular file: '+path)
+    attrs = meta.debug(image, 'ea_list /'+path)
+    names = re.findall(r'^\s+([\w.]+) \(\d+\)', attrs, re.M)
+    if set(names) - {'security.selinux'}:
+        raise ValueError('unsupported replacement xattrs: '+path)
+    result = {k: re.search(pattern, text).group(1) for k, pattern in {
+        'mode': r'Mode:\s+([0-7]+)', 'uid': r'User:\s+(\d+)',
+        'gid': r'Group:\s+(\d+)'
+    }.items()}
+    result['label'] = None
+    if 'security.selinux' in names:
+        label = meta.debug(image, 'ea_get /'+path+' security.selinux')
+        result['label'] = re.search(r'security.selinux \(\d+\) = "([^"\\]+)\\000"', label).group(1)
+    for field in ('atime', 'mtime', 'ctime', 'crtime'):
+        match = re.search(r'\b'+field+r':\s+0x([0-9a-f]+)(?::([0-9a-f]+))?', text)
+        result[field] = match[1]
+        result[field+'_extra'] = match[2] or '00000000'
+    return result
+
+
+def install(source, target, changes, removed, out, new_templates=None):
     """Offline ext4 copy; preserve replacement ownership, labels and timestamps."""
     if target.exists() or source.resolve() == target.resolve():
         raise ValueError('output image exists or aliases input')
     sp.run(['cp', '--reflink=auto', '--sparse=always', str(source), str(target)], check=True)
     batch, expected = [], {}
     for i, (path, data) in enumerate(changes.items()):
-        mt = meta.metadata(source, path)
+        present = 'Inode:' in meta.debug(source, 'stat /'+path)
+        # Explicit templates permit a new file beside existing files. Callers
+        # supply its metadata source; parent directories must already exist.
+        template = path if present else (new_templates or {})[path]
+        mt = metadata(source, template)
         f = out / ('file-' + str(i)); f.write_bytes(data)
-        label = out / ('label-' + str(i)); label.write_bytes(mt['label'].encode() + b'\0')
-        batch += ['rm /' + path, f'write {f} /{path}',
+        if present:
+            batch.append('rm /' + path)
+        batch += [f'write {f} /{path}',
                   f'sif /{path} mode 010{mt["mode"]}', f'sif /{path} uid {mt["uid"]}',
-                  f'sif /{path} gid {mt["gid"]}', f'ea_set -f {label} /{path} security.selinux']
+                  f'sif /{path} gid {mt["gid"]}']
+        if mt['label'] is not None:
+            label = out / ('label-' + str(i)); label.write_bytes(mt['label'].encode() + b'\0')
+            batch.append(f'ea_set -f {label} /{path} security.selinux')
         for field in ('atime', 'mtime', 'ctime', 'crtime'):
             batch.append(f'sif /{path} {field} @{int(mt[field], 16)}')
+            batch.append(f'sif /{path} {field}_extra 0x{mt[field+"_extra"]}')
         expected[path] = mt
     batch += ['rm /' + path for path in sorted(removed)]
     commands = out / 'install.debugfs'; commands.write_text('\n'.join(batch) + '\n')
@@ -141,7 +199,7 @@ def install(source, target, changes, removed, out):
         sp.run(['debugfs', '-w', '-f', str(commands), str(target)], check=True,
                stdout=log, stderr=sp.STDOUT)
     for path, data in changes.items():
-        if read(target, path) != data or meta.metadata(target, path) != expected[path]:
+        if read(target, path) != data or metadata(target, path) != expected[path]:
             raise RuntimeError('release readback/metadata mismatch: ' + path)
     for path in removed:
         if b'Inode:' in meta.debug(target, 'stat /' + path).encode():
@@ -164,7 +222,12 @@ def prepare_policy(system, vendor, out, secilc):
         text = read(system if path.startswith('system/') else vendor, path).decode()
         removed += re.findall(r'\(typepermissive\s+([^)]+)\)', text)
         f = out / ('input-' + str(i) + '.cil')
-        f.write_text(re.sub(r'\(typepermissive\s+[^)]+\)', '', text)); files.append(f)
+        text = re.sub(r'\(typepermissive\s+[^)]+\)', '', text)
+        if path == 'etc/selinux/vendor_sepolicy.cil':
+            # Synchronous init bind of the authenticated vendor daemon onto the
+            # late APEX service path; no permissive domain or broad file grant.
+            text += '\n; Strict adbd APEX executable overlay\n(allow vendor_init adbd_exec (file (mounton)))\n'
+        f.write_text(text); files.append(f)
     binary = out / 'precompiled_sepolicy'
     with (out / 'compile.log').open('w') as log:
         sp.run(list(map(str, [secilc, '-m', '-M', 'true', '-G', '-N', '-c', '30',
@@ -254,6 +317,42 @@ def sign_apex(image, path, out, keys, ota, java, env):
                   'signed_sha256': hashlib.sha256(data).hexdigest()}
 
 
+def sign_vendor_apk(image, path, out, keys, ota, java, env):
+    record = VENDOR_APKS[path]
+    original = out/'original.apk'; original.write_bytes(read(image, path))
+    if sha(original) != record['sha256']:
+        raise ValueError('vendor APK differs from audited input: '+path)
+    signer = [str(java), '-jar', str(ota/'framework/apksigner.jar')]
+    def certificate(apk):
+        cert = sp.check_output(signer+['verify', '--print-certs', str(apk)], env=env, text=True)
+        return re.findall(r'certificate SHA-256 digest: ([0-9a-f]+)', cert)
+    if certificate(original) != [record['certificate_sha256']]:
+        raise ValueError('vendor APK input signer mismatch')
+    with zipfile.ZipFile(original) as z:
+        contents = {n: z.read(n) for n in z.namelist() if not n.startswith('META-INF/')}
+    if set(contents) != {'AndroidManifest.xml', 'resources.arsc'}:
+        raise ValueError('expected audited resource-only vendor overlay')
+    for name in ('releasekey.pk8', 'releasekey.x509.pem'):
+        if not (keys/name).is_file() or stat.S_IMODE((keys/name).stat().st_mode) & 0o077:
+            raise ValueError('missing/private release signing key permissions')
+    signed = out/'signed.apk'
+    with (out/'sign.log').open('w') as log:
+        sp.run(signer+['sign', '--key', str(keys/'releasekey.pk8'), '--cert',
+                       str(keys/'releasekey.x509.pem'), '--out', str(signed), str(original)],
+               env=env, stdout=log, stderr=sp.STDOUT, check=True)
+    expected = sp.check_output(['openssl', 'x509', '-in', str(keys/'releasekey.x509.pem'),
+                                '-outform', 'DER'], env=env)
+    digest = hashlib.sha256(expected).hexdigest()
+    if certificate(signed) != [digest]:
+        raise RuntimeError('unexpected vendor APK release signer')
+    with zipfile.ZipFile(signed) as z:
+        after = {n: z.read(n) for n in z.namelist() if not n.startswith('META-INF/')}
+    if contents != after:
+        raise RuntimeError('vendor overlay resources changed during signing')
+    return signed.read_bytes(), dict(input_sha256=record['sha256'], certificate_sha256=digest,
+                                     resources_unchanged=True, signed_sha256=sha(signed))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     for name in ('boot', 'vendor', 'system', 'out'):
@@ -285,12 +384,12 @@ def main():
     changes = {'system': {}, 'vendor': {}}
     vfiles = set(meta.vendor_files(a.vendor))
     sfiles = set(meta.vendor_files(a.system))
-    if any(p.endswith(('.apk', '.capex')) for p in vfiles):
+    if any(p.endswith('.capex') or (p.endswith('.apk') and p not in VENDOR_APKS) for p in vfiles):
         ap.error('new vendor APK/compressed APEX needs an explicit release signer mapping')
     if stat.S_IMODE(a.keys.stat().st_mode) & 0o077:
         ap.error('private release key directory must be 0700')
-    # Early copied adbd remains the same user-build daemon; secure props make
-    # it drop privilege. No resetprop hack or developer authorization is baked.
+    # Secure properties select the audited daemon's privilege-drop path. Its
+    # unconditional no-auth instruction is corrected separately below.
     for part, image, files in [('system', a.system, sfiles), ('vendor', a.vendor, vfiles)]:
         for path in sorted(files):
             if path.endswith('build.prop') or path.endswith('prop.default'):
@@ -301,6 +400,16 @@ def main():
                 new = release_rc(old, part == 'vendor', path == 'etc/init/hw/init.hlte556n.rc')
                 if new != old:
                     changes[part][path] = new.encode()
+    daemon = 'bin/a9ml-adbd'; debug_rc = 'etc/init/init.a9ml-debug.rc'
+    if daemon not in vfiles or debug_rc not in vfiles:
+        ap.error('strict v8 release requires its audited early adbd/late restart path')
+    changes['vendor'][daemon] = secure_adbd(read(a.vendor, daemon))
+    text = changes['vendor'].get(debug_rc, read(a.vendor, debug_rc)).decode()
+    if text.count('    restart adbd\n') != 1:
+        ap.error('unexpected late adbd restart action')
+    text = text.replace('    restart adbd\n',
+        '    mount none /vendor/bin/a9ml-adbd /apex/com.android.adbd/bin/adbd bind ro\n    restart adbd\n')
+    changes['vendor'][debug_rc] = text.encode()
     changes['vendor']['bin/a9ml-usb.sh'] = (HERE/'a9ml-usb-release.sh').read_bytes()
     signatures = {}
     signing = [('system', p) for p in profile['resign_apexes']] + [
@@ -315,6 +424,12 @@ def main():
                                       path, Path(work), a.keys, a.otatools, a.java, env)
         changes[part][path] = data
         signatures[part + '/' + path] = receipt
+    vendor_apk_signatures = {}
+    for path in sorted(vfiles & VENDOR_APKS.keys()):
+        with tempfile.TemporaryDirectory(prefix='sign-apk-', dir=a.out) as work:
+            data, receipt = sign_vendor_apk(a.vendor, path, Path(work), a.keys, a.otatools, a.java, env)
+        changes['vendor'][path] = data
+        vendor_apk_signatures[path] = receipt
     policy = a.out/'policy'; policy.mkdir()
     policy_changes, policy_receipt = prepare_policy(a.system, a.vendor, policy, a.otatools/'bin/secilc')
     changes['vendor'].update(policy_changes)
@@ -334,6 +449,11 @@ def main():
               'input_sha256': {n: sha(getattr(a, n)) for n in ('boot', 'vendor', 'system')},
               'sha256': {n+'.img': sha(a.out/(n+'.img')) for n in ('boot', 'vendor', 'system')},
               'properties': SECURE, 'policy': policy_receipt, 'apex_signatures': signatures,
+              'vendor_apk_signatures': vendor_apk_signatures,
+              'adbd_authentication': {'input_sha256': hashlib.sha256(read(a.vendor, daemon)).hexdigest(),
+                  'patched_sha256': hashlib.sha256(changes['vendor'][daemon]).hexdigest(),
+                  'unconditional_no_auth_store_removed': True,
+                  'late_apex_executable_overlay': True},
               'removed': {k: sorted(v) for k, v in removed.items()},
               'changed': {k: sorted(v) for k, v in changes.items()},
               'boot_bytes_unchanged': True, 'system_trust_sha256': sha(a.system_trust)}

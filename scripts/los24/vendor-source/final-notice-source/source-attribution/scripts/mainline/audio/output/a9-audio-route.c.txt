@@ -1,0 +1,7 @@
+scripts/mainline/audio/output/a9-audio-route.c
+// SPDX-License-Identifier: GPL-2.0-only
+/* Tinyalsa adapter for the unmodified AOSP primary AIDL HAL. Only this HAL
+ * preloads it. CARD_0_DEV_24 is an earpiece alias of actual MM1 (PCM0).
+ * The backend must be selected before pcm_open: DPCM rejects unrouted opens.
+ * No process spawning, register writes, or polling. Bluetooth bypasses this.
+ */

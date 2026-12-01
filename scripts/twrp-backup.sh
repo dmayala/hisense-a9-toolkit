@@ -19,18 +19,24 @@
 # S D C R B A E letters; openrecoveryscript.cpp), hence the raw copies.
 # Needs: phone in Android (preferred: the reference is taken there) or TWRP.
 #
-# Usage: twrp-backup.sh [name] [--no-storage] [--stay]   (default name golden-<UTC>)
+# --data-only: select Data, not Boot; omit raw metadata/misc snapshots too.
+# Successful completion, including --stay, enables any pending Data checkpoint
+# and syncs. Commit failure returns nonzero and retains recovery.
+# Usage: twrp-backup.sh [name] [--data-only] [--no-storage] [--stay]
 #
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=a9-env.sh
 . "$HERE/a9-env.sh"
+# shellcheck source=twrp-checkpoint.sh
+. "$HERE/twrp-checkpoint.sh"
 
-NAME=""; STORAGE=1; STAY=0
+NAME=""; STORAGE=1; STAY=0; DATA_ONLY=0
 for a in "$@"; do
   case "$a" in
     --no-storage) STORAGE=0 ;; --stay) STAY=1 ;;
+    --data-only) DATA_ONLY=1 ;;
     -h|--help) sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "unknown option $a" >&2; exit 2 ;; *) NAME="$a" ;;
   esac
@@ -41,7 +47,7 @@ OUT="$A9_BACKUPS/twrp/$NAME"
 [ -e "$OUT" ] && { echo "ERROR: $OUT already exists" >&2; exit 1; }
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
-a9_usb_lock
+a9_usb_lock_inherit
 a9_run_dir twrp-backup "$NAME"
 exec > >(tee -a "$A9_RUN/log.txt") 2>&1
 mkdir -p "$OUT/twrp" "$OUT/raw" "$OUT/reference" || fail "cannot create $OUT"
@@ -74,15 +80,23 @@ for _ in $(seq 1 30); do "$ADB" shell 'grep -q "MTP Enabled" /tmp/recovery.log' 
 sleep 3; a9_wait_stable recovery 120 || fail "TWRP adb not stable after MTP start"
 # twrp_cmd <args>: run a TWRP command, once more if adb dropped before it started
 twrp_cmd() {
-  local out; out=$("$ADB" shell "twrp $*" </dev/null 2>&1 | tr -d '\r')
-  case "$out" in *"not found"*|*"no devices"*) a9_wait_stable recovery 120; out=$("$ADB" shell "twrp $*" </dev/null 2>&1 | tr -d '\r') ;; esac
+  local out rc=0
+  out=$("$ADB" shell "twrp $*" </dev/null 2>&1 | tr -d '\r') || rc=$?
+  case "$out" in *"not found"*|*"no devices"*)
+    a9_wait_stable recovery 120 || return 1
+    rc=0; out=$("$ADB" shell "twrp $*" </dev/null 2>&1 | tr -d '\r') || rc=$?
+  ;; esac
   printf '%s\n' "$out"
+  return "$rc"
 }
 "$ADB" shell 'grep -q " /data " /proc/mounts' </dev/null || fail "/data is not mounted (decrypted) in TWRP"
+a9_twrp_checkpoint_guard
 
-# ---- TWRP backup of Data + Boot, compressed, with digests
-echo "-- twrp backup DBO $NAME (several minutes)"
-twrp_cmd backup DBO "$NAME" | tail -4
+# ---- TWRP backup, compressed, with digests; O requests compression.
+parts=DBO
+[ "$DATA_ONLY" = 0 ] || parts=DO
+echo "-- twrp backup $parts $NAME (several minutes)"
+twrp_cmd backup "$parts" "$NAME" | tail -4 || fail "TWRP backup command failed"
 BDIR=$("$ADB" shell "ls -d /data/media/0/TWRP/BACKUPS/*/$NAME 2>/dev/null | head -1" </dev/null | tr -d '\r')
 [ -n "$BDIR" ] || fail "TWRP did not produce /data/media/0/TWRP/BACKUPS/*/$NAME"
 echo "   on phone: $BDIR"
@@ -101,11 +115,13 @@ done
 echo "   $n archives, TWRP digests verified on the host"
 
 # ---- raw metadata + misc
-for p in metadata misc; do
-  "$ADB" shell "dd if=/dev/block/bootdevice/by-name/$p of=/tmp/$p.img bs=1048576 2>/dev/null" </dev/null
-  "$ADB" pull "/tmp/$p.img" "$OUT/raw/$p.img" >/dev/null && "$ADB" shell "rm -f /tmp/$p.img" </dev/null || fail "raw copy of $p failed"
-done
-echo "   raw: metadata $(stat -c %s "$OUT/raw/metadata.img") B, misc $(stat -c %s "$OUT/raw/misc.img") B"
+if [ "$DATA_ONLY" = 0 ]; then
+  for p in metadata misc; do
+    "$ADB" shell "dd if=/dev/block/bootdevice/by-name/$p of=/tmp/$p.img bs=1048576 2>/dev/null" </dev/null
+    "$ADB" pull "/tmp/$p.img" "$OUT/raw/$p.img" >/dev/null && "$ADB" shell "rm -f /tmp/$p.img" </dev/null || fail "raw copy of $p failed"
+  done
+  echo "   raw: metadata $(stat -c %s "$OUT/raw/metadata.img") B, misc $(stat -c %s "$OUT/raw/misc.img") B"
+fi
 
 # ---- internal storage (TWRP's Data backup excludes it)
 if [ "$STORAGE" = 1 ]; then
@@ -121,5 +137,10 @@ fi
 ( cd "$OUT" && find . -type f ! -name manifest.txt | sort | xargs -d '\n' sha256sum > manifest.txt )
 { echo "name: $NAME"; echo "taken: $(date -u +%FT%TZ)"; echo "phone path: $BDIR"; echo "run: $A9_RUN"; } > "$OUT/reference/backup.txt"
 echo "-- $(du -sh "$OUT" | cut -f1) in $OUT, manifest $(wc -l < "$OUT/manifest.txt") files"
-if [ "$STAY" = 0 ]; then "$HERE/twrp.sh" exit >/dev/null && a9_wait_boot 600 && echo "-- back in Android"; fi
+a9_twrp_commit_data || fail "Data checkpoint commit failed; TWRP retained"
+if [ "$STAY" = 0 ]; then
+  "$HERE/twrp.sh" exit >/dev/null || fail "twrp.sh exit failed"
+  a9_wait_boot 600 || fail "Android did not finish booting"
+  echo "-- back in Android"
+fi
 echo "RESULT: backup $NAME complete"

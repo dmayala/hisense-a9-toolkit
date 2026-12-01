@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "files": {
+    "halstate.cpp": {
+      "project": "device/generic/goldfish",
+      "revision": "c97eaa102f9594e1cc548279450854cf2039ee19",
+      "path": "wifi/wifi_hal/halstate.cpp",
+      "sha256": "72a1c4b082e0a7834d1d17dc935689a49eb4a5dc68aa8d62156f1dff54f1d37c"
+    },
+    "halstate.h": {
+      "project": "device/generic/goldfish",
+      "revision": "c97eaa102f9594e1cc548279450854cf2039ee19",
+      "path": "wifi/wifi_hal/halstate.h",
+      "sha256": "ef7bde5aeee47296150ba32c5124fc56f5febf72e4180b5e0893609c9a330653"
+    },
+    "info.cpp": {
+      "project": "device/generic/goldfish",
+      "revision": "c97eaa102f9594e1cc548279450854cf2039ee19",
+      "path": "wifi/wifi_hal/info.cpp",
+      "sha256": "34c9cdede0471437636eea08786a5b82558b5bd5500dfb8c97dc7f52c96eab84"
+    },
+    "info.h": {
+      "project": "device/generic/goldfish",
+      "revision": "c97eaa102f9594e1cc548279450854cf2039ee19",
+      "path": "wifi/wifi_hal/info.h",
+      "sha256": "12d871fd77c015020cd30d50c1d4a0df2c35da03e5ef35ec22f288f4b67ce6dc"
+    },
+    "interface.cpp": {
+      "project": "device/generic/goldfish",
+      "revision": "c97eaa102f9594e1cc548279450854cf2039ee19",
+      "path": "wifi/wifi_hal/interface.cpp",
+      "sha256": "ba1f28a36d15f088c071507221a485ff18dc8a673c31d4669d65f12bab611efa"
+    },
+    "interface.h": {
+      "project": "device/generic/goldfish",
+      "revision": "c97eaa102f9594e1cc548279450854cf2039ee19",
+      "path": "wifi/wifi_hal/interface.h",
+      "sha256": "1574afe91eb77376f9410c3e476c66fac412de5d24bfeeccb7663593b8707495"
+    },
+    "log.h": {
+      "project": "device/generic/goldfish",
+      "revision": "c97eaa102f9594e1cc548279450854cf2039ee19",
+      "path": "wifi/wifi_hal/log.h",
+      "sha256": "294784df785e896085098aa60106558914629e1005c0822d0b3401e6e73e28d9"
+    },
+    "netlink.cpp": {
+      "project": "device/generic/goldfish",
+      "revision": "c97eaa102f9594e1cc548279450854cf2039ee19",
+      "path": "wifi/wifi_hal/netlink.cpp",
+      "sha256": "8d4b5dbb46bd6730653345c213ca61b80aba386f0781d9129370442c854b1dc7"
+    },
+    "netlink.h": {
+      "project": "device/generic/goldfish",
+      "revision": "c97eaa102f9594e1cc548279450854cf2039ee19",
+      "path": "wifi/wifi_hal/netlink.h",
+      "sha256": "c72d84f10f37186854b81313c3695eea576067791dba4fee6079c0f2c1d308cc"
+    },
+    "netlinkmessage.cpp": {
+      "project": "device/generic/goldfish",
+      "revision": "c97eaa102f9594e1cc548279450854cf2039ee19",
+      "path": "wifi/wifi_hal/netlinkmessage.cpp",
+      "sha256": "5ec28a541d3ad02bfcd0142f219afb887ce7c397939d6e9ec4e23f7f9456ffca"
+    },
+    "netlinkmessage.h": {
+      "project": "device/generic/goldfish",
+      "revision": "c97eaa102f9594e1cc548279450854cf2039ee19",
+      "path": "wifi/wifi_hal/netlinkmessage.h",
+      "sha256": "87bc233e7e4b78e443d3ccf32d43aa41767f6269a881ab5bc8641fc606e2b7bd"
+    },
+    "wifi_hal.cpp": {
+      "project": "device/generic/goldfish",
+      "revision": "c97eaa102f9594e1cc548279450854cf2039ee19",
+      "path": "wifi/wifi_hal/wifi_hal.cpp",
+      "sha256": "dfa839727af146b246ab73c40a40f5b0d975fd080c5ec474d44d4d236d68e486"
+    },
+    "driver_tool.cpp": {
+      "project": "frameworks/opt/net/wifi",
+      "revision": "12e5aa5f7224b05b6046613967c6d1de75aeaf26",
+      "path": "libwifi_hal/driver_tool.cpp",
+      "sha256": "63ec300017aab867e92cbbfb70c77b0453f8e56143cb4750918ca3fd4c9fc608"
+    },
+    "hal_tool.cpp": {
+      "project": "frameworks/opt/net/wifi",
+      "revision": "12e5aa5f7224b05b6046613967c6d1de75aeaf26",
+      "path": "libwifi_hal/hal_tool.cpp",
+      "sha256": "cf03738d4ad7163b6f10fcd868a3917180a37b80d8cdf8073a5f8678a33bb44f"
+    },
+    "wifi_hal_common.cpp": {
+      "project": "frameworks/opt/net/wifi",
+      "revision": "12e5aa5f7224b05b6046613967c6d1de75aeaf26",
+      "path": "libwifi_hal/wifi_hal_common.cpp",
+      "sha256": "45701abdae26c41d6414f15d6fb3a2e67397e8617154d867dc1618ca6ee15510"
+    },
+    "include/wifi_hal/driver_tool.h": {
+      "project": "frameworks/opt/net/wifi",
+      "revision": "12e5aa5f7224b05b6046613967c6d1de75aeaf26",
+      "path": "libwifi_hal/include/wifi_hal/driver_tool.h",
+      "sha256": "1d30f03ea3f10f1b22247b4c2579a67c3205c809b184906a26df71d8a035f2fb"
+    },
+    "include/wifi_hal/hal_tool.h": {
+      "project": "frameworks/opt/net/wifi",
+      "revision": "12e5aa5f7224b05b6046613967c6d1de75aeaf26",
+      "path": "libwifi_hal/include/wifi_hal/hal_tool.h",
+      "sha256": "76d21e720610d1b73fa2a54f7611c9ed21ac84f04777605c2e4a31b5c950fb40"
+    },
+    "LICENSE": {
+      "project": "build/soong",
+      "revision": "a528a88bd553d2a449ad9338a3e944b89a164971",
+      "path": "licenses/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "include/hardware_legacy/wifi.h": {
+      "project": "frameworks/opt/net/wifi",
+      "revision": "12e5aa5f7224b05b6046613967c6d1de75aeaf26",
+      "path": "libwifi_hal/include/hardware_legacy/wifi.h",
+      "sha256": "934f9c362044d44c5671edf991ca81483c6bbedda04af1ce01d2be209b01cd6f"
+    }
+  },
+  "choice": "Generic Netlink/RTM_GETLINK legacy backend matching the working r9 export/driver graph; WPA supplicant still performs nl80211 association."
+}

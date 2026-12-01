@@ -2,12 +2,16 @@
 /* Android 16 UsbService still requires /sys/class/android_usb before creating
  * UsbDeviceManager. Expose that legacy discovery/state ABI for mainline UDCs.
  * The existing root USB helper forwards real UDC state here; the gadget HAL
- * alone owns functions/binding. This module performs no USB hardware control.
+ * alone owns functions/binding. Hold an activity wake vote for a configured
+ * host, with only a bounded enumeration grace before configuration. VBUS
+ * alone (including a wall charger) must not prevent system suspend.
+ * This module performs no USB hardware control.
  */
 #include <linux/device.h>
 #include <linux/kdev_t.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/pm_wakeup.h>
 
 static struct class *android_usb_class;
 static struct device *android_usb_device;
@@ -33,6 +37,17 @@ static ssize_t state_store(struct device *dev, struct device_attribute *attr,
 	char *env[] = { NULL, NULL };
 	int next;
 	bool refresh = sysfs_streq(buf, "CONFIGURED_REFRESH");
+	bool suspended = sysfs_streq(buf, "SUSPENDED");
+
+	/* Android still regards a bus-suspended device as connected. Release
+	 * only the activity vote; do not synthesize a framework disconnect.
+	 */
+	if (suspended) {
+		mutex_lock(&state_lock);
+		pm_relax(dev);
+		mutex_unlock(&state_lock);
+		return count;
+	}
 
 	for (next = 0; !refresh && next < ARRAY_SIZE(states); next++)
 		if (sysfs_streq(buf, states[next]))
@@ -42,6 +57,19 @@ static ssize_t state_store(struct device *dev, struct device_attribute *attr,
 	if (next == ARRAY_SIZE(states))
 		return -EINVAL;
 	mutex_lock(&state_lock);
+	if (next == 0)
+		pm_relax(dev);
+	else if (next == 2)
+		pm_stay_awake(dev);
+	else if (usb_state != next) {
+		/* CONNECTED also covers attached/powered on a non-host charger.
+		 * Release any old configured vote, then allow enumeration 5 s.
+		 * Unchanged observations MUST NOT renew this timeout.
+		 */
+		pm_relax(dev);
+		pm_wakeup_event(dev, 5000);
+	}
+	/* Reacquire after SUSPENDED even if the framework state is unchanged. */
 	/* Periodic unchanged observations are not new USB events. The helper
 	 * explicitly requests one refresh on a new function/UDC/FFS generation
 	 * to retain the short reconnect/function-switch timeout workaround. */
@@ -85,9 +113,14 @@ static int __init a9_usb_compat_init(void)
 		ret = PTR_ERR(android_usb_device);
 		goto destroy_class;
 	}
+	ret = device_init_wakeup(android_usb_device, true);
+	if (ret)
+		goto unregister_device;
 	ret = device_create_file(android_usb_device, &dev_attr_state);
 	if (!ret)
 		return 0;
+	device_init_wakeup(android_usb_device, false);
+unregister_device:
 	device_unregister(android_usb_device);
 destroy_class:
 	class_destroy(android_usb_class);
@@ -97,6 +130,7 @@ destroy_class:
 static void __exit a9_usb_compat_exit(void)
 {
 	device_remove_file(android_usb_device, &dev_attr_state);
+	device_init_wakeup(android_usb_device, false);
 	device_unregister(android_usb_device);
 	class_destroy(android_usb_class);
 }

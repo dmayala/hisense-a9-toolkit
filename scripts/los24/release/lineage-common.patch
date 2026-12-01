@@ -1,0 +1,50 @@
+--- a/config/common.mk
++++ b/config/common.mk
+@@ -47,6 +47,8 @@
+ PRODUCT_PRODUCT_PROPERTIES += persist.sys.strictmode.disable=true
+ endif
+
++# A9 RC1 uses full manual TWRP updates without addon/postinstall tools.
++ifneq ($(A9_RELEASE),true)
+ # Backup Tool
+ PRODUCT_COPY_FILES += \
+     vendor/lineage/prebuilt/common/bin/backuptool.sh:install/bin/backuptool.sh \
+@@ -73,6 +75,8 @@
+ PRODUCT_PRODUCT_PROPERTIES += \
+     ro.ota.allow_downgrade=true
+ endif
++endif
++
+ endif
+
+ # Lineage-specific broadcast actions whitelist
+@@ -153,12 +157,13 @@
+     LineageSetupWizard
+ endif
+
+-PRODUCT_PACKAGES += \
+-    LineageSettingsProvider \
+-    Updater
+-
++PRODUCT_PACKAGES += LineageSettingsProvider
++
++ifneq ($(A9_RELEASE),true)
++PRODUCT_PACKAGES += Updater
+ PRODUCT_COPY_FILES += \
+     vendor/lineage/prebuilt/common/etc/init/init.lineage-updater.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.lineage-updater.rc
++endif
+
+ # Config
+ PRODUCT_PACKAGES += \
+@@ -242,8 +247,9 @@
+ endif
+
+ # Root
+-PRODUCT_PACKAGES += \
+-    adb_root
++ifneq ($(A9_RELEASE),true)
++PRODUCT_PACKAGES += adb_root
++endif
+ ifneq ($(TARGET_BUILD_VARIANT),user)
+ ifeq ($(WITH_SU),true)
+ PRODUCT_PACKAGES += \

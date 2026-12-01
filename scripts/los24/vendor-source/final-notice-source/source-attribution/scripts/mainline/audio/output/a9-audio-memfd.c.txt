@@ -1,0 +1,9 @@
+scripts/mainline/audio/output/a9-audio-memfd.c
+// SPDX-License-Identifier: Apache-2.0
+/* Private to the audio core process. AOSP's donor libcutils requires legacy
+ * ASHMEM_GET_SIZE ioctls on memfds before allowing memfd use. Mainline Linux
+ * has native sealed memfds without that ioctl shim. This avoids dependence
+ * on /dev/ashmem access; build-m also carries a legacy ashmem driver.
+ * FMQ needs only ordinary size-stable mmap-able shared file descriptors.
+ * Keep legacy behavior for imported descriptors that aren't sealable memfds.
+ */

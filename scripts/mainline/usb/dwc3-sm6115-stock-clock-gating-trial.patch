@@ -1,0 +1,80 @@
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -1030,6 +1030,17 @@
+ 	return true;
+ }
+ 
++/* Stock SM6115 board DT disables DWC3 internal clock gating. */
++static u32 dwc3_sm6115_stock_gctl(struct dwc3 *dwc, u32 reg)
++{
++	if (dwc->dr_mode == USB_DR_MODE_PERIPHERAL && dwc->dev->parent &&
++	    of_device_is_compatible(dwc->dev->parent->of_node,
++				    "qcom,sm6115-dwc3"))
++		reg |= DWC3_GCTL_DSBLCLKGTNG;
++
++	return reg;
++}
++
+ static void dwc3_core_setup_global_control(struct dwc3 *dwc)
+ {
+ 	unsigned int power_opt;
+@@ -1114,6 +1125,7 @@
+ 	if (DWC3_VER_IS_PRIOR(DWC3, 190A))
+ 		reg |= DWC3_GCTL_U2RSTECN;
+ 
++	reg = dwc3_sm6115_stock_gctl(dwc, reg);
+ 	dwc3_writel(dwc, DWC3_GCTL, reg);
+ }
+ 
+--- a/drivers/usb/dwc3/debugfs.c
++++ b/drivers/usb/dwc3/debugfs.c
+@@ -1315,13 +1315,14 @@
+ 	struct dwc3 *dwc = dep->dwc;
+ 	unsigned long flags;
+ 	u32 dsts = 0, dctl = 0, ena = 0, phy = 0, count = 0, size = 0, cmd = 0, imod = 0;
++	u32 config[11] = { 0 };
+ 	unsigned int available = 0, reason = 2, interval = 0;
+ 	int pin;
+ 
+ 	/* In-use pin only; unlike resume_and_get, this cannot wake the device. */
+ 	pin = pm_runtime_get_if_in_use(dwc->dev);
+ 	if (pin <= 0) {
+-		seq_printf(seq, "hardware_state_version=1 hardware_state_available=0 hardware_state_reason=%u pm_reference_taken=0\n",
++		seq_printf(seq, "hardware_state_version=2 hardware_state_available=0 hardware_state_reason=%u pm_reference_taken=0\n",
+ 			   pin < 0 ? 3 : 1);
+ 		return 0;
+ 	}
+@@ -1339,12 +1340,23 @@
+ 		interval = dwc->imod_interval;
+ 		if (interval)
+ 			imod = dwc3_readl(dwc, DWC3_DEV_IMOD(0));
++		config[0] = dwc3_readl(dwc, DWC3_GSNPSID);
++		config[1] = dwc3_readl(dwc, DWC3_GCTL);
++		config[2] = dwc3_readl(dwc, DWC3_GUCTL);
++		config[3] = dwc3_readl(dwc, DWC3_GUCTL1);
++		config[4] = dwc3_readl(dwc, DWC3_GUCTL2);
++		config[5] = dwc3_readl(dwc, DWC3_GSBUSCFG0);
++		config[6] = dwc3_readl(dwc, DWC3_GSBUSCFG1);
++		config[7] = dwc3_readl(dwc, DWC3_GRXTHRCFG);
++		config[8] = dwc3_readl(dwc, DWC3_GRXFIFOSIZ(0));
++		config[9] = dwc3_readl(dwc, DWC3_GTXFIFOSIZ(0));
++		config[10] = dwc3_readl(dwc, DWC3_GTXFIFOSIZ(1));
+ 		available = 1;
+ 		reason = 0;
+ 	}
+ 	spin_unlock_irqrestore(&dwc->lock, flags);
+ 	pm_runtime_put_noidle(dwc->dev);
+-	seq_printf(seq, "hardware_state_version=1 hardware_state_available=%u hardware_state_reason=%u pm_reference_taken=1\n",
++	seq_printf(seq, "hardware_state_version=2 hardware_state_available=%u hardware_state_reason=%u pm_reference_taken=1\n",
+ 		   available, reason);
+ 	if (!available)
+ 		return 0;
+@@ -1360,6 +1372,8 @@
+ 		!!(count & DWC3_GEVNTCOUNT_EHB), DWC3_GEVNTSIZ_SIZE(size),
+ 		DWC3_DEPCMD_CMD(cmd), !!(cmd & DWC3_DEPCMD_CMDACT),
+ 		DWC3_DEPCMD_STATUS(cmd), DWC3_DEPCMD_GET_RSC_IDX(cmd), interval, imod);
++	seq_printf(seq, "config_gsnpsid=%u config_gctl=%u config_guctl=%u config_guctl1=%u config_guctl2=%u config_gsbuscfg0=%u config_gsbuscfg1=%u config_grxthrcfg=%u config_grxfifosiz0=%u config_gtxfifosiz0=%u config_gtxfifosiz1=%u config_clock_gating_disabled=%u\n",
++		config[0], config[1], config[2], config[3], config[4], config[5], config[6], config[7], config[8], config[9], config[10], !!(config[1] & DWC3_GCTL_DSBLCLKGTNG));
+ 	return 0;
+ }
+ 

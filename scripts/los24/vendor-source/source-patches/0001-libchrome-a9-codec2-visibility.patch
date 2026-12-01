@@ -1,0 +1,10 @@
+--- a/Android.bp
++++ b/Android.bp
+@@ -891,6 +891,7 @@
+         "//external/libpalmrejection",
+         "//external/puffin",
+         "//external/v4l2_codec2:__subpackages__",
++        "//device/hisense/hlte556n/rc1m-batch3/codec2-source:__pkg__",
+         "//external/zucchini",
+         "//frameworks/base/services",
+         "//frameworks/base/services/core/jni",

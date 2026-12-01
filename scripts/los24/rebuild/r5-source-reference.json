@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "source_recipe_import_commit": "faac823e",
+  "source_manifest_sha256": "e7aa9ca161e18aeee63413fd0c77789fbca4bca739ad366807b5fdbd73c3376c",
+  "system_build_record_sha256": "5ba266d9dc5aac91d9fe511c9d07166af9adfa396b3b698c3181327f4fe30cb7",
+  "actual_projects": 1240,
+  "public_projects": 1239,
+  "public_manifest_sha256": "e02192fbab60649d3638f332b6b292d660c0d024cd256c2120b31c79398a0a5c",
+  "normalization": "remove private device snapshot; normalize public remotes and eight local project pins; retain unchanged public manifest bytes after full project-attribute comparison",
+  "coupled_revisions": {
+    "frameworks/base": "d26fc8d4b80e7fbfa2a854687796928e7795d280",
+    "frameworks/native": "e0e0ee190cd5e22f3005abdb2935c8cf5192044d"
+  },
+  "artifacts": {
+    "system": {
+      "sha256": "3dde86f345d7366f7b9195a767f60436abe35446199b6592a4344fdcef1b0b92",
+      "bytes": 2369105920
+    },
+    "target_files": {
+      "sha256": "56b871de574ea0e43b7a6e87c9a4e0c41fedb721b31b4052274ccd6bbc3f0a68",
+      "bytes": 2373662397
+    },
+    "otatools": {
+      "sha256": "a4a892c5e0d751b2b24fa9a1cef918e3935dc5b9cd09b4b615e84167cf0781ae",
+      "bytes": 534803573
+    },
+    "sepolicy_analyze": {
+      "sha256": "10cf86f3d15df9aa41a51b67430666a35ed5863e248734ca8bb6e8d5cc3488a7",
+      "bytes": 542448
+    }
+  },
+  "reachability_evidence": "RC1-L outsider fetch r2 (unchanged public Git pins); no network rerun or new acquisition claim",
+  "full_source_closure": "OPEN; plain-look cosmetic and device-source policy intentionally differs from actual private r5 composition"
+}

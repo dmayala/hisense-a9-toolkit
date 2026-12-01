@@ -13,6 +13,6 @@ case "$1" in
     supplicant)
         exec /vendor/bin/hw/wpa_supplicant -Dnl80211 -O/data/vendor/wifi/wpa/sockets -m/vendor/etc/wifi/p2p_supplicant.conf -g@android:wpa_wlan0 ;;
     hostapd)
-        [ "$(/system/bin/getprop vendor.a9ml.wifi.android.ap)" = 1 ] || exit 1
+        # Framework lazy interface start; readiness/phy gates above still apply.
         exec /vendor/bin/hw/hostapd ;;
 esac

@@ -89,7 +89,8 @@ def save(boot,host_stage=None,media=None):
                       ('hvenc-diagnostics.json',json.dumps(summary,indent=2,sort_keys=True)+'\n')]:
         private_write(boot/name,text.encode())
     # These are host-produced numeric results and a synthetic MP4, never camera
-    # media. Bind only to the final pulled boot containing the qualification tag.
+    # media. Bind only to a pulled boot containing the qualification tag; the
+    # acceptance warm restart may have produced a newer boot without a probe.
     if summary['probe_seen'] and host_stage and host_stage.is_file() and not host_stage.is_symlink():
         data=json.loads(host_stage.read_text())
         if isinstance(data,dict) and all(isinstance(k,str) and type(x) is int for k,x in data.items()):

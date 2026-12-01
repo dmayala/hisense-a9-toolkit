@@ -1,0 +1,16 @@
+diff --git a/PermissionController/Android.bp b/PermissionController/Android.bp
+index 60fde09..4dbce54 100644
+--- a/PermissionController/Android.bp
++++ b/PermissionController/Android.bp
+@@ -193,6 +193,11 @@ android_library {
+ 
+ android_app {
+     name: "PermissionController",
++    // Export resources to the product E Ink RRO without changing app behavior.
++    visibility: [
++        "//packages/modules/Permission:__subpackages__",
++        "//device/hisense/hlte556n/overlay-eink:__pkg__",
++    ],
+     // Compiling against "module_current" would allow using non-APIs within the permission APEX
+     // boundaries, which may be unsafe because PermissionController is also shipped as a standalone
+     // artifact. See also b/209458854.

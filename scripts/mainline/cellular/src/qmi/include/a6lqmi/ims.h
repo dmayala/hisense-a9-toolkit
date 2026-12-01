@@ -78,7 +78,7 @@ Message buildPdpActivateReq(const PdpActivateReq& r);  // for tests / the fake m
 // Response to PDP Activate: result + 0x10 pdp id + 0x11 seq + 0x12 instance
 Message buildPdpActivateResp(uint16_t err, uint8_t pdpId, std::optional<uint32_t> seq,
                              std::optional<uint32_t> instance);
-// Address struct {u32 family, u8 len, bytes}. text=true: "10.1.2.3" / "2a01::1" (stock log prints
+// Address struct {u32 family, u8 len, bytes}. text=true: "192.0.2.1" / "2a01::1" (stock log prints
 // it with %s); text=false: 4/16 raw bytes (fallback A6L_IMSDCM_ADDR=bin).
 std::vector<uint8_t> encodeAddress(uint32_t family, const std::string& text, bool asText);
 // PDP Activate indication: 0x02 result (err 0 = success), 0x01 pdp id, 0x10 seq, 0x11 addr, 0x12 inst

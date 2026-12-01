@@ -1,0 +1,6 @@
+scripts/mainline/wifi/sandbox.c
+/* SPDX-License-Identifier: MIT
+ * A9 offline Wi-Fi draft: native preparation + execution boundary.
+ * Runs only in an explicitly enabled coordinator phone test. All paths
+ * are fixed vendor inputs or private RAM mounts. No block partition opens.
+ */

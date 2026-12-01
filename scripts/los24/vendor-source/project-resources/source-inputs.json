@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "toolkit_revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+  "device_revision": "4f65b45006475917ad31ed45c45b934001a45e7f",
+  "source_manifest_sha256": "e7aa9ca161e18aeee63413fd0c77789fbca4bca739ad366807b5fdbd73c3376c",
+  "inputs": [
+    {
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "path": "scripts/mainline/android/aod/Preferences.java",
+      "staged_path": "aod/Preferences.java",
+      "sha256": "e67e2acaaed925f14f545ccab0f855a83378fdc4d46a0a3972c6f8af07b9085a",
+      "blob": "f3e96c44b0ebe9e7371e83bdfb4ea795d9344e12"
+    },
+    {
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "path": "scripts/mainline/audio/jack/overlay/AndroidManifest.xml",
+      "staged_path": "jack/AndroidManifest.xml",
+      "sha256": "2d48db0faeebc37abeebb2272baeaa91e9d64541286dabf7fdd7707f26da6776",
+      "blob": "c6ad88ca1d0fb521e288fd444441417fda48689f"
+    },
+    {
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "path": "scripts/mainline/audio/jack/overlay/res/values/config.xml",
+      "staged_path": "jack/res/values/config.xml",
+      "sha256": "38d2b9da486bb0d705e7adf04c2d0cc2216eeefc2b8d75cb3b92d2484d677c50",
+      "blob": "a7728f8c08a083baf131ad8e81bc0bfcc989088e"
+    },
+    {
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "path": "scripts/mainline/wifi/autojoin/AndroidManifest.xml",
+      "staged_path": "wifi/AndroidManifest.xml",
+      "sha256": "2b24e4e971eb8fd0b547939fabe93fb4c978efec2529336491a793db22c0d628",
+      "blob": "1b7c4e816f09715740a9db984585d144f8e9b7d6"
+    },
+    {
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "path": "scripts/mainline/wifi/autojoin/res/values/config.xml",
+      "staged_path": "wifi/res/values/config.xml",
+      "sha256": "3ed63f8a4d5fbcce15ded1f34e4accf1b35eb6dc6bf5d3dd2bef5b0bddc84dea",
+      "blob": "43c9cf85fc4862b84d54f30b8c8551c7e22a3654"
+    },
+    {
+      "repository": "device",
+      "revision": "4f65b45006475917ad31ed45c45b934001a45e7f",
+      "path": "gsi/licenses/LICENSE-APACHE-2.0",
+      "staged_path": "licenses/LICENSE-APACHE-2.0",
+      "sha256": "c427184344677d52cca709de947a42ea868894549b68772ff97f6c86a30046c8"
+    },
+    {
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "path": "scripts/mainline/android/aod/build.py",
+      "role": "legacy-source-recipe-only",
+      "sha256": "076edf0a18a9e7002c0686b99c852897a2943a9a8db9473d6590827fed4eb0fe"
+    },
+    {
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "path": "scripts/mainline/audio/jack/build.py",
+      "role": "legacy-source-recipe-only",
+      "sha256": "22e52d2f6c098933db1c6f2a47e15f3b3c3c20664383c14c383d5e38beba30ea"
+    },
+    {
+      "repository": "toolkit",
+      "revision": "a146bad0e93f9d31cdfd8515ddc38658c63c1f96",
+      "path": "scripts/mainline/release/stage-wifi-boot-autojoin.py",
+      "role": "legacy-source-recipe-only",
+      "sha256": "ce001e3693e7230ed04603658f7d38f4ee2fa7c1442d2e162952b842cba28a4d"
+    }
+  ],
+  "supporting_soong_sources": [
+    {
+      "project": "build/soong",
+      "revision": "a528a88bd553d2a449ad9338a3e944b89a164971",
+      "path": "java/base.go",
+      "sha256": "5c5a5c433656e6520579560f9559bf0e47a4a2fa91ca3af0252b993459a1dd7c"
+    },
+    {
+      "project": "build/soong",
+      "revision": "a528a88bd553d2a449ad9338a3e944b89a164971",
+      "path": "java/rro.go",
+      "sha256": "235291397c73ec2477a6d5ee87ffc2dfcef906aeae45183b11cc4586391127f6"
+    }
+  ],
+  "public_signing": {
+    "project": "build/make",
+    "revision": "90d006387398ae6899145e6531a304500cfa0f70",
+    "certificate": "target/product/security/testkey",
+    "pem_sha256": "a4384ba815b9499a5ce349b4e33c1755278873fe2eac150a068823f526e6dbde",
+    "der_sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+    "policy": "scripts/los24/rebuild/manifest.json product.signing; producer-catalog.json project producer constraints"
+  },
+  "native_executed": false,
+  "platform_tools": {
+    "sdk": {
+      "project": "platform/prebuilts/sdk",
+      "revision": "0f07e8d60ab0aba46129e427101f96ba459a95c1",
+      "input": "36/public/android.jar",
+      "blob": "e560471790469782b41614eac5f290f5388d0d79"
+    },
+    "jdk": {
+      "project": "platform/prebuilts/jdk/jdk21",
+      "revision": "ef5bcc92586b839ae3dbacc154127092fa4002ec"
+    },
+    "d8": {
+      "project": "platform/prebuilts/r8",
+      "revision": "65fe8f9f5c6769d35f91fe67b786b767a2db5249"
+    }
+  },
+  "device_gsi_blueprint": {
+    "revision": "4f65b45006475917ad31ed45c45b934001a45e7f",
+    "path": "gsi/Android.bp",
+    "sha256": "663e668b70a5972edfbb8c0ac9beb9c623e801dcdb53637c6f60a1b001fa4795",
+    "finding": "Apache license text/declarations present; none of these three producers declared in pinned device BP/MK files; toolkit carries actual implementation"
+  }
+}

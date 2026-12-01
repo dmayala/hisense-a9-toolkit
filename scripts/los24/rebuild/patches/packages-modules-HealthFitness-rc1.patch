@@ -1,0 +1,16 @@
+diff --git a/apk/Android.bp b/apk/Android.bp
+index c0c7708f3bbb981587d612fae8768cc1b022bd57..7128291c88f7dde42db0e7d2f0a8a62fcd888d0b 100644
+--- a/apk/Android.bp
++++ b/apk/Android.bp
+@@ -310,6 +310,11 @@ filegroup {
+ 
+ android_app {
+     name: "HealthConnectController",
++    // Export resources to the product E Ink RRO without changing app behavior.
++    visibility: [
++        "//packages/modules/HealthFitness:__subpackages__",
++        "//device/hisense/hlte556n/overlay-eink:__pkg__",
++    ],
+     defaults: [
+         "HealthConnectController_optimized_defaults",
+     ],

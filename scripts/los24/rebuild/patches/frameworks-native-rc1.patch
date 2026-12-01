@@ -1,0 +1,1493 @@
+diff --git a/services/inputflinger/dispatcher/Entry.h b/services/inputflinger/dispatcher/Entry.h
+index 37c0faa9ceb828cca61643f3ab9d71cd1c77c0c4..9386c0f4911f91cc7e979e6acd3cb43bfcc71ac2 100644
+--- a/services/inputflinger/dispatcher/Entry.h
++++ b/services/inputflinger/dispatcher/Entry.h
+@@ -31,6 +31,15 @@
+ 
+ namespace android::inputdispatcher {
+ 
++// The index owns only currently held streams. Queued entries share their stream
++// so a terminal consumed upstream can retire the index before a delayed DOWN is
++// denied. No historical downTime records survive in the dispatcher maps.
++struct EinkReaderInputStream {
++    nsecs_t downTime;
++    bool denied = false; // guarded by InputDispatcher::mLock
++    explicit EinkReaderInputStream(nsecs_t time) : downTime(time) {}
++};
++
+ struct EventEntry {
+     enum class Type {
+         DEVICE_RESET,
+@@ -51,6 +60,10 @@ struct EventEntry {
+     uint32_t policyFlags;
+     std::shared_ptr<InjectionState> injectionState;
+ 
++    // A denial is sticky for this event across targets/stages. This is never an
++    // approval, and cannot be supplied through injected event or policy flags.
++    mutable bool einkReaderDenied = false;
++    mutable std::shared_ptr<EinkReaderInputStream> einkReaderStream;
+     mutable bool dispatchInProgress; // initially false, set to true while dispatching
+ 
+     /**
+diff --git a/services/inputflinger/dispatcher/InjectionState.h b/services/inputflinger/dispatcher/InjectionState.h
+index 8225dec87aa4613684e9fcbcfc559f4bb065dae5..6c464283225e2d664a2aada77466c65246729db8 100644
+--- a/services/inputflinger/dispatcher/InjectionState.h
++++ b/services/inputflinger/dispatcher/InjectionState.h
+@@ -23,8 +23,15 @@ namespace android {
+ 
+ namespace inputdispatcher {
+ 
++struct EventEntry;
++
+ struct InjectionState {
+     const std::optional<gui::Uid> targetUid;
++    // Assigned only by the local reader injection entry point, never from event/policy flags.
++    sp<IBinder> readerSession;
++    // Bind provenance to the ORIGINAL event object. Fallback/repeat/derived
++    // entries may share InjectionState, but cannot inherit its authorization.
++    std::weak_ptr<const EventEntry> readerEvent;
+     const bool injectionIsAsync; // set to true if injection is not waiting for the result
+     android::os::InputEventInjectionResult injectionResult; // initially PENDING
+     int32_t pendingForegroundDispatches; // the number of foreground dispatches in progress
+diff --git a/services/inputflinger/dispatcher/InputDispatcher.cpp b/services/inputflinger/dispatcher/InputDispatcher.cpp
+index 162a544a9853c2d38dd66652491637093cdb220f..eda099543f096183c436d7b16c4665c087f77558 100644
+--- a/services/inputflinger/dispatcher/InputDispatcher.cpp
++++ b/services/inputflinger/dispatcher/InputDispatcher.cpp
+@@ -45,6 +45,7 @@
+ #include <cinttypes>
+ #include <climits>
+ #include <cstddef>
++#include <cstring>
+ #include <ctime>
+ #include <queue>
+ #include <sstream>
+@@ -461,6 +462,7 @@ std::unique_ptr<DispatchEntry> createDispatchEntry(const IdGenerator& idGenerato
+                                           motionEntry.yPrecision, motionEntry.xCursorPosition,
+                                           motionEntry.yCursorPosition, motionEntry.downTime,
+                                           motionEntry.pointerProperties, pointerCoords);
++    combinedMotionEntry->einkReaderStream = motionEntry.einkReaderStream;
+     if (tracer) {
+         combinedMotionEntry->traceTracker =
+                 tracer->traceDerivedEvent(*combinedMotionEntry, *motionEntry.traceTracker);
+@@ -1423,10 +1425,19 @@ bool InputDispatcher::shouldPruneInboundQueueLocked(const MotionEntry& motionEnt
+     return false;
+ }
+ 
+-bool InputDispatcher::enqueueInboundEventLocked(std::unique_ptr<EventEntry> newEntry) {
++bool InputDispatcher::enqueueInboundEventLocked(std::unique_ptr<EventEntry> newEntry,
++                                                bool bindReaderOriginal) {
++    attachEinkReaderStreamLocked(*newEntry);
+     bool needWake = mInboundQueue.empty();
+     mInboundQueue.push_back(std::move(newEntry));
+     const EventEntry& entry = *(mInboundQueue.back());
++    if (bindReaderOriginal) {
++        // Only the private injection entry point can bind provenance, exactly
++        // once when its newly allocated original becomes shared queue ownership.
++        LOG_ALWAYS_FATAL_IF(entry.type != EventEntry::Type::KEY || !entry.injectionState
++                            || !entry.injectionState->readerSession);
++        entry.injectionState->readerEvent = mInboundQueue.back();
++    }
+     traceInboundQueueLengthLocked();
+ 
+     switch (entry.type) {
+@@ -1759,6 +1770,7 @@ std::shared_ptr<KeyEntry> InputDispatcher::synthesizeKeyRepeatLocked(nsecs_t cur
+                                        entry->keyCode, entry->scanCode, entry->metaState,
+                                        newRepeatCount, entry->downTime);
+ 
++    newEntry->einkReaderStream = entry->einkReaderStream;
+     newEntry->syntheticRepeat = true;
+     if (mTracer) {
+         newEntry->traceTracker = mTracer->traceInboundEvent(*newEntry);
+@@ -2098,6 +2110,7 @@ void InputDispatcher::findAndDispatchFallbackEvent(nsecs_t currentTime,
+                                        event.getFlags() | AKEY_EVENT_FLAG_FALLBACK,
+                                        fallback.keyCode, event.getScanCode(), /*metaState=*/0,
+                                        event.getRepeatCount(), event.getDownTime());
++    fallbackKeyEntry->einkReaderStream = entry->einkReaderStream;
+ 
+     if (mTracer) {
+         fallbackKeyEntry->traceTracker =
+@@ -3533,6 +3546,13 @@ void InputDispatcher::enqueueDispatchEntryAndStartDispatchCycleLocked(
+ void InputDispatcher::enqueueDispatchEntryLocked(const std::shared_ptr<Connection>& connection,
+                                                  std::shared_ptr<const EventEntry> eventEntry,
+                                                  const InputTarget& inputTarget) {
++    if (shouldDropEinkReaderInputLocked(*eventEntry, connection)) {
++        if (inputTarget.flags.test(InputTarget::Flags::FOREGROUND)) {
++            setInjectionResult(*eventEntry, InputEventInjectionResult::FAILED);
++        }
++        return;
++    }
++
+     const bool isKeyOrMotion = eventEntry->type == EventEntry::Type::KEY ||
+             eventEntry->type == EventEntry::Type::MOTION;
+     if (isKeyOrMotion && !inputTarget.windowHandle && !connection->isFocusMonitor) {
+@@ -3910,10 +3930,23 @@ void InputDispatcher::startDispatchCycleLocked(nsecs_t currentTime,
+         // Publish the event.
+         status_t status;
+         const EventEntry& eventEntry = *(dispatchEntry->eventEntry);
++        // Mandatory per-event decision under the same lock as session admission and
++        // publication. Cached CONTINUE, capture, FILTERED, target waits and outbound
++        // backpressure cannot bypass it. Even stale replay is denied after close.
++        if (shouldDropEinkReaderInputLocked(eventEntry, connection)) {
++            releaseDispatchEntry(std::move(dispatchEntry));
++            connection->outboundQueue.pop_front();
++            traceOutboundQueueLength(*connection);
++            continue;
++        }
+         switch (eventEntry.type) {
+             case EventEntry::Type::KEY: {
+                 const KeyEntry& keyEntry = static_cast<const KeyEntry&>(eventEntry);
+                 std::array<uint8_t, 32> hmac = getSignature(keyEntry, *dispatchEntry);
++                if (isEinkReaderReplayLocked(keyEntry)) {
++                    const auto verified = verifiedKeyEventFromKeyEntry(keyEntry);
++                    hmac = getEinkReaderSignatureLocked(verified, keyEntry.id);
++                }
+                 LOG_IF(INFO, DEBUG_OUTBOUND_EVENT_DETAILS)
+                         << "Publishing " << *dispatchEntry << " to "
+                         << connection->getInputChannelName();
+@@ -4561,6 +4594,7 @@ std::unique_ptr<MotionEntry> InputDispatcher::splitMotionEvent(
+                                           originalMotionEntry.xCursorPosition,
+                                           originalMotionEntry.yCursorPosition, splitDownTime,
+                                           pointerProperties, pointerCoords);
++    splitMotionEntry->einkReaderStream = originalMotionEntry.einkReaderStream;
+     if (mTracer) {
+         splitMotionEntry->traceTracker =
+                 mTracer->traceDerivedEvent(*splitMotionEntry, *originalMotionEntry.traceTracker);
+@@ -4610,6 +4644,7 @@ void InputDispatcher::notifyKey(const NotifyKeyArgs& args) {
+ 
+     int32_t keyCode = args.keyCode;
+     KeyEvent event;
++    std::shared_ptr<EinkReaderInputStream> readerStream;
+ 
+     // Figure out the intended display to send the event to.
+     // If the event is not targeted to a specific display, send it to the focused display.
+@@ -4617,6 +4652,8 @@ void InputDispatcher::notifyKey(const NotifyKeyArgs& args) {
+     {
+         std::scoped_lock _l(mLock);
+         intendedDisplayId = calculateIntendedDisplayIdLocked(args);
++        readerStream = trackEinkReaderKeyLocked(args.deviceId, args.source, args.keyCode,
++                                                args.downTime, args.action);
+     }
+ 
+     event.initialize(args.id, args.deviceId, args.source, intendedDisplayId, INVALID_HMAC,
+@@ -4634,6 +4671,10 @@ void InputDispatcher::notifyKey(const NotifyKeyArgs& args) {
+     { // acquire lock
+         mLock.lock();
+ 
++        if (!readerStream) {
++            readerStream = trackEinkReaderKeyLocked(args.deviceId, args.source, args.keyCode,
++                                                    args.downTime, args.action);
++        }
+         if (!mConfig.keyRepeatEnabled) {
+             policyFlags |= POLICY_FLAG_DISABLE_KEY_REPEAT;
+         }
+@@ -4643,10 +4684,15 @@ void InputDispatcher::notifyKey(const NotifyKeyArgs& args) {
+ 
+             policyFlags |= POLICY_FLAG_FILTERED;
+             if (!mPolicy.filterInputEvent(event, policyFlags)) {
++                std::scoped_lock _l(mLock);
++                if (!readerStream) trackEinkReaderKeyLocked(args.deviceId, args.source, args.keyCode,
++                                                            args.downTime, args.action);
+                 return; // event was consumed by the filter
+             }
+ 
+             mLock.lock();
++            if (!readerStream) readerStream = trackEinkReaderKeyLocked(args.deviceId, args.source,
++                    args.keyCode, args.downTime, args.action);
+         }
+ 
+         std::unique_ptr<KeyEntry> newEntry =
+@@ -4654,6 +4700,7 @@ void InputDispatcher::notifyKey(const NotifyKeyArgs& args) {
+                                            args.deviceId, args.source, args.displayId, policyFlags,
+                                            args.action, flags, keyCode, args.scanCode, metaState,
+                                            repeatCount, args.downTime);
++        newEntry->einkReaderStream = readerStream;
+         if (mTracer) {
+             newEntry->traceTracker = mTracer->traceInboundEvent(*newEntry);
+         }
+@@ -4747,6 +4794,11 @@ void InputDispatcher::notifyMotion(const NotifyMotionArgs& args) {
+         }
+     }
+ 
++    std::shared_ptr<EinkReaderInputStream> readerStream;
++    if (mEinkReaderTracking.load(std::memory_order_relaxed)) {
++        std::scoped_lock _l(mLock);
++        readerStream = trackEinkReaderMotionLocked(args.deviceId, args.source, args.downTime, args.action);
++    }
+     uint32_t policyFlags = args.policyFlags;
+     policyFlags |= POLICY_FLAG_TRUSTED;
+ 
+@@ -4786,10 +4838,17 @@ void InputDispatcher::notifyMotion(const NotifyMotionArgs& args) {
+ 
+             policyFlags |= POLICY_FLAG_FILTERED;
+             if (!mPolicy.filterInputEvent(event, policyFlags)) {
++                if (mEinkReaderTracking.load(std::memory_order_relaxed)) {
++                    std::scoped_lock _l(mLock);
++                    if (!readerStream) trackEinkReaderMotionLocked(args.deviceId, args.source,
++                                                                  args.downTime, args.action);
++                }
+                 return; // event was consumed by the filter
+             }
+ 
+             mLock.lock();
++            if (!readerStream) readerStream = trackEinkReaderMotionLocked(args.deviceId, args.source,
++                    args.downTime, args.action);
+         }
+ 
+         // Just enqueue a new motion event.
+@@ -4803,6 +4862,7 @@ void InputDispatcher::notifyMotion(const NotifyMotionArgs& args) {
+                                               args.xCursorPosition, args.yCursorPosition,
+                                               args.downTime, args.pointerProperties,
+                                               args.pointerCoords);
++        newEntry->einkReaderStream = readerStream;
+         if (mTracer) {
+             newEntry->traceTracker = mTracer->traceInboundEvent(*newEntry);
+         }
+@@ -4878,7 +4938,15 @@ void InputDispatcher::notifyDeviceReset(const NotifyDeviceResetArgs& args) {
+     bool needWake = false;
+     { // acquire lock
+         std::scoped_lock _l(mLock);
++        std::erase_if(mEinkReaderKeyStreams, [&](const auto& item) {
++            return std::get<0>(item.first) == args.deviceId;
++        });
++        std::erase_if(mEinkReaderMotionStreams, [&](const auto& item) {
++            return item.first.first == args.deviceId;
++        });
+ 
++
++        mEinkReaderTracking = mEinkReaderSession || !mEinkReaderKeyStreams.empty() || !mEinkReaderMotionStreams.empty();
+         std::unique_ptr<DeviceResetEntry> newEntry =
+                 std::make_unique<DeviceResetEntry>(args.id, args.eventTime, args.deviceId);
+         needWake = enqueueInboundEventLocked(std::move(newEntry));
+@@ -4950,7 +5018,8 @@ InputEventInjectionResult InputDispatcher::injectInputEvent(const InputEvent* ev
+                                                             std::optional<gui::Uid> targetUid,
+                                                             InputEventInjectionSync syncMode,
+                                                             std::chrono::milliseconds timeout,
+-                                                            uint32_t policyFlags) {
++                                                            uint32_t policyFlags,
++                                                            const sp<IBinder>& readerSession) {
+     Result<void> eventValidation = validateInputEvent(*event);
+     if (!eventValidation.ok()) {
+         LOG(INFO) << "Injection failed: invalid event: " << eventValidation.error();
+@@ -4976,8 +5045,16 @@ InputEventInjectionResult InputDispatcher::injectInputEvent(const InputEvent* ev
+         resolvedDeviceId = event->getDeviceId();
+     }
+ 
++    if (readerSession) {
++        std::scoped_lock _l(mLock);
++        if (readerSession != mEinkReaderSession || !mEinkReaderUid
++                || targetUid != mEinkReaderUid || event->getType() != InputEventType::KEY) {
++            return InputEventInjectionResult::FAILED;
++        }
++    }
+     const bool isAsync = syncMode == InputEventInjectionSync::NONE;
+     auto injectionState = std::make_shared<InjectionState>(targetUid, isAsync);
++    injectionState->readerSession = readerSession;
+ 
+     std::queue<std::unique_ptr<EventEntry>> injectedEntries;
+     switch (event->getType()) {
+@@ -5000,9 +5077,16 @@ InputEventInjectionResult InputDispatcher::injectInputEvent(const InputEvent* ev
+                 policyFlags |= POLICY_FLAG_VIRTUAL;
+             }
+ 
++            std::shared_ptr<EinkReaderInputStream> readerStream;
++            if (!readerSession) {
++                std::scoped_lock _l(mLock);
++                readerStream = trackEinkReaderKeyLocked(resolvedDeviceId, incomingKey.getSource(),
++                        keyCode, incomingKey.getDownTime(), action);
++            }
+             if (!(policyFlags & POLICY_FLAG_FILTERED)) {
+                 android::base::Timer t;
+-                mPolicy.interceptKeyBeforeQueueing(keyEvent, /*byref*/ policyFlags);
++                mPolicy.interceptKeyBeforeQueueing(keyEvent, /*byref*/ policyFlags,
++                                                   readerSession != nullptr);
+                 if (t.duration() > SLOW_INTERCEPTION_THRESHOLD) {
+                     ALOGW("Excessive delay in interceptKeyBeforeQueueing; took %s ms",
+                           std::to_string(t.duration().count()).c_str());
+@@ -5010,6 +5094,10 @@ InputEventInjectionResult InputDispatcher::injectInputEvent(const InputEvent* ev
+             }
+ 
+             mLock.lock();
++            if (!readerSession && !readerStream) {
++                readerStream = trackEinkReaderKeyLocked(resolvedDeviceId, incomingKey.getSource(),
++                        keyCode, incomingKey.getDownTime(), action);
++            }
+             std::unique_ptr<KeyEntry> injectedEntry =
+                     std::make_unique<KeyEntry>(incomingKey.getId(), injectionState,
+                                                incomingKey.getEventTime(), resolvedDeviceId,
+@@ -5018,6 +5106,7 @@ InputEventInjectionResult InputDispatcher::injectInputEvent(const InputEvent* ev
+                                                incomingKey.getScanCode(), metaState,
+                                                incomingKey.getRepeatCount(),
+                                                incomingKey.getDownTime());
++            injectedEntry->einkReaderStream = readerStream;
+             if (mTracer) {
+                 injectedEntry->traceTracker = mTracer->traceInboundEvent(*injectedEntry);
+             }
+@@ -5137,7 +5226,8 @@ InputEventInjectionResult InputDispatcher::injectInputEvent(const InputEvent* ev
+     bool needWake = false;
+     while (!injectedEntries.empty()) {
+         LOG_IF(INFO, DEBUG_INJECTION) << "Injecting " << injectedEntries.front()->getDescription();
+-        needWake |= enqueueInboundEventLocked(std::move(injectedEntries.front()));
++        needWake |= enqueueInboundEventLocked(std::move(injectedEntries.front()),
++                                               readerSession != nullptr);
+         injectedEntries.pop();
+     }
+ 
+@@ -5198,6 +5288,258 @@ InputEventInjectionResult InputDispatcher::injectInputEvent(const InputEvent* ev
+     return injectionResult;
+ }
+ 
++bool InputDispatcher::setEinkReaderInputSession(const sp<IBinder>& token,
++                                                std::optional<gui::Uid> uid) {
++    std::scoped_lock _l(mLock);
++    if (!token) return false;
++    if (uid) {
++        if (mEinkReaderSession) return false;
++        mEinkReaderHmacKey = std::make_unique<HmacKeyManager>();
++        mEinkReaderSession = token;
++        mEinkReaderUid = uid;
++        mEinkReaderTracking = true;
++        seedEinkReaderStreamsLocked();
++    } else {
++        if (mEinkReaderSession != token) return false;
++        mEinkReaderSession.clear();
++        mEinkReaderUid.reset();
++        mEinkReaderHmacKey.reset();
++        mEinkReaderTracking = !mEinkReaderKeyStreams.empty() || !mEinkReaderMotionStreams.empty();
++    }
++    return true;
++}
++
++std::array<uint8_t, 32> InputDispatcher::getEinkReaderSignatureLocked(
++        const VerifiedKeyEvent& event, int32_t id) const {
++    // A fresh secret per session, plus exact published event ID and verified
++    // fields. No app-settable flag and no remembered per-event approval.
++    std::array<uint8_t, sizeof(event) + sizeof(id)> bytes;
++    memcpy(bytes.data(), &event, sizeof(event));
++    memcpy(bytes.data() + sizeof(event), &id, sizeof(id));
++    return mEinkReaderHmacKey->sign(bytes.data(), bytes.size());
++}
++
++bool InputDispatcher::shouldDropEinkReaderInput(gui::Uid uid, const KeyEvent* event) {
++    std::scoped_lock _l(mLock);
++    if (!mEinkReaderSession || mEinkReaderUid != uid) return false;
++    if (!event) {
++        postEinkReaderInputBlockedLocked(false);
++        mLooper->wake(); // Client queries need not have an inbound dispatch event.
++        return true;
++    }
++    const VerifiedKeyEvent verified = verifiedKeyEventFromKeyEvent(*event);
++    const auto signature = getEinkReaderSignatureLocked(verified, event->getId());
++    const bool denied = signature == INVALID_HMAC ||
++            CRYPTO_memcmp(signature.data(), event->getHmac().data(), signature.size()) != 0;
++    if (denied) {
++        auto it = mEinkReaderKeyStreams.find(std::tuple(event->getDeviceId(), event->getSource(), event->getKeyCode()));
++        if (it != mEinkReaderKeyStreams.end() && it->second->downTime == event->getDownTime()) {
++            it->second->denied = true;
++        }
++        // A terminal may already have retired the index; queued entries still
++        // own the finite shared stream. Never resurrect a historical record.
++        for (const auto& [_, connection] : mConnectionManager.getConnections()) {
++            for (const auto& dispatch : connection->waitQueue) {
++                const auto& entry = *dispatch->eventEntry;
++                if (entry.id == event->getId() && entry.type == EventEntry::Type::KEY
++                        && entry.einkReaderStream) entry.einkReaderStream->denied = true;
++            }
++        }
++        postEinkReaderInputBlockedLocked(false);
++        mLooper->wake();
++    }
++    return denied;
++}
++
++bool InputDispatcher::isEinkReaderClientInputReady(gui::Uid uid) {
++    std::scoped_lock _l(mLock);
++    if (!mEinkReaderSession || mEinkReaderUid != uid) return false;
++    // Already-published input may be executing in the client. Its finish ACK
++    // fences those callbacks before WM exposes the secure reader. New ordinary
++    // publications are denied by the live session's final dispatch check.
++    for (const auto& [token, connection] : mConnectionManager.getConnections()) {
++        const auto window = mWindowInfos.findWindowHandle(token);
++        if (!window || window->getInfo()->ownerUid != uid) continue;
++        for (const auto& dispatch : connection->waitQueue) {
++            const auto& entry = *dispatch->eventEntry;
++            if ((entry.type == EventEntry::Type::KEY || entry.type == EventEntry::Type::MOTION)
++                    && !isEinkReaderReplayLocked(entry)) return false;
++        }
++    }
++    return true;
++}
++
++bool InputDispatcher::isEinkReaderReplayLocked(const EventEntry& entry) const {
++    return mEinkReaderSession && entry.type == EventEntry::Type::KEY && entry.injectionState
++            && entry.injectionState->readerSession == mEinkReaderSession
++            && entry.injectionState->targetUid == mEinkReaderUid
++            && entry.injectionState->readerEvent.lock().get() == &entry;
++}
++
++std::shared_ptr<EinkReaderInputStream> InputDispatcher::trackEinkReaderKeyLocked(
++        DeviceId device, uint32_t source, int32_t code, nsecs_t downTime, int32_t action) {
++    if (!mEinkReaderSession && mEinkReaderKeyStreams.empty()) return nullptr;
++    const auto key = std::tuple(device, source, code);
++    auto it = mEinkReaderKeyStreams.find(key);
++    if (it != mEinkReaderKeyStreams.end() && it->second->downTime != downTime) {
++        if (action == AKEY_EVENT_ACTION_DOWN) mEinkReaderKeyStreams.erase(it);
++        it = mEinkReaderKeyStreams.end();
++    }
++    if (it == mEinkReaderKeyStreams.end()) {
++        if (!mEinkReaderSession || action != AKEY_EVENT_ACTION_DOWN) {
++            mEinkReaderTracking = mEinkReaderSession || !mEinkReaderKeyStreams.empty() || !mEinkReaderMotionStreams.empty();
++            return nullptr;
++        }
++        it = mEinkReaderKeyStreams.emplace(key,
++                std::make_shared<EinkReaderInputStream>(downTime)).first;
++    }
++    auto stream = it->second;
++    // Ordinary keys entering a protected session are denied regardless of
++    // whether Java policy or an accessibility filter consumes them first.
++    // Private replay never enters this tracker. Outside a session, stock
++    // policy consumption alone grants no denial to a fresh stream.
++    if (mEinkReaderSession) stream->denied = true;
++    if (action == AKEY_EVENT_ACTION_UP) mEinkReaderKeyStreams.erase(it);
++    mEinkReaderTracking = mEinkReaderSession || !mEinkReaderKeyStreams.empty() || !mEinkReaderMotionStreams.empty();
++    return stream;
++}
++
++std::shared_ptr<EinkReaderInputStream> InputDispatcher::trackEinkReaderMotionLocked(
++        DeviceId device, uint32_t source, nsecs_t downTime, int32_t action) {
++    if (!mEinkReaderSession && mEinkReaderMotionStreams.empty()) return nullptr;
++    if (!isFromSource(source, AINPUT_SOURCE_CLASS_POINTER)) return nullptr;
++    action = MotionEvent::getActionMasked(action);
++    if (action == AMOTION_EVENT_ACTION_SCROLL || action == AMOTION_EVENT_ACTION_OUTSIDE) return nullptr;
++    const auto key = std::pair(device, source);
++    const bool start = action == AMOTION_EVENT_ACTION_DOWN || action == AMOTION_EVENT_ACTION_HOVER_ENTER;
++    auto it = mEinkReaderMotionStreams.find(key);
++    if (start && it != mEinkReaderMotionStreams.end() && it->second->downTime != downTime) {
++        mEinkReaderMotionStreams.erase(it);
++        it = mEinkReaderMotionStreams.end();
++    }
++    if (it == mEinkReaderMotionStreams.end()) {
++        if (!mEinkReaderSession || action == AMOTION_EVENT_ACTION_UP ||
++                action == AMOTION_EVENT_ACTION_CANCEL || action == AMOTION_EVENT_ACTION_HOVER_EXIT) {
++            mEinkReaderTracking = mEinkReaderSession || !mEinkReaderKeyStreams.empty() || !mEinkReaderMotionStreams.empty();
++            return nullptr;
++        }
++        it = mEinkReaderMotionStreams.emplace(key,
++                std::make_shared<EinkReaderInputStream>(downTime)).first;
++    }
++    auto stream = it->second;
++    if (action == AMOTION_EVENT_ACTION_UP || action == AMOTION_EVENT_ACTION_CANCEL ||
++            action == AMOTION_EVENT_ACTION_HOVER_EXIT) mEinkReaderMotionStreams.erase(it);
++    mEinkReaderTracking = mEinkReaderSession || !mEinkReaderKeyStreams.empty() || !mEinkReaderMotionStreams.empty();
++    return stream;
++}
++
++void InputDispatcher::attachEinkReaderStreamLocked(const EventEntry& entry) {
++    if (entry.einkReaderStream || (entry.injectionState && entry.injectionState->readerSession)) return;
++    if (entry.type == EventEntry::Type::KEY) {
++        const auto& key = static_cast<const KeyEntry&>(entry);
++        entry.einkReaderStream = trackEinkReaderKeyLocked(key.deviceId, key.source, key.keyCode,
++                                                         key.downTime, key.action);
++    } else if (entry.type == EventEntry::Type::MOTION) {
++        const auto& motion = static_cast<const MotionEntry&>(entry);
++        entry.einkReaderStream = trackEinkReaderMotionLocked(motion.deviceId, motion.source,
++                                                            motion.downTime, motion.action);
++    }
++}
++
++void InputDispatcher::seedEinkReaderStreamsLocked() {
++    std::vector<std::shared_ptr<const EventEntry>> entries;
++    if (mPendingEvent) entries.push_back(mPendingEvent);
++    for (const auto& entry : mInboundQueue) entries.push_back(entry);
++    for (const auto& [_, connection] : mConnectionManager.getConnections()) {
++        for (const auto& dispatch : connection->outboundQueue) entries.push_back(dispatch->eventEntry);
++        for (const auto& dispatch : connection->waitQueue) entries.push_back(dispatch->eventEntry);
++    }
++    std::stable_sort(entries.begin(), entries.end(), [](const auto& a, const auto& b) {
++        return a->eventTime < b->eventTime;
++    });
++    for (const auto& entry : entries) attachEinkReaderStreamLocked(*entry);
++}
++
++bool InputDispatcher::shouldDropEinkReaderInputLocked(
++        const EventEntry& entry, const std::shared_ptr<Connection>& connection) {
++    if (entry.type != EventEntry::Type::KEY && entry.type != EventEntry::Type::MOTION) return false;
++    const bool tagged = entry.injectionState && entry.injectionState->readerSession;
++    if (tagged) {
++        // A private replay is confined to this session's reader UID. Dropping a
++        // monitor copy must not cancel or poison the reader's copy of the event.
++        const auto window = mWindowInfos.findWindowHandle(connection->getToken());
++        if (!isEinkReaderReplayLocked(entry) || !window
++                || window->getInfo()->ownerUid != mEinkReaderUid) return true;
++        const auto& key = static_cast<const KeyEntry&>(entry);
++        switch (key.keyCode) {
++            case AKEYCODE_VOLUME_UP: case AKEYCODE_VOLUME_DOWN:
++            case AKEYCODE_PAGE_UP: case AKEYCODE_PAGE_DOWN:
++            case AKEYCODE_DPAD_UP: case AKEYCODE_DPAD_DOWN:
++            case AKEYCODE_DPAD_LEFT: case AKEYCODE_DPAD_RIGHT:
++                return false;
++            default:
++                return true;
++        }
++    }
++    if (!entry.einkReaderStream) {
++        if (entry.type == EventEntry::Type::KEY) {
++            const auto& key = static_cast<const KeyEntry&>(entry);
++            auto it = mEinkReaderKeyStreams.find(std::tuple(key.deviceId, key.source, key.keyCode));
++            if (it != mEinkReaderKeyStreams.end() && it->second->downTime == key.downTime) {
++                entry.einkReaderStream = it->second;
++            }
++        } else {
++            const auto& motion = static_cast<const MotionEntry&>(entry);
++            const auto action = MotionEvent::getActionMasked(motion.action);
++            // Independent scroll/outside events never inherit a held gesture.
++            if (action != AMOTION_EVENT_ACTION_SCROLL && action != AMOTION_EVENT_ACTION_OUTSIDE) {
++                auto it = mEinkReaderMotionStreams.find(std::pair(motion.deviceId, motion.source));
++                if (it != mEinkReaderMotionStreams.end()
++                        && it->second->downTime == motion.downTime) entry.einkReaderStream = it->second;
++            }
++        }
++    }
++    if (entry.einkReaderDenied || mEinkReaderSession ||
++            (entry.einkReaderStream && entry.einkReaderStream->denied)) {
++        // Retire pre-session InputState mementos too when a terminal is denied.
++        // This never publishes an orphan UP/CANCEL to the application.
++        if (entry.type == EventEntry::Type::KEY) {
++            const auto& key = static_cast<const KeyEntry&>(entry);
++            if (key.action == AKEY_EVENT_ACTION_UP) connection->inputState.trackKey(key, key.flags);
++        } else {
++            const auto& motion = static_cast<const MotionEntry&>(entry);
++            const auto action = MotionEvent::getActionMasked(motion.action);
++            if (action == AMOTION_EVENT_ACTION_UP || action == AMOTION_EVENT_ACTION_CANCEL ||
++                    action == AMOTION_EVENT_ACTION_HOVER_EXIT) {
++                connection->inputState.trackMotion(motion, motion.flags);
++            }
++        }
++    }
++    if (entry.einkReaderDenied) return true;
++    // State is shared with ingress, not reconstructed from publication history.
++    // Upstream consumption retires the live index even for a delayed DOWN.
++    const bool denied = mEinkReaderSession != nullptr
++            || (entry.einkReaderStream && entry.einkReaderStream->denied);
++    if (!denied) return false;
++    entry.einkReaderDenied = true;
++    if (entry.einkReaderStream) entry.einkReaderStream->denied = true;
++    if (!mEinkReaderSession) return true;
++    // No source/capture/flags allowlist. Consume all other key and motion input
++    // throughout protected occlusion, including delivery to its touch shield.
++    postEinkReaderInputBlockedLocked(entry.type == EventEntry::Type::MOTION);
++    return true;
++}
++
++void InputDispatcher::postEinkReaderInputBlockedLocked(bool motion) {
++    // Capture the capability under the publication lock. A queued notice can
++    // reach policy after this session closes and another reader is admitted.
++    const sp<IBinder> token = mEinkReaderSession;
++    postCommandLocked([this, token, motion]() REQUIRES(mLock) {
++        scoped_unlock unlock(mLock);
++        mPolicy.notifyEinkReaderInputBlocked(token, motion);
++    });
++}
++
+ std::unique_ptr<VerifiedInputEvent> InputDispatcher::verifyInputEvent(const InputEvent& event) {
+     std::array<uint8_t, 32> calculatedHmac;
+     std::unique_ptr<VerifiedInputEvent> result;
+@@ -6267,6 +6609,9 @@ bool InputDispatcher::transferTouchOnDisplay(const sp<IBinder>& destChannelToken
+ }
+ 
+ void InputDispatcher::resetAndDropEverythingLocked(const char* reason) {
++    mEinkReaderKeyStreams.clear();
++    mEinkReaderMotionStreams.clear();
++
+     LOG_IF(INFO, DEBUG_FOCUS) << "Resetting and dropping all events (" << reason << ").";
+ 
+     ScopedSyntheticEventTracer traceContext(mTracer);
+@@ -6378,6 +6723,10 @@ void InputDispatcher::dumpDispatchStateLocked(std::string& dump) const {
+         dump += INDENT "PendingEvent:\n";
+         dump += INDENT2;
+         dump += mPendingEvent->getDescription();
++        if (mPendingEvent->type == EventEntry::Type::KEY) {
++            dump += StringPrintf("\n" INDENT2 "interceptKeyResult=%d",
++                    static_cast<int>(static_cast<const KeyEntry&>(*mPendingEvent).interceptKeyResult));
++        }
+         dump += StringPrintf(", age=%" PRId64 "ms\n",
+                              ns2ms(currentTime - mPendingEvent->eventTime));
+     } else {
+@@ -6883,11 +7232,13 @@ void InputDispatcher::doInterceptKeyBeforeDispatchingCommand(const sp<IBinder>&
+     KeyEvent event = createKeyEvent(entry);
+     event.setDisplayId(displayId);
+     std::variant<nsecs_t, KeyEntry::InterceptKeyResult> interceptResult;
++    const bool readerReplay = isEinkReaderReplayLocked(entry);
+     { // release lock
+         scoped_unlock unlock(mLock);
+         android::base::Timer t;
+         interceptResult =
+-                mPolicy.interceptKeyBeforeDispatching(focusedWindowToken, event, entry.policyFlags);
++                mPolicy.interceptKeyBeforeDispatching(focusedWindowToken, event, entry.policyFlags,
++                                                     readerReplay);
+         if (t.duration() > SLOW_INTERCEPTION_THRESHOLD) {
+             ALOGW("Excessive delay in interceptKeyBeforeDispatching; took %s ms",
+                   std::to_string(t.duration().count()).c_str());
+@@ -7153,6 +7504,7 @@ std::unique_ptr<const KeyEntry> InputDispatcher::afterKeyEventLockedInterruptabl
+                                                *fallbackKeyCode, event.getScanCode(),
+                                                event.getMetaState(), event.getRepeatCount(),
+                                                event.getDownTime());
++            newEntry->einkReaderStream = keyEntry.einkReaderStream;
+             if (mTracer) {
+                 newEntry->traceTracker =
+                         mTracer->traceDerivedEvent(*newEntry, *keyEntry.traceTracker);
+@@ -7200,6 +7552,8 @@ void InputDispatcher::dump(std::string& dump) const {
+     std::scoped_lock _l(mLock);
+ 
+     dump += "Input Dispatcher State:\n";
++    dump += StringPrintf("  EinkReaderStreams: keys=%zu motions=%zu\n",
++                         mEinkReaderKeyStreams.size(), mEinkReaderMotionStreams.size());
+     dumpDispatchStateLocked(dump);
+ 
+     if (!mLastAnrState.empty()) {
+diff --git a/services/inputflinger/dispatcher/InputDispatcher.h b/services/inputflinger/dispatcher/InputDispatcher.h
+index a53f492cd6e079ed31ae56344635034afda6c562..b6139875bd2e68f38dcdfadbe508b72604b02e35 100644
+--- a/services/inputflinger/dispatcher/InputDispatcher.h
++++ b/services/inputflinger/dispatcher/InputDispatcher.h
+@@ -26,6 +26,10 @@
+ #include "InjectionState.h"
+ #include "InputDispatcherConfiguration.h"
+ #include "InputDispatcherInterface.h"
++
++#include <atomic>
++#include <set>
++#include <tuple>
+ #include "InputDispatcherPolicyInterface.h"
+ #include "InputTarget.h"
+ #include "InputThread.h"
+@@ -114,7 +118,12 @@ public:
+     android::os::InputEventInjectionResult injectInputEvent(
+             const InputEvent* event, std::optional<gui::Uid> targetUid,
+             android::os::InputEventInjectionSync syncMode, std::chrono::milliseconds timeout,
+-            uint32_t policyFlags) override;
++            uint32_t policyFlags, const sp<IBinder>& readerSession = nullptr) override;
++
++    // Local system_server capability. No Binder input-injection API accepts this token.
++    bool setEinkReaderInputSession(const sp<IBinder>& token, std::optional<gui::Uid> uid) override;
++    bool shouldDropEinkReaderInput(gui::Uid uid, const KeyEvent* event) override;
++    bool isEinkReaderClientInputReady(gui::Uid uid) override;
+ 
+     std::unique_ptr<VerifiedInputEvent> verifyInputEvent(const InputEvent& event) override;
+ 
+@@ -169,6 +178,27 @@ public:
+     void setDisplayTopology(const DisplayTopologyGraph& displayTopologyGraph) override;
+ 
+ private:
++    bool isEinkReaderReplayLocked(const EventEntry& entry) const REQUIRES(mLock);
++    bool shouldDropEinkReaderInputLocked(const EventEntry& entry,
++                                        const std::shared_ptr<Connection>& connection)
++            REQUIRES(mLock);
++    void postEinkReaderInputBlockedLocked(bool motion) REQUIRES(mLock);
++    std::atomic<bool> mEinkReaderTracking{false};
++    std::map<std::tuple<DeviceId, uint32_t, int32_t>, std::shared_ptr<EinkReaderInputStream>>
++            mEinkReaderKeyStreams GUARDED_BY(mLock);
++    std::map<std::pair<DeviceId, uint32_t>, std::shared_ptr<EinkReaderInputStream>>
++            mEinkReaderMotionStreams GUARDED_BY(mLock);
++    std::shared_ptr<EinkReaderInputStream> trackEinkReaderKeyLocked(
++            DeviceId device, uint32_t source, int32_t code, nsecs_t downTime, int32_t action)
++            REQUIRES(mLock);
++    std::shared_ptr<EinkReaderInputStream> trackEinkReaderMotionLocked(
++            DeviceId device, uint32_t source, nsecs_t downTime, int32_t action) REQUIRES(mLock);
++    void attachEinkReaderStreamLocked(const EventEntry& entry) REQUIRES(mLock);
++    void seedEinkReaderStreamsLocked() REQUIRES(mLock);
++    sp<IBinder> mEinkReaderSession GUARDED_BY(mLock);
++    std::optional<gui::Uid> mEinkReaderUid GUARDED_BY(mLock);
++
++
+     enum class DropReason {
+         NOT_DROPPED,
+         POLICY,
+@@ -244,6 +274,9 @@ private:
+ 
+         std::shared_ptr<Connection> getConnection(const sp<IBinder>& inputConnectionToken) const;
+ 
++        // Caller holds the dispatcher lock while inspecting connection queues.
++        const auto& getConnections() const { return mConnectionsByToken; }
++
+         // Find a monitor pid by the provided token.
+         std::optional<gui::Pid> findMonitorPidByToken(const sp<IBinder>& token) const;
+         void forEachMonitorConnection(
+@@ -561,7 +594,7 @@ private:
+     void dispatchOnceInnerLocked(nsecs_t& nextWakeupTime) REQUIRES(mLock);
+ 
+     // Enqueues an inbound event.  Returns true if mLooper->wake() should be called.
+-    bool enqueueInboundEventLocked(std::unique_ptr<EventEntry> entry) REQUIRES(mLock);
++    bool enqueueInboundEventLocked(std::unique_ptr<EventEntry> entry, bool bindReaderOriginal = false) REQUIRES(mLock);
+ 
+     // Cleans up input state when dropping an inbound event.
+     void dropInboundEventLocked(const EventEntry& entry, DropReason dropReason) REQUIRES(mLock);
+@@ -584,6 +617,9 @@ private:
+     status_t pilferPointersLocked(const sp<IBinder>& token) REQUIRES(mLock);
+ 
+     const HmacKeyManager mHmacKeyManager;
++    std::unique_ptr<HmacKeyManager> mEinkReaderHmacKey GUARDED_BY(mLock);
++    std::array<uint8_t, 32> getEinkReaderSignatureLocked(const VerifiedKeyEvent& event,
++                                                       int32_t id) const REQUIRES(mLock);
+     const std::array<uint8_t, 32> getSignature(const MotionEntry& motionEntry,
+                                                const DispatchEntry& dispatchEntry) const;
+     const std::array<uint8_t, 32> getSignature(const KeyEntry& keyEntry,
+diff --git a/services/inputflinger/dispatcher/include/InputDispatcherInterface.h b/services/inputflinger/dispatcher/include/InputDispatcherInterface.h
+index 54b95dba0e4cc76184b42e38229b864129af7f1c..5129e86c00f8eebe7845363ee5d9de1103b117f1 100644
+--- a/services/inputflinger/dispatcher/include/InputDispatcherInterface.h
++++ b/services/inputflinger/dispatcher/include/InputDispatcherInterface.h
+@@ -80,7 +80,12 @@ public:
+     virtual android::os::InputEventInjectionResult injectInputEvent(
+             const InputEvent* event, std::optional<gui::Uid> targetUid,
+             android::os::InputEventInjectionSync syncMode, std::chrono::milliseconds timeout,
+-            uint32_t policyFlags) = 0;
++            uint32_t policyFlags, const sp<IBinder>& readerSession = nullptr) = 0;
++
++    // Local system_server capability. No Binder input-injection API accepts this token.
++    virtual bool setEinkReaderInputSession(const sp<IBinder>& token, std::optional<gui::Uid> uid) = 0;
++    virtual bool shouldDropEinkReaderInput(gui::Uid uid, const KeyEvent* event) = 0;
++    virtual bool isEinkReaderClientInputReady(gui::Uid uid) = 0;
+ 
+     /*
+      * Check whether InputEvent actually happened by checking the signature of the event.
+diff --git a/services/inputflinger/dispatcher/include/InputDispatcherPolicyInterface.h b/services/inputflinger/dispatcher/include/InputDispatcherPolicyInterface.h
+index 7a207354611b99994bc70b2cee82ecc18184c698..1c20d52e136fb0ec0ae286a7eb140a7b29b5e613 100644
+--- a/services/inputflinger/dispatcher/include/InputDispatcherPolicyInterface.h
++++ b/services/inputflinger/dispatcher/include/InputDispatcherPolicyInterface.h
+@@ -105,7 +105,10 @@ public:
+      * This method is expected to set the POLICY_FLAG_PASS_TO_USER policy flag if the event
+      * should be dispatched to applications.
+      */
+-    virtual void interceptKeyBeforeQueueing(const KeyEvent& keyEvent, uint32_t& policyFlags) = 0;
++    virtual void interceptKeyBeforeQueueing(const KeyEvent& keyEvent, uint32_t& policyFlags,
++                                           bool readerReplay = false) = 0;
++
++    virtual void notifyEinkReaderInputBlocked(const sp<IBinder>& token, bool motion) {}
+ 
+     /* Intercepts a touch, trackball or other motion event before queueing it.
+      * The policy can use this method as an opportunity to perform power management functions
+@@ -121,7 +124,7 @@ public:
+     /* Allows the policy a chance to intercept a key before dispatching. */
+     virtual std::variant<nsecs_t, inputdispatcher::KeyEntry::InterceptKeyResult>
+     interceptKeyBeforeDispatching(const sp<IBinder>& token, const KeyEvent& keyEvent,
+-                                  uint32_t policyFlags) = 0;
++                                  uint32_t policyFlags, bool readerReplay = false) = 0;
+ 
+     /* Allows the policy a chance to perform default processing for an unhandled key.
+      * Returns an alternate key event to redispatch as a fallback, if needed. */
+diff --git a/services/inputflinger/tests/FakeInputDispatcherPolicy.cpp b/services/inputflinger/tests/FakeInputDispatcherPolicy.cpp
+index 79499332695294824d47c79e5295116992f74534..7f22adb132846b796f16f91f604efefa2a64f0fc 100644
+--- a/services/inputflinger/tests/FakeInputDispatcherPolicy.cpp
++++ b/services/inputflinger/tests/FakeInputDispatcherPolicy.cpp
+@@ -482,10 +482,18 @@ bool FakeInputDispatcherPolicy::filterInputEvent(const InputEvent& inputEvent,
+             break;
+         }
+     }
+-    return true;
++    return !(readerConsumeDownInFilter && inputEvent.getType() == InputEventType::KEY
++            && static_cast<const KeyEvent&>(inputEvent).getAction() == AKEY_EVENT_ACTION_DOWN);
+ }
+ 
+-void FakeInputDispatcherPolicy::interceptKeyBeforeQueueing(const KeyEvent& inputEvent, uint32_t&) {
++void FakeInputDispatcherPolicy::interceptKeyBeforeQueueing(const KeyEvent& inputEvent, uint32_t& policyFlags, bool readerReplay) {
++    if (readerReplay) readerQueueReplay++;
++    if (readerConsumeDownBeforeQueue && inputEvent.getAction() == AKEY_EVENT_ACTION_DOWN) {
++        policyFlags &= ~POLICY_FLAG_PASS_TO_USER;
++    }
++    if (readerConsumeUpBeforeQueue && inputEvent.getAction() == AKEY_EVENT_ACTION_UP) {
++        policyFlags &= ~POLICY_FLAG_PASS_TO_USER;
++    }
+     {
+         std::scoped_lock lock(mLock);
+         mInterceptKeyBeforeQueueingEvent.push(inputEvent);
+@@ -516,7 +524,15 @@ void FakeInputDispatcherPolicy::interceptMotionBeforeQueueing(ui::LogicalDisplay
+ 
+ std::variant<nsecs_t, inputdispatcher::KeyEntry::InterceptKeyResult>
+ FakeInputDispatcherPolicy::interceptKeyBeforeDispatching(const sp<IBinder>&, const KeyEvent& event,
+-                                                         uint32_t) {
++                                                         uint32_t, bool readerReplay) {
++    readerDispatchCalls++;
++    if (readerReplay) readerDispatchReplay++;
++    if (readerConsumeDownBeforeDispatch && event.getAction() == AKEY_EVENT_ACTION_DOWN) {
++        return inputdispatcher::KeyEntry::InterceptKeyResult::SKIP;
++    }
++    if (readerConsumeUpBeforeDispatch && event.getAction() == AKEY_EVENT_ACTION_UP) {
++        return inputdispatcher::KeyEntry::InterceptKeyResult::SKIP;
++    }
+     if (inputdispatcher::KeyEntry::InterceptKeyResult* result =
+                 std::get_if<inputdispatcher::KeyEntry::InterceptKeyResult>(
+                         &mInterceptKeyBeforeDispatchingResult)) {
+@@ -566,7 +582,7 @@ void FakeInputDispatcherPolicy::notifySwitch(nsecs_t when, uint32_t switchValues
+ }
+ 
+ void FakeInputDispatcherPolicy::pokeUserActivity(nsecs_t eventTime, int32_t eventType,
+-                                                 ui::LogicalDisplayId displayId) {
++                                                 ui::LogicalDisplayId displayId, int32_t /*keyCode*/) {
+     std::scoped_lock lock(mLock);
+     mNotifyUserActivity.notify_all();
+     mUserActivityPokeEvents.push({eventTime, eventType, displayId});
+diff --git a/services/inputflinger/tests/FakeInputDispatcherPolicy.h b/services/inputflinger/tests/FakeInputDispatcherPolicy.h
+index 677e1f02da28d16e050bef29e84409d252dc3dfc..ae094584983988aedd31381455e1e6018cdb6f16 100644
+--- a/services/inputflinger/tests/FakeInputDispatcherPolicy.h
++++ b/services/inputflinger/tests/FakeInputDispatcherPolicy.h
+@@ -22,6 +22,7 @@
+ #include "NotifyArgs.h"
+ #include "TestEventMatchers.h"
+ 
++#include <atomic>
+ #include <condition_variable>
+ #include <functional>
+ #include <memory>
+@@ -45,6 +46,11 @@ namespace android {
+ 
+ class FakeInputDispatcherPolicy : public InputDispatcherPolicyInterface {
+ public:
++    std::atomic<int> readerBlocked{0}, readerQueueReplay{0}, readerDispatchReplay{0}, readerDispatchCalls{0};
++    std::atomic<bool> readerConsumeUpBeforeQueue{false}, readerConsumeUpBeforeDispatch{false};
++    std::atomic<bool> readerConsumeDownBeforeQueue{false}, readerConsumeDownBeforeDispatch{false},
++            readerConsumeDownInFilter{false};
++    void notifyEinkReaderInputBlocked(const sp<IBinder>&, bool) override { readerBlocked++; }
+     FakeInputDispatcherPolicy() = default;
+     virtual ~FakeInputDispatcherPolicy() = default;
+ 
+@@ -225,17 +231,17 @@ private:
+                               InputDeviceSensorAccuracy accuracy) override;
+     void notifyVibratorState(DeviceId deviceId, bool isOn) override;
+     bool filterInputEvent(const InputEvent& inputEvent, uint32_t policyFlags) override;
+-    void interceptKeyBeforeQueueing(const KeyEvent& inputEvent, uint32_t&) override;
++    void interceptKeyBeforeQueueing(const KeyEvent& inputEvent, uint32_t&, bool = false) override;
+     void interceptMotionBeforeQueueing(ui::LogicalDisplayId, uint32_t, int32_t, nsecs_t,
+                                        uint32_t&) override;
+     std::variant<nsecs_t, inputdispatcher::KeyEntry::InterceptKeyResult>
+-    interceptKeyBeforeDispatching(const sp<IBinder>&, const KeyEvent&, uint32_t) override;
++    interceptKeyBeforeDispatching(const sp<IBinder>&, const KeyEvent&, uint32_t, bool = false) override;
+     std::optional<KeyEvent> dispatchUnhandledKey(const sp<IBinder>&, const KeyEvent& event,
+                                                  uint32_t) override;
+     void notifySwitch(nsecs_t when, uint32_t switchValues, uint32_t switchMask,
+                       uint32_t policyFlags) override;
+     void pokeUserActivity(nsecs_t eventTime, int32_t eventType,
+-                          ui::LogicalDisplayId displayId) override;
++                          ui::LogicalDisplayId displayId, int32_t keyCode) override;
+     bool isStaleEvent(nsecs_t currentTime, nsecs_t eventTime) override;
+     void onPointerDownOutsideFocus(const sp<IBinder>& newToken) override;
+     void setPointerCapture(const PointerCaptureRequest& request) override;
+diff --git a/services/inputflinger/tests/InputDispatcher_test.cpp b/services/inputflinger/tests/InputDispatcher_test.cpp
+index f5ea1ca392863356d83cbea2fe46eb89c5c9f208..d3fb1a9232252c5d29a46d2b9e93882665f6f439 100644
+--- a/services/inputflinger/tests/InputDispatcher_test.cpp
++++ b/services/inputflinger/tests/InputDispatcher_test.cpp
+@@ -16723,4 +16723,617 @@ INSTANTIATE_TEST_SUITE_P(
+             return std::string{std::get<0>(p.param)};
+         });
+ 
++
++// R80 exercises the real dispatcher thread, target waits and publication, with a
++// deliberately permissive policy (the bypass in R79). No phone is involved.
++class EinkReaderDispatchTest : public InputDispatcherTest {
++protected:
++    std::shared_ptr<FakeApplicationHandle> app = std::make_shared<FakeApplicationHandle>();
++    sp<FakeWindowHandle> reader;
++    void focus(bool paused = false) {
++        reader = sp<FakeWindowHandle>::make(app, mDispatcher, "R80 reader", DISPLAY_ID);
++        reader->setFocusable(true);
++        reader->setPaused(paused);
++        mDispatcher->onWindowInfosChanged({{*reader->getInfo()}, {}, 0, 0});
++        setFocusedWindow(reader);
++        reader->consumeFocusEvent(true);
++    }
++    static KeyEvent key(int code, int action = ACTION_DOWN, uint32_t source = AINPUT_SOURCE_KEYBOARD) {
++        KeyEvent event;
++        const auto time = systemTime(SYSTEM_TIME_MONOTONIC);
++        event.initialize(InputEvent::nextId(), DEVICE_ID, source, DISPLAY_ID, INVALID_HMAC,
++                         action, AKEY_EVENT_FLAG_FROM_SYSTEM, code, 0, AMETA_NONE, 0, time, time);
++        return event;
++    }
++    static bool until(const std::function<bool()>& predicate) {
++        const auto end = std::chrono::steady_clock::now() + 2s;
++        while (!predicate()) {
++            if (std::chrono::steady_clock::now() >= end) return false;
++            std::this_thread::sleep_for(1ms);
++        }
++        return true;
++    }
++    void cachedContinue() {
++        ASSERT_TRUE(until([&] {
++            std::string dump;
++            mDispatcher->dump(dump);
++            return dump.find("interceptKeyResult=" + std::to_string(
++                    static_cast<int>(KeyEntry::InterceptKeyResult::CONTINUE))) != std::string::npos;
++        }));
++    }
++    void inject(const KeyEvent& event, const sp<IBinder>& token = nullptr,
++                uint32_t flags = POLICY_FLAG_PASS_TO_USER) {
++        const int calls = mFakePolicy->readerDispatchCalls.load();
++        ASSERT_EQ(InputEventInjectionResult::SUCCEEDED,
++                  mDispatcher->injectInputEvent(&event, token ? std::make_optional(WINDOW_UID) : std::nullopt,
++                                                InputEventInjectionSync::NONE, 0ms,
++                                                flags | POLICY_FLAG_DISABLE_KEY_REPEAT, token));
++        ASSERT_TRUE(until([&] { return mFakePolicy->readerDispatchCalls.load() > calls; }));
++    }
++};
++
++TEST_F(EinkReaderDispatchTest, R80_DefaultDenyAllCodesSourcesAndFlags) {
++    focus();
++    const sp<IBinder> token = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, WINDOW_UID));
++    // Includes page/volume/DPAD. Public injected events cannot supply provenance,
++    // even with FROM_SYSTEM, TRUSTED, FILTERED or accessibility policy flags.
++    for (uint32_t flags : std::array<uint32_t, 3>{POLICY_FLAG_PASS_TO_USER,
++                           POLICY_FLAG_PASS_TO_USER | POLICY_FLAG_FILTERED,
++                           POLICY_FLAG_PASS_TO_USER | POLICY_FLAG_FILTERED |
++                                   POLICY_FLAG_INJECTED_FROM_ACCESSIBILITY}) {
++        for (int code = 0; code <= 400; code++) {
++            SCOPED_TRACE(code);
++            for (int action : {ACTION_DOWN, ACTION_UP}) inject(key(code, action), nullptr, flags);
++        }
++    }
++    ASSERT_TRUE(until([&] { return mFakePolicy->readerBlocked.load() >= 2406; }));
++    reader->assertNoEvents();
++    // Hardware keyboards, DPAD/gamepad, virtual keyboard-style injections and
++    // pointer/nonpointer motion all reach the same deny branch, not a source list.
++    for (uint32_t source : {AINPUT_SOURCE_KEYBOARD, AINPUT_SOURCE_DPAD, AINPUT_SOURCE_GAMEPAD}) {
++        for (int action : {ACTION_DOWN, ACTION_UP}) {
++            auto args = generateKeyArgs(action, DISPLAY_ID);
++            args.source = source;
++            args.policyFlags |= POLICY_FLAG_DISABLE_KEY_REPEAT;
++            const auto blocked = mFakePolicy->readerBlocked.load();
++            mDispatcher->notifyKey(args);
++            ASSERT_TRUE(until([&] { return mFakePolicy->readerBlocked.load() > blocked; }));
++        }
++    }
++    for (uint32_t source : {AINPUT_SOURCE_TOUCHSCREEN, AINPUT_SOURCE_MOUSE, AINPUT_SOURCE_STYLUS,
++                           AINPUT_SOURCE_TRACKBALL, AINPUT_SOURCE_JOYSTICK,
++                           AINPUT_SOURCE_ROTARY_ENCODER}) {
++        SCOPED_TRACE(source);
++        const auto tool = source == AINPUT_SOURCE_MOUSE ? ToolType::MOUSE
++                : source == AINPUT_SOURCE_STYLUS ? ToolType::STYLUS : ToolType::FINGER;
++        // Finish each physical gesture before starting its FILTERED injection;
++        // FILTERED preserves device id, so interleaving DOWN/DOWN is invalid.
++        for (bool injected : {false, true}) {
++            SCOPED_TRACE(injected);
++            for (int action : {ACTION_DOWN, ACTION_UP}) {
++                SCOPED_TRACE(action);
++                const auto blocked = mFakePolicy->readerBlocked.load();
++                if (!injected) {
++                    mDispatcher->notifyMotion(MotionArgsBuilder(action, source).displayId(DISPLAY_ID)
++                            .pointer(PointerBuilder(0, tool).x(10).y(10)).build());
++                } else {
++                    auto event = MotionEventBuilder(action, source).displayId(DISPLAY_ID)
++                            .pointer(PointerBuilder(0, tool).x(10).y(10)).build();
++                    ASSERT_EQ(InputEventInjectionResult::SUCCEEDED,
++                            mDispatcher->injectInputEvent(&event, {}, InputEventInjectionSync::NONE,
++                                    0ms, POLICY_FLAG_PASS_TO_USER | POLICY_FLAG_FILTERED));
++                }
++                ASSERT_TRUE(until([&] { return mFakePolicy->readerBlocked.load() > blocked; }));
++            }
++        }
++    }
++    reader->assertNoEvents();
++    EXPECT_GT(mFakePolicy->readerBlocked.load(), 2400);
++    EXPECT_EQ(0, mFakePolicy->readerQueueReplay.load());
++    EXPECT_EQ(0, mFakePolicy->readerDispatchReplay.load());
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, {}));
++}
++
++
++TEST_F(EinkReaderDispatchTest, R80_OutboundBackpressureRechecksEveryPublication) {
++    focus();
++    // Motion streams do not wait for prior key acknowledgements. Fill the
++    // actual socket before admission, including entries already past enqueue.
++    const auto down = generateTouchArgs(ACTION_DOWN, {{10, 10}});
++    mDispatcher->notifyMotion(down);
++    reader->consumeMotionDown();
++    ASSERT_TRUE(mDispatcher->waitForIdle()); // DOWN acknowledged before saturation.
++    // Native tracing records each unbatched sample. The app receiver batches
++    // MOVE samples; compare its current sample while retaining full sample counts.
++    FakeWindowHandle::sOnEventReceivedCallback = [this](const auto& event, const auto& info) {
++        if (event && event->getType() == InputEventType::MOTION) {
++            MotionEvent current;
++            current.copyFrom(static_cast<const MotionEvent*>(event.get()), /*keepHistory=*/false);
++            mVerifyingTrace->expectMotionDispatchTraced(current, info.id);
++        } else {
++            handleEventReceivedByWindow(event, info);
++        }
++    };
++    for (int i = 0; i < 512; i++) {
++        auto move = generateTouchArgs(ACTION_MOVE, {{10, 10}});
++        move.downTime = down.downTime;
++        mDispatcher->notifyMotion(move);
++    }
++    std::string dump;
++    ASSERT_TRUE(until([&] {
++        dump.clear();
++        mDispatcher->dump(dump);
++        return dump.find("OutboundQueue: length=") != std::string::npos;
++    }));
++    ASSERT_NE(std::string::npos, dump.find("OutboundQueue: length="));
++    const auto wait = dump.find("WaitQueue: length=");
++    ASSERT_NE(std::string::npos, wait);
++    const auto publishedBeforeAdmission = std::stoul(dump.substr(wait + strlen("WaitQueue: length=")));
++    ASSERT_GT(publishedBeforeAdmission, 0u);
++    const sp<IBinder> token = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, WINDOW_UID));
++    // These bytes were published before admission, not authorized by R80.
++    size_t drained = 0;
++    while (drained < publishedBeforeAdmission) {
++        auto event = reader->consumeMotionEvent(WithMotionAction(ACTION_MOVE));
++        ASSERT_NE(nullptr, event);
++        // InputConsumer batches native MOVE messages into one app event.
++        drained += event->getHistorySize() + 1;
++    }
++    ASSERT_EQ(publishedBeforeAdmission, drained);
++    ASSERT_TRUE(until([&] { return mFakePolicy->readerBlocked.load() > 0; }));
++    reader->assertNoEvents();
++    EXPECT_GT(mFakePolicy->readerBlocked.load(), 0);
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, {}));
++}
++
++
++TEST_F(EinkReaderDispatchTest, R80_DeniedPairAndWholeGestureSurviveTeardown) {
++    focus();
++    const sp<IBinder> token = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, WINDOW_UID));
++    const auto down = key(AKEYCODE_ENTER);
++    inject(down);
++    auto touch = generateTouchArgs(ACTION_DOWN, {{10, 10}});
++    mDispatcher->notifyMotion(touch);
++    ASSERT_TRUE(mDispatcher->waitForIdle());
++    reader->assertNoEvents();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, {}));
++    KeyEvent up;
++    up.initialize(InputEvent::nextId(), DEVICE_ID, AINPUT_SOURCE_KEYBOARD, DISPLAY_ID, INVALID_HMAC,
++                  ACTION_UP, AKEY_EVENT_FLAG_FROM_SYSTEM, AKEYCODE_ENTER, 0, AMETA_NONE, 0,
++                  down.getDownTime(), systemTime(SYSTEM_TIME_MONOTONIC));
++    inject(up);
++    // A second pointer joins the same gesture after session cancellation.
++    for (const auto& args : {generateTouchArgs(ACTION_MOVE, {{11, 11}}),
++                             generateTouchArgs(POINTER_1_DOWN, {{11, 11}, {20, 20}}),
++                             generateTouchArgs(POINTER_1_UP, {{11, 11}, {20, 20}}),
++                             generateTouchArgs(ACTION_UP, {{11, 11}})}) {
++        mDispatcher->notifyMotion(args);
++        ASSERT_TRUE(mDispatcher->waitForIdle());
++    }
++    reader->assertNoEvents();
++    // Only the denied pair/gesture is retained; a fresh gesture is normal input.
++    mDispatcher->notifyMotion(generateTouchArgs(ACTION_DOWN, {{10, 10}}));
++    reader->consumeMotionDown();
++    mDispatcher->notifyMotion(generateTouchArgs(ACTION_UP, {{10, 10}}));
++    reader->consumeMotionUp();
++}
++
++TEST_F(EinkReaderDispatchTest, R80_IndependentScrollDoesNotLatchAfterTeardown) {
++    focus();
++    mDispatcher->notifyMotion(MotionArgsBuilder(ACTION_HOVER_ENTER, AINPUT_SOURCE_MOUSE)
++                                     .displayId(DISPLAY_ID)
++                                     .pointer(PointerBuilder(0, ToolType::MOUSE).x(100).y(110)).build());
++    reader->consumeMotionEvent(WithMotionAction(ACTION_HOVER_ENTER));
++    const sp<IBinder> token = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, WINDOW_UID));
++    auto scroll = [] {
++        return MotionArgsBuilder(ACTION_SCROLL, AINPUT_SOURCE_MOUSE).displayId(DISPLAY_ID)
++                .pointer(PointerBuilder(0, ToolType::MOUSE).x(100).y(110)).build();
++    };
++    mDispatcher->notifyMotion(scroll());
++    ASSERT_TRUE(mDispatcher->waitForIdle());
++    reader->assertNoEvents();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, {}));
++    // SCROLL is a one-off event, not the start of a gesture to retain.
++    mDispatcher->notifyMotion(scroll());
++    reader->consumeMotionEvent(WithMotionAction(ACTION_SCROLL));
++}
++
++class EinkReaderCachedTest : public EinkReaderDispatchTest,
++                             public testing::WithParamInterface<std::tuple<bool, bool>> {};
++TEST_P(EinkReaderCachedTest, R80_R79CachedContinueCannotSurviveAdmission) {
++    const auto [filtered, paused] = GetParam();
++    if (paused) focus(true);
++    else mDispatcher->setFocusedApplication(DISPLAY_ID, app); // no focused window
++    const auto down = key(AKEYCODE_MENU);
++    inject(down, nullptr, POLICY_FLAG_PASS_TO_USER | (filtered ? POLICY_FLAG_FILTERED : 0));
++    cachedContinue();
++    ASSERT_EQ(1, mFakePolicy->readerDispatchCalls.load()); // actual cached CONTINUE
++    const sp<IBinder> token = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, WINDOW_UID));
++    if (paused) {
++        reader->setPaused(false);
++        mDispatcher->onWindowInfosChanged({{*reader->getInfo()}, {}, 0, 0});
++    } else focus();
++    ASSERT_TRUE(mDispatcher->waitForIdle());
++    EXPECT_EQ(1, mFakePolicy->readerDispatchCalls.load()); // not a second PWM callback
++    reader->assertNoEvents();
++    EXPECT_GT(mFakePolicy->readerBlocked.load(), 0);
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, {}));
++}
++INSTANTIATE_TEST_SUITE_P(R80, EinkReaderCachedTest,
++                        testing::Combine(testing::Bool(), testing::Bool()));
++
++TEST_F(EinkReaderDispatchTest, R80_PrivateProvenanceAndRevocation) {
++    focus();
++    FakeMonitorReceiver monitor(*mDispatcher, "R80 focus monitor", DISPLAY_ID);
++    const sp<IBinder> token = sp<BBinder>::make();
++    const sp<IBinder> fake = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, WINDOW_UID));
++    ASSERT_FALSE(mDispatcher->setEinkReaderInputSession(fake, WINDOW_UID));
++    for (int code : {AKEYCODE_VOLUME_UP, AKEYCODE_VOLUME_DOWN, AKEYCODE_PAGE_UP, AKEYCODE_PAGE_DOWN,
++                     AKEYCODE_DPAD_UP, AKEYCODE_DPAD_DOWN, AKEYCODE_DPAD_LEFT, AKEYCODE_DPAD_RIGHT}) {
++        inject(key(code), token);
++        reader->consumeKeyEvent(AllOf(WithKeyAction(ACTION_DOWN), WithKeyCode(code)));
++        inject(key(code, ACTION_UP), token);
++        reader->consumeKeyEvent(AllOf(WithKeyAction(ACTION_UP), WithKeyCode(code)));
++    }
++    EXPECT_EQ(16, mFakePolicy->readerQueueReplay.load());
++    EXPECT_EQ(16, mFakePolicy->readerDispatchReplay.load());
++    monitor.assertNoEvents();
++    EXPECT_EQ(0, mFakePolicy->readerBlocked.load());
++    // Copy every public field of an allowed event, then inject without capability.
++    auto copy = key(AKEYCODE_PAGE_DOWN);
++    const auto blocked = mFakePolicy->readerBlocked.load();
++    inject(copy);
++    ASSERT_TRUE(until([&] { return mFakePolicy->readerBlocked.load() > blocked; }));
++    reader->assertNoEvents();
++    ASSERT_EQ(InputEventInjectionResult::FAILED,
++              mDispatcher->injectInputEvent(&copy, WINDOW_UID, InputEventInjectionSync::NONE,
++                                            0ms, POLICY_FLAG_PASS_TO_USER, fake));
++    ASSERT_FALSE(mDispatcher->setEinkReaderInputSession(fake, {}));
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, {}));
++    ASSERT_EQ(InputEventInjectionResult::FAILED,
++              mDispatcher->injectInputEvent(&copy, WINDOW_UID, InputEventInjectionSync::NONE,
++                                            0ms, POLICY_FLAG_PASS_TO_USER, token));
++    // Normal input returns after teardown; no permanent global block.
++    inject(key(AKEYCODE_ENTER));reader->consumeKeyDown(DISPLAY_ID, AKEY_EVENT_FLAG_FROM_SYSTEM);
++    monitor.consumeKeyDown(DISPLAY_ID, AKEY_EVENT_FLAG_FROM_SYSTEM);
++    inject(key(AKEYCODE_ENTER, ACTION_UP));reader->consumeKeyUp(DISPLAY_ID, AKEY_EVENT_FLAG_FROM_SYSTEM);
++    monitor.consumeKeyEvent(WithKeyAction(ACTION_UP));
++}
++
++
++
++TEST_F(EinkReaderDispatchTest, R80_DerivedFallbackCannotInheritEventProvenance) {
++    focus();
++    const sp<IBinder> token = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, WINDOW_UID));
++    mFakePolicy->setUnhandledKeyHandler([](const KeyEvent& original) -> std::optional<KeyEvent> {
++        KeyEvent fallback;
++        fallback.initialize(InputEvent::nextId(), original.getDeviceId(), original.getSource(),
++                            original.getDisplayId(), INVALID_HMAC, original.getAction(),
++                            original.getFlags() | AKEY_EVENT_FLAG_FALLBACK,
++                            AKEYCODE_PAGE_UP, original.getScanCode(), 0, 0,
++                            original.getDownTime(), original.getEventTime());
++        return fallback;
++    });
++    inject(key(AKEYCODE_PAGE_DOWN), token);
++    // An app declining the real replay triggers the actual native fallback path.
++    ASSERT_NE(nullptr, reader->consumeKey(false));
++    ASSERT_TRUE(mDispatcher->waitForIdle());
++    reader->assertNoEvents(); // PAGE_UP fallback was not generated by the handler.
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, {}));
++}
++
++TEST_F(EinkReaderDispatchTest, R80_CanceledPageUpPublishedBeforeRevocation) {
++    focus();
++    FakeMonitorReceiver monitor(*mDispatcher, "R80 result monitor", DISPLAY_ID);
++    const sp<IBinder> token = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, WINDOW_UID));
++    auto down = key(AKEYCODE_PAGE_DOWN);
++    ASSERT_EQ(InputEventInjectionResult::SUCCEEDED,
++              mDispatcher->injectInputEvent(&down, WINDOW_UID, InputEventInjectionSync::WAIT_FOR_RESULT,
++                                            100ms, POLICY_FLAG_PASS_TO_USER | POLICY_FLAG_DISABLE_KEY_REPEAT, token));
++    reader->consumeKeyDown(DISPLAY_ID, AKEY_EVENT_FLAG_FROM_SYSTEM);
++    KeyEvent up;
++    up.initialize(InputEvent::nextId(), DEVICE_ID, AINPUT_SOURCE_KEYBOARD, DISPLAY_ID, INVALID_HMAC,
++                  ACTION_UP, AKEY_EVENT_FLAG_FROM_SYSTEM | AKEY_EVENT_FLAG_CANCELED,
++                  AKEYCODE_PAGE_DOWN, 0, AMETA_NONE, 0, down.getDownTime(), systemTime(SYSTEM_TIME_MONOTONIC));
++    ASSERT_EQ(InputEventInjectionResult::SUCCEEDED,
++              mDispatcher->injectInputEvent(&up, WINDOW_UID, InputEventInjectionSync::WAIT_FOR_RESULT,
++                                            100ms, POLICY_FLAG_PASS_TO_USER | POLICY_FLAG_DISABLE_KEY_REPEAT, token));
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, {}));
++    reader->consumeKeyUp(DISPLAY_ID, AKEY_EVENT_FLAG_FROM_SYSTEM | AKEY_EVENT_FLAG_CANCELED);
++    monitor.assertNoEvents();
++    EXPECT_EQ(0, mFakePolicy->readerBlocked.load());
++    reader->assertNoEvents();
++}
++
++class EinkReaderStaleTest : public EinkReaderDispatchTest, public testing::WithParamInterface<bool> {};
++TEST_P(EinkReaderStaleTest, R80_NoReplayApprovalAcrossEventsOrSessions) {
++    focus(true);
++    const sp<IBinder> first = sp<BBinder>::make(), next = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(first, WINDOW_UID));
++    inject(key(AKEYCODE_PAGE_DOWN), first); // cached allowed, waiting at paused target
++    cachedContinue();
++    ASSERT_EQ(1, mFakePolicy->readerDispatchReplay.load());
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(first, {}));
++    if (GetParam()) ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(next, WINDOW_UID));
++    reader->setPaused(false);
++    mDispatcher->onWindowInfosChanged({{*reader->getInfo()}, {}, 0, 0});
++    ASSERT_TRUE(mDispatcher->waitForIdle());
++    reader->assertNoEvents();
++    EXPECT_EQ(1, mFakePolicy->readerDispatchCalls.load());
++    if (GetParam()) ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(next, {}));
++}
++INSTANTIATE_TEST_SUITE_P(R80, EinkReaderStaleTest, testing::Bool());
++
++
++
++TEST_F(EinkReaderDispatchTest, R84_ClientProofAuthenticatesPublishedEventAndSession) {
++    focus();
++    inject(key(AKEYCODE_ENTER));
++    const auto ordinary = reader->consumeKey(); // Real channel data, signed before admission.
++    ASSERT_NE(nullptr, ordinary);
++    inject(key(AKEYCODE_ENTER, ACTION_UP));reader->consumeKey();
++    std::unique_ptr<VerifiedKeyEvent> verifiedBefore(static_cast<VerifiedKeyEvent*>(
++            mDispatcher->verifyInputEvent(*ordinary).release()));
++    ASSERT_NE(nullptr, verifiedBefore);
++    EXPECT_FALSE(mDispatcher->shouldDropEinkReaderInput(WINDOW_UID, ordinary.get()));
++    const sp<IBinder> session = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(session, WINDOW_UID));
++    EXPECT_TRUE(mDispatcher->shouldDropEinkReaderInput(WINDOW_UID, ordinary.get()));
++    EXPECT_TRUE(mDispatcher->shouldDropEinkReaderInput(WINDOW_UID, nullptr));
++    const auto down = key(AKEYCODE_PAGE_DOWN);
++    inject(down, session);
++    const auto published = reader->consumeKey();
++    ASSERT_NE(nullptr, published);
++    EXPECT_FALSE(mDispatcher->shouldDropEinkReaderInput(WINDOW_UID, published.get()));
++    KeyEvent differentEvent;
++    differentEvent.initialize(InputEvent::nextId(), published->getDeviceId(), published->getSource(),
++            published->getDisplayId(), published->getHmac(), published->getAction(),
++            published->getFlags(), published->getKeyCode(), published->getScanCode(),
++            published->getMetaState(), published->getRepeatCount(), published->getDownTime(),
++            published->getEventTime());
++    EXPECT_TRUE(mDispatcher->shouldDropEinkReaderInput(WINDOW_UID, &differentEvent));
++    // Copying the signed native event cannot grant public injection provenance.
++    inject(*published);
++    reader->assertNoEvents();
++    KeyEvent up;
++    up.initialize(InputEvent::nextId(), DEVICE_ID, AINPUT_SOURCE_KEYBOARD, DISPLAY_ID, INVALID_HMAC,
++            ACTION_UP, AKEY_EVENT_FLAG_CANCELED, AKEYCODE_PAGE_DOWN, 0, 0, 0, down.getDownTime(),
++            systemTime(SYSTEM_TIME_MONOTONIC));
++    inject(up, session);
++    const auto canceled = reader->consumeKey();
++    ASSERT_NE(nullptr, canceled);
++    EXPECT_FALSE(mDispatcher->shouldDropEinkReaderInput(WINDOW_UID, canceled.get()));
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(session, {}));
++    // Inactive verification and ordinary input keep their original signatures.
++    EXPECT_FALSE(mDispatcher->shouldDropEinkReaderInput(WINDOW_UID, ordinary.get()));
++    std::unique_ptr<VerifiedKeyEvent> verifiedAfter(static_cast<VerifiedKeyEvent*>(
++            mDispatcher->verifyInputEvent(*ordinary).release()));
++    EXPECT_NE(nullptr, verifiedAfter);
++    const sp<IBinder> later = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(later, WINDOW_UID));
++    EXPECT_TRUE(mDispatcher->shouldDropEinkReaderInput(WINDOW_UID, published.get()));
++    EXPECT_TRUE(mDispatcher->shouldDropEinkReaderInput(WINDOW_UID, canceled.get()));
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(later, {}));
++}
++
++TEST_F(EinkReaderDispatchTest, R84_UpConsumedInPolicyRetiresLiveIndex) {
++    focus();
++    for (bool beforeQueue : {false, true}) for (int i = 0; i < 32; ++i) {
++        SCOPED_TRACE(i);
++        const sp<IBinder> token = sp<BBinder>::make();
++        ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, WINDOW_UID));
++        const auto down = key(AKEYCODE_ENTER);
++        inject(down);
++        ASSERT_TRUE(mDispatcher->waitForIdle());
++        std::string dump;mDispatcher->dump(dump);
++        ASSERT_NE(std::string::npos, dump.find("EinkReaderStreams: keys=1 motions=0"));
++        mFakePolicy->readerConsumeUpBeforeQueue = beforeQueue;
++        mFakePolicy->readerConsumeUpBeforeDispatch = !beforeQueue;
++        KeyEvent up;
++        up.initialize(InputEvent::nextId(), DEVICE_ID, down.getSource(), DISPLAY_ID, INVALID_HMAC,
++                ACTION_UP, 0, down.getKeyCode(), 0, 0, 0, down.getDownTime(),
++                systemTime(SYSTEM_TIME_MONOTONIC));
++        ASSERT_EQ(InputEventInjectionResult::SUCCEEDED, mDispatcher->injectInputEvent(&up, {},
++                InputEventInjectionSync::NONE, 0ms, POLICY_FLAG_PASS_TO_USER | POLICY_FLAG_DISABLE_KEY_REPEAT));
++        ASSERT_TRUE(mDispatcher->waitForIdle());
++        mFakePolicy->readerConsumeUpBeforeQueue = false;
++        mFakePolicy->readerConsumeUpBeforeDispatch = false;
++        dump.clear();mDispatcher->dump(dump);
++        EXPECT_NE(std::string::npos, dump.find("EinkReaderStreams: keys=0 motions=0"));
++        ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, {}));
++        reader->assertNoEvents();
++    }
++}
++
++TEST_F(EinkReaderDispatchTest, R84_TerminalBeforeLateDownDenialDoesNotLeaveHistory) {
++    focus(/*paused=*/true);
++    const auto down = key(AKEYCODE_ENTER);
++    inject(down);cachedContinue();
++    const sp<IBinder> token = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, WINDOW_UID));
++    mFakePolicy->readerConsumeUpBeforeQueue = true;
++    KeyEvent up;
++    up.initialize(InputEvent::nextId(), DEVICE_ID, down.getSource(), DISPLAY_ID, INVALID_HMAC,
++            ACTION_UP, 0, down.getKeyCode(), 0, 0, 0, down.getDownTime(), systemTime(SYSTEM_TIME_MONOTONIC));
++    ASSERT_EQ(InputEventInjectionResult::SUCCEEDED, mDispatcher->injectInputEvent(&up, {},
++            InputEventInjectionSync::NONE, 0ms, POLICY_FLAG_PASS_TO_USER | POLICY_FLAG_DISABLE_KEY_REPEAT));
++    reader->setPaused(false);
++    mDispatcher->onWindowInfosChanged({{*reader->getInfo()}, {}, 0, 0});
++    ASSERT_TRUE(mDispatcher->waitForIdle());reader->assertNoEvents();
++    std::string dump;mDispatcher->dump(dump);
++    EXPECT_NE(std::string::npos, dump.find("EinkReaderStreams: keys=0 motions=0"));
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, {}));
++}
++
++TEST_F(EinkReaderDispatchTest, R84_FreshDownAndDeviceDispatcherResetBoundLifetime) {
++    focus();
++    const sp<IBinder> token = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, WINDOW_UID));
++    for (int i = 0; i < 256; i++) inject(key(AKEYCODE_ENTER));
++    ASSERT_TRUE(mDispatcher->waitForIdle());
++    std::string dump;mDispatcher->dump(dump);
++    EXPECT_NE(std::string::npos, dump.find("EinkReaderStreams: keys=1 motions=0"));
++    mDispatcher->notifyDeviceReset({InputEvent::nextId(), systemTime(SYSTEM_TIME_MONOTONIC), VIRTUAL_KEYBOARD_ID});
++    ASSERT_TRUE(mDispatcher->waitForIdle());
++    dump.clear();mDispatcher->dump(dump);
++    EXPECT_NE(std::string::npos, dump.find("EinkReaderStreams: keys=0 motions=0"));
++    inject(key(AKEYCODE_ENTER));
++    mDispatcher->setInputDispatchMode(false, false);
++    dump.clear();mDispatcher->dump(dump);
++    EXPECT_NE(std::string::npos, dump.find("EinkReaderStreams: keys=0 motions=0"));
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, {}));
++    mDispatcher->setInputDispatchMode(true, false);
++    reader->assertNoEvents();
++    inject(key(AKEYCODE_ENTER));reader->consumeKey();
++    inject(key(AKEYCODE_ENTER, ACTION_UP));reader->consumeKey();
++}
++
++
++TEST_F(EinkReaderDispatchTest, R84_AlreadyPublishedReceiverKeyHeldUntilAdmission) {
++    focus();
++    const auto down = key(AKEYCODE_ENTER);
++    inject(down);
++    auto [seq, received] = reader->receiveEvent(); // Actual channel receive, no finish/ACK.
++    ASSERT_TRUE(seq.has_value());ASSERT_NE(nullptr, received);
++    ASSERT_EQ(InputEventType::KEY, received->getType());
++    std::unique_ptr<KeyEvent> receivedKey(static_cast<KeyEvent*>(received.release()));
++    const auto* keyEvent = receivedKey.get();
++    EXPECT_FALSE(mDispatcher->shouldDropEinkReaderInput(WINDOW_UID, keyEvent));
++    const sp<IBinder> token = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, WINDOW_UID));
++    EXPECT_FALSE(mDispatcher->isEinkReaderClientInputReady(WINDOW_UID));
++    EXPECT_TRUE(mDispatcher->shouldDropEinkReaderInput(WINDOW_UID, keyEvent));
++    reader->finishEvent(*seq); // No secure exposure while this callback can still be executing.
++    ASSERT_TRUE(until([&] { return mDispatcher->isEinkReaderClientInputReady(WINDOW_UID); }));
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, {}));
++    KeyEvent up;
++    up.initialize(InputEvent::nextId(), DEVICE_ID, down.getSource(), DISPLAY_ID, INVALID_HMAC,
++            ACTION_UP, 0, down.getKeyCode(), 0, 0, 0, down.getDownTime(), systemTime(SYSTEM_TIME_MONOTONIC));
++    inject(up);ASSERT_TRUE(mDispatcher->waitForIdle());reader->assertNoEvents();
++    std::string dump;mDispatcher->dump(dump);
++    EXPECT_NE(std::string::npos, dump.find("EinkReaderStreams: keys=0 motions=0"));
++    inject(key(AKEYCODE_ENTER));reader->consumeKey();
++    inject(key(AKEYCODE_ENTER, ACTION_UP));reader->consumeKey();
++}
++
++
++// Java's real secure helper/IMS consume decisions are exercised by the host
++// Java fixture. Here policy collaborators return those decisions at the real
++// native callbacks, so no fake Java history can hide an orphan publication.
++TEST_F(EinkReaderDispatchTest, R86_EarlyConsumedDownUsesNativeStreamAuthority) {
++    focus();
++    for (int mode : {0, 1, 2, 3}) {
++        SCOPED_TRACE(mode);
++        // 0/1: physical/injected pre-queue consume; 2: returned FILTERED
++        // injection consumed at dispatch; 3: physical accessibility filter.
++        if (mode == 3) mDispatcher->setInputFilterEnabled(true);
++        const sp<IBinder> token = sp<BBinder>::make();
++        ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, WINDOW_UID));
++        mFakePolicy->readerConsumeDownBeforeQueue = mode < 2;
++        mFakePolicy->readerConsumeDownBeforeDispatch = mode == 2;
++        mFakePolicy->readerConsumeDownInFilter = mode == 3;
++        const auto down = key(AKEYCODE_ENTER);
++        auto physical = generateKeyArgs(ACTION_DOWN, DISPLAY_ID);
++        physical.keyCode = AKEYCODE_ENTER;
++        physical.policyFlags |= POLICY_FLAG_DISABLE_KEY_REPEAT;
++        nsecs_t freshDownTime = 0;
++        auto send = [&](bool up, bool fresh = false) {
++            const auto time = systemTime(SYSTEM_TIME_MONOTONIC);
++            if (fresh && !up) freshDownTime = time;
++            if (mode == 0 || mode == 3) {
++                auto args = physical;
++                args.id = InputEvent::nextId();args.eventTime = time;
++                args.action = up ? ACTION_UP : ACTION_DOWN;
++                if (fresh) args.downTime = freshDownTime;
++                mDispatcher->notifyKey(args);
++            } else {
++                KeyEvent event;
++                event.initialize(InputEvent::nextId(), DEVICE_ID, down.getSource(), DISPLAY_ID,
++                        INVALID_HMAC, up ? ACTION_UP : ACTION_DOWN, 0, AKEYCODE_ENTER, 0, 0, 0,
++                        fresh ? freshDownTime : down.getDownTime(), time);
++                ASSERT_EQ(InputEventInjectionResult::SUCCEEDED,
++                        mDispatcher->injectInputEvent(&event, {}, InputEventInjectionSync::NONE,
++                                0ms, POLICY_FLAG_PASS_TO_USER | POLICY_FLAG_DISABLE_KEY_REPEAT
++                                        | (mode == 2 ? POLICY_FLAG_FILTERED : 0)));
++            }
++            if (!fresh) { ASSERT_TRUE(mDispatcher->waitForIdle()); }
++        };
++        send(false);
++        reader->assertNoEvents();
++        std::string dump;mDispatcher->dump(dump);
++        EXPECT_NE(std::string::npos, dump.find("EinkReaderStreams: keys=1 motions=0"));
++        ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, {}));
++        mFakePolicy->readerConsumeDownBeforeQueue = false;
++        mFakePolicy->readerConsumeDownBeforeDispatch = false;
++        mFakePolicy->readerConsumeDownInFilter = false;
++        // Keep the physical filter enabled until release: resetting the
++        // dispatcher would clear the stream and invalidate this assertion.
++        send(true);reader->assertNoEvents();
++        dump.clear();mDispatcher->dump(dump);
++        EXPECT_NE(std::string::npos, dump.find("EinkReaderStreams: keys=0 motions=0"));
++        // Fresh same-code DOWN/UP with a new downTime follow ordinary delivery.
++        if (mode == 3) mDispatcher->setInputFilterEnabled(false);
++        send(false, true);reader->consumeKey();
++        send(true, true);reader->consumeKey();
++        ASSERT_TRUE(mDispatcher->waitForIdle());
++    }
++}
++
++TEST_F(EinkReaderDispatchTest, R86_DispatchDownQueueUpThenFreshPair) {
++    focus();
++    const sp<IBinder> token = sp<BBinder>::make();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, WINDOW_UID));
++    // Returned accessibility DOWN retains the physical device ID, skips
++    // pre-queue, and is consumed at the real dispatch callback.
++    mFakePolicy->readerConsumeDownBeforeDispatch = true;
++    const auto down = key(AKEYCODE_ENTER);
++    inject(down, nullptr, POLICY_FLAG_PASS_TO_USER | POLICY_FLAG_FILTERED);
++    ASSERT_TRUE(mDispatcher->waitForIdle());reader->assertNoEvents();
++    mFakePolicy->readerConsumeDownBeforeDispatch = false;
++    mFakePolicy->readerConsumeUpBeforeQueue = true;
++    // Its physical UP visits pre-queue on the SAME device/source/downTime.
++    // Unfiltered injection would normalize to VIRTUAL_KEYBOARD_ID instead.
++    auto up = generateKeyArgs(ACTION_UP, DISPLAY_ID);
++    up.keyCode = down.getKeyCode();up.source = down.getSource();
++    up.downTime = down.getDownTime();up.policyFlags |= POLICY_FLAG_DISABLE_KEY_REPEAT;
++    mDispatcher->notifyKey(up);
++    ASSERT_TRUE(mDispatcher->waitForIdle());reader->assertNoEvents();
++    ASSERT_TRUE(mDispatcher->setEinkReaderInputSession(token, {}));
++    mFakePolicy->readerConsumeUpBeforeQueue = false;
++    std::string dump;mDispatcher->dump(dump);
++    EXPECT_NE(std::string::npos, dump.find("EinkReaderStreams: keys=0 motions=0"));
++    const auto fresh = key(AKEYCODE_ENTER);
++    inject(fresh, nullptr, POLICY_FLAG_PASS_TO_USER | POLICY_FLAG_FILTERED);reader->consumeKey();
++    KeyEvent freshUp;
++    freshUp.initialize(InputEvent::nextId(), DEVICE_ID, fresh.getSource(), DISPLAY_ID, INVALID_HMAC,
++            ACTION_UP, 0, fresh.getKeyCode(), 0, 0, 0, fresh.getDownTime(),
++            systemTime(SYSTEM_TIME_MONOTONIC));
++    inject(freshUp, nullptr, POLICY_FLAG_PASS_TO_USER | POLICY_FLAG_FILTERED);reader->consumeKey();
++}
++
++TEST_F(EinkReaderDispatchTest, R86_InactiveStockConsumptionDoesNotDenyTerminal) {
++    focus();
++    mFakePolicy->readerConsumeDownBeforeQueue = true;
++    const auto down = key(AKEYCODE_ENTER);
++    ASSERT_EQ(InputEventInjectionResult::SUCCEEDED, mDispatcher->injectInputEvent(&down, {},
++            InputEventInjectionSync::NONE, 0ms, POLICY_FLAG_PASS_TO_USER | POLICY_FLAG_DISABLE_KEY_REPEAT));
++    ASSERT_TRUE(mDispatcher->waitForIdle());reader->assertNoEvents();
++    mFakePolicy->readerConsumeDownBeforeQueue = false;
++    KeyEvent up;
++    up.initialize(InputEvent::nextId(), DEVICE_ID, down.getSource(), DISPLAY_ID, INVALID_HMAC,
++            ACTION_UP, 0, down.getKeyCode(), 0, 0, 0, down.getDownTime(),
++            systemTime(SYSTEM_TIME_MONOTONIC));
++    inject(up);reader->consumeKey(); // img39 deliberately permits unmatched UP.
++    std::string dump;mDispatcher->dump(dump);
++    EXPECT_NE(std::string::npos, dump.find("EinkReaderStreams: keys=0 motions=0"));
++}
++
+ } // namespace android::inputdispatcher

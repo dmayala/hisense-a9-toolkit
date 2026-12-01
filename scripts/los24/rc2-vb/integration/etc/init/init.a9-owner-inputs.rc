@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: Apache-2.0
+# Sensor acquisition is asynchronous; each consumer validates ready. Acquisition never starts
+# a DSP, radio, HCI or E Ink power path. Same root confinement domain as Wi-Fi.
+service a9_owner_wifi /system/bin/sh /vendor/bin/a9-owner-inputs.sh wifi
+    user root
+    group root
+    seclabel u:r:a9_wifi_radio:s0
+    disabled
+    oneshot
+    timeout_period 60
+
+service a9_owner_sensors /system/bin/sh /vendor/bin/a9-owner-inputs.sh sensors
+    user root
+    group root
+    seclabel u:r:a9_wifi_radio:s0
+    disabled
+    oneshot
+    # Boot565 exceeded 30s during soc0-copy under slow boot execution.
+    timeout_period 120
+
+service a9_owner_bluetooth /system/bin/sh /vendor/bin/a9-owner-inputs.sh bluetooth
+    user root
+    group root bluetooth
+    seclabel u:r:a9_wifi_radio:s0
+    disabled
+    oneshot
+    timeout_period 30
+
+# Post-fs-data has completed (properties, by-name nodes and runtime socinfo).
+# Each consumer still checks ready; a failed preparation never admits it.
+on boot && property:ro.vendor.a9.bluetooth=1
+    exec_start a9_owner_bluetooth
+
+# Inputs may be prepared before the kernel firmware path / QCA link farm.
+# Either property order triggers this only after BOTH producers complete.
+on property:vendor.a9.bt.inputs.ready=1 && property:vendor.a9.bt.firmware.ready=1 && property:ro.vendor.a9.bluetooth=1
+    start vendor.a9-bt-setup
+
+# Boot-owned DSPs start independently of registry input preparation,
+# persist.a9.sensors and sensor HAL readiness. Prepare the shared bridge first.
+on early-boot
+    mkdir /mnt/a9-wifi 0700 root root
+    mkdir /mnt/a9-wifi/firmware 0755 root root
+    restorecon_recursive /mnt/a9-wifi
+    exec_start a9ml_wifi_firmware
+    start vendor.a9-remote-masters
+
+# Sensor registry preparation starts at early-boot. This is still after post-fs-data
+# (including persistent properties), but overlaps ADSP startup with boot work.
+# The HAL is disabled until ADSP/listener/SNS readiness, independently of time.
+on early-boot && property:persist.a9.sensors=1 && property:ro.vendor.a9ml.sensors=1
+    setprop vendor.a9.sensors.inputs.ready 0
+    start a9_owner_sensors
+    start vendor.a9-sensors

@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: Apache-2.0
+// Source-identical A9 HAL integration. See source-stage-map.json for source/license closure.
+soong_namespace {}
+package { default_applicable_licenses: ["a9_rc1m_project_license"], }
+license {
+    name: "a9_rc1m_project_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["notices/Apache-2.0"],
+}
+license {
+    name: "a9_rc1m_sns_protocol_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-GPL-2.0-only"],
+    license_text: ["notices/GPL-2.0"],
+}
+cc_defaults {
+    name: "a9_rc1m_hal_defaults",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "hw",
+    cflags: ["-O2", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter", "-Wno-deprecated-declarations", "-DBINDER_STABILITY_SUPPORT", "-ffunction-sections", "-fdata-sections"],
+    ldflags: ["-Wl,--gc-sections", "-Wl,-z,relro,-z,now"],
+}
+
+cc_binary {
+    name: "a9_rc1m_gnss_service",
+    stem: "android.hardware.gnss-service.a9",
+    defaults: ["a9_rc1m_hal_defaults"],
+    srcs: ["src/scripts/mainline/android/gnss-hal/service.cpp", "src/scripts/mainline/android/gnss-hal/runtime.cpp"],
+    shared_libs: ["libbinder_ndk"],
+    cpp_std: "c++17",
+    stl: "libc++_static",
+}
+
+cc_binary {
+    name: "a9_rc1m_radio_service",
+    stem: "android.hardware.radio-service.a9",
+    defaults: ["a9_rc1m_hal_defaults"],
+    srcs: ["src/scripts/mainline/cellular/src/hal/ModemCore.cpp", "src/scripts/mainline/cellular/src/hal/RadioMessagingVoice.cpp", "src/scripts/mainline/cellular/src/hal/RadioNetworkData.cpp", "src/scripts/mainline/cellular/src/hal/RadioSimModemConfig.cpp", "src/scripts/mainline/cellular/src/hal/VoiceMute.cpp", "src/scripts/mainline/cellular/src/hal/service.cpp", "src/scripts/mainline/cellular/src/minradio/RadioSlotBase.cpp", "src/scripts/mainline/cellular/src/minradio/ResponseTracker.cpp", "src/scripts/mainline/cellular/src/minradio/SlotContext.cpp", "src/scripts/mainline/cellular/src/minradio/config/RadioConfig.cpp", "src/scripts/mainline/cellular/src/minradio/data/RadioData.cpp", "src/scripts/mainline/cellular/src/minradio/modem/RadioModem.cpp", "src/scripts/mainline/cellular/src/minradio/network/RadioNetwork.cpp", "src/scripts/mainline/cellular/src/minradio/network/RadioNetworkResponseTracker.cpp", "src/scripts/mainline/cellular/src/minradio/network/structs.cpp", "src/scripts/mainline/cellular/src/minradio/response.cpp", "src/scripts/mainline/cellular/src/minradio/sim/App.cpp", "src/scripts/mainline/cellular/src/minradio/sim/AppManager.cpp", "src/scripts/mainline/cellular/src/minradio/sim/Filesystem.cpp", "src/scripts/mainline/cellular/src/minradio/sim/IccUtils.cpp", "src/scripts/mainline/cellular/src/minradio/sim/RadioSim.cpp", "src/scripts/mainline/cellular/src/minradio/sim/apps/AraM.cpp", "src/scripts/mainline/cellular/src/minradio/sim/apps/FilesystemApp.cpp", "src/scripts/mainline/cellular/src/minradio/sim/apps/tlv.cpp", "src/scripts/mainline/cellular/src/qmi/src/client.cc", "src/scripts/mainline/cellular/src/qmi/src/datacall.cc", "src/scripts/mainline/cellular/src/qmi/src/ims.cc", "src/scripts/mainline/cellular/src/qmi/src/ims_setup.cc", "src/scripts/mainline/cellular/src/qmi/src/imsdcm_service.cc", "src/scripts/mainline/cellular/src/qmi/src/log.cc", "src/scripts/mainline/cellular/src/qmi/src/message.cc", "src/scripts/mainline/cellular/src/qmi/src/multisim.cc", "src/scripts/mainline/cellular/src/qmi/src/qrtr_transport.cc", "src/scripts/mainline/cellular/src/qmi/src/rmnet.cc", "src/scripts/mainline/cellular/src/qmi/src/server.cc", "src/scripts/mainline/cellular/src/qmi/src/services.cc", "src/scripts/mainline/cellular/src/qmi/src/sms.cc", "src/scripts/mainline/cellular/src/qmi/src/ussd.cc"],
+    local_include_dirs: ["src/scripts/mainline/cellular/src/hal", "src/scripts/mainline/cellular/src/qmi/include", "src/scripts/mainline/cellular/src/minradio/include"],
+    static_libs: ["android.hardware.radio-V4-ndk", "android.hardware.radio.config-V4-ndk", "android.hardware.radio.data-V4-ndk", "android.hardware.radio.messaging-V4-ndk", "android.hardware.radio.modem-V4-ndk", "android.hardware.radio.network-V4-ndk", "android.hardware.radio.sim-V4-ndk", "android.hardware.radio.voice-V4-ndk"],
+    shared_libs: ["libbinder_ndk", "liblog", "libbase"],
+    cpp_std: "c++20",
+    stl: "libc++",
+    cflags: ["-Wno-missing-field-initializers", "-D_LIBCPP_DISABLE_DEPRECATION_WARNINGS", "-DANDROID_UTILS_REF_BASE_DISABLE_IMPLICIT_CONSTRUCTION"],
+}
+
+cc_binary {
+    name: "a9_rc1m_sensors_service",
+    stem: "android.hardware.sensors-service.a9",
+    defaults: ["a9_rc1m_hal_defaults"],
+    srcs: ["src/scripts/mainline/android/sensors-hal/Sensors.cpp", "src/scripts/mainline/android/sensors-hal/sensors_core.cpp", "src/scripts/mainline/android/sensors-hal/fmq_writer.cpp", "src/scripts/mainline/sensors/s2-sns.c", "src/scripts/mainline/sensors/s2-client.c", "src/scripts/mainline/sensors/s2-qrtr.c"],
+    local_include_dirs: ["src/scripts/mainline/sensors"],
+    static_libs: ["android.hardware.sensors-V3-ndk", "android.hardware.common-V2-ndk", "android.hardware.common.fmq-V1-ndk"],
+    shared_libs: ["libbinder_ndk", "liblog"],
+    cpp_std: "c++17",
+    stl: "libc++_static",
+    c_std: "gnu11",
+    cflags: ["-D_GNU_SOURCE"],
+    licenses: ["a9_rc1m_project_license", "a9_rc1m_sns_protocol_license"],
+}
+
+cc_binary {
+    name: "a9_rc1m_thermal_service",
+    stem: "android.hardware.thermal-service.a9",
+    defaults: ["a9_rc1m_hal_defaults"],
+    srcs: ["src/scripts/mainline/android/thermal-hal/Thermal.cpp", "src/scripts/mainline/android/thermal-hal/thermal_core.cpp"],
+    static_libs: ["android.hardware.thermal-V3-ndk"],
+    shared_libs: ["libbinder_ndk", "liblog"],
+    cpp_std: "c++17",
+    stl: "libc++_static",
+}
+
+cc_binary {
+    name: "a9_rc1m_usb_gadget_service",
+    stem: "android.hardware.usb.gadget-service.a9",
+    defaults: ["a9_rc1m_hal_defaults"],
+    srcs: ["src/scripts/mainline/usb/service.cpp", "src/scripts/mainline/usb/UsbGadget.cpp", "src/scripts/mainline/usb/gadget_core.cpp"],
+    static_libs: ["android.hardware.usb.gadget-V1-ndk"],
+    shared_libs: ["libbinder_ndk", "liblog"],
+    cpp_std: "c++17",
+    stl: "libc++_static",
+}
+
+cc_binary {
+    name: "a9_rc1m_vibrator_service",
+    stem: "android.hardware.vibrator-service.a9",
+    defaults: ["a9_rc1m_hal_defaults"],
+    srcs: ["src/scripts/mainline/vibration/Vibrator.cpp"],
+    static_libs: ["android.hardware.vibrator-V3-ndk"],
+    shared_libs: ["libbinder_ndk", "liblog"],
+    cpp_std: "c++17",
+    stl: "libc++_static",
+}

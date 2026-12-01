@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+service a9ml_persist_ro /system/bin/sh /vendor/bin/a9ml-wrapped-start.sh persist
+    class core
+    user root
+    group root system
+    seclabel u:r:a9ml_rootsh:s0
+    disabled
+    oneshot
+    timeout_period 30

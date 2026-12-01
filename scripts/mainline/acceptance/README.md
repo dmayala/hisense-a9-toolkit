@@ -1,9 +1,16 @@
 # Current-image acceptance sweep
 
-Optional row10 standby measurement: [DRAIN.md](DRAIN.md), enabled only by
-`A9_SWEEP_DRAIN=1` with a sufficiently long owner hold. The current sampled A9
-battery counter is explicitly unsupported across suspend; the stage refuses
-charging changes until its counter/control prerequisites are available.
+Row10 now defaults to [unplugged measurement](../../../docs/mainline-unplugged-drain.md)
+when requested. The older [DRAIN.md](DRAIN.md) describes the attached-USB
+diagnostic fallback, selected explicitly by `A9_SWEEP_DRAIN_MODE=usb-input-suspend`.
+
+Enable row10 with `A9_SWEEP_DRAIN=1` and a sufficiently long owner hold. The
+unplugged logger retains residency/capacity observations if the legacy counter
+becomes unavailable in suspend; it cannot invent an average current or PASS.
+For an arm-and-forget drain-only run, use `A9_DRAIN_ARM=1`; the wait defaults
+to21000 seconds and never unplugging is `NOT_RUN`. The explicit attached
+fallback is `A9_DRAIN_MODE=charge_suspend`. See [standalone launches and
+deadline limits](../reboot/DRAIN-STANDALONE.md) for both exact commands.
 
 The optional `29_pin_lifecycle` check changes the primary user's credential.
 It defaults to `NOT_RUN`. Only the existing phone owner may opt in by setting
@@ -146,7 +153,7 @@ are not saved or printed. No camera/audio payload is exported to the host.
 | 26 SELinux | Global enforcing, total/permissive AVC counts, loaded-policy permissive-domain count and companion list. Any permissive domain/AVC fails this stricter acceptance. Enforced AVC count alone is reported, not hidden. |
 | 27 release | Informational `NOT_RUN`, with system/vendor user/release-keys and secure/adbauth/debuggable flags. `release_configuration` reports the stricter predicate without failing this expected development image. Does not certify signing. |
 | 28 Play | Reuses row28 run5's one forced check-in and actual completion/GSF-length predicates. A separate install check requires a fresh <=20MiB app, tapping the Play **Install** control, PM attribution to com.android.vending, and launcher activity observed resumed. |
-| 29 FBE | Encrypted/file props, mounted f2fs data, ICE-wrapped selection, actual68-byte wrapped-key addition and native blk-crypto kernel evidence. No key bytes/IDs leave the device; not an endurance/preexisting-user-unlock test. |
+| 29 FBE | Encrypted/file props, mounted f2fs data, successful legacy 68-byte wrapped-key addition and native wrapped AES-XTS setup from read-only kernel latches matched to the data device; no log-message dependency. No key bytes/IDs leave the device; not an endurance/preexisting-user-unlock test. |
 | 30 fingerprint | Separate [stock fingerprint hook](../fingerprint/README.md) and `integ-20261023-fp1` host candidate: HIDL registration, real chip ID/ready message and 30s stable process. Not attempted by this sweep; enrollment requires the user and is NOT_RUN. |
 | A stability | Dialog observations, tombstone/ANR counts and filename/size/mtime fingerprints, crash-event signature, sample/loss counts and elapsed seconds. Changes/rotation fail even if counts match. Persistent fingerprints are compared across reboot; event buffers get an explicit new baseline. |
 
@@ -359,3 +366,11 @@ success, wrong/software driver, loader failure, device loss, timeout, corruption
 missing crash result, diagnostic loss and independent later tests. Its actual
 Android mksh/awk replay uses synthetic dmesg only. No host test opens DRM or
 executes GPU commands; phone qualification remains for the coordinator.
+
+After the measured integ30 success, fresh acceptance builds run row
+`18_hardware_encoder` with Surface qualification by default. Set
+`A9_SWEEP_HVENC_QUALIFY=0` for only the ordinary AVC/HEVC ByteBuffer probes, or
+`A9_SWEEP_SKIP_ENCODER=1` to skip both paths (`NOT_RUN`, `skipped_by_request=1`).
+Startup variants remain opt-in. The observed result and parameter settings are
+recorded in [INTEG30](../reboot/INTEG30.md); this default change does not qualify
+another build or alter frozen integ30 launchers.

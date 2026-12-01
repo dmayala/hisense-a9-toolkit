@@ -1,0 +1,5 @@
+scripts/mainline/bluetooth/a9-bt-identity.c
+// SPDX-License-Identifier: MIT
+// Linux HCI identity gate + explicit boot-only owner address configuration.
+// --configure uses MGMT SET_PUBLIC_ADDRESS; no partition or UART access.
+// ABI: Linux include/net/bluetooth/hci_sock.h, HCIGETDEVINFO.

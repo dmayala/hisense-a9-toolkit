@@ -55,7 +55,7 @@ case "$W" in *a9-assets*) echo "refusing to build on the NFS share" >&2; exit 2;
 # (CONFIG_BLK_DEV_RAM_COUNT=1), fstab_suffix (falls back to hardware),
 # usbcontroller (a9ml-usb.sh and the rc default), androidboot.selinux (ignored
 # by the user-build init), androidboot.vendor.apex.* (vendor build.prop).
-CMDLINE=${A9_ANDROID_CMDLINE:-"qcom_pon.beacon=2 clk_ignore_unused pd_ignore_unused regulator_ignore_unused cpuidle.off=1 maxcpus=8 cpufreq.off=1 qcom_scm.skip_qtee=1 panic=10 loglevel=6 log_buf_len=4M printk.devkmsg=on enforcing=0 selinux_force_permissive=1 brd.rd_size=3145728 androidboot.hardware=$HW androidboot.boot_devices=soc@0/4804000.ufshc androidboot.slot_suffix=_b androidboot.init_fatal_reboot_target=bootloader${A9_CMDLINE_EXTRA:+ $A9_CMDLINE_EXTRA}"}
+CMDLINE=${A9_ANDROID_CMDLINE:-"qcom_pon.beacon=2 clk_ignore_unused pd_ignore_unused regulator_ignore_unused cpuidle.off=1 maxcpus=8 cpufreq.off=1 qcom_scm.skip_qtee=1 panic=10 loglevel=1 log_buf_len=4M printk.devkmsg=on enforcing=0 selinux_force_permissive=1 brd.rd_size=3145728 androidboot.hardware=$HW androidboot.boot_devices=soc@0/4804000.ufshc androidboot.slot_suffix=_b androidboot.init_fatal_reboot_target=bootloader${A9_CMDLINE_EXTRA:+ $A9_CMDLINE_EXTRA}"}
 
 BOOTIMG=0 CHECK=0 EINK=0 GPU=0
 for a in "$@"; do case "$a" in --bootimg) BOOTIMG=1;; --check) CHECK=1; BOOTIMG=1;; --eink) EINK=1;; --gpu) GPU=1;; *) sed -n '2,20p' "$0"; exit 2;; esac; done

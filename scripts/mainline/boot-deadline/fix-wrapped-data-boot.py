@@ -3,7 +3,9 @@
 
 The fix4-wdt kernel has no CONFIG_UNICODE. Use Android's supported casefold
 format switch, preserving its module ABI. Defer main/late_start until the GSI's
-boot event, after post-fs-data/APEX activation. Requires a fresh-data trial.
+boot event, after post-fs-data/APEX activation. Queue nonencrypted so the
+platform starts those classes and Magisk reaches its service hook. Requires a
+fresh-data trial.
 """
 import argparse
 import difflib
@@ -44,8 +46,8 @@ def main():
     after[hw] = helpers.replace(after[hw], 'on boot\n    setprop vendor.a9.trace.boot entered\n',
         'on boot\n    setprop vendor.a9.trace.boot entered\n'
         '    # The manual vold worker does not emit mount_all\'s nonencrypted event.\n'
-        '    # Preserve class starts here, after platform post-fs-data/zygote-start.\n'
-        '    class_start main\n    class_start late_start\n'
+        '    # Queue the platform class starts and Magisk service hook after APEX setup.\n'
+        '    trigger nonencrypted\n'
         '    setprop vendor.a9.trace.framework_classes issued\n')
     after[hw] += ('\non property:apexd.status=activated\n'
                   '    setprop vendor.a9.trace.apex activated\n'

@@ -71,3 +71,81 @@ APEX/CPU claim. Physical-device enumeration, presentation, compute/render output
 and Android CTS remain untested until a coordinator-owned phone run. No hardware
 PASS is inferred from these host checks. Non-GPU software images retain their
 existing SwiftShader selection.
+
+## Android import layout correction (dogfood 2026-10-27)
+
+Turnip selection above was only host-load qualified. The coordinator subsequently
+observed garbled Flutter Impeller Vulkan output on dogfood `-4-dev`. Screencap
+contained the corruption too. `debug.mesa.tu.debug=noubwc` changed its pattern;
+selecting a nonexistent Vulkan HAL made Flutter's GLES fallback render correctly.
+These observations are coordinator evidence, not another worker phone run.
+
+The retaining vendor uses the standalone Cuttlefish allocator service (AIDL v2),
+minigbm stable-C mapper v5 (also exposing the HIDL v4 camera factory), and the
+patched generic minigbm core from `video/minigbm`. Its vkms dumb backend allocates
+linear RGB dma-bufs; DRV_MSM is disabled. This is not Qualcomm stock gralloc.
+The allocator's ordinary render/texture usage does not negotiate Adreno tiling.
+See [the allocator bundle](../../video/minigbm/README.md).
+
+At the exact built Mesa revision the contract breaks here:
+
+1. [u_gralloc_fallback.c](https://chromium.googlesource.com/chromiumos/third_party/mesa/+/ddaf85e353442d9d7f192fdcf1823e652e3f2ee3/src/util/u_gralloc/u_gralloc_fallback.c)
+   reports `DRM_FORMAT_MOD_INVALID`, one RGB plane, offset zero and
+   `pixel_stride * bytes_per_pixel`. Only Qualcomm's `gmsm` handle changes that
+   modifier to explicit LINEAR or QCOM_COMPRESSED. Minigbm handles do not do so.
+2. [vk_android.c](https://chromium.googlesource.com/chromiumos/third_party/mesa/+/ddaf85e353442d9d7f192fdcf1823e652e3f2ee3/src/vulkan/runtime/vk_android.c)
+   passes that modifier and pitch through unchanged. Legacy ANB creation,
+   deferred ANB swapchain binding and dedicated AHardwareBuffer import all reach
+   `tu_image_init` with explicit plane layouts. The AHB path resides in
+   [tu_device.cc](https://chromium.googlesource.com/chromiumos/third_party/mesa/+/ddaf85e353442d9d7f192fdcf1823e652e3f2ee3/src/freedreno/vulkan/tu_device.cc).
+3. [tu_image.cc](https://chromium.googlesource.com/chromiumos/third_party/mesa/+/ddaf85e353442d9d7f192fdcf1823e652e3f2ee3/src/freedreno/vulkan/tu_image.cc)
+   starts with TILE6_3 and eligible UBWC. Only an explicitly LINEAR modifier
+   disables both. INVALID therefore keeps tiling, even with an explicit pitch.
+   Disabling UBWC alone leaves TILE6_3.
+4. SurfaceFlinger's GLES consumer takes the other interpretation:
+   [fd6_resource.cc](https://chromium.googlesource.com/chromiumos/third_party/mesa/+/ddaf85e353442d9d7f192fdcf1823e652e3f2ee3/src/gallium/drivers/freedreno/a6xx/fd6_resource.cc)
+   handles unknown imported modifiers as LINEAR/no UBWC after trying BO metadata.
+   Producer and consumer consequently interpret the same bytes differently.
+
+`mesa-patches/0001-turnip-android-linear-implicit-imports.patch` fixes the shared
+Turnip entry point: on Android, INVALID plus explicit external plane layouts
+becomes LINEAR before layout calculation. All three imports above get the same
+pitch, zero offset and uncompressed linear storage as GLES. Internal images
+have no explicit plane layouts and retain optimal storage. Explicit compressed
+imports keep their metadata. No allocator, kernel or E Ink change is needed.
+This is the existing freedreno import convention; it does not add a tiled
+minigbm contract or make unknown nonlinear allocators compatible.
+
+`build-mesa.sh` applies the patch and records the exact source diff in BUILDINFO.
+`vulkan.py` accepts this specific diff on the existing pinned revision, in
+addition to the original clean stage; arbitrary dirty trees are refused.
+Install the **complete** manifest-verified rebuilt Mesa bundle in `-6-dev` and
+keep `ro.hardware.vulkan=adreno`. Do not replace the shared default Mesa stage
+or old frozen images in place. Future builds should select the patched stage
+using `A9_GPU_WORK` / the vendor builder's Mesa input. The original clean stage
+remains loadable by the helper for existing image workflows, but carries this
+known presentation bug and must not be chosen for daily-driver Vulkan.
+
+Reproduce the focused layout check after building (host only):
+
+```sh
+nix-shell -p ninja --run 'python3 -B scripts/mainline/android/gpu/test-import-layout.py --work /path/to/A9_GPU_WORK --out /path/to/evidence/layout'
+A9_GPU_WORK=/path/to/A9_GPU_WORK python3 -B scripts/mainline/android/gpu/test-vulkan.py
+```
+
+The layout check links the actual Android Turnip objects and FDL, runs them under
+bionic/QEMU without a Vulkan instance or device, then substitutes only the
+original `tu_image.cc` object as a negative control. Original INVALID imports
+fail the required linear contract; patched imports pass. Explicit LINEAR,
+internal optimal and explicit QCOM_COMPRESSED layouts pass in both versions.
+This proves layout selection, not phone rendering or CTS. The coordinator still
+needs to qualify Sorayomi presentation and screencap on `-6-dev`.
+
+Emergency switch, **off by default**: the coordinator's already measured
+`resetprop ro.hardware.vulkan nonexistent` hides the vendor HAL until reboot;
+restart the affected app so it selects GLES. Android also tries
+`ro.board.platform`, so this relies on the current vendor having no matching
+board-named HAL or Vulkan APEX selector. It does not require changing EGL/HWUI
+or restarting SurfaceFlinger. A future permanently hidden profile must also
+remove Vulkan feature XMLs and any APEX/board-named fallback driver. This switch
+is not used in the default patched `-6-dev` build.

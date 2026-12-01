@@ -1,0 +1,1039 @@
+diff --git a/drivers/a9-fix11/pmi632-battery.c b/drivers/a9-fix11/pmi632-battery.c
+--- a/drivers/a9-fix11/pmi632-battery.c
++++ b/drivers/a9-fix11/pmi632-battery.c
+@@ -24,6 +24,11 @@
+ #include "input-policy.h"
+ #include "status.h"
+ #include "drain-qg.h"
++
++/* Plausibility only: stock firmware starts at 4.50 V before the 4.45 V
++ * profile is applied. Leave 100 mV headroom for settling/ADC variation.
++ * This does not raise charge FV or the independently qualified OV cutoff. */
++#define A9_SAMPLE_MAX_UV 4600000
+ 
+ /* Optional known stock percentage, set once by coordinator before this boot. */
+ static int initial_soc = -1;
+@@ -76,6 +81,11 @@
+ 	unsigned int icl_options, icl_override;
+ 	bool seeded, counter_gap, charge_unknown, stopped, fault, full_anchor, usb_voted;
+ 	bool removing, sleep_qg, sleep_unknown;
++	bool sample_fault, sample_valid;
++	bool sleep_usb, sleep_s3_valid;
++	unsigned int sleep_s3_raw;
++	s64 sleep_started_ms, rest_since_ms, rest_last_ms;
++	int rest_uv, rest_temp;
+ 	int wake_irqs[13];
+ 	unsigned int nr_wake_irqs;
+ };
+@@ -107,26 +117,35 @@
+ 		&s->status2, &s->status5, &s->status7, &s->die, &s->conn, &s->otg, &s->apsd,
+ 		&s->source, &s->qgmode, &s->enabled, &s->suspend, &s->powerpath,
+ 		&s->fv_raw, &s->fcc_raw, &s->icl_raw};
+-	int i, ret, therm_uv, die_mc;
++	int i, ret, therm_uv = -1, die_mc;
++	const char *stage = "regmap";
++	unsigned int reg = 0;
+ 	u8 raw[4], again[4];
+ 
++	/* Errno alone cannot distinguish an ADC -EIO from a PMIC bus failure. */
++	b->sample_fault = false;
+ 	for (i = 0; i < ARRAY_SIZE(regs); i++) {
++		reg = regs[i];
+ 		ret = regmap_read(b->map, regs[i], vals[i]);
+ 		if (ret)
+-			return ret;
+-	}
++			goto hardware_error;
++	}
++	reg = 0x48c0;
+ 	for (i = 0; i < 3; i++) {
+ 		ret = regmap_bulk_read(b->map, 0x48c0, raw, sizeof(raw));
+ 		if (ret)
+-			return ret;
++			goto hardware_error;
+ 		ret = regmap_bulk_read(b->map, 0x48c0, again, sizeof(again));
+ 		if (ret)
+-			return ret;
++			goto hardware_error;
+ 		if (!memcmp(raw, again, sizeof(raw)))
+ 			break;
+ 	}
+-	if (i == 3)
+-		return -EAGAIN;
++	if (i == 3) {
++		stage = "qg-coherence";
++		ret = -EAGAIN;
++		goto out;
++	}
+ 	s->uv = div_u64((u64)get_unaligned_le16(raw) * 194637, 1000);
+ 	/* Native QG is negative on charge. Public current_now is positive into
+ 	 * the cell, negative on net discharge; this is not USB input current.
+@@ -135,24 +154,41 @@
+ 	 * CHARGE_COUNTER integrate this same signed cell current.
+ 	 */
+ 	s->ua = -div_s64((s64)(s16)get_unaligned_le16(raw + 2) * b->scale, 1000);
++	stage = "therm";
+ 	ret = iio_read_channel_processed(b->therm, &therm_uv);
+ 	if (ret < 0)
+-		return ret;
+-	if (a9_temp_dc(therm_uv, &s->temp_dc))
+-		return -ERANGE;
++		goto out;
++	if (a9_temp_dc(therm_uv, &s->temp_dc)) {
++		ret = -ERANGE;
++		goto out;
++	}
++	s->temp_valid = 1;
++	stage = "vbus";
+ 	ret = iio_read_channel_processed(b->vbus, &s->vbus_uv);
+ 	if (ret < 0)
+-		return ret;
++		goto out;
++	stage = "die";
+ 	ret = iio_read_channel_processed(b->die, &die_mc);
+ 	if (ret < 0)
+-		return ret;
++		goto out;
+ 	/* Stock enables die mitigation at 80 C. */
+ 	if (die_mc >= 80000)
+ 		s->die |= BIT(7);
+-	if (s->uv < 2500000 || s->uv > 4500000 || abs(s->ua) > 5000000)
+-		return -ERANGE;
+-	s->temp_valid = 1;
++	stage = "range";
++	if (s->uv < 2500000 || s->uv > A9_SAMPLE_MAX_UV || abs(s->ua) > 5000000) {
++		ret = -ERANGE;
++		goto out;
++	}
+ 	return 0;
++
++hardware_error:
++	b->sample_fault = true;
++out:
++	dev_err_ratelimited(b->dev,
++		"battery sample: %d stage=%s reg=0x%x uv=%d ua=%d temp_dc=%d temp_valid=%d therm_uv=%d hardware=%d\n",
++		ret, stage, reg, s->uv, s->ua, s->temp_dc, s->temp_valid,
++		therm_uv, b->sample_fault);
++	return ret;
+ }
+ 
+ static int seed_counter(struct battery *b)
+@@ -166,18 +202,92 @@
+ 	} else {
+ 		/* DTBO explicitly selects qg-use-s7-ocv. Read, do not reinitialize QG. */
+ 		ret = regmap_bulk_read(b->map, 0x4870, raw, sizeof(raw));
+-		if (ret)
++		if (ret) {
++			b->fault = true;
+ 			return ret;
++		}
+ 		uv = div_u64((u64)get_unaligned_le16(raw) * 194637, 1000);
+-		if (uv < 2500000 || uv > 4500000)
++		if (uv < 2500000 || uv > A9_SAMPLE_MAX_UV)
+ 			return -ENODATA;
+ 		soc = profile_seed(uv, b->s.temp_dc);
+ 	}
+ 	b->charge_uams = div_s64((s64)b->fcc_uah * 3600000 * soc, 10000);
+ 	b->seeded = true;
++	b->counter_gap = false;
++	b->charge_unknown = false;
+ 	dev_info(b->dev, "sampled coulomb counter seeded (%s); profile FCC=%duAh\n",
+ 		 initial_soc >= 0 ? "initial_soc" : "S7 OCV estimate", b->fcc_uah);
+ 	return 0;
++}
++
++/* Charge-counter coverage is stricter than the cached UI percentage. */
++static bool soc_valid(const struct battery *b)
++{
++	return b->seeded && !b->counter_gap && !b->charge_unknown;
++}
++
++static void reseed_ocv_locked(struct battery *b, int uv, const char *source)
++{
++	int soc = profile_seed(uv, b->s.temp_dc);
++
++	b->charge_uams = div_s64((s64)b->fcc_uah * 3600000 * soc, 10000);
++	b->counter_gap = false;
++	b->charge_unknown = false;
++	b->last_ms = 0;
++	b->rest_since_ms = 0;
++	b->rest_last_ms = 0;
++	dev_info(b->dev, "A9_SOC reconcile=%s ocv_uv=%d soc=%d\n", source, uv, soc / 100);
++}
++
++/* A cached S7 value is not a fresh post-gap OCV. For fallback use a minute
++ * of low-current, stable-temperature, stable-voltage unplugged observations.
++ * No observed sample may be >10 s old; missing time restarts qualification.
++ * This is a rest-voltage estimate, not calibrated SOC/FCC learning. */
++static void reconcile_rest_locked(struct battery *b, s64 now)
++{
++	if (soc_valid(b) || !b->seeded || b->fault || (b->s.usb & BIT(4)) ||
++	    (b->s.batif & 0x30) || !(b->s.qg & 1) || abs(b->s.ua) > 20000 ||
++	    b->s.temp_dc < 0 || b->s.temp_dc > 450) {
++		b->rest_since_ms = b->rest_last_ms = 0;
++		return;
++	}
++	if (!b->rest_since_ms || now - b->rest_last_ms > 10000 ||
++	    now < b->rest_last_ms || abs(b->s.uv - b->rest_uv) > 10000 ||
++	    abs(b->s.temp_dc - b->rest_temp) > 10) {
++		b->rest_since_ms = now;
++		b->rest_uv = b->s.uv;
++		b->rest_temp = b->s.temp_dc;
++	}
++	b->rest_last_ms = now;
++	if (now - b->rest_since_ms >= 60000)
++		reseed_ocv_locked(b, b->s.uv, "rest60s");
++}
++
++/* QG STATUS2 bit1 qualifies S3_GOOD_OCV at 0x4874 (stock resume path).
++ * Require a changed coherent value since this sleep began: a latched good
++ * flag with unchanged bytes cannot establish freshness after a missed batch.
++ * Identical-but-new OCV is conservatively left for rest qualification. */
++static void reconcile_s3_locked(struct battery *b)
++{
++	u8 raw[2], again[2];
++	unsigned int status;
++	int uv;
++
++	if (soc_valid(b) || !b->seeded || b->fault || b->sleep_usb ||
++	    (b->s.usb & BIT(4)) || !b->sleep_s3_valid ||
++	    (b->s.batif & 0x30) || !(b->s.qg & 1) ||
++	    b->s.temp_dc < 0 || b->s.temp_dc > 450 ||
++	    ktime_to_ms(ktime_get_boottime()) - b->sleep_started_ms < 1000)
++		return;
++	if (regmap_bulk_read(b->map, 0x4874, raw, sizeof(raw)) ||
++	    regmap_bulk_read(b->map, 0x4874, again, sizeof(again)) ||
++	    memcmp(raw, again, sizeof(raw)) ||
++	    regmap_read(b->map, 0x4809, &status) || !(status & BIT(1)) ||
++	    get_unaligned_le16(raw) == b->sleep_s3_raw)
++		return;
++	uv = div_u64((u64)get_unaligned_le16(raw) * 194637, 1000);
++	if (uv >= 2500000 && uv <= A9_SAMPLE_MAX_UV)
++		reseed_ocv_locked(b, uv, "s3-good");
+ }
+ 
+ static void count_charge(struct battery *b, s64 now)
+@@ -455,7 +565,10 @@
+ 
+ 	ret = sample(b, &s);
+ 	b->usb_sample_valid = !ret;
++	if (ret && b->sample_fault)
++		b->fault = true;
+ 	if (!ret) {
++		b->sample_valid = true;
+ 		b->s = s;
+ 		b->usb_type = classify(&s);
+ 		if (!b->seeded) {
+@@ -463,9 +576,13 @@
+ 
+ 			if (seed_ret)
+ 				dev_warn_ratelimited(b->dev, "SOC seed unavailable: %d\n", seed_ret);
++			if (seed_ret && b->fault)
++				ret = seed_ret;
+ 		}
+-		if (b->seeded)
++		if (b->seeded) {
+ 			count_charge(b, now);
++			reconcile_rest_locked(b, now);
++		}
+ 		if (!b->fault)
+ 			ret = input_policy(b);
+ 		if (!ret)
+@@ -486,12 +603,22 @@
+ 		if (ret)
+ 			b->fault = true;
+ 	}
++	/* A good ADC sample clears a transient error, never a hardware latch. */
++	if (!ret && b->fault)
++		ret = b->error ?: -EIO;
+ 	if (ret) {
+-		b->fault = true;
++		int stop_ret;
++
+ 		b->counter_gap = true;
+ 		b->charge_unknown = true;
++		b->last_ms = 0; /* Never integrate across a failed observation. */
+ 		b->health = POWER_SUPPLY_HEALTH_UNSPEC_FAILURE;
+-		stop(b);
++		/* Stop on missing safety telemetry, but retry policy next poll. */
++		stop_ret = stop(b);
++		if (stop_ret) {
++			b->fault = true;
++			ret = stop_ret;
++		}
+ 		if (b->drain_active) {
+ 			b->drain_error = ret;
+ 			drain_restore_locked(b);
+@@ -499,7 +626,7 @@
+ 		dev_err_ratelimited(b->dev, "battery sample/policy: %d\n", ret);
+ 	}
+ 	b->error = ret;
+-	b->status = a9_reported_status(&b->s, b->fault);
++	b->status = a9_reported_status(&b->s, b->fault || ret);
+ 	return ret;
+ }
+ 
+@@ -556,8 +683,8 @@
+ 	case POWER_SUPPLY_PROP_VOLTAGE_NOW: v->intval = b->s.uv; break;
+ 	case POWER_SUPPLY_PROP_CURRENT_NOW: v->intval = b->s.ua; break;
+ 	case POWER_SUPPLY_PROP_TEMP: v->intval = b->s.temp_dc; break;
+-	/* Stock qg_psy_get_property (0xffffff8008a45928) returns cached SOC.
+-	 * A missing sampled interval does not mean the battery became empty. */
++	/* Stock returns cached SOC. A missed interval does not empty the cell;
++	 * only CHARGE_COUNTER requires continuous coverage. */
+ 	case POWER_SUPPLY_PROP_CAPACITY:
+ 		if (!b->seeded)
+ 			ret = -ENODATA;
+@@ -566,7 +693,7 @@
+ 				(s64)b->fcc_uah * 1800000, (s64)b->fcc_uah * 3600000);
+ 		break;
+ 	case POWER_SUPPLY_PROP_CHARGE_COUNTER:
+-		if (!b->seeded || b->counter_gap || b->charge_unknown)
++		if (!soc_valid(b))
+ 			ret = -ENODATA;
+ 		else
+ 			v->intval = div_s64(b->charge_uams, 3600000);
+@@ -577,7 +704,8 @@
+ 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX: v->intval = b->s.fcc_raw * 50000; break;
+ 	default: ret = -EINVAL;
+ 	}
+-	if (b->error && prop != POWER_SUPPLY_PROP_MODEL_NAME &&
++	if (b->error && (b->fault || !b->sample_valid) &&
++	    prop != POWER_SUPPLY_PROP_MODEL_NAME &&
+ 	    prop != POWER_SUPPLY_PROP_HEALTH && prop != POWER_SUPPLY_PROP_CAPACITY)
+ 		ret = -ENODATA;
+ 	mutex_unlock(&b->lock);
+@@ -615,7 +743,7 @@
+ 	case POWER_SUPPLY_PROP_VOLTAGE_MAX: v->intval = 5000000; break;
+ 	default: ret = -EINVAL;
+ 	}
+-	if (b->error)
++	if (b->error && (b->fault || !b->sample_valid))
+ 		ret = -ENODATA;
+ 	mutex_unlock(&b->lock);
+ 	return ret;
+@@ -902,7 +1030,8 @@
+ static int suspend(struct device *dev)
+ {
+ 	struct battery *b = dev_get_drvdata(dev);
+-	unsigned int changed;
++	unsigned int changed, wake_ms = 5000;
++	u8 raw[2];
+ 	int ret;
+ 
+ 	WRITE_ONCE(b->stopped, true);
+@@ -921,20 +1050,27 @@
+ 	 * may still abort suspend safely; do not bypass its wakeup checks.
+ 	 */
+ 	ret = refresh_locked(b);
+-	if (!ret && (b->s.usb & BIT(4)) && !alarmtimer_get_rtcdev())
++	/* Both attached safety policy and unplugged QG coverage need RTC wake. */
++	if (!ret && !alarmtimer_get_rtcdev())
+ 		ret = -ENODEV;
+ 	if (!ret && !(b->s.usb & BIT(4)))
+-		ret = stop(b); /* Preserve the unplugged path; no periodic wake. */
++		ret = stop(b); /* Unplugged charge-enable policy is unchanged. */
+ 	b->sleep_unknown = b->charge_unknown || b->counter_gap;
+ 	b->sleep_qg = false;
++	b->sleep_usb = !!(b->s.usb & BIT(4));
++	b->sleep_started_ms = ktime_to_ms(ktime_get_boottime());
++	b->sleep_s3_valid = !regmap_bulk_read(b->map, 0x4874, raw, sizeof(raw));
++	b->sleep_s3_raw = b->sleep_s3_valid ? get_unaligned_le16(raw) : 0;
+ 	/* Reuse the volatile batch reader only when no diagnostic collector owns
+ 	 * QG. Its inactive result fields are otherwise not publicly readable.
+ 	 */
+-	if (!ret && (b->s.usb & BIT(4)) && b->seeded &&
++	if (!ret && b->seeded &&
+ 	    !b->drain_active && !b->drain_held && !b->drain_restore_pending) {
+ 		b->drain_raw_ms = 0;
+ 		b->drain_sample_ms = 0;
+ 		b->sleep_qg = !drain_capture_locked(b, true);
++		if (b->sleep_qg)
++			wake_ms = min(wake_ms, b->drain_cfg.wake_ms);
+ 		if (b->drain_held) {
+ 			b->fault = true;
+ 			stop(b);
+@@ -942,14 +1078,16 @@
+ 			drain_arm_locked(b);
+ 		}
+ 	}
++	/* Defer transient in-flight SOC invalidation notifications to resume. */
++	changed = changed_supplies(b);
+ 	b->counter_gap = true;
+ 	b->charge_unknown = true;
+-	/* Keep the last measured SOC and telemetry; do not create a transport
+-	 * error solely for sleep. Existing sample/control errors stay latched. */
++	/* Keep telemetry and internal baseline; CAPACITY is unavailable until
++	 * covered QG data or qualified OCV reconciles the missing interval. */
+ 	b->last_ms = 0;
+-	if (!ret && (b->s.usb & BIT(4)))
+-		alarm_start_timer(&b->policy_alarm, ms_to_ktime(5000), true);
+-	changed = changed_supplies(b);
++	/* Wake before FIFO/S3 coverage expires; never fill an overflow by time. */
++	if (!ret)
++		alarm_start_timer(&b->policy_alarm, ms_to_ktime(wake_ms), true);
+ 	mutex_unlock(&b->lock);
+ 	notify_supplies(b, changed);
+ 	if (ret) {
+@@ -973,6 +1111,8 @@
+ 			b->charge_uams = clamp_t(s64, b->charge_uams -
+ 				div_s64(b->drain_raw_ms * b->scale, 1000), 0, full);
+ 			b->charge_unknown = b->sleep_unknown;
++		} else {
++			dev_warn_ratelimited(b->dev, "A9_SOC sleep coverage missing; OCV required\n");
+ 		}
+ 		if (b->drain_held) {
+ 			b->fault = true;
+@@ -988,7 +1128,8 @@
+ 	 * stock initial 500mA until the USB stack votes again after resume. */
+ 	b->applied_ua = -1;
+ 	b->usb_ua = min(b->usb_ua, 500000);
+-	refresh_locked(b);
++	if (!refresh_locked(b))
++		reconcile_s3_locked(b);
+ 	changed = changed_supplies(b);
+ 	mutex_unlock(&b->lock);
+ 	notify_supplies(b, changed);
+@@ -1009,5 +1150,5 @@
+ };
+ module_platform_driver(a9_battery_driver);
+ MODULE_LICENSE("GPL");
+-MODULE_VERSION("r131");
++MODULE_VERSION("r132-r9-battery-retry");
+ MODULE_DESCRIPTION("A9 PMI632 sampled coulomb counter and stock-profile charging POC");
+diff --git a/drivers/clk/qcom/gdsc.c b/drivers/clk/qcom/gdsc.c
+--- a/drivers/clk/qcom/gdsc.c
++++ b/drivers/clk/qcom/gdsc.c
+@@ -16,6 +16,7 @@
+ #include <linux/regulator/consumer.h>
+ #include <linux/reset-controller.h>
+ #include <linux/slab.h>
++#include <linux/string.h>
+ #include "gdsc.h"
+ 
+ #define PWR_ON_MASK		BIT(31)
+@@ -394,7 +395,11 @@
+ 	struct gdsc *sc = domain_to_gdsc(domain);
+ 	int ret;
+ 
++	if (!strcmp(sc->pd.name, "gcc_vcodec0") || !strcmp(sc->pd.name, "gcc_venus"))
++		pr_emerg("A9_GDSC op=hwmode phase=begin mode=%u\n", mode);
+ 	ret = gdsc_hwctrl(sc, mode);
++	if (!strcmp(sc->pd.name, "gcc_vcodec0") || !strcmp(sc->pd.name, "gcc_venus"))
++		pr_emerg("A9_GDSC op=hwmode.write phase=end rc=%d\n", ret);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -410,8 +415,12 @@
+ 	 * When the GDSC is switched back to SW mode, the GDSC will be enabled
+ 	 * again, hence we need to poll for GDSC to complete the power up.
+ 	 */
+-	if (!mode)
+-		return gdsc_poll_status(sc, GDSC_ON);
++	if (!mode) {
++		ret = gdsc_poll_status(sc, GDSC_ON);
++		if (!strcmp(sc->pd.name, "gcc_vcodec0") || !strcmp(sc->pd.name, "gcc_venus"))
++			pr_emerg("A9_GDSC op=hwmode.on_poll phase=end rc=%d\n", ret);
++		return ret;
++	}
+ 
+ 	return 0;
+ }
+diff --git a/drivers/media/platform/qcom/venus/a9-enc-diag.h b/drivers/media/platform/qcom/venus/a9-enc-diag.h
+--- a/drivers/media/platform/qcom/venus/a9-enc-diag.h
++++ b/drivers/media/platform/qcom/venus/a9-enc-diag.h
+@@ -10,7 +10,7 @@
+ 			       const char *phase, int ret)
+ {
+ 	if (a9_enc_enabled(inst))
+-		dev_info(inst->core->dev, "A9_VENUS_ENC op=%s phase=%s rc=%d state=%u codec=%#x\n",
++		dev_emerg(inst->core->dev, "A9_VENUS_ENC op=%s phase=%s rc=%d state=%u codec=%#x\n",
+ 			 op, phase, ret, inst->state, inst->hfi_codec);
+ }
+ #endif
+diff --git a/drivers/media/platform/qcom/venus/a9-pm-diag.h b/drivers/media/platform/qcom/venus/a9-pm-diag.h
+new file mode 100644
+--- /dev/null
++++ b/drivers/media/platform/qcom/venus/a9-pm-diag.h
+@@ -0,0 +1,14 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef A9_PM_DIAG_H
++#define A9_PM_DIAG_H
++#include <linux/of.h>
++/* No MMIO reads: a begin record must survive even a stalled next access.
++ * KERN_EMERG reaches the already enabled ramoops console without UFS. */
++static inline void a9_pm_trace(struct venus_core *core, const char *op,
++			       const char *phase, int ret)
++{
++	if (of_device_is_compatible(core->dev->of_node, "qcom,sm6115-venus"))
++		dev_emerg(core->dev, "A9_VENUS_PM op=%s phase=%s rc=%d\n",
++			  op, phase, ret);
++}
++#endif
+diff --git a/drivers/media/platform/qcom/venus/core.c b/drivers/media/platform/qcom/venus/core.c
+--- a/drivers/media/platform/qcom/venus/core.c
++++ b/drivers/media/platform/qcom/venus/core.c
+@@ -25,6 +25,7 @@
+ #include <media/v4l2-ioctl.h>
+ 
+ #include "core.h"
++#include "a9-pm-diag.h"
+ #include "firmware.h"
+ #include "pm_helpers.h"
+ #include "hfi_venus_io.h"
+@@ -584,21 +585,29 @@
+ 	const struct venus_pm_ops *pm_ops = core->pm_ops;
+ 	int ret;
+ 
++	a9_pm_trace(core, "parent.hfi_suspend", "begin", 0);
+ 	ret = hfi_core_suspend(core);
++	a9_pm_trace(core, "parent.hfi_suspend", "end", ret);
+ 	if (ret)
+ 		return ret;
+ 
+ 	if (pm_ops->core_power) {
++		a9_pm_trace(core, "parent.power_off", "begin", 0);
+ 		ret = pm_ops->core_power(core, POWER_OFF);
++		a9_pm_trace(core, "parent.power_off", "end", ret);
+ 		if (ret)
+ 			return ret;
+ 	}
+ 
++	a9_pm_trace(core, "icc.cpucfg_off", "begin", 0);
+ 	ret = icc_set_bw(core->cpucfg_path, 0, 0);
++	a9_pm_trace(core, "icc.cpucfg_off", "end", ret);
+ 	if (ret)
+ 		goto err_cpucfg_path;
+ 
++	a9_pm_trace(core, "icc.video_off", "begin", 0);
+ 	ret = icc_set_bw(core->video_path, 0, 0);
++	a9_pm_trace(core, "icc.video_off", "end", ret);
+ 	if (ret)
+ 		goto err_video_path;
+ 
+@@ -619,9 +628,13 @@
+ 	 * Make sure we don't have IRQ/IRQ-thread currently running
+ 	 * or pending execution, which would race with the inst destruction.
+ 	 */
++	a9_pm_trace(inst->core, "close.irq_sync", "begin", 0);
+ 	synchronize_irq(inst->core->irq);
+-
++	a9_pm_trace(inst->core, "close.irq_sync", "end", 0);
++
++	a9_pm_trace(inst->core, "close.m2m_release", "begin", 0);
+ 	v4l2_m2m_ctx_release(inst->m2m_ctx);
++	a9_pm_trace(inst->core, "close.m2m_release", "end", 0);
+ 	v4l2_m2m_release(inst->m2m_dev);
+ 	hfi_session_destroy(inst);
+ 	v4l2_fh_del(&inst->fh, filp);
+@@ -639,21 +652,30 @@
+ 	const struct venus_pm_ops *pm_ops = core->pm_ops;
+ 	int ret;
+ 
++	a9_pm_trace(core, "icc.video_on", "begin", 0);
+ 	ret = icc_set_bw(core->video_path, kbps_to_icc(20000), 0);
++	a9_pm_trace(core, "icc.video_on", "end", ret);
+ 	if (ret)
+ 		return ret;
+ 
++	a9_pm_trace(core, "icc.cpucfg_on", "begin", 0);
+ 	ret = icc_set_bw(core->cpucfg_path, kbps_to_icc(1000), 0);
++	a9_pm_trace(core, "icc.cpucfg_on", "end", ret);
+ 	if (ret)
+ 		return ret;
+ 
+ 	if (pm_ops->core_power) {
++		a9_pm_trace(core, "parent.power_on", "begin", 0);
+ 		ret = pm_ops->core_power(core, POWER_ON);
++		a9_pm_trace(core, "parent.power_on", "end", ret);
+ 		if (ret)
+ 			return ret;
+ 	}
+ 
+-	return hfi_core_resume(core, false);
++	a9_pm_trace(core, "parent.hfi_resume", "begin", 0);
++	ret = hfi_core_resume(core, false);
++	a9_pm_trace(core, "parent.hfi_resume", "end", ret);
++	return ret;
+ }
+ 
+ static const struct dev_pm_ops venus_pm_ops = {
+diff --git a/drivers/media/platform/qcom/venus/firmware.c b/drivers/media/platform/qcom/venus/firmware.c
+--- a/drivers/media/platform/qcom/venus/firmware.c
++++ b/drivers/media/platform/qcom/venus/firmware.c
+@@ -17,6 +17,7 @@
+ #include <linux/soc/qcom/mdt_loader.h>
+ 
+ #include "core.h"
++#include "a9-pm-diag.h"
+ #include "firmware.h"
+ #include "hfi_venus_io.h"
+ 
+@@ -58,7 +59,9 @@
+ 	int ret;
+ 
+ 	if (core->use_tz) {
++		a9_pm_trace(core, "scm.video_state", "begin", 0);
+ 		ret = qcom_scm_set_remote_state(resume, 0);
++		a9_pm_trace(core, "scm.video_state", "end", ret);
+ 		if (resume && ret == -EINVAL)
+ 			ret = 0;
+ 		return ret;
+diff --git a/drivers/media/platform/qcom/venus/helpers.c b/drivers/media/platform/qcom/venus/helpers.c
+--- a/drivers/media/platform/qcom/venus/helpers.c
++++ b/drivers/media/platform/qcom/venus/helpers.c
+@@ -25,6 +25,7 @@
+ #include <asm/div64.h>
+ 
+ #include "core.h"
++#include "a9-pm-diag.h"
+ #include "a9-stock-hvenc.h"
+ #include "a9-enc-diag.h"
+ #include "helpers.h"
+@@ -373,6 +374,7 @@
+ 		a9_stock_quarantine(buf, "unregister/poisoned");
+ 		goto out;
+ 	}
++	a9_pm_trace(dev_get_drvdata(buf->ctx->core_dev), "persist.unmap", "begin", 0);
+ 	/* iommu_unmap performs the driver's IOTLB sync before returning. */
+ 	if (iommu_unmap(buf->ctx->domain, buf->iova, buf->size) != buf->size) {
+ 		ret = -EIO;
+@@ -380,7 +382,10 @@
+ 		goto out;
+ 	}
+ 	buf->mapped = false;
++	a9_pm_trace(dev_get_drvdata(buf->ctx->core_dev), "persist.unmap", "end", 0);
++	a9_pm_trace(dev_get_drvdata(buf->ctx->core_dev), "persist.reclaim", "begin", 0);
+ 	ret = qcom_scm_assign_mem(buf->phys, buf->size, &src, &dest, 1);
++	a9_pm_trace(dev_get_drvdata(buf->ctx->core_dev), "persist.reclaim", "end", ret);
+ 	if (ret) {
+ 		a9_stock_quarantine(buf, "reclaim");
+ 		goto out;
+@@ -1958,13 +1963,19 @@
+ 	struct venus_core *core = inst->core;
+ 	int ret;
+ 
++	a9_pm_trace(core, "stop.lock", "begin", 0);
+ 	mutex_lock(&inst->lock);
++	a9_pm_trace(core, "stop.lock", "end", 0);
+ 
+ 	if (inst->streamon_out & inst->streamon_cap) {
+ 		ret = hfi_session_stop(inst);
+ 		ret |= hfi_session_unload_res(inst);
++		a9_pm_trace(core, "unregister", "begin", 0);
+ 		ret |= venus_helper_unregister_bufs(inst);
++		a9_pm_trace(core, "unregister", "end", ret);
++		a9_pm_trace(core, "intbufs_free", "begin", 0);
+ 		ret |= venus_helper_intbufs_free(inst);
++		a9_pm_trace(core, "intbufs_free", "end", ret);
+ 		ret |= hfi_session_deinit(inst);
+ 
+ 		if (inst->session_error || test_bit(0, &core->sys_error))
+@@ -1975,7 +1986,9 @@
+ 
+ 		venus_helper_free_dpb_bufs(inst);
+ 
+-		venus_pm_load_scale(inst);
++		a9_pm_trace(core, "stop.scale", "begin", 0);
++		ret = venus_pm_load_scale(inst);
++		a9_pm_trace(core, "stop.scale", "end", ret);
+ 		INIT_LIST_HEAD(&inst->registeredbufs);
+ 	}
+ 
+@@ -1989,7 +2002,9 @@
+ 	else
+ 		inst->streamon_cap = 0;
+ 
+-	venus_pm_release_core(inst);
++	a9_pm_trace(core, "stop.release_core", "begin", 0);
++	ret = venus_pm_release_core(inst);
++	a9_pm_trace(core, "stop.release_core", "end", ret);
+ 
+ 	inst->session_error = 0;
+ 
+diff --git a/drivers/media/platform/qcom/venus/hfi_venus.c b/drivers/media/platform/qcom/venus/hfi_venus.c
+--- a/drivers/media/platform/qcom/venus/hfi_venus.c
++++ b/drivers/media/platform/qcom/venus/hfi_venus.c
+@@ -13,6 +13,7 @@
+ #include <linux/slab.h>
+ 
+ #include "core.h"
++#include "a9-pm-diag.h"
+ #include "hfi_cmds.h"
+ #include "hfi_msgs.h"
+ #include "hfi_venus.h"
+@@ -650,7 +651,9 @@
+ 	if (!hdev->power_enabled)
+ 		return 0;
+ 
++	a9_pm_trace(hdev->core, "firmware.suspend", "begin", 0);
+ 	ret = venus_set_hw_state_suspend(hdev->core);
++	a9_pm_trace(hdev->core, "firmware.suspend", "end", ret);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1630,21 +1633,27 @@
+ 	 * 2. Send a command to prepare for power collapse.
+ 	 * 3. Check for WFI and PC_READY bits.
+ 	 */
++	a9_pm_trace(core, "idle.wfi", "begin", 0);
+ 	ret = readx_poll_timeout(venus_cpu_and_video_core_idle, hdev, val, val,
+ 				 1500, 100 * 1500);
++	a9_pm_trace(core, "idle.wfi", "end", ret);
+ 	if (ret) {
+ 		dev_err(dev, "wait for cpu and video core idle fail (%d)\n", ret);
+ 		return ret;
+ 	}
+ 
++	a9_pm_trace(core, "idle.pc_prep", "begin", 0);
+ 	ret = venus_prepare_power_collapse(hdev, false);
++	a9_pm_trace(core, "idle.pc_prep", "end", ret);
+ 	if (ret) {
+ 		dev_err(dev, "prepare for power collapse fail (%d)\n", ret);
+ 		return ret;
+ 	}
+ 
++	a9_pm_trace(core, "idle.pc_ready", "begin", 0);
+ 	ret = readx_poll_timeout(venus_cpu_idle_and_pc_ready, hdev, val, val,
+ 				 1500, 100 * 1500);
++	a9_pm_trace(core, "idle.pc_ready", "end", ret);
+ 	if (ret)
+ 		return ret;
+ 
+diff --git a/drivers/media/platform/qcom/venus/pm_helpers.c b/drivers/media/platform/qcom/venus/pm_helpers.c
+--- a/drivers/media/platform/qcom/venus/pm_helpers.c
++++ b/drivers/media/platform/qcom/venus/pm_helpers.c
+@@ -16,6 +16,7 @@
+ #include <media/v4l2-mem2mem.h>
+ 
+ #include "core.h"
++#include "a9-pm-diag.h"
+ #include "a9-stock-hvenc.h"
+ #include "hfi_parser.h"
+ #include "hfi_venus_io.h"
+@@ -430,7 +431,9 @@
+ 		if (ret)
+ 			return ret;
+ 
++		a9_pm_trace(core, "parent.clocks_on", "begin", 0);
+ 		ret = core_clks_enable(core);
++		a9_pm_trace(core, "parent.clocks_on", "end", ret);
+ 		if (ret)
+ 			goto fail_pmdomains;
+ 
+@@ -450,7 +453,9 @@
+ 			vcodec_domains_set_hw(core, false);
+ 			vcodec_clks_disable(core, core->vcodec_clks);
+ 		}
++		a9_pm_trace(core, "parent.clocks_off", "begin", 0);
+ 		core_clks_disable(core);
++		a9_pm_trace(core, "parent.clocks_off", "end", 0);
+ 		vcodec_domains_disable(core);
+ 	}
+ 
+@@ -555,7 +560,9 @@
+ 	u32 val;
+ 	int ret;
+ 
++	a9_pm_trace(core, enable ? "vcodec.sw_mode" : "vcodec.hw_mode", "begin", 0);
+ 	ret = dev_pm_genpd_set_hwmode(core->pmdomains->pd_devs[coreid], !enable);
++	a9_pm_trace(core, enable ? "vcodec.sw_mode" : "vcodec.hw_mode", "end", ret);
+ 	if (ret == -EOPNOTSUPP) {
+ 		core->hwmode_dev = false;
+ 		goto legacy;
+@@ -602,7 +609,9 @@
+ 		if (ret)
+ 			return ret;
+ 
++		a9_pm_trace(core, "vcodec0.clocks_off", "begin", 0);
+ 		vcodec_clks_disable(core, core->vcodec0_clks);
++		a9_pm_trace(core, "vcodec0.clocks_off", "end", 0);
+ 
+ 		if (!core->hwmode_dev) {
+ 			ret = vcodec_control_v4(core, VIDC_CORE_ID_1, false);
+@@ -610,7 +619,9 @@
+ 				return ret;
+ 		}
+ 
++		a9_pm_trace(core, "vcodec0.domain_put", "begin", 0);
+ 		ret = pm_runtime_put_sync(core->pmdomains->pd_devs[1]);
++		a9_pm_trace(core, "vcodec0.domain_put", "end", ret);
+ 		if (ret < 0)
+ 			return ret;
+ 	}
+@@ -620,7 +631,9 @@
+ 		if (ret)
+ 			return ret;
+ 
++		a9_pm_trace(core, "vcodec1.clocks_off", "begin", 0);
+ 		vcodec_clks_disable(core, core->vcodec1_clks);
++		a9_pm_trace(core, "vcodec1.clocks_off", "end", 0);
+ 
+ 		if (!core->hwmode_dev) {
+ 			ret = vcodec_control_v4(core, VIDC_CORE_ID_2, false);
+@@ -628,7 +641,9 @@
+ 				return ret;
+ 		}
+ 
++		a9_pm_trace(core, "vcodec1.domain_put", "begin", 0);
+ 		ret = pm_runtime_put_sync(core->pmdomains->pd_devs[2]);
++		a9_pm_trace(core, "vcodec1.domain_put", "end", ret);
+ 		if (ret < 0)
+ 			return ret;
+ 	}
+@@ -885,7 +900,9 @@
+ 		coreid_mask |= VIDC_CORE_ID_2;
+ 	}
+ 
++	a9_pm_trace(core, "release_core.poweroff", "begin", 0);
+ 	ret = poweroff_coreid(core, coreid_mask);
++	a9_pm_trace(core, "release_core.poweroff", "end", ret);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1166,37 +1183,53 @@
+ 	struct device *dev = core->dev;
+ 	struct device *pmctrl = core->pmdomains ?
+ 			core->pmdomains->pd_devs[0] : NULL;
+-	int ret = 0;
++	int ret = 0, diagnostic_ret;
+ 
+ 	if (on == POWER_ON) {
+ 		if (pmctrl) {
++			a9_pm_trace(core, "parent.domain_get", "begin", 0);
+ 			ret = pm_runtime_resume_and_get(pmctrl);
++			a9_pm_trace(core, "parent.domain_get", "end", ret);
+ 			if (ret < 0) {
+ 				return ret;
+ 			}
+ 		}
+ 
++		a9_pm_trace(core, "parent.reset", "begin", 0);
+ 		ret = core_resets_reset(core);
++		a9_pm_trace(core, "parent.reset", "end", ret);
+ 		if (ret) {
+ 			if (pmctrl)
+ 				pm_runtime_put_sync(pmctrl);
+ 			return ret;
+ 		}
+ 
++		a9_pm_trace(core, "parent.clocks_on", "begin", 0);
+ 		ret = core_clks_enable(core);
++		a9_pm_trace(core, "parent.clocks_on", "end", ret);
+ 		if (ret < 0 && pmctrl)
+ 			pm_runtime_put_sync(pmctrl);
+ 	} else {
+ 		/* Drop the performance state vote */
+-		if (core->opp_pmdomain)
+-			dev_pm_opp_set_rate(dev, 0);
+-
++		if (core->opp_pmdomain) {
++			a9_pm_trace(core, "parent.opp_off", "begin", 0);
++			diagnostic_ret = dev_pm_opp_set_rate(dev, 0);
++			a9_pm_trace(core, "parent.opp_off", "end", diagnostic_ret);
++		}
++
++		a9_pm_trace(core, "parent.clocks_off", "begin", 0);
+ 		core_clks_disable(core);
+-
++		a9_pm_trace(core, "parent.clocks_off", "end", 0);
++
++		a9_pm_trace(core, "parent.reset", "begin", 0);
+ 		ret = core_resets_reset(core);
+-
+-		if (pmctrl)
+-			pm_runtime_put_sync(pmctrl);
++		a9_pm_trace(core, "parent.reset", "end", ret);
++
++		if (pmctrl) {
++			a9_pm_trace(core, "parent.domain_put", "begin", 0);
++			diagnostic_ret = pm_runtime_put_sync(pmctrl);
++			a9_pm_trace(core, "parent.domain_put", "end", diagnostic_ret);
++		}
+ 	}
+ 
+ 	return ret;
+diff --git a/drivers/media/platform/qcom/venus/venc.c b/drivers/media/platform/qcom/venus/venc.c
+--- a/drivers/media/platform/qcom/venus/venc.c
++++ b/drivers/media/platform/qcom/venus/venc.c
+@@ -20,6 +20,7 @@
+ #include "hfi_venus_io.h"
+ #include "hfi_parser.h"
+ #include "core.h"
++#include "a9-pm-diag.h"
+ #include "a9-enc-diag.h"
+ #include "helpers.h"
+ #include "venc.h"
+@@ -680,8 +681,11 @@
+ 	struct device *dev = core->dev_enc;
+ 	int ret;
+ 
++	a9_pm_trace(core, "pm_get.lock", "begin", 0);
+ 	mutex_lock(&core->pm_lock);
++	a9_pm_trace(core, "pm_get.resume", "begin", 0);
+ 	ret = pm_runtime_resume_and_get(dev);
++	a9_pm_trace(core, "pm_get.resume", "end", ret);
+ 	mutex_unlock(&core->pm_lock);
+ 
+ 	return ret < 0 ? ret : 0;
+@@ -693,6 +697,7 @@
+ 	struct device *dev = core->dev_enc;
+ 	int ret;
+ 
++	a9_pm_trace(core, "pm_put", "begin", 0);
+ 	mutex_lock(&core->pm_lock);
+ 
+ 	if (autosuspend)
+@@ -701,6 +706,7 @@
+ 		ret = pm_runtime_put_sync(dev);
+ 
+ 	mutex_unlock(&core->pm_lock);
++	a9_pm_trace(core, "pm_put", "end", ret);
+ 
+ 	return ret < 0 ? ret : 0;
+ }
+@@ -1320,9 +1326,12 @@
+ {
+ 	int ret;
+ 
++	a9_pm_trace(inst->core, "release_session", "begin", 0);
+ 	venc_pm_get(inst);
+ 
++	a9_pm_trace(inst->core, "release_session.lock", "begin", 0);
+ 	mutex_lock(&inst->lock);
++	a9_pm_trace(inst->core, "release_session.lock", "end", 0);
+ 
+ 	ret = hfi_session_deinit(inst);
+ 	if (ret || inst->session_error)
+@@ -1334,7 +1343,8 @@
+ 	INIT_LIST_HEAD(&inst->registeredbufs);
+ 	venus_pm_release_core(inst);
+ 
+-	venc_pm_put(inst, false);
++	ret = venc_pm_put(inst, false);
++	a9_pm_trace(inst->core, "release_session", "end", ret);
+ }
+ 
+ static void venc_buf_cleanup(struct vb2_buffer *vb)
+@@ -1491,13 +1501,33 @@
+ 	mutex_unlock(&inst->lock);
+ }
+ 
++static void venc_stop_streaming(struct vb2_queue *q)
++{
++	struct venus_inst *inst = vb2_get_drv_priv(q);
++	int ret;
++
++	a9_pm_trace(inst->core, "streamoff", "begin", 0);
++	ret = venc_pm_get(inst);
++	if (ret) {
++		/* No HFI/MMIO on an unpowered device. vb2 still needs its buffers. */
++		inst->session_error = 1;
++		venus_helper_buffers_done(inst, q->type, VB2_BUF_STATE_ERROR);
++		a9_pm_trace(inst->core, "streamoff", "end", ret);
++		return;
++	}
++	venus_helper_vb2_stop_streaming(q);
++	venc_pm_touch(inst);
++	ret = venc_pm_put(inst, true);
++	a9_pm_trace(inst->core, "streamoff", "end", ret);
++}
++
+ static const struct vb2_ops venc_vb2_ops = {
+ 	.queue_setup = venc_queue_setup,
+ 	.buf_init = venc_buf_init,
+ 	.buf_cleanup = venc_buf_cleanup,
+ 	.buf_prepare = venus_helper_vb2_buf_prepare,
+ 	.start_streaming = venc_start_streaming,
+-	.stop_streaming = venus_helper_vb2_stop_streaming,
++	.stop_streaming = venc_stop_streaming,
+ 	.buf_queue = venc_vb2_buf_queue,
+ };
+ 
+@@ -1715,13 +1745,16 @@
+ {
+ 	struct venus_inst *inst = to_inst(file);
+ 	struct a9_venc_inst *priv = container_of(inst, struct a9_venc_inst, inst);
+-
++	int ret;
++
++	a9_pm_trace(inst->core, "close", "begin", 0);
+ 	venc_pm_get(inst);
+ 	venus_close_common(inst, file);
+ 	if (priv->eos_cpu)
+ 		dma_free_coherent(inst->core->dev, SZ_4K, priv->eos_cpu, priv->eos_dma);
+ 	inst->enc_state = VENUS_ENC_STATE_DEINIT;
+-	venc_pm_put(inst, false);
++	ret = venc_pm_put(inst, false);
++	a9_pm_trace(inst->core, "close", "end", ret);
+ 
+ 	kfree(inst);
+ 	return 0;
+diff --git a/drivers/watchdog/qcom-wdt.c b/drivers/watchdog/qcom-wdt.c
+--- a/drivers/watchdog/qcom-wdt.c
++++ b/drivers/watchdog/qcom-wdt.c
+@@ -78,6 +78,10 @@
+ 	if (a9_guard && of_machine_is_compatible("hisense,hlte556n"))
+ 		pr_emerg("A9 PM guard: hardware watchdog pretimeout timeout=%u pretimeout=%u active=%u\n",
+ 			 wdd->timeout, wdd->pretimeout, watchdog_active(wdd));
++	/* RC1-G r9: bark is evidence capture, bite remains the final reset. */
++	if (of_machine_is_compatible("hisense,hlte556n"))
++		panic("A9_WDT_BARK timeout=%u pretimeout=%u",
++		      wdd->timeout, wdd->pretimeout);
+ 	watchdog_notify_pretimeout(wdd);
+ 
+ 	return IRQ_HANDLED;
+@@ -86,12 +90,18 @@
+ static int qcom_wdt_start(struct watchdog_device *wdd)
+ {
+ 	struct qcom_wdt *wdt = to_qcom_wdt(wdd);
+-	unsigned int bark = wdd->timeout - wdd->pretimeout;
++	unsigned int bark;
+ 	unsigned long flags;
+ 
+ 	if (a9_boot_wdt_block(&flags))
+ 		return 0;
+ 
++	/* A9 evidence policy: up to five seconds for panic/pstore before bite.
++	 * Keep every userspace-selected timeout and the existing owner/guard. */
++	if (of_machine_is_compatible("hisense,hlte556n") &&
++	    (wdd->info->options & WDIOF_PRETIMEOUT))
++		wdd->pretimeout = min(5U, wdd->timeout - 1);
++	bark = wdd->timeout - wdd->pretimeout;
+ 	writel(0, wdt_addr(wdt, WDT_EN));
+ 	writel(1, wdt_addr(wdt, WDT_RST));
+ 	writel(bark * wdt->rate, wdt_addr(wdt, WDT_BARK_TIME));
+diff --git a/drivers/a9-fix11/pmi632-drain.h b/drivers/a9-fix11/pmi632-drain.h
+--- a/drivers/a9-fix11/pmi632-drain.h
++++ b/drivers/a9-fix11/pmi632-drain.h
+@@ -24,6 +24,7 @@
+ {
+ 	struct a9_sample fresh = {};
+ 	int ret = 0, step = 0, attempt;
++	bool transient_sample;
+ 
+ 	b->drain_active = false;
+ 	/* Measurement-only sessions own no charger/USB vote. End collection and
+@@ -56,6 +57,7 @@
+ 	if (!ret)
+ 		ret = step;
+ 	step = b->drain_held ? -EIO : sample(b, &fresh);
++	transient_sample = step && !b->drain_held && !b->sample_fault;
+ 	if (!step) {
+ 		b->s = fresh;
+ 		b->status = a9_reported_status(&b->s, b->fault);
+@@ -65,8 +67,12 @@
+ 			step = charge_policy(b); /* Fault/JEITA/voltage limits still apply. */
+ 	}
+ 	if (step || b->drain_restore_pending) {
+-		b->fault = true;
+-		stop(b);
++		/* ADC readiness is retryable; hold/release, vote and policy I/O
++		 * failures still latch. Never resume charging on stale telemetry. */
++		if (ret || !transient_sample || b->drain_restore_pending)
++			b->fault = true;
++		if (stop(b))
++			b->fault = true;
+ 	}
+ 	if (!ret)
+ 		ret = step;

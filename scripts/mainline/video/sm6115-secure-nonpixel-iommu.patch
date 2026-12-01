@@ -1,0 +1,295 @@
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -6,6 +6,11 @@
+ #include <linux/acpi.h>
+ #include <linux/adreno-smmu-priv.h>
+ #include <linux/delay.h>
++#include <linux/io.h>
++#include <linux/mm.h>
++#include <linux/module.h>
++#include <linux/workqueue.h>
++#include <linux/xarray.h>
+ #include <linux/of_device.h>
+ #include <linux/firmware/qcom/qcom_scm.h>
+ #include <linux/platform_device.h>
+@@ -429,6 +434,175 @@
+ 	{ }
+ };
+ 
++
++/* Private Venus nonpixel tables: HLOS updates them, CP_NON_PIXEL walks them. */
++struct qcom_nonpixel_pt {
++	struct work_struct work;
++	struct list_head quarantine;
++	void *pages;
++	void *cookie;
++	size_t size;
++	u64 owners;
++	bool assigned;
++};
++
++static DEFINE_XARRAY(qcom_nonpixel_tables);
++static LIST_HEAD(qcom_nonpixel_quarantine);
++static DEFINE_SPINLOCK(qcom_nonpixel_quarantine_lock);
++static struct workqueue_struct *qcom_nonpixel_wq;
++
++static void qcom_nonpixel_pt_quarantine(struct qcom_nonpixel_pt *pt)
++{
++	unsigned long flags;
++
++	spin_lock_irqsave(&qcom_nonpixel_quarantine_lock, flags);
++	list_add_tail(&pt->quarantine, &qcom_nonpixel_quarantine);
++	spin_unlock_irqrestore(&qcom_nonpixel_quarantine_lock, flags);
++	/* Keep pages, record and module pin: ownership is not safe for reuse. */
++	pr_err_ratelimited("arm-smmu: quarantined Venus nonpixel page table (%zu bytes)\n",
++			   pt->size);
++}
++
++static void qcom_nonpixel_pt_reclaim(struct work_struct *work)
++{
++	struct qcom_nonpixel_pt *pt = container_of(work, struct qcom_nonpixel_pt, work);
++	const struct qcom_scm_vmperm dest = {
++		.vmid = QCOM_SCM_VMID_HLOS,
++		.perm = QCOM_SCM_PERM_RWX,
++	};
++	int ret;
++
++	ret = qcom_scm_assign_mem(virt_to_phys(pt->pages), pt->size,
++				  &pt->owners, &dest, 1);
++	if (ret) {
++		qcom_nonpixel_pt_quarantine(pt);
++		return;
++	}
++	free_pages_exact(pt->pages, pt->size);
++	kfree(pt);
++	/* Module exit destroys our workqueue before its text can disappear. */
++	module_put(THIS_MODULE);
++}
++
++static void *qcom_nonpixel_pt_alloc(void *cookie, size_t size, gfp_t gfp)
++{
++	const struct qcom_scm_vmperm dest[] = {
++		{ QCOM_SCM_VMID_HLOS, QCOM_SCM_PERM_RW },
++		{ QCOM_SCM_VMID_CP_NON_PIXEL, QCOM_SCM_PERM_READ },
++	};
++	struct qcom_nonpixel_pt *pt;
++	int ret;
++
++	/* SCM allocates with GFP_KERNEL and may wait on a mutex/firmware. */
++	if (!gfpflags_allow_blocking(gfp) || !size ||
++	    size > SIZE_MAX - (PAGE_SIZE - 1) || !qcom_nonpixel_wq)
++		return NULL;
++	if (!try_module_get(THIS_MODULE))
++		return NULL;
++	pt = kzalloc(sizeof(*pt), gfp);
++	if (!pt)
++		goto out_module;
++	pt->size = PAGE_ALIGN(size);
++	pt->pages = alloc_pages_exact(pt->size, gfp | __GFP_ZERO);
++	if (!pt->pages)
++		goto out_record;
++	pt->cookie = cookie;
++	pt->owners = BIT_ULL(QCOM_SCM_VMID_HLOS);
++	INIT_LIST_HEAD(&pt->quarantine);
++	INIT_WORK(&pt->work, qcom_nonpixel_pt_reclaim);
++	ret = xa_insert(&qcom_nonpixel_tables,
++			virt_to_phys(pt->pages) >> PAGE_SHIFT, pt, gfp);
++	if (ret)
++		goto out_pages;
++	ret = qcom_scm_assign_mem(virt_to_phys(pt->pages), pt->size,
++				  &pt->owners, dest, ARRAY_SIZE(dest));
++	if (ret) {
++		xa_erase(&qcom_nonpixel_tables, virt_to_phys(pt->pages) >> PAGE_SHIFT);
++		/* Do not guess ownership after an assignment error. */
++		qcom_nonpixel_pt_quarantine(pt);
++		return NULL;
++	}
++	pt->assigned = true;
++	return pt->pages;
++
++out_pages:
++	free_pages_exact(pt->pages, pt->size);
++out_record:
++	kfree(pt);
++out_module:
++	module_put(THIS_MODULE);
++	return NULL;
++}
++
++static void qcom_nonpixel_pt_free(void *cookie, void *pages, size_t size)
++{
++	struct qcom_nonpixel_pt *pt;
++
++	pt = xa_erase(&qcom_nonpixel_tables, virt_to_phys(pages) >> PAGE_SHIFT);
++	if (WARN_ON_ONCE(!pt))
++		return;
++	if (WARN_ON_ONCE(pt->cookie != cookie || pt->size != PAGE_ALIGN(size))) {
++		qcom_nonpixel_pt_quarantine(pt);
++		return;
++	}
++	/*
++	 * LPAE calls here for an unpublished cmpxchg loser, after synchronous
++	 * tlb_flush_walk for a removed table, or after free_io_pgtable_ops has
++	 * flushed the disabled context. No outer leaf-gather sync is needed to
++	 * retire table memory. This callback itself must remain nonblocking.
++	 * The worker deliberately holds no domain or device reference.
++	 */
++	queue_work(qcom_nonpixel_wq, &pt->work);
++}
++
++bool qcom_smmu_nonpixel_pgtbl_ready(struct arm_smmu_domain *smmu_domain)
++{
++	struct qcom_nonpixel_pt *pt;
++	struct io_pgtable *iop;
++	unsigned long flags;
++	bool ready = false;
++
++	if (!smmu_domain->pgtbl_ops || smmu_domain->stage != ARM_SMMU_DOMAIN_S1)
++		return false;
++	iop = io_pgtable_ops_to_pgtable(smmu_domain->pgtbl_ops);
++	if (iop->fmt != ARM_64_LPAE_S1 || iop->cfg.alloc != qcom_nonpixel_pt_alloc ||
++	    iop->cfg.free != qcom_nonpixel_pt_free)
++		return false;
++	xa_lock_irqsave(&qcom_nonpixel_tables, flags);
++	pt = xa_load(&qcom_nonpixel_tables,
++		     iop->cfg.arm_lpae_s1_cfg.ttbr >> PAGE_SHIFT);
++	if (pt && pt->cookie == smmu_domain && pt->assigned &&
++	    pt->owners == (BIT_ULL(QCOM_SCM_VMID_HLOS) |
++			   BIT_ULL(QCOM_SCM_VMID_CP_NON_PIXEL)))
++		ready = true;
++	xa_unlock_irqrestore(&qcom_nonpixel_tables, flags);
++	return ready;
++}
++
++static int qcom_nonpixel_init_context(struct arm_smmu_domain *smmu_domain,
++				     struct io_pgtable_cfg *cfg, struct device *dev)
++{
++	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
++	u32 vmid;
++
++	if (!of_device_is_compatible(dev->of_node, "qcom,sm6115-venus-nonpixel"))
++		return 0;
++	if (!of_device_is_compatible(smmu_domain->smmu->dev->of_node,
++				     "qcom,sm6115-smmu-500") ||
++	    of_property_read_u32(dev->of_node, "qcom,secure-vmid", &vmid) ||
++	    vmid != QCOM_SCM_VMID_CP_NON_PIXEL || !fwspec || fwspec->num_ids != 1 ||
++	    FIELD_GET(ARM_SMMU_SMR_ID, fwspec->ids[0]) != 0x804 ||
++	    FIELD_GET(ARM_SMMU_SMR_MASK, fwspec->ids[0]) != 0xe0 ||
++	    smmu_domain->stage != ARM_SMMU_DOMAIN_S1 ||
++	    smmu_domain->cfg.fmt != ARM_SMMU_CTX_FMT_AARCH64)
++		return -EINVAL;
++	if (!qcom_scm_is_available())
++		return -EPROBE_DEFER;
++	cfg->alloc = qcom_nonpixel_pt_alloc;
++	cfg->free = qcom_nonpixel_pt_free;
++	return 0;
++}
++
+ static int qcom_smmu_init_context(struct arm_smmu_domain *smmu_domain,
+ 		struct io_pgtable_cfg *pgtbl_cfg, struct device *dev)
+ {
+@@ -444,7 +618,7 @@
+ 	if (client_match)
+ 		qcom_smmu_set_actlr_dev(dev, smmu, cbndx, client_match);
+ 
+-	return 0;
++	return qcom_nonpixel_init_context(smmu_domain, pgtbl_cfg, dev);
+ }
+ 
+ static int qcom_smmu_cfg_probe(struct arm_smmu_device *smmu)
+@@ -840,10 +1014,22 @@
+ 
+ int __init qcom_smmu_module_init(void)
+ {
+-	return platform_driver_register(&qcom_smmu_tbu_driver);
++	int ret;
++
++	qcom_nonpixel_wq = alloc_workqueue("qcom-nonpixel-pt",
++					 WQ_UNBOUND | WQ_MEM_RECLAIM, 0);
++	if (!qcom_nonpixel_wq)
++		return -ENOMEM;
++	ret = platform_driver_register(&qcom_smmu_tbu_driver);
++	if (ret) {
++		destroy_workqueue(qcom_nonpixel_wq);
++		qcom_nonpixel_wq = NULL;
++	}
++	return ret;
+ }
+ 
+ void __exit qcom_smmu_module_exit(void)
+ {
+ 	platform_driver_unregister(&qcom_smmu_tbu_driver);
+-}
++	destroy_workqueue(qcom_nonpixel_wq);
++}
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h
+@@ -5,6 +5,9 @@
+ 
+ #ifndef _ARM_SMMU_QCOM_H
+ #define _ARM_SMMU_QCOM_H
++
++struct arm_smmu_domain;
++bool qcom_smmu_nonpixel_pgtbl_ready(struct arm_smmu_domain *smmu_domain);
+ 
+ struct qcom_smmu {
+ 	struct arm_smmu_device smmu;
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+@@ -18,6 +18,7 @@
+ #define pr_fmt(fmt) "arm-smmu: " fmt
+ 
+ #include <linux/acpi.h>
++#include <linux/arm-smmu-qcom-nonpixel.h>
+ #include <linux/acpi_iort.h>
+ #include <linux/bitfield.h>
+ #include <linux/delay.h>
+@@ -39,6 +40,7 @@
+ #include <linux/fsl/mc.h>
+ 
+ #include "arm-smmu.h"
++#include "arm-smmu-qcom.h"
+ #include "../../dma-iommu.h"
+ 
+ /*
+@@ -110,6 +112,17 @@
+ 
+ static struct platform_driver arm_smmu_driver;
+ static const struct iommu_ops arm_smmu_ops;
++
++#if IS_ENABLED(CONFIG_ARM_SMMU_QCOM)
++bool qcom_smmu_nonpixel_domain_ready(struct iommu_domain *domain)
++{
++	if (!domain || domain->owner != &arm_smmu_ops)
++		return false;
++	return qcom_smmu_nonpixel_pgtbl_ready(to_smmu_domain(domain));
++}
++EXPORT_SYMBOL_GPL(qcom_smmu_nonpixel_domain_ready);
++#endif
++
+ 
+ #ifdef CONFIG_ARM_SMMU_LEGACY_DT_BINDINGS
+ static struct device_node *dev_get_dev_node(struct device *dev)
+--- /dev/null
++++ b/include/linux/arm-smmu-qcom-nonpixel.h
+@@ -0,0 +1,20 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef _LINUX_ARM_SMMU_QCOM_NONPIXEL_H
++#define _LINUX_ARM_SMMU_QCOM_NONPIXEL_H
++
++#include <linux/kconfig.h>
++#include <linux/types.h>
++
++struct iommu_domain;
++
++/* True only after the SM6115 nonpixel root table was shared with VMID11. */
++#if IS_REACHABLE(CONFIG_ARM_SMMU) && IS_ENABLED(CONFIG_ARM_SMMU_QCOM)
++bool qcom_smmu_nonpixel_domain_ready(struct iommu_domain *domain);
++#else
++static inline bool qcom_smmu_nonpixel_domain_ready(struct iommu_domain *domain)
++{
++	return false;
++}
++#endif
++
++#endif

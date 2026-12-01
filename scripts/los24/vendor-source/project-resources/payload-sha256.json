@@ -1,0 +1,10 @@
+{
+  "Android.bp": "94459d442f7d3590db1b856808dae49667d0f20cdc8a36c2f2a181be4e0c47be",
+  "NOTICE": "c344faa6afad08dc7cdce57ff3a90ed5fdfeb4ddc60366e034e8404b7bb2dae7",
+  "aod/Preferences.java": "e67e2acaaed925f14f545ccab0f855a83378fdc4d46a0a3972c6f8af07b9085a",
+  "jack/AndroidManifest.xml": "2d48db0faeebc37abeebb2272baeaa91e9d64541286dabf7fdd7707f26da6776",
+  "jack/res/values/config.xml": "38d2b9da486bb0d705e7adf04c2d0cc2216eeefc2b8d75cb3b92d2484d677c50",
+  "licenses/LICENSE-APACHE-2.0": "c427184344677d52cca709de947a42ea868894549b68772ff97f6c86a30046c8",
+  "wifi/AndroidManifest.xml": "2b24e4e971eb8fd0b547939fabe93fb4c978efec2529336491a793db22c0d628",
+  "wifi/res/values/config.xml": "3ed63f8a4d5fbcce15ded1f34e4accf1b35eb6dc6bf5d3dd2bef5b0bddc84dea"
+}

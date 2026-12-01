@@ -149,7 +149,7 @@ APEXES="com.android.hardware.graphics.composer.drm_hwcomposer com.google.cf.gral
  com.android.hardware.security.authgraph com.google.cf.health com.google.cf.health.storage
  com.android.hardware.usb com.android.hardware.vibrator com.android.hardware.power
  com.android.hardware.memtrack com.android.hardware.thermal com.android.hardware.authsecret
- com.android.hardware.audio"
+ com.android.hardware.audio com.android.hardware.drm.clearkey"
 # audio: without an audio.core IModule + effect IFactory, AudioFlinger::onFirstRef
 # dereferences a null HAL factory and audioserver SIGSEGVs in a loop (MEASURED,
 # first boot 2026-10-15). The AIDL example HAL serves stub/r_submix modules.

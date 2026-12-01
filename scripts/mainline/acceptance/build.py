@@ -103,7 +103,10 @@ def main():
     manifest = {'assets': {p: hashlib.sha256((out/p).read_bytes()).hexdigest() for p in files},
                 'sources': {str(p.relative_to(MAINLINE)): hashlib.sha256(p.read_bytes()).hexdigest()
                             for p in [HERE/'Probe.java', HERE/'AndroidManifest.xml', HERE/'permissive.c', HERE/'mtp-session.c', HERE/'drain-clock.c',
+                                      HERE/'unplugged.py', HERE/'drain-unplugged.sh', HERE/'drain-suspend.sh', HERE/'drain-suspend.rc',
                                       HERE/'vulkan-probe.c', HERE/'vulkan.comp', HERE/'build.py',
+                                      MAINLINE/'reboot/fbe-state.sh',
+                                      MAINLINE/'boot-deadline/adb_host.py',
                                       MAINLINE/'cameras/camera2-probe/CaptureActivity.java',
                                       MAINLINE/'video/playback/PlaybackActivity.java', MAINLINE/'video/playback/YuvToRgb.java']}}
     (out/'assets.json').write_text(json.dumps(manifest, indent=2)+'\n')

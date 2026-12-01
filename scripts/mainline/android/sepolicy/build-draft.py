@@ -94,7 +94,7 @@ def main():
     if not re.search(r'^\(type a9_wifi_radio\)', base, re.M):
         base += '\n' + (HERE.parent.parent / 'wifi/android/sepolicy/a9-wifi.cil').read_text()
     cil.write_text(base + '\n; B4 STATIC DRAFT 2026-10-20\n' + '\n'.join(
-        (HERE / name).read_text() for name in ('a9ml.cil', 'integrated.cil', 'services.cil', 'avc-f.cil', 'avc-h.cil', 'source-round3.cil', 'avc-enf3.cil', 'source-round5.cil', 'source-round6.cil', 'source-round7.cil', 'source-round8.cil', 'source-round9.cil', 'source-round10.cil', 'source-round11.cil', 'source-round12.cil', 'integration-audio-r5.cil', 'integration-audio-memfd.cil', 'row29-service-data.cil', 'rootsh-enforcing.cil')))
+        (HERE / name).read_text() for name in ('a9ml.cil', 'integrated.cil', 'services.cil', 'avc-f.cil', 'avc-h.cil', 'source-round3.cil', 'avc-enf3.cil', 'source-round5.cil', 'source-round6.cil', 'source-round7.cil', 'source-round8.cil', 'source-round9.cil', 'source-round10.cil', 'source-round11.cil', 'source-round12.cil', 'integration-audio-r5.cil', 'integration-audio-memfd.cil', 'row29-service-data.cil', 'rootsh-enforcing.cil', 'boot8-r4-runtime.cil')))
     # Remove exact Cuttlefish card rules, replaced by the existing A9 policy.
     fc = sel / 'vendor_file_contexts'
     old = [line for line in fc.read_text().splitlines() if not re.match(r'^/dev/dri/card[01]\s', line)]

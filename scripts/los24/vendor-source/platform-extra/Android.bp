@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: Apache-2.0
+// Stage this directory as device/hisense/hlte556n/rc1m-batch2/platform-extra.
+// Source and defaults identity: source-pins.json. No daemon source/flag changes.
+soong_namespace {
+}
+
+package {
+    default_applicable_licenses: ["rc1m_platform_extra_hostapd_license"],
+}
+
+// Exact license text and kind from pinned external_wpa_supplicant_8_license.
+// The generated module itself contains only renamed CF build declarations.
+license {
+    name: "rc1m_platform_extra_hostapd_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-BSD-3-Clause"],
+    license_text: ["notices/external_wpa_supplicant_8__LICENSE"],
+}
+
+cc_binary {
+    name: "rc1m_hostapd",
+    stem: "hostapd",
+    compile_multilib: "64",
+    defaults: ["hostapd_defaults"],
+    static_libs: ["lib_driver_cmd_simulated_cf_bp"],
+}

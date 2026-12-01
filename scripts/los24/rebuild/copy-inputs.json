@@ -1,0 +1,9 @@
+[
+  {
+    "source": "device:overlay-eink/fonts/AtkinsonHyperlegible-Regular.ttf",
+    "sha256": "7fb917c89019896d0b52ee84b7cbb3304c18cb90b19a62f5e32712bd23e97669",
+    "destination": "android:frameworks/base/packages/SystemUI/customization/clocks/common/res/font/eink_clock_atkinson.ttf",
+    "license": "device:overlay-eink/fonts/OFL.txt",
+    "license_destination": "android:frameworks/base/NOTICE.rc1-atkinson-OFL.txt"
+  }
+]

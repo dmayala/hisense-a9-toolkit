@@ -19,7 +19,12 @@ STATE = re.compile(r'A9_FBE_STATE data_rc=-?[0-9]{1,10} data_ready=[01] data_f2f
 SOURCE = re.compile(r'A9_FBE_SOURCE source=1')
 READ = re.compile(r'A9_FBE_READ kernel_opened=[01] logcat_opened=[01]')
 MOUNT = re.compile(r'A9_FBE_MOUNT bootstrap_detached=[01] bootstrap_restored=[01]')
-CAPTURE = r'''
+RUNTIME = re.compile(r'A9_FBE_RUNTIME read=[01] wrapped_key_68=[01] native_wrapped_xts=[01]')
+RUNTIME_CAPTURE = (HERE/'fbe-state.sh').read_text() + r'''
+printf 'A9_FBE_RUNTIME read=%s wrapped_key_68=%s native_wrapped_xts=%s\n' \
+    "$crypto_state_read" "$wrapped_key_68" "$native_wrapped_xts"
+'''
+CAPTURE = RUNTIME_CAPTURE + r'''
 # Toybox BRE has no escaped alternation. Extract marker suffixes portably;
 # records() below is the exact numeric whitelist, including rejection of extras.
 # Read the current ramdisk logger's private mount, as in the resume logger.
@@ -70,7 +75,7 @@ def records(text):
     """Never retain native/helper output except the fixed numeric protocol."""
     found = []
     for line in text.replace('\r', '').splitlines():
-        if any(pattern.fullmatch(line) for pattern in (KEY, CONFIG, LOCAL, BOOT, STATE, SOURCE, READ, MOUNT)) and line not in found:
+        if any(pattern.fullmatch(line) for pattern in (KEY, CONFIG, LOCAL, BOOT, STATE, SOURCE, READ, MOUNT, RUNTIME)) and line not in found:
             found.append(line)
     return found
 

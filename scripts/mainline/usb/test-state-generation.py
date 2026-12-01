@@ -35,7 +35,8 @@ def replay(helper, legacy=False):
         for composition, udc in [('adb', 'configured'), ('adb', 'configured'),
                                  ('mtp_adb', 'configured'), ('mtp_adb', 'configured'),
                                  ('mtp_adb', 'not attached'), ('ptp_adb', 'not attached'),
-                                 ('ptp_adb', 'configured')]:
+                                 ('ptp_adb', 'configured'), ('ptp_adb', 'suspended'),
+                                 ('ptp_adb', 'suspended'), ('ptp_adb', 'configured')]:
             script += ('printf "%s\\n" '+shlex.quote(composition)+' >'+shlex.quote(str(config))+'\n'
                        'printf "%s\\n" '+shlex.quote(udc)+' >'+shlex.quote(str(state))+'\n'
                        ': >'+shlex.quote(str(event))+'\n'+block+'\n'
@@ -51,5 +52,6 @@ for relative in ('android/vendor/bin/a9ml-usb.sh', 'release/a9ml-usb-release.sh'
     old = replay(helper, legacy=True)
     assert old[2] == 'event:', old  # The retained missed-generation failure.
     assert replay(helper) == ['event:CONFIGURED_REFRESH', 'event:', 'event:CONFIGURED_REFRESH',
-                              'event:', 'event:DISCONNECTED', 'event:', 'event:CONFIGURED_REFRESH']
+                              'event:', 'event:DISCONNECTED', 'event:', 'event:CONFIGURED_REFRESH',
+                              'event:SUSPENDED', 'event:', 'event:CONFIGURED']
     print('PASS', relative, 'missed switch reproduced; fixed refresh, deduplication and real-state forwarding')

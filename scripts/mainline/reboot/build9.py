@@ -126,7 +126,7 @@ def main():
     # Keep all tools for this integrated candidate together, including source
     # files used by the runtime APK identity check. No execution during build.
     runtime = ['acceptance/onb.py','play/onb.py','boot-deadline/onb-root.py',
-               'fingerprint/onb.py','reboot/fbe-onb.py',*assets['sources']]
+               'fingerprint/onb.py','reboot/fbe-onb.py','reboot/fbe-state.sh',*assets['sources']]
     for n in runtime:
         dest = out/'hooks'/n; dest.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(MAIN/n,dest)

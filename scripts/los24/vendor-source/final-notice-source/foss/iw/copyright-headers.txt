@@ -1,0 +1,7 @@
+
+===== iw-6.17/iw.c =====
+/*
+ * nl80211 userspace tool
+ *
+ * Copyright 2007, 2008	Johannes Berg <johannes@sipsolutions.net>
+ */

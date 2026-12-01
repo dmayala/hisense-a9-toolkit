@@ -1,0 +1,7 @@
+scripts/mainline/wifi/lifetime.c
+// SPDX-License-Identifier: MIT
+/* Daily companion lifetime owner. No syscall tracing or diagnostic files.
+ * Keep the kernel's EXITKILL relationship used by the trial launcher: unlike
+ * PDEATHSIG it survives the sandbox's UID/GID changes. After one startup stop,
+ * the child runs freely until exit or a real signal; no PTRACE_SYSCALL requests.
+ */

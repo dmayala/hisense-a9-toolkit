@@ -109,3 +109,24 @@ python3 -I scripts/mainline/cameras/android/tests/preview.py
 The replay uses anonymous files in place of dma-bufs. It does not run the
 camera pipeline's media-device validation or EGL/SurfaceFlinger. Those remain
 coordinator phone tests. No AE/sensor tuning changes accompany preview support.
+
+
+`0010-drain-android-stream-workers.patch` fixes Android stop/flush lifetime:
+libcamera's pipeline stop returns before HAL post-processing finishes. Drain
+stream workers before discarding request descriptors or allocated buffers.
+Queued jobs return error buffers; the active job completes, and flush restarts
+an empty worker so a subsequent request can use the configured stream. Stream
+destruction also joins its worker before releasing its internal buffers.
+
+Host regression (actual Android HAL/core/base libraries under QEMU, fake
+pipeline and a blocked postprocessor; no camera hardware or phone transport):
+
+```sh
+python3 -I scripts/mainline/cameras/tests/stream-stop.py --build "$A9_CAMERA_ANDROID_OUT"
+```
+
+The original integ32 HAL fails the descriptor-lifetime assertion. The rebuilt
+HAL passes stop with active/queued jobs and flush followed by another request.
+See [`../VIDEO-INTEG32.md`](../VIDEO-INTEG32.md) for payload comparison and the
+integ33 delivery instructions. This test proves the lifetime bug and repair;
+it does not replace a hardware video/close regression.

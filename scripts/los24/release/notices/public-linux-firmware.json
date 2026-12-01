@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "component": "public linux-firmware",
+  "tag": "20250917",
+  "url": "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-20250917.tar.xz",
+  "archive_sha256": "120575b756915a11e736f599316a756b6a29a76d6135ad86208868b21c58fb75",
+  "checksum_source": "https://cdn.kernel.org/pub/linux/kernel/firmware/sha256sums.asc",
+  "upstream_whence": "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/20250917/WHENCE",
+  "prefix": "linux-firmware-20250917/",
+  "licence_status": "verified-upstream-collection",
+  "texts": {
+    "LICENSE.qcom": "be904cd28cb292b80cdb6cf412ab0d9159d431671e987ad433c1f62e0988a9bc",
+    "qcom/NOTICE.txt": "fa43e1b9a13b341a07adca9dbe73d0f9072d7966fdfe811c01f0dd2872d7309a",
+    "WHENCE.adreno": "f907fcd833143cdeb9b9dc2911cae6f3bf76d8328064c8f51a0c46ad9e49b446",
+    "WHENCE.ath10k": "f97589be776f41d3ecebd2f2666b3f2773564ef275127c0e8cb5ef75f7e7e19c"
+  },
+  "licence_members": [
+    "LICENSE.qcom",
+    "qcom/NOTICE.txt"
+  ],
+  "files": [
+    {
+      "path": "vendor/firmware/a9gpu/qcom/a630_sqe.fw",
+      "upstream": "qcom/a630_sqe.fw",
+      "sha256": "1c21b527d9183487cc550dabbb3f43e555df5a977a461934fc61f0635a9aa90c",
+      "bytes": 34188,
+      "whence_driver": "adreno - Qualcomm Adreno GPU firmware",
+      "licence_members": [
+        "LICENSE.qcom",
+        "qcom/NOTICE.txt"
+      ],
+      "version": "v2.07 (0x207)"
+    },
+    {
+      "path": "vendor/firmware/qcom/a630_sqe.fw",
+      "upstream": "qcom/a630_sqe.fw",
+      "sha256": "1c21b527d9183487cc550dabbb3f43e555df5a977a461934fc61f0635a9aa90c",
+      "bytes": 34188,
+      "whence_driver": "adreno - Qualcomm Adreno GPU firmware",
+      "licence_members": [
+        "LICENSE.qcom",
+        "qcom/NOTICE.txt"
+      ],
+      "version": "v2.07 (0x207)"
+    },
+    {
+      "path": "vendor/firmware/ath10k/WCN3990/hw1.0/hisense/hlte556n/firmware-5.bin",
+      "upstream": "ath10k/WCN3990/hw1.0/qcm2290/firmware-5.bin",
+      "sha256": "80daf4f3a89e6ea8222e45387bb362c854fcd30c02e9da59ca723b39b269cdd2",
+      "bytes": 60,
+      "whence_driver": "ath10k - Qualcomm Atheros support for QCA988x family of chips",
+      "licence_members": [
+        "LICENSE.qcom",
+        "qcom/NOTICE.txt"
+      ],
+      "version": "60-byte feature descriptor; not OEM radio firmware"
+    }
+  ]
+}

@@ -130,6 +130,10 @@ cp /vendor/radio/qcril_database/qcril.db /data/vendor/radio/qcril_prebuilt.db ||
 chown radio:radio /data/vendor/radio/qcril_prebuilt.db
 chmod 0660 /data/vendor/radio/qcril_prebuilt.db
 ensure_dir /data/vendor/netmgr
+# Restored stock data can carry vendor_netmgr_recovery_data_file, which this
+# policy maps to unlabeled. Relabel before chown or descent into recovery;
+# the final labeling phase is too late to repair that enforcing denial.
+restorecon -RF /data/vendor/netmgr || fail
 chown radio:radio /data/vendor/netmgr
 chmod 0770 /data/vendor/netmgr
 ensure_dir /data/vendor/netmgr/recovery

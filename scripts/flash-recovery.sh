@@ -83,7 +83,7 @@ if [ -n "$ROLLBACK" ]; then
   ok "rollback image: $(basename "$ROLLBACK")"
 fi
 S=$(a9_adb_state)
-case "$S" in device|recovery) ok "phone reachable (adb $S)" ;; *) fail "phone must be in Android or TWRP (adb state '${S:-none}')" ;; esac
+case "$S" in device|recovery) ok "phone reachable (adb $S)" ;; *) if a9_wait_fastboot no 3; then ok "phone reachable (bootloader fastboot)"; else fail "phone must be in Android, TWRP or bootloader fastboot (adb state '${S:-none}')"; fi ;; esac
 
 [ "$WRITE" = 1 ] || { echo "Check only. Re-run with --write to flash recovery_a and recovery_b."; exit 0; }
 

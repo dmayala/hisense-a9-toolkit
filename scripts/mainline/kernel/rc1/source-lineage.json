@@ -1,0 +1,460 @@
+{
+  "upstream": "v7.2.10",
+  "upstream_commit": "7b20d05fd38de8e0be168956f6fd241d750c7d69",
+  "tracked_baseline_commit": "ab3d710164c746028ff2045e01e2e7b9d610f5ab",
+  "patch_order": [
+    "0001-v7.2.10-tracked-baseline.patch",
+    "native-overlay (ordered sparse compiled-source lineage; final copies)"
+  ],
+  "native_sources": {
+    "block/blk-crypto-fallback.c": {
+      "stage": 0,
+      "sha256": "3fc329f61d603cdcd85b187107bb3ae94bd52b7d8a8579a0e4367ab623d10c07"
+    },
+    "fs/crypto/keyring.c": {
+      "stage": 2,
+      "sha256": "6fba175845ee4647155456df653f7b3495d9df35877b3eb545ea6187b2d3fed6"
+    },
+    "fs/crypto/inline_crypt.c": {
+      "stage": 2,
+      "sha256": "90481fabc4617003d8aad1fa7220eb49f7b388446069ff9a6bfaf59d285d23c1"
+    },
+    "fs/f2fs/data.c": {
+      "stage": 0,
+      "sha256": "f2e13493aad2597ca2cb923654ce582165f938c48c27c66402924c8268549be6"
+    },
+    "init/a9_boot_deadline.c": {
+      "stage": 2,
+      "sha256": "5f9400fbb51c1958575f2c72d0ecd524855d206c5f8e8e5bbd1e8cef4515674a"
+    },
+    "sound/soc/codecs/wcd937x.c": {
+      "stage": 0,
+      "sha256": "db5553e12bd5dce994a602a9eb7689342398c5e09dadf1982b03e406bfdd0bb5"
+    },
+    "sound/soc/qcom/sdw.c": {
+      "stage": 0,
+      "sha256": "0696af339428a8a3e16bf53863b35e66ce9150eb25fe2b4a102823bc3dba8d8e"
+    },
+    "sound/soc/qcom/qdsp6/q6asm-dai.c": {
+      "stage": 0,
+      "sha256": "9cf3560f1c4b42d94b6745ba87134d173ec81e9098035281b7065445d859a214"
+    },
+    "sound/soc/qcom/qdsp6/q6afe.c": {
+      "stage": 0,
+      "sha256": "298fd48f207b58d069bff3712b0bdc041abf02671fc9170fefbb72c43e335edd"
+    },
+    "sound/soc/qcom/qdsp6/q6asm.c": {
+      "stage": 0,
+      "sha256": "84c416858c8377dcfe017b6c9c7d7b7c426c1d45885dc6f955b031fea975c721"
+    },
+    "drivers/Makefile": {
+      "stage": 0,
+      "sha256": "afa628bf0ce883506012ababd3222d51ab56898642d9f5aae626eb714eb04bee"
+    },
+    "drivers/pinctrl/qcom/pinctrl-lpass-lpi.c": {
+      "stage": 0,
+      "sha256": "0b10b6f60725e0c8134e59182e8d79977e0872dbfff6d8987472424157dd4987"
+    },
+    "drivers/ufs/host/ufs-qcom.c": {
+      "stage": 0,
+      "sha256": "8ba3a1ff693520b7789a0e7ae8e7b674fe55417fa67352dfbd4ebf23e4966462"
+    },
+    "drivers/firmware/qcom/qcom_scm.c": {
+      "stage": 2,
+      "sha256": "9b4e2fc7f272e959abf034cf944305295491e4133416189e0e360a0339daa249"
+    },
+    "drivers/firmware/qcom/qcom_scm-ice-legacy.h": {
+      "stage": 2,
+      "sha256": "e54c08257cdb2bc6c1e37cd685de714b0bec82d5b54c3675f97e94d33dbb5bf8"
+    },
+    "drivers/power/reset/qcom-pon.c": {
+      "stage": 0,
+      "sha256": "b4ec4851883fdf589f6286e1c94dd73e83dc8dd101f697fdd2f7fce182da84f9"
+    },
+    "drivers/misc/fastrpc.c": {
+      "stage": 0,
+      "sha256": "dafab838d60439d1c2807620359be412588bfabc7c340c1c1874783f02045e24"
+    },
+    "drivers/soundwire/qcom.c": {
+      "stage": 0,
+      "sha256": "8f00eb0ef87413b0486e02a93ec4760af9e9163931d692b77af0fa72c8f1b94c"
+    },
+    "drivers/watchdog/qcom-wdt.c": {
+      "stage": 0,
+      "sha256": "288606f4f3f00995d504910a28aea661b805ff5865cd98ccc7a1dd8ace2f36d0"
+    },
+    "drivers/gpu/drm/a9_eink/a9_eink_engine.h": {
+      "stage": 0,
+      "sha256": "35e7f196ec86c7888469708a616bd53d2047b4f905999a21b3fc6f317c469bc0"
+    },
+    "drivers/gpu/drm/a9_eink/a9_eink_drv.c": {
+      "stage": 0,
+      "sha256": "ab88e2e2c520d17a50752ded81416884967a703bcf28de12170fb9c49afec774"
+    },
+    "drivers/gpu/drm/a9_eink/a9_eink_damage.c": {
+      "stage": 0,
+      "sha256": "58491a435199357100fa86c0c909f79efc87c4b1d477e97bc74edf00262c2b1e"
+    },
+    "drivers/gpu/drm/a9_eink/a9_eink.h": {
+      "stage": 0,
+      "sha256": "c9a438229fe651a0592d4fd132d881648aea214db804b3f4d623ca546fe172fd"
+    },
+    "drivers/gpu/drm/a9_eink/a9_eink_transport.c": {
+      "stage": 0,
+      "sha256": "e8d25810b56e2402009925de9c849a9f38dd617a69a169e645ca7dfdecef2d9f"
+    },
+    "drivers/gpu/drm/a9_eink/a9_eink_kms_test.c": {
+      "stage": 0,
+      "sha256": "31677b50d75c31de522f3845e6c8216c4eec6537bc0eae6089948a93b24f60d0"
+    },
+    "drivers/gpu/drm/a9_eink/a9_eink_engine.c": {
+      "stage": 0,
+      "sha256": "3ab4ca63ceedc87a099d850c690ab6d13c7ed2cb2f65f5098472f6963b0275eb"
+    },
+    "drivers/md/Makefile": {
+      "stage": 0,
+      "sha256": "4432f2a44a04a0581c1ed3eccef4ed38edfa2937487795828b8c3ff4a8ff7abd"
+    },
+    "drivers/md/dm-default-key.c": {
+      "stage": 0,
+      "sha256": "8c0a53a674cd6393872bf97575507a6a88c073182974149831c579bbb972f794"
+    },
+    "drivers/md/Kconfig": {
+      "stage": 0,
+      "sha256": "22e82ceddb62de3d2672a4fcd4204d065c7baadef0f957993983236895ec79ee"
+    },
+    "drivers/usb/gadget/udc/core.c": {
+      "stage": 0,
+      "sha256": "4cf105e8f6c0afddef51727db1f489ac6bf580f6ce5f83256547155c3c41f801"
+    },
+    "drivers/a9-fix11/a9-usb-compat.c": {
+      "stage": 0,
+      "sha256": "8615eceb72610fbe7d47ea3db5928d2a4d954563c8f276973e5abea210e2197f"
+    },
+    "drivers/a9-fix11/a9-frontlight-core.h": {
+      "stage": 0,
+      "sha256": "df9dcee6e234118d20960cc6530b6d1ccc8c1b7580d23c99f5178691488cd418"
+    },
+    "drivers/a9-fix11/lpass.h": {
+      "stage": 0,
+      "sha256": "37f6bbb4d8d79b269aa4783b71832c235177cd0581d246f51efddd8b249f07f8"
+    },
+    "drivers/a9-fix11/sine.h": {
+      "stage": 0,
+      "sha256": "74d26a3486a2c374a0c951daab695078176e616475d55a9dd3566ada2ab26090"
+    },
+    "drivers/a9-fix11/usb_offload_utils.h": {
+      "stage": 0,
+      "sha256": "72edf41ce36dac44c5282cf938ceabab768af9eb9411d296991ef70ab61cf1e6"
+    },
+    "drivers/a9-fix11/profile.h": {
+      "stage": 0,
+      "sha256": "0c73730a2b0d093c15fb0b829e8a383bad991e51ac7a88887894c325ebc165a4"
+    },
+    "drivers/a9-fix11/a9-audio-card.c": {
+      "stage": 0,
+      "sha256": "188b5947a12b85629c80340a44c11ea48e7989070344bd6325006487771c8ecd"
+    },
+    "drivers/a9-fix11/leds-a9-frontlight.c": {
+      "stage": 0,
+      "sha256": "f6555aabb51004112707a8b72697af970150021f0646d0f867d5c17e2bce2f12"
+    },
+    "drivers/a9-fix11/pmi632-policy.h": {
+      "stage": 0,
+      "sha256": "c5fcfe17bc8259a5ecbaf71d1e3524c6eb46b85ae295cfcae7e27bee0311d0e7"
+    },
+    "drivers/a9-fix11/common.h": {
+      "stage": 0,
+      "sha256": "4e6e95da0dc22ac8afcdd7c9be18364e2c736452d651776c9ad7d03074f25a59"
+    },
+    "drivers/a9-fix11/a9-clock-hold.h": {
+      "stage": 0,
+      "sha256": "2daee1cdf06ced57719267b3e8a6ec0b7faa3614ab4afbd6390d0c1a4c3e4ef0"
+    },
+    "drivers/a9-fix11/sdw.h": {
+      "stage": 0,
+      "sha256": "1209c2842497836e2cff20f171c62608428a151edc9bb3f398797fcb59820d72"
+    },
+    "drivers/a9-fix11/policy.h": {
+      "stage": 0,
+      "sha256": "ac91ce2c3aee7d5db6864513fde98da9120eef46d29009935e218d81075831a8"
+    },
+    "drivers/a9-fix11/Makefile": {
+      "stage": 0,
+      "sha256": "11496290b6c5bb2f5bd18239665a0cc5cf29e38e8c178989f2521902ce47f610"
+    },
+    "drivers/a9-fix11/a9-aw87519.c": {
+      "stage": 0,
+      "sha256": "370c756cd009b08d7bfecf655af3b2a3893f2cf4ef571e3af6dc620162b86194"
+    },
+    "drivers/a9-fix11/a9-speaker.h": {
+      "stage": 0,
+      "sha256": "c20570c8fe0291a82cfbf803426b036e28f9e637ddfe7f8e1d9d80630843c1e0"
+    },
+    "drivers/a9-fix11/pmi632-battery.c": {
+      "stage": 0,
+      "sha256": "4f28cd1fd64f75243ce69e7a29615c3dcbaa6b21d4c547ca7bfad520cf720236"
+    },
+    "drivers/a9-fix11/a9-frontlight-core.c": {
+      "stage": 0,
+      "sha256": "7dad9a1e35f3be9f30bf22f8fe113fa59c909a8782216a99aead7a21f693e6ea"
+    },
+    "drivers/a9-fix11/es9218-a9.c": {
+      "stage": 0,
+      "sha256": "b75c268798a7b4beba0b18ff666bdb8a3302e39ae54e27b03f381a6a5df60af8"
+    },
+    "drivers/a9-fix11/a9-es9218-card.c": {
+      "stage": 0,
+      "sha256": "9d37672abd092e5963ffd5985e2e08f16299b0c91dbeac4eabd83e7f9e5a33e9"
+    },
+    "drivers/a9-fix11/lpass-lpaif-reg.h": {
+      "stage": 0,
+      "sha256": "00593f238b8057c27fd6bcc3094a9251083ee9b0e1a6737558f3cece994eaab8"
+    },
+    "drivers/a9-fix11/a9-aw86xx.c": {
+      "stage": 0,
+      "sha256": "772de1b1da7c658332b552d52b23841aec01ab036b36ae8ee8fb7cdc3c8269db"
+    },
+    "drivers/a9-fix11/input-policy.h": {
+      "stage": 0,
+      "sha256": "568d3203c1a9be661027c23baa7c644c2e916df356b1d4d169e214d0e7f6c1e4"
+    },
+    "drivers/a9-fix11/lpass-hdmi.h": {
+      "stage": 0,
+      "sha256": "641eb2b47e12e3cc202bf68f22c9bf1aec28a49bc68eff83d50e7d7073eb79c4"
+    },
+    "drivers/a9-fix11/es9218-a9-seq.h": {
+      "stage": 0,
+      "sha256": "ab1931ee59ccb41bcc243d1587d0dc3e9a5ceeff98b5557008ee0fbba0ead35f"
+    },
+    "drivers/a9-fix11/status.h": {
+      "stage": 0,
+      "sha256": "0647d5ebf8ea7f765ec2c82637db95789d20d69a9c39862b4b777ce3506f0135"
+    },
+    "drivers/a9-fix11/qdsp6/q6core.h": {
+      "stage": 0,
+      "sha256": "c894805c88754627997aa7c2ab81a55b19cf72338bbd3d21f6f2a8d2f306f4b7"
+    },
+    "drivers/a9-fix11/qdsp6/q6adm.h": {
+      "stage": 0,
+      "sha256": "772259a6a47d0ee2b038208d93f9ba78632f1fc8a7d22a01434ae22752634950"
+    },
+    "drivers/a9-fix11/qdsp6/q6asm.h": {
+      "stage": 0,
+      "sha256": "135e4760709df281353586348827ca6671573f9e4347fa7dc08d1f8a1b9d5b3a"
+    },
+    "drivers/a9-fix11/qdsp6/q6apm.h": {
+      "stage": 0,
+      "sha256": "28185888ceba34671c5c12283efabfdd87b86a8f5148d70ce1e1a5214ddadde6"
+    },
+    "drivers/a9-fix11/qdsp6/audioreach.h": {
+      "stage": 0,
+      "sha256": "0295de7d8afae2adb7186c00133e201857f5806fe89a432777be6366f1f69e2f"
+    },
+    "drivers/a9-fix11/qdsp6/q6dsp-errno.h": {
+      "stage": 0,
+      "sha256": "5b29067b646bd22e242a1e709c06a1976129526132a84123b3bf07a526f0c86d"
+    },
+    "drivers/a9-fix11/qdsp6/q6routing.h": {
+      "stage": 0,
+      "sha256": "7e5c286abf4361d2730b465c9e1d1a9305bf0a525808ec4402d900d271f1644d"
+    },
+    "drivers/a9-fix11/qdsp6/q6afe.h": {
+      "stage": 0,
+      "sha256": "95bc52e654a65cc2d4d078427e6acdfd2e49eaa994ce1630c874d2d19a23b219"
+    },
+    "drivers/a9-fix11/qdsp6/q6dsp-lpass-clocks.h": {
+      "stage": 0,
+      "sha256": "6336dffac3bd604ce03532e68fff4ca647470eb4ccf349e71f316a0c9f7dbb1b"
+    },
+    "drivers/a9-fix11/qdsp6/q6dsp-common.h": {
+      "stage": 0,
+      "sha256": "8936918ddb66a11bfa16c5ded079b5c4319581535fda34a7753063fe40290b38"
+    },
+    "drivers/a9-fix11/qdsp6/q6dsp-lpass-ports.h": {
+      "stage": 0,
+      "sha256": "76c38db3c93be90a1b391fbde9ebe1bbc7ec408d06df4eaa2a318a1fee673a59"
+    },
+    "drivers/a9-fix11/qdsp6/q6prm.h": {
+      "stage": 0,
+      "sha256": "2b60ed09aa08f729f1e1bb0d36da04f2a5a97fa87ec47a7b5cf02e98377ef86a"
+    },
+    "drivers/soc/qcom/ice.c": {
+      "stage": 2,
+      "sha256": "573b9c07069d5e635b8d0281506a7cec124d90c7c67da59dbc3cd53e2a99687d"
+    },
+    "drivers/media/i2c/hi556-stock.h": {
+      "stage": 0,
+      "sha256": "36b59f3140f702c10c463c68e1e2920f7829936df2d4632f23aeb0b9fd8f2f09"
+    },
+    "drivers/media/i2c/hi556-a9.c": {
+      "stage": 0,
+      "sha256": "018fabae3ec39d6a3297ce4b448dc7be45db68abdb2d7fcd0d92ef7cd79f413b"
+    },
+    "drivers/media/i2c/Kconfig": {
+      "stage": 0,
+      "sha256": "ee27b6e8c98376e7a8711876b0384c7f448fdf59d1b2193faaf4e2362652d76d"
+    },
+    "drivers/media/i2c/Makefile": {
+      "stage": 0,
+      "sha256": "b9302154ffa59fbcb63df7053c91ca4b47a44fc5c4782fbf546db99ab81f77ee"
+    },
+    "drivers/media/i2c/s5k3l6-a9.c": {
+      "stage": 0,
+      "sha256": "dff395a84b915ca55f649c293b85ae49225063623bee8040f8f32bc65543a897"
+    },
+    "drivers/media/i2c/s5k3l6-stock.h": {
+      "stage": 0,
+      "sha256": "fb0e2b945c304e50c89c37e64948f99f3be9afe9b7c017fcac92502b497810f9"
+    },
+    "drivers/media/platform/qcom/camss/qcom-camss.mod.c": {
+      "stage": 0,
+      "sha256": "4e143906fdb7690efd3f64e05727ab8113a5ab58dc778185e34287410d44a5e2"
+    },
+    "drivers/media/platform/qcom/camss/camss.c": {
+      "stage": 0,
+      "sha256": "258c4a14678d1695fbfc56e4a391d2dd145ce4f3d3d9f57634ea973a64c729f7"
+    },
+    "include/linux/fscrypt.h": {
+      "stage": 4,
+      "sha256": "f644064534f5e997fdec2d0318959c3fc6f08daffa1636ba9ca3ea2d1931b2f2"
+    },
+    "include/linux/blk_types.h": {
+      "stage": 4,
+      "sha256": "7fb8dab8fe9943e5fa3fcb44b77b08a007743e91c284ca84b94a7daf1c5babb1"
+    },
+    "include/linux/a9_boot_deadline.h": {
+      "stage": 4,
+      "sha256": "c5e2ac49309b8b911aeba9c4bae3c5d69e9c9b491e6a638cc46dc47cc188d59d"
+    },
+    "include/linux/blk-crypto.h": {
+      "stage": 4,
+      "sha256": "8d2ec4cbe645de0a9ac46793c080147c45f57ccd05bcac9eeb4608f48f5468e7"
+    },
+    "include/linux/firmware/qcom/qcom_scm.h": {
+      "stage": 2,
+      "sha256": "367aeea7728d3c650f1bea718d5f4b5d133eee6cd807d8d4c66ac4dc3aba2082"
+    },
+    "include/soc/qcom/ice.h": {
+      "stage": 2,
+      "sha256": "29cff690ef7b15c4505774f665a9ed93871a49f02c6e3b7f2c1bec93733de21c"
+    },
+    "kernel/cgroup/cgroup-v1.c": {
+      "stage": 2,
+      "sha256": "8020a9cab40498a480192c935502b14e35ed60a14be0adec541e9420e772b82c"
+    },
+    "include/linux/arm-smmu-qcom-nonpixel.h": {
+      "stage": 4,
+      "sha256": "7bd9c7bd90c96a4fedeee13fba85e3ec595654d8f8855803b5d7ad9cb21a1b15"
+    },
+    "include/linux/regulator/fp9929a.h": {
+      "stage": 4,
+      "sha256": "8598a86b19e6165d7bd69459de90ef0d175b8703efb5ed14468aa37056dc2066"
+    },
+    "drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c": {
+      "stage": 2,
+      "sha256": "1c319ea759aa462b3fc312791684523e8eaa592e1d206192c7ee6d333a839886"
+    },
+    "drivers/iommu/arm/arm-smmu/arm-smmu.c": {
+      "stage": 2,
+      "sha256": "43541e4b4126b914956de0c3e1d787466c4aa43a76146d677d33ed8f6163e31e"
+    },
+    "drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h": {
+      "stage": 2,
+      "sha256": "a8ea4e7e812e7150cb6ea5e4506927578594be485eec441084f4b416c1ee9fa5"
+    },
+    "drivers/ufs/core/a9-ufs-query.h": {
+      "stage": 2,
+      "sha256": "691ece4dde211830b8d0b1f6cdc1c886bc0f2710ac4ad34562fa3e0df8bc37bf"
+    },
+    "drivers/ufs/core/a9-rpmb-read-policy.h": {
+      "stage": 2,
+      "sha256": "037a7845cfa79fcfce00995531e1993d2e548e3edb048413d965fa8d29d7c45b"
+    },
+    "drivers/ufs/core/a9-ufs-rpmb-readonly.h": {
+      "stage": 2,
+      "sha256": "4eb1727177aaf1af6fc65caee5ee0fde14d4ec69cfa32cae51f7eade2926b68d"
+    },
+    "drivers/ufs/core/ufshcd.c": {
+      "stage": 2,
+      "sha256": "b450aadd1eb2d45ae68045d0f1855906d4a184b05e1ba7fa13f261cdfacacb13"
+    },
+    "drivers/ufs/core/Kconfig": {
+      "stage": 2,
+      "sha256": "59a2e3d8b59e100e043cc7c5e1463a872e221a3fe1194ccc907afd566ad0258b"
+    },
+    "drivers/ufs/core/a9-ufs-query-abi.h": {
+      "stage": 2,
+      "sha256": "d4e890c966babfd174fe7a27f15063e904280a4c44f64089ddfc393b420757fd"
+    },
+    "drivers/regulator/fp9929a.c": {
+      "stage": 4,
+      "sha256": "4e7c4a40c45223dae95808d44d8282012fc7be10a690790615eb8180399b01a1"
+    },
+    "drivers/firmware/qcom/ion-uapi.h": {
+      "stage": 2,
+      "sha256": "36dc5068b0c0352def3b8224dca9bc5c58505618c70e243e01d8740cb511d63e"
+    },
+    "drivers/firmware/qcom/qcom_scm.h": {
+      "stage": 2,
+      "sha256": "1c952e7a1fbfbcdd955cd0281d85d03121830be1d06aa6036a4fe3f6f00021bb"
+    },
+    "drivers/firmware/qcom/qseecom-uapi.h": {
+      "stage": 2,
+      "sha256": "203c76d43129154049e207bd5a81d0871460a7b67ec1e64a3b31fc44ffc27f91"
+    },
+    "drivers/firmware/qcom/qcom_scm-smc.c": {
+      "stage": 2,
+      "sha256": "55ec8fea6849389d666715ab332a296bd8a44d7d7056c42790af5002ff5c86b2"
+    },
+    "drivers/firmware/qcom/a9-qseecom.c": {
+      "stage": 2,
+      "sha256": "85ce66a3681a3f1a74cb938e23dd958800e76b1acbc29dabc9a7f8a1a1adb9ef"
+    },
+    "drivers/firmware/qcom/a9-qsee-log-ring.h": {
+      "stage": 2,
+      "sha256": "290a323d12e0abe20591fa243ae084ed07dd72b325b3316fcd76226becc13185"
+    },
+    "drivers/firmware/qcom/a9-rpmb-command.h": {
+      "stage": 2,
+      "sha256": "3670658a70f6e05b65c080971a3710ffcfaea7ab66029051e07a6709135d108f"
+    },
+    "drivers/firmware/qcom/a9-rpmb-observe.h": {
+      "stage": 2,
+      "sha256": "fcb83ef7696c615b8f1d570d08e05b72f418f68e5bdb25692e8cac8f4800c329"
+    },
+    "drivers/firmware/qcom/a9-rpmb-gk-policy.h": {
+      "stage": 2,
+      "sha256": "8be010da049f52710dc2e4ed346d043081aaad5b861dd58ceb79c4ca3e7a7759"
+    },
+    "drivers/firmware/qcom/a9-qsee-log.h": {
+      "stage": 2,
+      "sha256": "21353eb5c06c604086f64fd9b12a56f359b64b0401d05affa8c2ee84df473da4"
+    },
+    "drivers/firmware/qcom/a9-rpmb-bootstrap.h": {
+      "stage": 2,
+      "sha256": "da3c6fa32cb85aa61ea1142c80ffffe3797f8ba5ca0f8338c0653954405fba27"
+    },
+    "drivers/firmware/qcom/a9-rpmb-kmtb-policy.h": {
+      "stage": 2,
+      "sha256": "b89834bafe917b504f93c8615e3de5a20a283e4ca14b37713a65c5304ec81244"
+    },
+    "drivers/firmware/qcom/a9-qseecom-bounds.h": {
+      "stage": 2,
+      "sha256": "375ed8bba4195db81d86cf29ce8b15d75a95e0a82b9120bd99d556a3794543ec"
+    },
+    "fs/crypto/a9-evidence.h": {
+      "stage": 2,
+      "sha256": "82b9016febf35b79587504e7f5ca544c4ef3aef96d2b0207c9567c418eab96f0"
+    },
+    "drivers/i2c/busses/i2c-qcom-geni.c": {
+      "stage": 5,
+      "sha256": "edb0701439ca9881e2c4b9cc97ed953d5cfe6c8ede0c712fce0ba26e48694303"
+    }
+  },
+  "r93_Image_gz_sha256": "c68cebc480916c8869ebd921d24688bd97ed6169db7a239c5a08d7323526010e",
+  "r93_config_sha256": "50152efcf5a17f232a6340f615689a44a37d5133252d3defc53e4db58503a7f7",
+  "status": "source-recovery-candidate; retained-object complete rebuild unverified",
+  "unavailable_baseline_symlink_count": 94825,
+  "limits": "Retained baseline symlinks point to removed compilation roots. Generic baseline reference supplies unmodified source, but full original-member equivalence is not established."
+}

@@ -1,0 +1,3 @@
+scripts/mainline/qseecom/diagnostics/backend-fs.c
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Passive stock librpmb backend selection observation. No probes or retries. */

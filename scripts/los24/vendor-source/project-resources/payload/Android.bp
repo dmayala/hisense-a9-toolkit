@@ -1,0 +1,51 @@
+// SPDX-License-Identifier: Apache-2.0
+// Stage as device/hisense/hlte556n/rc1m-batch2/project-resources under the coordinator's build lock.
+package {
+    default_applicable_licenses: ["a9_batch2_resources_license"],
+}
+license {
+    name: "a9_batch2_resources_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["licenses/LICENSE-APACHE-2.0", "NOTICE"],
+}
+
+// Explicit compile_dex is required: a host/class JAR cannot run via app_process.
+// Default output is the DEX jar; the {.jar} tag would select JVM classes instead.
+java_library {
+    name: "a9_batch2_prefs_code",
+    srcs: ["aod/Preferences.java"],
+    sdk_version: "36",
+    min_sdk_version: "30",
+    java_version: "1.8",
+    compile_dex: true,
+    installable: false,
+    optimize: { enabled: false },
+    dex_preopt: { enabled: false },
+}
+prebuilt_etc {
+    name: "a9_batch2_prefs",
+    vendor: true,
+    src: ":a9_batch2_prefs_code",
+    filename: "prefs.jar",
+    sub_dir: "a9-aod",
+}
+
+runtime_resource_overlay {
+    name: "A9Jack",
+    manifest: "jack/AndroidManifest.xml",
+    resource_dirs: ["jack/res"],
+    sdk_version: "36",
+    min_sdk_version: "30",
+    certificate: "testkey",
+    vendor: true,
+}
+runtime_resource_overlay {
+    name: "A9Wifi",
+    manifest: "wifi/AndroidManifest.xml",
+    resource_dirs: ["wifi/res"],
+    sdk_version: "36",
+    min_sdk_version: "30",
+    certificate: "testkey",
+    vendor: true,
+}

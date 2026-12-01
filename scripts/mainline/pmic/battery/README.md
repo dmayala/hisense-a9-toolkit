@@ -139,12 +139,60 @@ and Type-C/QC/PD negotiation remain inherited; the BC1.2 input policy is not a
 full SMB5 port.
 USB `usb_type` reports SDP/CDP/DCP; the generic supply type remains `USB`.
 
-The fallback does **not** count through suspend or missing samples longer than
-5 seconds. It reports CAPACITY/CHARGE_COUNTER unavailable after that gap until
-a new full anchor (or a reload/reboot with a new seed). Charging stops in
-suspend and resumes polling on wake. This is an explicit B3/B6 integration gap,
-not stock suspend-charging parity. No daily-use qualification is claimed.
+R125 keeps attached charging enabled through suspend with the selected
+ICL/FCC/FV. A final sample runs every safety policy before sleep; a fresh sample
+and R121 input decision run synchronously on resume. Hardware hard temperature
+comparators, termination, watchdog bite and the 768-minute timer remain active.
+The soft JEITA bands, die/connector/qualified-OV checks, watchdog pet and software
+recharge still need CPU work. R127 uses the physical temperature/source/fault
+wake IRQs, as stock software JEITA does, plus an attached-only **five-second
+RTC fallback**. The old one-second deadline prevented alarmtimer suspend. With
+up to two seconds of PM work after arming, five seconds leaves three seconds
+at the actual alarmtimer callback, one second beyond its two-second cutoff.
+Slower PM work can still safely refuse suspend; no kernel cutoff is changed.
 
-Optional standby drain now has a separate hardware-batch measurement and USER
-input pause; see [stock evidence and limits](drain-stock.md). It is off by
-default and does not change the ordinary sampled counter across suspend.
+The retained `0x1653` value `0x83` programs a 16-second bark and eight-second
+bite stage, with charge disable on bite. R127 enables the bark interrupt in
+`0x1651` as well as plugin timing; AFP remains disabled. Healthy policy refresh
+pets at `0x1643` before sleep, on every resume and during awake policy. The
+five-second fallback is below even the eight-second bite stage, and well below
+the 16-second bark; it does not depend on bark as the normal wake clock. Stock
+soft-band transitions still require software FCC/FV votes, so physical bat-temp
+wakes are essential, with this RTC as backup. Hardware limits and hard JEITA
+remain enforced; no thermal threshold is relaxed. Missing/late IRQ delivery or
+slow resume must be measured on hardware before overnight qualification; a
+stalled CPU still reaches hardware charge disable. Unplugged sleep adds no
+periodic wake. This is not a stock RTC-cadence or power-efficiency claim.
+
+`test-alarmtimer.py --kernel-source <selected alarmtimer.c>` executes the real
+kernel suspend callback with the production interval, including PM delays and
+the original one-second failure control. It does not mock a successful suspend.
+
+R125 also requires the 13 named charger wake IRQs in `a9-pmi632.dtsi`. Existing
+DT derivatives need `wake-irqs.py` applied to their private charger node; the
+legacy `build-images.py` recipe does this. Rebuild vendor's battery module **and
+repack boot's DT** together; no kernel Image change is required. Missing wake
+IRQs refuse probe with charging stopped. Without a wake-capable RTC, attached
+system suspend is refused and awake policy continues. Physical cable edges
+invalidate the old host vote. Resume retains lower USB votes and caps a retained
+900 mA SDP vote at 500 mA until DWC3 votes again.
+
+When charging asleep, the existing volatile QG FIFO/accumulator reader measures
+the sleep interval if no diagnostic collector owns QG. A covered signed batch
+updates SOC and CHARGE_COUNTER; the first fresh ADC sample starts a new awake
+integration interval. Coverage gaps, invalid/configuration-changed/overflowed
+batches and older uncertainty retain cached SOC and make CHARGE_COUNTER unknown
+until the measured full anchor. Master-hold transactions have the existing QG
+sample-interval tolerance; this is not the complete stock gauge model. No new
+OCV reseed, SDAM/calibration or sampling-configuration writes are introduced.
+Unplugged sleep retains the previous cached-SOC/unknown-counter behavior.
+Independent diagnostic collection retains exclusive QG ownership. No daily-use
+hardware qualification is claimed.
+
+Optional standby drain has a separate hardware-batch measurement. Root can arm
+`battery/drain_measure` before physical unplug; it keeps counting actual QG
+samples across suspend independently of USB input suspension. The unplugged
+logger consumes this relative counter and its coverage fields. The legacy
+Android counter retains its honest gap semantics. See [unplugged QG fix and
+integ32 delivery](unplugged-qg.md) and [stock evidence](drain-stock.md).
+The existing attached-USB USER pause remains available for diagnostics.

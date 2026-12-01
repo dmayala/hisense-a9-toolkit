@@ -1,0 +1,132 @@
+{
+  "vendor/lib64/a9-audio/android.hardware.audio.common-V5-ndk.so": {
+    "reason": "Keep new private normal vendor dependency libraries reachable without environment inheritance.",
+    "runpath": "/vendor/lib64/a9-audio"
+  },
+  "vendor/lib64/a9-audio/android.hardware.audio.core.sounddose-V4-ndk.so": {
+    "reason": "Keep new private normal vendor dependency libraries reachable without environment inheritance.",
+    "runpath": "/vendor/lib64/a9-audio"
+  },
+  "vendor/lib64/a9-audio/android.hardware.audio.effect-V4-ndk.so": {
+    "reason": "Keep new private normal vendor dependency libraries reachable without environment inheritance.",
+    "runpath": "/vendor/lib64/a9-audio"
+  },
+  "vendor/lib64/a9-audio/android.hardware.bluetooth.audio-V6-ndk.so": {
+    "reason": "Keep new private normal vendor dependency libraries reachable without environment inheritance.",
+    "runpath": "/vendor/lib64/a9-audio"
+  },
+  "vendor/lib64/a9-audio/android.media.audio.common.types-V5-ndk.so": {
+    "reason": "Keep new private normal vendor dependency libraries reachable without environment inheritance.",
+    "runpath": "/vendor/lib64/a9-audio"
+  },
+  "vendor/lib64/a9-audio/android.media.audio.eraser.types-V2-ndk.so": {
+    "reason": "Keep new private normal vendor dependency libraries reachable without environment inheritance.",
+    "runpath": "/vendor/lib64/a9-audio"
+  },
+  "vendor/lib64/a9-boot/android.hardware.boot@1.0.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "7b654b1cbc0f88c996c099534f9a2fbf2ed6bd24cdcfe76086695c4cd8a1da96",
+    "runpath": "$ORIGIN"
+  },
+  "vendor/lib64/a9-boot/android.hardware.boot@1.1.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "f8ae13c870ccfdbc852f9466f4a8f177853dbc126587589dc1dcf420f4b64fc9",
+    "runpath": "$ORIGIN"
+  },
+  "vendor/lib64/a9-boot/libbase.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "d3bc4e25c71545f2636e18e768333fe89c0a46facb7ad85124824104c165663b",
+    "runpath": "$ORIGIN"
+  },
+  "vendor/lib64/a9-boot/libcutils.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "e20106c22822ebaa68a6db47d3643ad683787cdd9f544b60e3c76d8a3edc8ace",
+    "runpath": "$ORIGIN"
+  },
+  "vendor/lib64/a9-camera/android.hardware.graphics.allocator@3.0.so": {
+    "reason": "Keep new private normal vendor dependency libraries reachable without environment inheritance.",
+    "runpath": "/vendor/lib64/a9-camera"
+  },
+  "vendor/lib64/a9-camera/android.hardware.graphics.allocator@4.0.so": {
+    "reason": "Keep new private normal vendor dependency libraries reachable without environment inheritance.",
+    "runpath": "/vendor/lib64/a9-camera"
+  },
+  "vendor/lib64/a9-camera/android.hardware.graphics.mapper@2.1.so": {
+    "reason": "Keep new private normal vendor dependency libraries reachable without environment inheritance.",
+    "runpath": "/vendor/lib64/a9-camera"
+  },
+  "vendor/lib64/a9-camera/libui.so": {
+    "reason": "Keep new private normal vendor dependency libraries reachable without environment inheritance.",
+    "runpath": "/vendor/lib64/a9-camera"
+  },
+  "vendor/lib64/a9-widevine-r/android.hardware.drm@1.0.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "5a1f3eda640d8fa87b63d7a8831a385a6f9912d03df5f5158419353f393261ba",
+    "runpath": "/vendor/lib64/a9-widevine-r"
+  },
+  "vendor/lib64/a9-widevine-r/android.hardware.drm@1.1.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "7563359b606a3fe065c59ff3b76fcf2865d938ccbd7260fed64f43dad912ea3d",
+    "runpath": "/vendor/lib64/a9-widevine-r"
+  },
+  "vendor/lib64/a9-widevine-r/android.hardware.drm@1.2.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "408f3c065215772e505f49d9c11e1c0019566494a703caff38b43b53d152503b",
+    "runpath": "/vendor/lib64/a9-widevine-r"
+  },
+  "vendor/lib64/a9-widevine-r/android.hardware.drm@1.3.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "012d1d0a4e40e40b2410b14566c139e2576350a8b003d4edd9254a9da7204e47",
+    "runpath": "/vendor/lib64/a9-widevine-r"
+  },
+  "vendor/lib64/a9-widevine-r/android.hidl.memory.token@1.0.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "4a827cb4d84bbf3760e4706806d677b95fa22623b19160bd1e7bc1b4abf2c176",
+    "runpath": "/vendor/lib64/a9-widevine-r"
+  },
+  "vendor/lib64/a9-widevine-r/android.hidl.memory@1.0.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "8f95cdac411ca4c8949db055aa8cf1d94aa24f9c96ae2c17a35bc82af06cc2a9",
+    "runpath": "/vendor/lib64/a9-widevine-r"
+  },
+  "vendor/lib64/a9-widevine-r/libbase.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "ebdb4489dc8145d605b7ee562c25176315dcd61d24c9da5a626b13fbd747fa2d",
+    "runpath": "/vendor/lib64/a9-widevine-r"
+  },
+  "vendor/lib64/a9-widevine-r/libbinder.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "0586a62d4a18021981f4f268b4f9f120850a4a05cb219eeae604f2bc0f372619",
+    "runpath": "/vendor/lib64/a9-widevine-r"
+  },
+  "vendor/lib64/a9-widevine-r/libc++.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "8ff0734e83b71c1b8cc665c0d1b58d33bee41c43b5de14a2beb54b863f441c11",
+    "runpath": "/vendor/lib64/a9-widevine-r"
+  },
+  "vendor/lib64/a9-widevine-r/libcutils.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "2a3f9f4a2dd083de7b1c9de2ecc7d2af9245940d67164756a55b61c3f385f685",
+    "runpath": "/vendor/lib64/a9-widevine-r"
+  },
+  "vendor/lib64/a9-widevine-r/libhidlbase.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "c49c31b2e204e329601e535c4751f2b92c161c9cc2748732770006919cc8e4e8",
+    "runpath": "/vendor/lib64/a9-widevine-r"
+  },
+  "vendor/lib64/a9-widevine-r/libhidlmemory.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "1cd10ad040eace9127ad9c24ee48808ef56b812c9779add6b9a30a3c9044513d",
+    "runpath": "/vendor/lib64/a9-widevine-r"
+  },
+  "vendor/lib64/a9-widevine-r/libprocessgroup.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "37f7b2d82142023a4142bdc9b70ff0e41f8cf771102bf9e07cd28735a1e1a0f0",
+    "runpath": "/vendor/lib64/a9-widevine-r"
+  },
+  "vendor/lib64/a9-widevine-r/libutils.so": {
+    "reason": "Preserve the working r9 private dependency search path on rebuilt public native output.",
+    "reference_sha256": "c55ec3a094ff28f1ac2169405ea528b41deb966591f011aa5de923456bc9b70d",
+    "runpath": "/vendor/lib64/a9-widevine-r"
+  }
+}

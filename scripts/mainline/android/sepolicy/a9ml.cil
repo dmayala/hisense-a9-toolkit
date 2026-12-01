@@ -274,3 +274,14 @@
 (allow vendor_init_202504 a9ml_sysfs_gate (file (write open getattr)))
 (allow vendor_init_202504 a9ml_prop (property_service (set)))   ; vendor.a9ml.shim.handoff
 (allow vendor_init_202504 a9ml_prop (file (read getattr map open)))
+; A9Parts reads immutable E Ink capabilities, not internal runtime state.
+(type a9ml_eink_capability_prop)
+(roletype object_r a9ml_eink_capability_prop)
+(typeattributeset property_type (a9ml_eink_capability_prop))
+(typeattributeset vendor_property_type (a9ml_eink_capability_prop))
+(typeattributeset vendor_public_property_type (a9ml_eink_capability_prop))
+(allow platform_app_202504 a9ml_eink_capability_prop (file (read open getattr map)))
+(allow a9ml_domain a9ml_eink_capability_prop (file (read open getattr map)))
+(allow a9ml_prop_reader a9ml_eink_capability_prop (file (read open getattr map)))
+(allow vendor_init_202504 a9ml_eink_capability_prop (file (read open getattr map)))
+(allow vendor_init_202504 a9ml_eink_capability_prop (property_service (set)))

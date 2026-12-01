@@ -1,8 +1,7 @@
 # Stock GPIO control module; QSEECom/qseecomd/keymaster come from integ5.
 on post-fs-data
+    # vold/framework own user roots; never write the /data/vendor_de parent.
     insmod /vendor/lib/modules/a9-sunwave.ko
-    mkdir /data/vendor_de/0 0771 system system
-    restorecon /data/vendor_de/0
     mkdir /data/vendor_de/0/fpdata 0700 system system
     restorecon_recursive /data/vendor_de/0/fpdata
 

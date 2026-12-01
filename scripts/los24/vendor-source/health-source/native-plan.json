@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "status": "SOURCE_ONLY_NOT_BUILT",
+  "stage_directory": "vendor/a9/rc1m-health-source",
+  "product_packages_add": [
+    "rc1m_health_real",
+    "com.google.cf.health.storage",
+    "filterPowerSupplyEvents.o"
+  ],
+  "strict_targets": [
+    "rc1m_health_real",
+    "com.google.cf.health.storage",
+    "filterPowerSupplyEvents.o"
+  ],
+  "outputs": [
+    {
+      "target": "vendor/bin/hw/android.hardware.health-service.cuttlefish",
+      "module": "rc1m_health_real",
+      "stem": "android.hardware.health-service.cuttlefish",
+      "installed": "vendor/bin/hw/android.hardware.health-service.cuttlefish",
+      "variant": "android_vendor_arm64_armv8-a",
+      "elf": {
+        "class": 64,
+        "endian": "little",
+        "machine": 183
+      },
+      "license": "Apache-2.0",
+      "notice": "notices/Android-Apache-2.0"
+    },
+    {
+      "target": "vendor/apex/com.google.cf.health.storage.apex",
+      "module": "com.google.cf.health.storage",
+      "installed": "vendor/apex/com.google.cf.health.storage.apex",
+      "apex_manifest": {
+        "name": "com.google.cf.health.storage",
+        "version": 1
+      },
+      "updatable": false,
+      "vendor": true,
+      "public_signing_modules": [
+        "com.google.cf.apex.key",
+        "com.google.cf.apex.certificate"
+      ],
+      "license": "Apache-2.0",
+      "notice": "notices/Android-Apache-2.0",
+      "preserved_behavior": "Original lazy IStorage/default no-op garbageCollect callback implementation; do not substitute current default storage service."
+    },
+    {
+      "target": "vendor/etc/bpf/filterPowerSupplyEvents.o",
+      "module": "filterPowerSupplyEvents.o",
+      "generated_make_module": "filterPowerSupplyEvents.o_filterPowerSupplyEvents.o",
+      "installed": "vendor/etc/bpf/filterPowerSupplyEvents.o",
+      "intermediate_relative": "soong/.intermediates/hardware/interfaces/health/utils/libhealthloop/filterPowerSupplyEvents.o/android_vendor_common/obj/hardware/interfaces/health/utils/libhealthloop/filterPowerSupplyEvents.o",
+      "variant": "android_vendor_common",
+      "elf": {
+        "class": 64,
+        "endian": "little",
+        "type": 1,
+        "machine": 247,
+        "required_sections": [
+          "skfilter/power_supply",
+          "progs",
+          "license",
+          "critical",
+          "bpfloader_min_ver",
+          "bpfloader_max_ver",
+          "size_of_bpf_map_def",
+          "size_of_bpf_prog_def",
+          "btf_min_bpfloader_ver",
+          "btf_user_min_bpfloader_ver"
+        ],
+        "section_values": {
+          "license": "Apache 2.0\u0000",
+          "critical": "healthd\u0000"
+        }
+      },
+      "license": "Apache-2.0",
+      "notice": "notices/hardware-interfaces-NOTICE"
+    }
+  ],
+  "bpf": {
+    "producer": "Existing bpf module, not cc_binary/host ELF",
+    "android_target": "--target=bpf",
+    "cpu": "-mcpu=v1",
+    "selected_clang": "prebuilts/clang/host/linux-x86/clang-r584948/bin/clang",
+    "flags": [
+      "-nostdlibinc",
+      "-no-canonical-prefixes",
+      "-O2",
+      "-Wall",
+      "-Werror",
+      "-Wextra",
+      "-g",
+      "-fdebug-prefix-map=/proc/self/cwd="
+    ],
+    "include_dirs": [
+      "bionic/libc/include",
+      "bionic/libc/kernel/uapi",
+      "bionic/libc/kernel/uapi/asm-arm64",
+      "bionic/libc/kernel/android/uapi",
+      "system/core/libcutils/include",
+      "hardware/interfaces/health/utils/libhealthloop",
+      "system/bpf/include/bpf",
+      "system/bpf/include/defs"
+    ],
+    "postprocess": "selected llvm-strip -g, retain non-debug Android BPF metadata; no host -DENABLE_LIBBPF",
+    "kernel_header_policy": "Use selected bionic generated kernel UAPI headers; do not replace with host or running-kernel headers. Whole source trees pinned in source-stage-map.json."
+  },
+  "coordinator_integration": [
+    "After terminal batch2, stage --out $ANDROID/vendor/a9/rc1m-health-source and add all product_packages_add in one owned build; no extra build/lock here.",
+    "Use installed vendor paths when present; BPF exact generated Make alias/intermediate above is allowed only after validating ELF BPF and metadata.",
+    "Do not add com.google.cf.health or CF health init/VINTF; existing integration A9 rc/XML remains authoritative.",
+    "Preserve all unrelated vendor APEX files and current healthd/watchdog defaults.",
+    "Full ABI, APEX signature/manifest/dependency closure, kernel verifier/load, sysfs/framework comparisons and runtime health qualification are deferred. No r7 byte identity claim."
+  ],
+  "ownership": "Only health-source subtree; coordinator owns common runner/adapter/catalog/NOTICE integration."
+}

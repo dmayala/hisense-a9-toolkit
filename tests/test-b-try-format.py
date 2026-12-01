@@ -43,9 +43,15 @@ if tool == 'lsusb': done(1)  # No USB discovery is ever delegated to the host.
 if tool == 'hook':
     assert s['mode'] == 'b' and elapsed() >= s['boot_after']
     s['hook'] = True
+    if s['scenario'] in ('drain-only', 'drain-arm'):
+        done(text='A9_DRAIN_UNPLUG_NOW\nA9_DRAIN_REPLUG_NOW')
     if s['scenario'].startswith('hvenc-'):
         out=pathlib.Path(os.environ['A9_BTRY_LOGS'])
         (out/'hvenc-qualification.json').write_text('{"host_mp4_ok":1,"native_pass":1,"cleanup":1}')
+        if s['scenario']=='hvenc-no-capture':
+            host=json.loads((r/'qualification.json').read_text())
+            (out/'hvenc-qualification.json').write_text(json.dumps(host))
+            (out/'acceptance.json').write_text(json.dumps({'18_hardware_encoder':{'status':'PASS','evidence':host}}))
     done(text='fake acceptance hook')
 if tool == 'fastboot':
     if a == ['devices']: done(text='fake-only\tfastboot' if fastboot() else '')
@@ -75,7 +81,8 @@ if tool == 'fastboot':
         if s['slot'] == 'b':
             assert (s.get('formatted') or s.get('system_case')=='ram') and s.get('flashed') and s.get('vendor')
             s['mode'] = 'b'; s['b_start'] = now
-        else: s['mode'] = 'device'
+        else:
+            s['mode'] = 'recovery' if s['scenario']=='return-a-recovery' and not s.get('a_repaired') else 'device'
     else: raise AssertionError(a)
     done(text='Rebooting OKAY' if a == ['reboot'] else 'OKAY')
 assert tool == 'adb', (tool, a)
@@ -85,7 +92,8 @@ if a == ['get-state']:
     if fastboot() or (s['mode'] == 'b' and elapsed() < 8): done(1)
     done(text='device' if s['mode'] == 'b' else s['mode'])
 if a[:1] == ['reboot']:
-    s['mode'] = 'fastboot' if a[1:] == ['bootloader'] else 'recovery'
+    s['mode'] = ('device' if len(a)==1 else
+                 'fastboot' if a[1:] == ['bootloader'] else 'recovery')
     if s.get('system_case')=='recovery-slot' and s['mode']=='recovery': s['slot']='b'
     done()
 if a[:1] == ['push']:
@@ -108,12 +116,19 @@ if a[:1] == ['exec-out']:
             f=tarfile.TarInfo('boot-0000000001/logcat.log');f.size=len(text);t.addfile(f,io.BytesIO(text))
         if 'pstore' not in a[1] and s['scenario'].startswith('hvenc-'):
             d2=tarfile.TarInfo('boot-0000000002');d2.type=tarfile.DIRTYPE;d2.mode=0o700;t.addfile(d2)
+            probe_boot='boot-0000000001' if s['scenario'].startswith('hvenc-before-restart') else 'boot-0000000002'
             text=(b'HVENC_RESULT status=0 avc_frames=20 avc_eos=1 avc_named=1 hevc_frames=20 hevc_eos=1 hevc_named=1 encoder_named=1 surface_frames=30 encoded_frames=30 encoder_eos=1 muxer_ok=1 mp4_frames=30 duration_us=3000000 pts_span_us=2900000 roundtrip_frames=30 roundtrip_eos=1 roundtrip_named=1 bytes=40000\n')
             if s['scenario']=='hvenc-partial': text=b'HVENC_QUAL op=6 phase=0 rc=0 frames=0\n'
-            f=tarfile.TarInfo('boot-0000000002/logcat.log');f.size=len(text);t.addfile(f,io.BytesIO(text))
+            if s['scenario']=='hvenc-no-capture': text=b''
+            f=tarfile.TarInfo(probe_boot+'/logcat.log');f.size=len(text);t.addfile(f,io.BytesIO(text))
             text=(b'A9_VENUS_ENC op=session_start phase=response rc=0 state=3 codec=0x2\n'
                   b'A9_VENUS_ENC op=buffer.done type=0x2 used=999 offset=0 flags=0 hfi_flags=0 tag=1\n')
-            f=tarfile.TarInfo('boot-0000000002/kernel.log');f.size=len(text);t.addfile(f,io.BytesIO(text))
+            if s['scenario']=='hvenc-before-restart-timeout': text+=b'A9_VENUS_ENC op=session_start phase=response rc=-110 state=3 codec=0x2\n'
+            if s['scenario']=='hvenc-no-capture': text=b''
+            f=tarfile.TarInfo(probe_boot+'/kernel.log');f.size=len(text);t.addfile(f,io.BytesIO(text))
+            if s['scenario']=='hvenc-before-restart-later-partial':
+                text=b'HVENC_QUAL op=6 phase=0 rc=0 frames=0\n'
+                f=tarfile.TarInfo('boot-0000000002/logcat.log');f.size=len(text);t.addfile(f,io.BytesIO(text))
     sys.stdout.buffer.write(b.getvalue()); done()
 assert a[:1] == ['shell'], a
 c = ' '.join(a[2:] if a[1:2] == ['-T'] else a[1:])
@@ -122,12 +137,16 @@ if c.startswith('su -c '): c = shlex.split(c)[2]
 if 'echo "slot=' in c:
     done(text='slot=_'+s['slot']+'\nboot_completed=1\nlineage=fake\nwakefulness=Awake')
 if c=='id': done(text='uid=0(root) gid=0(root)')
+if c=='cut -d. -f1 /proc/uptime': done(text='1234')
 if 'service call SurfaceFlinger 1010' in c: done(text='0x00000010: 00000001')
 if 'dmesg | grep' in c: done()
 if 'plat_mac_permissions' in c: done(text=(r/'phone-files/plat_mac_permissions.xml').read_text())
 if 'ro.build.version.sdk_full' in c:
     done(text='ro.build.version.sdk_full=36.1\nro.build.version.sdk=36\nro.build.version.security_patch=2026-05-01\nro.build.fingerprint=fake')
 if c=='getprop ro.boot.slot_suffix': done(text='_'+s['slot'])
+if 'A9_RETURN_A_DIAGNOSTICS' in c:
+    assert s['slot']=='a' and s['mode']=='recovery'
+    done(text='A9_RETURN_A_DIAGNOSTICS')
 if c=='getprop vendor.gralloc.disable_ubwc': done(text='1')
 if 'blockdev' in c and 'by-name/super' in c:
     done(text='super '+str((64 if s.get('system_case')=='super-full' else 128)*1024**2)+'\nsystem_a 33554432\nsystem_b 16777216\nvendor_a 8388608\nvendor_b 8388608')
@@ -136,6 +155,9 @@ if c.startswith('head -c ') and '/dev/block/mapper/system_b | sha256sum' in c:
     done(text=('0'*64 if s.get('system_case')=='mismatch' else s['system_hash'])+'  -')
 if c == 'twrp format data':
     assert s['mode'] == 'recovery'
+    if s.get('flashed'):
+        assert s['slot']=='a'
+        s['a_repaired']=True
     s['formatted'] = True; done(text='Done processing script file')
 if c.startswith('blockdev --setrw'):
     assert s['mode']=='recovery' and s['slot']=='a'
@@ -194,7 +216,7 @@ class FormatPath(unittest.TestCase):
                 target.chmod(0o755)
             qualification=scripts/'mainline/video/qualification'
             qualification.mkdir(parents=True)
-            for name in ('extract.py','validation.py'):
+            for name in ('extract.py','validation.py','verdict.py'):
                 shutil.copyfile(ROOT/'scripts/mainline/video/qualification'/name,qualification/name)
             (deadline/'prepare-vendor.py').write_text(
                 'import shutil, sys\nshutil.copyfile(sys.argv[2], sys.argv[3])\n')
@@ -238,6 +260,13 @@ sleep() {
 }
 ''')
             (r/'clock').write_text('0\n')
+            if scenario=='hvenc-no-capture':
+                import runpy
+                fixture=runpy.run_path(str(ROOT/'scripts/mainline/video/qualification/test-verdict.py'))
+                v=fixture['m'].v
+                host=dict(v.parse(fixture['RESULT'],0),qualification=1,attempted=1,bundle_verified=1,
+                          slot_b=1,budget_ok=1,staged=1,native_pass=1,host_mp4_ok=1,cleanup=1)
+                (r/'qualification.json').write_text(json.dumps(host))
             image = r/'image'
             image.mkdir()
             boot = bytearray(4096)
@@ -279,6 +308,11 @@ sleep() {
                 env['A9_BTRY_SYSTEM']='/stale/other-system.img'  # launcher must bind the manifest
                 if system_case=='ram':env['A9_BTRY_FORMAT']='0'
                 if format_override is not None:env['A9_BTRY_FORMAT']=format_override
+            if scenario=='drain-only':
+                env.update(A9_SWEEP_DRAIN_ONLY='1', A9_SWEEP_DRAIN='1')
+            if scenario=='drain-arm':
+                env.pop('A9_BTRY_HOLD')
+                env.update(A9_DRAIN_ARM='1')
             p = subprocess.run(['bash', str(acceptance/'run.sh'), str(image)],
                                env=env, capture_output=True, text=True, timeout=180)
             calls = [json.loads(x) for x in (r/'calls.jsonl').read_text().splitlines()]
@@ -291,7 +325,7 @@ sleep() {
             self.assertEqual(bool(state.get('formatted')),system_case!='ram',p.stdout+p.stderr)
             self.assertEqual((state['slot'], state['mode']), ('a', 'device'))
             self.assertEqual(sum(c[1:] == ['adb', 'shell', 'twrp', 'format', 'data']
-                                 for c in calls),0 if system_case=='ram' else 1)
+                                 for c in calls),0 if system_case=='ram' else 1+int(bool(state.get('a_repaired'))))
             self.assertFalse(any(c[1] == 'edl' for c in calls))
             self.assertTrue((r/'logs/mainline.tar').is_file(), p.stdout+p.stderr)
             state['probe_log'] = (r/'logs/boot-probe.log').read_text()
@@ -299,6 +333,7 @@ sleep() {
                 state['hvenc_boot1']=json.loads((r/'logs/boot-0000000001/hvenc-diagnostics.json').read_text())
                 state['hvenc_boot2']=json.loads((r/'logs/boot-0000000002/hvenc-diagnostics.json').read_text())
                 state['hvenc_host_copied']=(r/'logs/boot-0000000002/hvenc-qualification.json').exists()
+                state['hvenc_host_copied_boot1']=(r/'logs/boot-0000000001/hvenc-qualification.json').exists()
             return p, state, calls
 
     def test_format_lingering_fastboot_slow_boot_and_hook(self):
@@ -319,7 +354,7 @@ sleep() {
         self.assertIn('system_server_fatals=2 system_server_crash_loop=1',p.stdout)
         self.assertIn('HANG boot_completed=1 slot_A=1 detail=system_server_crash_loop',p.stdout)
 
-    def test_hvenc_saved_boots_qualify_only_final_native_completion(self):
+    def test_hvenc_saved_boots_qualify_native_completion(self):
         p,state,calls=self.run_phone('hvenc-pass')
         self.assertEqual(p.returncode,0,p.stdout+p.stderr)
         self.assertEqual(state['hvenc_boot1']['probe_seen'],0)
@@ -331,10 +366,68 @@ sleep() {
         self.assertEqual(state['hvenc_boot2']['native_pass'],0)
         self.assertIn('detail=hvenc_qualification_diagnostics',p.stdout)
 
+    def test_hvenc_probe_before_restart_is_selected_without_masking_failures(self):
+        for suffix,passed in (('',True),('-timeout',False),('-later-partial',False)):
+            with self.subTest(suffix=suffix):
+                p,state,calls=self.run_phone('hvenc-before-restart'+suffix)
+                self.assertEqual(p.returncode,0 if passed else 1,p.stdout+p.stderr)
+                self.assertEqual(state['hvenc_boot1']['native_pass'],1)
+                self.assertEqual(state['hvenc_boot2']['probe_seen'],int(suffix=='-later-partial'))
+                self.assertTrue(state['hvenc_host_copied_boot1'])
+                if passed:
+                    self.assertFalse(state['hvenc_host_copied'])
+                    self.assertIn('PASS boot_completed=1 slot_A=1',p.stdout)
+                else:
+                    self.assertIn('detail=hvenc_qualification_diagnostics',p.stdout)
+
+    def test_hvenc_missing_probe_capture_uses_row_evidence(self):
+        p,state,calls=self.run_phone('hvenc-no-capture')
+        self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+        self.assertEqual(state['hvenc_boot1']['probe_seen'],0)
+        self.assertEqual(state['hvenc_boot2']['probe_seen'],0)
+        self.assertFalse(state['hvenc_host_copied'])
+        self.assertFalse(state['hvenc_host_copied_boot1'])
+        self.assertIn('PASS boot_completed=1 slot_A=1',p.stdout)
+
     def test_format_direct_disconnect_slow_boot(self):
         p, state, calls = self.run_phone(linger=0)
         self.assertEqual(p.returncode, 0, p.stdout+p.stderr)
         self.assertIn('PASS boot_completed=1 slot_A=1', p.stdout)
+
+    def test_disposable_data_prepared_before_first_android_a_boot(self):
+        p, state, calls = self.run_phone('return-a-recovery')
+        self.assertEqual(p.returncode, 0, p.stdout+p.stderr)
+        self.assertIn('PASS boot_completed=1 slot_A=1', p.stdout)
+        self.assertIn('prepare disposable data in A TWRP before first Android A boot', p.stderr)
+        self.assertNotIn('Android A entered recovery before boot_completed', p.stderr)
+        self.assertTrue(state.get('a_repaired'))
+        formats = [i for i,c in enumerate(calls) if c[1:] == ['adb','shell','twrp','format','data']]
+        self.assertEqual(len(formats), 2)  # Initial FORMAT, then one A repair.
+        a = next(i for i,c in enumerate(calls) if c[1:] == ['fastboot','set_active','a'])
+        self.assertLess(a, formats[1])
+        fastbootd = next(i for i,c in enumerate(calls) if c[1:] == ['fastboot','reboot','fastboot'])
+        recovery = next(i for i,c in enumerate(calls) if c[1:] == ['fastboot','reboot','recovery'])
+        self.assertLess(a, fastbootd)
+        self.assertLess(fastbootd, recovery)
+        self.assertLess(recovery, formats[1])
+
+    def test_drain_only_forwards_both_prompts_and_returns_a(self):
+        p,state,calls=self.run_phone('drain-only')
+        self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+        self.assertIn('A9_DRAIN_UNPLUG_NOW',p.stderr)
+        self.assertIn('A9_DRAIN_REPLUG_NOW',p.stderr)
+        self.assertIn('PASS boot_completed=1 slot_A=1',p.stdout)
+        self.assertIn('detail=B_drain_only_completed',p.stdout)
+        self.assertIn('phase=hold_b',state['probe_log'])
+
+    def test_drain_arm_clamps_owner_to_device_cap_and_returns_a(self):
+        p,state,calls=self.run_phone('drain-arm')
+        self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+        self.assertIn('holding 20366s',p.stderr)  # 21600 minus B uptime1234.
+        self.assertIn('Armed for up to 21000s',p.stderr)
+        self.assertIn('PASS boot_completed=1 slot_A=1',p.stdout)
+        self.assertIn('detail=B_drain_only_completed',p.stdout)
+        self.assertIn('phase=hold_b',state['probe_log'])
 
     def test_format_real_fastboot_return_still_fails(self):
         p, state, calls = self.run_phone('return-fastboot')

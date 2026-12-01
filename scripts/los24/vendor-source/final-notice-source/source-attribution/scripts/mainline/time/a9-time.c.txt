@@ -1,0 +1,6 @@
+scripts/mainline/time/a9-time.c
+/* SPDX-License-Identifier: Apache-2.0
+ * PM6125 wall time: compatible ATS user/TOD offsets, no RTC or persist writes.
+ * Android remains the network/manual time authority. This service restores
+ * its last RTC-relative offset at boot and saves subsequent wall-clock steps.
+ */

@@ -1,0 +1,77 @@
+{
+  "scope": "source-only isolated indexes/objects; shared sources/indexes/objects untouched",
+  "result": "PASS seven canonical patches; complete r5 coupled trees reproduced (plus explicit OFL notice)",
+  "results": [
+    {
+      "project": "frameworks/av",
+      "source": "recipe:patches/frameworks-av-rc1.patch",
+      "sha256": "90948696e5700255ad890deff9d439c03ab878573f65e4e9afc563cdd7dae9b2",
+      "phase": "r4-complete-source-delta",
+      "result": "applies in declared order",
+      "text_patch_tree": "9727544ef2f56802a49bd57c13ad73bd07ba45e2",
+      "r5_source_tree": "9727544ef2f56802a49bd57c13ad73bd07ba45e2",
+      "result_tree": "9727544ef2f56802a49bd57c13ad73bd07ba45e2"
+    },
+    {
+      "project": "frameworks/base",
+      "source": "recipe:patches/frameworks-base-rc1.patch",
+      "sha256": "bf819b6dbf68d62eda43c7abe44bf8896045a5edfbef2e1b8089b3c5cfa8d3ab",
+      "phase": "r5-complete-coupled-source-delta",
+      "result": "applies in declared order",
+      "text_patch_tree": "7e819158c788e35a244176dbdfcf16ea62a3aed3",
+      "r5_source_tree": "46a4974ab30dc4cdbd0dfcc05c823c8f3d2763b4",
+      "result_tree": "e84dcd6ba7cca51d901480852b4450834b5cef17"
+    },
+    {
+      "project": "packages/apps/Settings",
+      "source": "recipe:patches/packages-apps-Settings-rc1.patch",
+      "sha256": "f15e2483f7fe4bfcbdfe648f370202db7125ff1e1d1aecb3ebb38059057d8bd3",
+      "phase": "r4-complete-source-delta",
+      "result": "applies in declared order",
+      "text_patch_tree": "7c703cfc8e77b73c9fcf7269a7cc0a686be2d7e2",
+      "r5_source_tree": "7c703cfc8e77b73c9fcf7269a7cc0a686be2d7e2",
+      "result_tree": "7c703cfc8e77b73c9fcf7269a7cc0a686be2d7e2"
+    },
+    {
+      "project": "packages/modules/HealthFitness",
+      "source": "recipe:patches/packages-modules-HealthFitness-rc1.patch",
+      "sha256": "0a04fad8a15dbbfd25fe1558d117889bfcb65a86d05c1f77122c9721efefd2ca",
+      "phase": "r4-complete-source-delta",
+      "result": "applies in declared order",
+      "text_patch_tree": "7c6a41cd8664655270c6e16842d69040fc9da2f6",
+      "r5_source_tree": "7c6a41cd8664655270c6e16842d69040fc9da2f6",
+      "result_tree": "7c6a41cd8664655270c6e16842d69040fc9da2f6"
+    },
+    {
+      "project": "packages/modules/Permission",
+      "source": "recipe:patches/packages-modules-Permission-rc1.patch",
+      "sha256": "a800d13c9b4ee8bc350f11c4ccec663c724d99f98ce5ccdf2438b5671b5263ba",
+      "phase": "r4-complete-source-delta",
+      "result": "applies in declared order",
+      "text_patch_tree": "e37c894fe881b0dc5d83a041f4d08572ec46f8c4",
+      "r5_source_tree": "e37c894fe881b0dc5d83a041f4d08572ec46f8c4",
+      "result_tree": "e37c894fe881b0dc5d83a041f4d08572ec46f8c4"
+    },
+    {
+      "project": "frameworks/native",
+      "source": "recipe:patches/frameworks-native-rc1.patch",
+      "sha256": "ba2cf94a0e5237e06dae3bca468cbe309556d5e2cd5403ecdfe7176a130fa8d0",
+      "phase": "r5-complete-coupled-source-delta",
+      "result": "applies in declared order",
+      "text_patch_tree": "b9452adee3e48cbc0528313bb535fdef41634f2d",
+      "r5_source_tree": "b9452adee3e48cbc0528313bb535fdef41634f2d",
+      "result_tree": "b9452adee3e48cbc0528313bb535fdef41634f2d"
+    },
+    {
+      "project": "vendor/lineage",
+      "source": "toolkit:scripts/los24/release/lineage-common.patch",
+      "sha256": "ce04271b545106be5a98f81aa81e34154a51e244fbd4ed920053af7e2a1bcf07",
+      "phase": "vanilla-user-release-packages",
+      "result": "applies in declared order",
+      "text_patch_tree": "e9ab2687415cc8c98d8bd84994879dc039c930a5",
+      "r5_source_tree": "e9ab2687415cc8c98d8bd84994879dc039c930a5",
+      "result_tree": "e9ab2687415cc8c98d8bd84994879dc039c930a5"
+    }
+  ],
+  "native_compilation_or_tuple_tested": false
+}

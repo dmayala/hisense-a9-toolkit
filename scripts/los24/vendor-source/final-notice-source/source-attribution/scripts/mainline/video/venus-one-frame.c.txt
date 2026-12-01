@@ -1,0 +1,6 @@
+scripts/mainline/video/venus-one-frame.c
+/* SPDX-License-Identifier: Apache-2.0
+ * Decode one Annex-B IDR access unit through a selected Venus V4L2 node.
+ * This exercises the hardware without a Codec2 service or screenrecord.
+ * Output is visible NV12 (no stride/scanline padding), for comparison to ffmpeg.
+ */

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "note": "Versions the qualified vendor.img was built with (bit-identical on all owners using these). Other versions may work but are not claimed.",
+  "python": "3.14.8",
+  "python_modules": {"pyelftools": "0.32", "unicorn": "2.1.4"},
+  "e2fsprogs": {"version": "1.47.4", "tools": ["debugfs", "mke2fs", "e2fsck"], "env": "E2FSPROGS_FAKE_TIME=1796107560 is pinned by assemble-owner-vendor.py",
+                "source": "https://mirrors.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v1.47.4/e2fsprogs-1.47.4.tar.xz",
+                "sha256": "fd5bf388cbdbe006a3d3b318d983b2948382440acc85a87f1e7d108653e8db0b"},
+  "patchelf": {"version": "0.15.2",
+               "source": "https://github.com/NixOS/patchelf/releases/download/0.15.2/patchelf-0.15.2.tar.bz2",
+               "sha256": "17745f564159c8e228fc412da65a2048b846c4b6b4220b77cbf22416e02f2d7c"},
+  "mtools": {"version": "4.0.48", "tools": ["mcopy"]},
+  "android-tools": {"version": "37.0.0p1", "tools": ["lpunpack", "lpmake"], "note": "any recent build; lpunpack/lpmake come from AOSP partition_tools"},
+  "c_compiler": "any C compiler as cc (gcc 16.2.0 measured); builds two small host helpers from the kit's scripts",
+  "optional": {"qemu-aarch64": "only to run the static helper's self-test on a non-ARM host"}
+}

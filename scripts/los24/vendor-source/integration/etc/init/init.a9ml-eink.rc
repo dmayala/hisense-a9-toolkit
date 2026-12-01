@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+on early-boot && property:ro.boot.a9ml.eink=1
+    exec_start a9ml_eink_setup
+    start vendor.hwcomposer-3
+
+on property:vendor.a9ml.eink.ready=1 && property:ro.vendor.a9ml.retain=1 && property:ro.boot.a9ml.eink=1
+    setprop vendor.a9ml.eink.hv_hold default
+    setprop vendor.a9ml.eink.bins 0-13
+    setprop vendor.a9ml.eink.gate open
+
+on property:vendor.a9ml.eink.gate=open && property:ro.boot.a9ml.eink=1 && property:vendor.a9ml.eink.ready=1
+    start a9ml_eink_open
+
+on property:vendor.a9ml.eink.gate=closed
+    start a9ml_eink_close
+
+on shutdown
+    write /sys/module/a9_eink/parameters/enable 0
+
+service a9ml_eink_setup /system/bin/sh /vendor/bin/a9ml-eink.sh setup
+    seclabel u:r:a9ml_eink:s0
+    user root
+    group root system graphics readproc
+    oneshot
+    disabled
+    timeout_period 60
+
+service a9ml_eink_open /system/bin/sh /vendor/bin/a9ml-eink.sh open
+    seclabel u:r:a9ml_eink:s0
+    user root
+    group root system
+    oneshot
+    disabled
+
+service a9ml_eink_close /system/bin/sh /vendor/bin/a9ml-eink.sh close
+    seclabel u:r:a9ml_eink:s0
+    user root
+    group root system
+    oneshot
+    disabled

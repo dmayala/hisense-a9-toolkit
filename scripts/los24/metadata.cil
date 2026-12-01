@@ -1,0 +1,16 @@
+; Physical metadata startup in a9ml-wrapped-start.sh (both vendor profiles).
+; mountpoint on the system image, then restorecon on the physical ext4 root.
+(allow a9ml_rootsh metadata_file (dir (mounton relabelto open read)))
+; mke2fs without security.selinux uses SID file, mapped to unlabeled by img35.
+; Only the root and lost+found are relabeled; never recurse over vold keys.
+(allow a9ml_rootsh unlabeled (dir (getattr)))
+; Toybox mount's EACCES/EROFS fallback opens O_RDONLY and issues BLKROSET.
+; No raw block write, discard, erase or other ioctl is added.
+(allow a9ml_rootsh metadata_block_device (blk_file (open read ioctl)))
+(allowx a9ml_rootsh metadata_block_device (ioctl blk_file (0x125d)))
+; Early system command interpreter/runtime (before the ordinary APEX path).
+(allow a9ml_rootsh system_bootstrap_lib_file (file (getattr open read map)))
+; Initializer verifies dm/name and the sole physical slave after vold succeeds.
+(allow a9ml_rootsh sysfs_dm (dir (getattr open read search)))
+(allow a9ml_rootsh sysfs_dm (file (getattr open read)))
+(allow a9ml_rootsh sysfs_dm (lnk_file (getattr read)))

@@ -81,3 +81,16 @@ service-environment leakage into the Gatekeeper plugin, and only selected
 VNDK exports crossing the namespace.
 
 Additional primary source: [vendor namespace paths and VNDK/LLNDK links](https://android.googlesource.com/platform/system/linkerconfig/+/c50534bdf5c154aed0fb1d720adddaa6c4e0cd12/contents/namespace/vendordefault.cc).
+
+
+Dev10 strengthens the release decision with `check-vendor-symbols.py --vendor
+IMAGE --system SYSTEM --linkerconfig GENERATED_DIRECTORY --out FRESH_DIRECTORY`.
+Generate that directory with `../boot-control/prepare-linkerconfig.py` from the
+same images. In addition to all vendor strong imports, every Android vendor
+executable's startup DT_NEEDED is resolved through the generated namespace
+configuration, with selected-policy noatsecure deciding whether its init
+LD_LIBRARY_PATH survives secure exec. RUNPATH precedes namespace default paths.
+The boot plugin remains assigned to vendor.boot-hal-1-1; private backend DSOs
+carry their own RUNPATHs. Exact-image secure Android-linker negative/positive
+controls live in `../boot-control/check-secure-start.py`. This is required for
+new dogfood acceptance; the older filename-only checker remains a diagnostic.

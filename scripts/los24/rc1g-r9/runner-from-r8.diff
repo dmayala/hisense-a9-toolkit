@@ -1,0 +1,66 @@
+--- coordinator-build-rc1g-r8.py
++++ coordinator-build-rc1g-r9.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""COORDINATOR: fresh export, source-alias preflight, two clean r8 builds, swap.
++"""COORDINATOR: fresh export, source-alias preflight, two clean r9 builds, swap.
+ 
+ No device, network, push or shared source edit. Pinned local nixpkgs and
+ installed Copybara avoid network evaluation/fetches. Missing closures refuse;
+@@ -17,7 +17,7 @@
+ import subprocess as sp
+ import sys
+ HERE=Path(__file__).resolve().parent
+-CLONE=Path('/home/user/A9-wt/kenpachi-rc1g-data-audit')
++CLONE=Path('/home/user/A9-wt/toshiro-rc1g-r9')
+ UPSTREAM=Path('/home/user/A9-build/mainline/linux-7.2.10-gpu')
+ R7=Path('/home/user/A9-build/los24-rc1/byakuya/assembly-fb2cb8c78ef9/attempts/attempt-heoctw8c')
+ def sha(p):
+@@ -67,7 +67,7 @@
+  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--jobs',type=int,default=12)
+  a=ap.parse_args();out=a.out.resolve()
+  if out.exists() or not out.is_relative_to('/share/build') or any(c.isspace() for c in str(out)) or not 1<=a.jobs<=32:ap.error('fresh /share/build out, no whitespace, jobs1..32 required')
+- pins=json.loads((HERE/'rc1g-inputs-r8.json').read_text())
++ pins=json.loads((HERE/'rc1g-inputs-r9.json').read_text())
+  if sha(__file__)!=pins['runner_sha256']:raise ValueError('coordinator runner changed')
+  if sp.check_output(['git','-C',str(CLONE),'rev-parse','HEAD'],text=True).strip()!=pins['toolkit_commit'] or sp.check_output(['git','-C',str(CLONE),'status','--porcelain']):raise ValueError('pinned clean source clone required')
+  for rel,digest in pins['source_files'].items():
+@@ -75,6 +75,11 @@
+  for path,digest in pins['host_files'].items():
+   if sha(path)!=digest:raise ValueError('installed offline host tool changed: '+path)
+  previous=predecessor(pins)
++ if sha(pins['r8_parent_completion'])!=pins['r8_parent_completion_sha256']:
++  raise ValueError('pinned completed r8 parent changed')
++ parent=json.loads(Path(pins['r8_parent_completion']).read_text())
++ if parent.get('source_commit')!=pins['r8_parent_commit'] or parent.get('ABL_checked') is not True:
++  raise ValueError('r9 must extend the completed aef56dca r8 source tuple')
+  if not Path(pins['nixpkgs_source']).is_dir():raise ValueError('pinned installed nixpkgs source missing; no download allowed')
+  # A local NAR hash verifies the exact public nixpkgs tree before evaluation.
+  actual=sp.check_output(['nix','--extra-experimental-features','nix-command','hash','path','--sri',pins['nixpkgs_source']],text=True).strip()
+@@ -96,6 +101,9 @@
+   def shell(command,log):
+    run(['nix-shell','--pure','--option','substituters','','--option','builders','','--option','max-jobs','0',
+         offline,'--run',shlex.join(list(map(str,command)))],out/log,env)
++  # Source-only baseline for the C fixture tests; never an object/header input.
++  shell(['env','A9_R9_BASELINE_SOURCE='+pins['r8_baseline_source'],
++         'python3','-B','-m','unittest','discover','-s',recipe,'-v'],'host-tests.log')
+   shell(['python3',recipe/'build.py','--export-root',export,'--upstream',UPSTREAM,'--work-dir',out/'build','--jobs',a.jobs],'two-builds.log')
+   shell(['python3',recipe/'swap.py','--build-result',out/'build/result.json','--boot',R7/'boot-rc1a.img',
+          '--vendor',R7/'vendor-rc1a.img','--out',out/'variant'],'swap.log')
+@@ -103,12 +111,14 @@
+   run([pins['abl_python'],CLONE/'scripts/abl-check.py',out/'variant/boot-rc1g.img','boot',
+        '--dtbo',out/'variant/recovery_dtbo.img','--json'],out/'abl-check.log',abl_env)
+   result={'source_commit':pins['toolkit_commit'],'release_policy':'compiled-default-zero-paired-tuple',
+-    'preceding_r6':previous,'export_source_revision':pins['toolkit_commit'],
++    'preceding_r6':previous,'r8_parent_commit':pins['r8_parent_commit'],
++    'r9_scope':'encoder PM + emerg stage diagnostics + bark panic + unplugged QG/OCV + vendor misc parent',
++    'host_tests':str(out/'host-tests.log'),'export_source_revision':pins['toolkit_commit'],
+     'build_result':str(out/'build/result.json'),'build_result_sha256':sha(out/'build/result.json'),
+     'variant':str(out/'variant/result.json'),'ABL_checked':True,'device_tested':False,
+     'functional_parity_required':True,'data_policy_required':True,'offline_nixpkgs_source':pins['nixpkgs_source'],
+     'offline_toolchain_sha256':sha(offline),'cleanup_owner':'coordinator invocation; owned process groups recorded; preserve outputs, no mount/device owner'}
+-  (out/'result.json').write_text(json.dumps(result,indent=2)+'\n');print('RC1-G R8 HOST PIPELINE COMPLETE '+str(out/'result.json'),flush=True)
++  (out/'result.json').write_text(json.dumps(result,indent=2)+'\n');print('RC1-G R9 HOST PIPELINE COMPLETE '+str(out/'result.json'),flush=True)
+  except BaseException as e:
+   (out/'failure.json').write_text(json.dumps({'error':str(e),'type':type(e).__name__,'source_commit':pins['toolkit_commit'],
+     'cleanup_owner':'coordinator invocation; inspect owned process groups; preserve outputs'},indent=2)+'\n');raise

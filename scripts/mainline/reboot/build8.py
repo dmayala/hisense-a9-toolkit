@@ -126,6 +126,7 @@ def main():
     # Freeze the short collector and its existing native helper with this build.
     # Nothing is executed here; only the future phone owner runs run-fbe.sh.
     hooks = out/'hooks'; (hooks/'reboot').mkdir(parents=True); (hooks/'boot-deadline').mkdir()
+    shutil.copyfile(HERE/'fbe-state.sh',hooks/'reboot/fbe-state.sh')
     shutil.copyfile(HERE/'fbe-onb.py',hooks/'reboot/fbe-onb.py')
     (hooks/'reboot/fbe-onb.py').chmod(0o755)
     shutil.copyfile(MAIN/'boot-deadline/onb-root.py',hooks/'boot-deadline/onb-root.py')

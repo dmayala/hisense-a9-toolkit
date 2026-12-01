@@ -2,7 +2,7 @@
 
 The opt-in drain stage uses a separate, relative charge integral built from QG
 hardware batches. It does not change Android's existing sampled charge counter
-or treat its cached percentage as a live sleep counter. No stage runs by default.
+or treat its cached percentage as a live sleep counter. Collection is explicitly armed by the selected drain stage; ordinary polling does not arm it.
 All work and validation here are host only; physical charging control, suspend
 coverage, current calibration and the battery floor still need an owned sweep.
 
@@ -63,11 +63,17 @@ algorithm or learned FCC. Start must exceed35%; the driver, parent and separate
 host watchdog restore at35%, leaving margin above30%. Missing measurements end
 the stage. The legacy stale percentage does not protect this stage's floor.
 
+Collection activity, USER pause and pending restoration have separate state.
+`drain_measure` starts measurement without a USER pause; unplug is accepted
+in that mode. Stop/error releases only QG and its alarm, with no USB or charging
+policy writes. The attached diagnostic mode retains its original USER cleanup.
+See [unplugged QG update](unplugged-qg.md).
+
 USER pause and pending restoration have separate state. Restoration explicitly
 clears/readbacks1340, releases QG, takes a fresh sample, then reapplies the normal
 DWC3 and charging policy. It never clears a fault or overrides JEITA. Failed
 USER/QG release stays visible and retries on a one-second alarm independently
-of ordinary polling. A paused poll error also ends collection. Unplug, low SOC,
+of ordinary polling. A paused poll error also ends collection. Unplug in the attached diagnostic mode, low SOC,
 read failure, invalid coverage or a70-minute kernel bound ends collection.
 The host's finally block and independent watchdog additionally restore charging
 and check readback. Restoring input never means charging an unsafe battery.

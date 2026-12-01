@@ -1,0 +1,13 @@
+scripts/mainline/cameras/a9-camcap.c
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * a9-camcap: minimal media-ctl + yavta replacement for the A9 camera bring-up
+ * (static NDK binary, no libs). Qualcomm CAMSS (SM6115) RDI raw capture.
+ *
+ *   a9-camcap -l                          list media entities / pads / links
+ *   a9-camcap -s <sensor-substr> -p <phy> -c <csid> -W <w> -H <h> [-e exp] [-g gain]
+ *              [-t testpattern] [-n skip] [-o out.raw]
+ *
+ * Direct pipeline: sensor -> msm_csiphy<p> -> msm_csid<c> -> msm_vfe<c>_rdi0 -> msm_vfe<c>_video0
+ * Output file = one frame of MIPI-packed RAW10 (bytesperline from the driver, printed).
+ */

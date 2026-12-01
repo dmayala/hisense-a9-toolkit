@@ -1,0 +1,16 @@
+--- a/hardware/interfaces/audio/aidl/default/ModulePrimary.cpp
++++ b/hardware/interfaces/audio/aidl/default/ModulePrimary.cpp
+@@ -155,7 +155,12 @@
+     // the virtual Android device implementation to pass CTS. Hardware implementations
+     // should have significantly lower latency.
+     static constexpr int32_t kStandardLatencyMs = 85;
+-    return hasMmapFlag(portConfig.flags.value()) ? kLowLatencyMs : kStandardLatencyMs;
++    const auto& flags = portConfig.flags.value();
++    const bool isFastOutput =
++            flags.getTag() == AudioIoFlags::Tag::output &&
++            areAllBitPositionFlagsSet(flags.get<AudioIoFlags::Tag::output>(),
++                                     {AudioOutputFlags::FAST});
++    return hasMmapFlag(flags) || isFastOutput ? kLowLatencyMs : kStandardLatencyMs;
+ }
+ 
+ ndk::ScopedAStatus ModulePrimary::getFlushFromFrameSupport(const AudioPortConfig& in_config,

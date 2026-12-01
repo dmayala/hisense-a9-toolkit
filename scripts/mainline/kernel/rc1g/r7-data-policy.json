@@ -1,0 +1,40 @@
+{
+  "scope": "Exact historical R7 data values and relocation targets; source/layout/config bound by the complete correction ledger",
+  "camss": {
+    "csid_res_2290": {
+      "size": 4336,
+      "offsets": [
+        4008,
+        4144
+      ]
+    },
+    "csid_res_6115": {
+      "size": 6504,
+      "offsets": [
+        4008,
+        4144
+      ]
+    },
+    "csid_res_8x53": {
+      "size": 6504,
+      "offsets": [
+        4008,
+        4144
+      ]
+    },
+    "csid_res_8x96": {
+      "size": 8672,
+      "offsets": [
+        4008,
+        4144
+      ]
+    }
+  },
+  "touchscreen": {
+    "clear_hex": "2e046f196f376f55",
+    "markers": [
+      "A9_MXT_HSYNC_LOST ",
+      "A9_MXT_READ_ERROR "
+    ]
+  }
+}

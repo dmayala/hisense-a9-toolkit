@@ -49,7 +49,7 @@ static inline int a9_temp_dc(int uv, int *dc)
 
 struct a9_sample {
 	int uv, ua, temp_dc, vbus_uv;
-	unsigned int usb, batif, qg, status1, status2, status7, die, conn, otg;
+	unsigned int usb, batif, qg, status1, status2, status5, status7, die, conn, otg;
 	unsigned int apsd, source, qgmode;
 	unsigned int enabled, suspend, powerpath, fv_raw, fcc_raw, icl_raw;
 	int temp_valid;

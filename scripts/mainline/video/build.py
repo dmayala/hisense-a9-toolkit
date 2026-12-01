@@ -87,6 +87,8 @@ def apply_compat(src, out):
         out / 'encoder-variants-patch.log')
     run(['patch', '--batch', '--fuzz=0', '-d', src, '-p1', '-i', HERE / 'sm6115-first-frame.patch'],
         out / 'first-frame-patch.log')
+    run(['patch', '--batch', '--fuzz=0', '-d', src, '-p1', '-i', HERE / 'sm6115-stock-encoder-buffers.patch'],
+        out / 'stock-encoder-buffers-patch.log')
 
 
 def stage_modules(out):
@@ -100,9 +102,14 @@ def stage_modules(out):
     shutil.copyfile(out / 'kernel/drivers/media/Module.symvers', out / 'media-Module.symvers')
 
 
-def kernel(out, media_build=None, common_modules=None):
+def kernel(out, media_build=None, common_modules=None, kernel_exports=None):
     if shutil.disk_usage(out).free < 15 * 1024**3 + 160 * 1024**2:
         raise RuntimeError('need 15 GiB reserve plus 160 MiB module budget')
+    if kernel_exports is None:
+        raise RuntimeError('--kernel-exports from the nonpixel-capable kernel build is required')
+    header = kernel_exports.parent / 'kernel-source/include/linux/arm-smmu-qcom-nonpixel.h'
+    if 'qcom_smmu_nonpixel_domain_ready' not in kernel_exports.read_text() or not header.is_file():
+        raise RuntimeError('rebuild the kernel with sm6115-secure-nonpixel-iommu.patch first')
     src, obj = out / 'kernel', out / 'obj'
     if src.exists() or obj.exists():
         raise RuntimeError('staging exists; resume the recorded make command')
@@ -121,11 +128,14 @@ def kernel(out, media_build=None, common_modules=None):
                     run(['cp', '-as', child, target], out / 'source-links.log')
                 else:
                     target.symlink_to(child)
+        elif p.name == 'include':
+            run(['cp', '-as', p, src / p.name], out / 'include-links.log')
         else:
             (src / p.name).symlink_to(p)
     obj.mkdir()
     config = media_build / 'obj/.config' if media_build else BASE / 'obj/.config'
     (obj / '.config').write_text(config.read_text() + ('\n' + (HERE / 'a9-video.config').read_text() if not media_build else ''))
+    shutil.copyfile(header, src / 'include/linux/arm-smmu-qcom-nonpixel.h')
     apply_compat(src, out)
     env = environment()
     command = ['make', '-C', src, 'O=' + str(obj), 'ARCH=arm64',
@@ -138,7 +148,7 @@ def kernel(out, media_build=None, common_modules=None):
     if 'CONFIG_VIDEO_QCOM_VENUS=m\n' not in (obj / '.config').read_text():
         raise RuntimeError('Venus not selected')
     run(command + ['modules_prepare'], out / 'prepare.log', env)
-    symbols = (BASE / 'obj/Module.symvers').read_text()
+    symbols = ''.join(line for line in kernel_exports.read_text().splitlines(True) if '/venus/' not in line)
     if media_build:
         symbols += ''.join(line for line in (media_build / 'kernel/drivers/media/Module.symvers').read_text().splitlines(True)
                            if '/venus/' not in line)
@@ -163,7 +173,7 @@ def kernel(out, media_build=None, common_modules=None):
     shutil.rmtree(src)
 
 
-def package(out, boot, overlay, firmware, built_modules, stock_directory, media_build):
+def package(out, boot, overlay, firmware, built_modules, stock_directory, media_build, kernel_exports):
     if firmware is None:
         firmware = stock_firmware(out, stock_directory)
     if sha(firmware) != FW_SHA:
@@ -173,7 +183,7 @@ def package(out, boot, overlay, firmware, built_modules, stock_directory, media_
     # retain every common media/camera module byte. Never mutate its tree.
     compat = out / 'stock-compat'
     compat.mkdir()
-    kernel(compat, media_build, built_modules)
+    kernel(compat, media_build, built_modules, kernel_exports)
     built_modules = compat / 'built-modules'
     env = environment()
     run(['gcc', '-E', '-nostdinc', '-undef', '-D__DTS__', '-x', 'assembler-with-cpp',
@@ -232,6 +242,8 @@ def package(out, boot, overlay, firmware, built_modules, stock_directory, media_
         'mapped_eos_patch_sha256': sha(HERE / 'sm6115-mapped-eos.patch'),
         'encoder_variants_patch_sha256': sha(HERE / 'sm6115-encoder-variants.patch'),
         'first_frame_patch_sha256': sha(HERE / 'sm6115-first-frame.patch'),
+        'stock_encoder_buffers_patch_sha256': sha(HERE / 'sm6115-stock-encoder-buffers.patch'),
+        'kernel_exports_sha256': sha(kernel_exports),
         'media_build': str(media_build) if media_build else None,
         'source_commit': sp.check_output(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], text=True).strip(),
         'sha256': {str(p): sha(p) for p in files}}, indent=2) + '\n')
@@ -249,11 +261,12 @@ if __name__ == '__main__':
     ap.add_argument('--built-modules', type=Path, help='reuse media modules from the same R4-compatible recipe')
     ap.add_argument('--stock-firmware-dir', type=Path, default=BUILD / 'video-20261020/stock-firmware-a9')
     ap.add_argument('--media-build', type=Path, help='combined camera/media build whose config and exports Venus must match')
+    ap.add_argument('--kernel-exports', type=Path, help='new native kernel Module.symvers and adjacent kernel-source header')
     a = ap.parse_args()
     os.umask(0o077)
     a.out.mkdir(parents=True, exist_ok=True)
     if a.step == 'kernel':
-        kernel(a.out, a.media_build)
+        kernel(a.out, a.media_build, kernel_exports=a.kernel_exports)
     elif a.step == 'firmware':
         firmware = stock_firmware(a.out, a.stock_firmware_dir)
         target = (a.overlay or a.out / 'overlay') / 'firmware/qcom/venus-6.0/venus.mbn'
@@ -264,4 +277,4 @@ if __name__ == '__main__':
         print(sums, end='')
     else:
         package(a.out, a.boot, a.overlay or a.out / 'overlay', a.firmware,
-                a.built_modules or a.out / 'built-modules', a.stock_firmware_dir, a.media_build)
+                a.built_modules or a.out / 'built-modules', a.stock_firmware_dir, a.media_build, a.kernel_exports)

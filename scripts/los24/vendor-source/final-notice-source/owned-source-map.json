@@ -1,0 +1,399 @@
+{
+  "schema": 1,
+  "scope": "retained accepted r7 userspace helpers and compatibility libraries; source mapping is distinct from clean-build qualification",
+  "files": [
+    {
+      "path": "/vendor/bin/a9-bt-identity",
+      "sha256": "429386dd3477bf1c80beccc554af1c80f3473b440f9defb4fbc9f200dd21f6f4",
+      "sources": {
+        "scripts/mainline/bluetooth/a9-bt-identity.c": "169f4e5a75fc933731fb398fd1c5a1bbe34f589d1568896c7238e23cfb6179cf"
+      },
+      "source_declared_licenses": [
+        "MIT"
+      ],
+      "recipe": "scripts/los24/runtime-identity/assemble.py",
+      "recipe_sha256": "3df026fbe78e1b6bc456ca429ace771c0e381ff82a045f15efced104c78d8c5b",
+      "status": "built source revision verified",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text",
+      "source_revision": "fb2cb8c78ef9573234b187ba2bea0e22181270fa",
+      "build_receipt": "RC1-A r7 result.json outputs and gate-build.log/mount-build.log",
+      "build_receipt_sha256": "d305e0574c750eb71e9b6ec8d6a4502e3fc00c82107de4619e8f00fc23b60eca"
+    },
+    {
+      "path": "/vendor/bin/a9-owner-mount",
+      "sha256": "3c2f5dd7d707e39e9013badbf457764c193257ccd8171ab0cd93ca8dd7177e57",
+      "sources": {
+        "scripts/los24/runtime-identity/a9-owner-mount.c": "35b8de865f1dacd317c28cd0c8e46334202ac9ee4f5fc7e48185ddd4137a1d65"
+      },
+      "source_declared_licenses": [
+        "MIT"
+      ],
+      "recipe": "scripts/los24/runtime-identity/assemble.py",
+      "recipe_sha256": "3df026fbe78e1b6bc456ca429ace771c0e381ff82a045f15efced104c78d8c5b",
+      "status": "built source revision verified",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text",
+      "source_revision": "fb2cb8c78ef9573234b187ba2bea0e22181270fa",
+      "build_receipt": "RC1-A r7 result.json outputs and gate-build.log/mount-build.log",
+      "build_receipt_sha256": "d305e0574c750eb71e9b6ec8d6a4502e3fc00c82107de4619e8f00fc23b60eca"
+    },
+    {
+      "path": "/vendor/bin/a9-wifi-lifetime",
+      "sha256": "6ea1d8bc120562dbcee4d9e083b3e07709ec43f4194adc8783a02e62ef3b1f6a",
+      "sources": {
+        "scripts/mainline/wifi/lifetime.c": "15eaa27c705e113215a8a658e05d17035558108fbf3649faf59074ccbcb5b705"
+      },
+      "source_declared_licenses": [
+        "MIT"
+      ],
+      "recipe": "scripts/mainline/release/idle-wifi.py",
+      "recipe_sha256": "c91faf6c28bb2ad5d9a66a90acbbb8e9edaec2dd13b0b4551e6771373c985d04",
+      "status": "built source revision verified",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text",
+      "source_revision": "746960666a0f32783e50cfd2f81e7860ab90de30",
+      "build_receipt": "R128 render-result.json + render-vendor.py",
+      "build_receipt_sha256": "0ee5f9703b0b15a3eb46d94e629d14990b8935b0ea4a4a05c3ec93f4c7a9264d"
+    },
+    {
+      "path": "/vendor/bin/a9-wifi-sandbox",
+      "sha256": "1b797b6d2630e727fe896219358d71096e8cb1ccc773e009e9695ed0c68ea526",
+      "sources": {
+        "scripts/mainline/wifi/sandbox.c": "d09e9cdb1cb870c2fdacd8d04862efc504cb1be6538b80e6fca9f997d230caa2",
+        "scripts/mainline/wifi/sandbox-policy.h": "d5a735000e7cdd7a27a7212135eb1ec7dc8f21dbb75d73d11d3651d126829aa5",
+        "scripts/mainline/wifi/postexec.c": "bfe673347dea06c4465bb036240cc6ccadaecd172448cd376a4714f8cc18cf09",
+        "scripts/mainline/wifi/sha256.h": "dc2399a6085ffc2a3532d973ca3630ebd678839d1dd03ad63b2e3d0b037c7bda"
+      },
+      "source_declared_licenses": [
+        "MIT"
+      ],
+      "recipe": "scripts/mainline/wifi/build-userspace.py",
+      "recipe_sha256": "7c22cb945f75dea708902e2555cf9dc718a00e9a4339d5346828d0dada33b7db",
+      "status": "built source hashes verified",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text",
+      "build_receipt": "wifi-build-manifest.json",
+      "build_receipt_sha256": "0383f733516098af2407542bb3e2f35fde17d04e722e4e7a567fdf2732006d7c"
+    },
+    {
+      "path": "/vendor/bin/a9ml-usb-state",
+      "sha256": "fd35fec4dca1e396b28ddae53a53da96953a0fb42b439b76aa48ba6c6bdaf71a",
+      "sources": {
+        "scripts/mainline/usb/udc-state-monitor.c": "907a5f3b2bcb29a9159839a40599889a73a6cd33ede50bb7e1f22d2b76c3a4f9"
+      },
+      "source_declared_licenses": [
+        "Apache-2.0"
+      ],
+      "recipe": "scripts/mainline/usb/stage-init-switching.py",
+      "recipe_sha256": "cc8e5095c406ec01ccc9810eb63d958056f714ff510c7ed4467a64146fb43411",
+      "status": "built source revision verified",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text",
+      "source_revision": "746960666a0f32783e50cfd2f81e7860ab90de30",
+      "build_receipt": "R128 render-result.json + render-vendor.py",
+      "build_receipt_sha256": "0ee5f9703b0b15a3eb46d94e629d14990b8935b0ea4a4a05c3ec93f4c7a9264d"
+    },
+    {
+      "path": "/vendor/bin/a9-time",
+      "sha256": "5828eea3940e17cdc64b58494fdd8b47859b78e7a46080c5b8d37015b144aa07",
+      "sources": {
+        "scripts/mainline/time/a9-time.c": "620f1bcd5ba8db27e33201aa88b0a6405bc964a289283d3a4c29b0c0b20fe7a6",
+        "scripts/mainline/time/ats.h": "fa509a7bfd0a09db28a9df72867a8487a4b203d32540ba8403e7532d869d07c5",
+        "scripts/mainline/time/time-log.c": "4dae2a705f8c5ed014d14ba7cb597f232b03d71c465b6f2ae93012b78daecdab",
+        "scripts/mainline/time/time-log.h": "07e0d36f4b43281e9334d6d6a9915072bc76aac1206cf062804c9fcf9ee13056"
+      },
+      "source_declared_licenses": [
+        "Apache-2.0"
+      ],
+      "recipe": "scripts/mainline/time/build.py",
+      "recipe_sha256": "bb80dbee7076ad0ea02f950ccf1adb85ef99e3d953121b566d69b52054897011",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/bin/a9ml-suspend",
+      "sha256": "2dade708977fc949d11d5e3b202e61a2ec60238c62b3bc192230e895a00d6f1f",
+      "sources": {
+        "scripts/mainline/suspend/a9ml-suspend.c": "c82a9eac70285e499227bf166b3c24c30ada5b854972d4afbb5d1234e15e5c89"
+      },
+      "source_declared_licenses": [
+        "GPL-2.0-only"
+      ],
+      "recipe": "scripts/mainline/suspend/build.py",
+      "recipe_sha256": "aafdf1669f930f52e3ae5445b41176a77fea0e3280f71352a92a73b0a9ba1078",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/bin/a9-audio-ctl",
+      "sha256": "18d6363fdbdbab5d882a5a7e5bba2ddff833dfec14ee9418c9b6e602780c3e20",
+      "sources": {
+        "scripts/mainline/audio/a9-audio-ctl.c": "e96a5667352ba9d3d6e8dcb8bec868aa1d66e72dbb617456fc8325807c02e25a"
+      },
+      "source_declared_licenses": [
+        "GPL-2.0-only"
+      ],
+      "recipe": "scripts/mainline/audio/build-a5.py",
+      "recipe_sha256": "a7166fdaa368daf572cf22facc8325021189ac1766200fe94ce2320ba24bdf33",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/bin/a9-audio-pcm",
+      "sha256": "8ce9f1ab0cf3cd65e0fff8ec47ddd769c03290addcd3121f8d129cd66315e879",
+      "sources": {
+        "scripts/mainline/audio/a9-audio-pcm.c": "736802d0ac85f59de0e6864d99a64fe8f2b50b5dca5cc70cda821b8b106b93a6"
+      },
+      "source_declared_licenses": [
+        "GPL-2.0-only"
+      ],
+      "recipe": "scripts/mainline/audio/output/build.py",
+      "recipe_sha256": "d037ec674b361f99b384f89365c19ecafce24c488675eba1c3fb80d017115741",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/bin/a9-camcap",
+      "sha256": "8602914bbd51161ee09c248f292d23e803972209ff8f67d812c54d31c041b155",
+      "sources": {
+        "scripts/mainline/cameras/a9-camcap.c": "acdef6761c2593e42313dfddd86d6f2a0cd4b10784db10bad14ac6c18cae7cd6"
+      },
+      "source_declared_licenses": [
+        "GPL-2.0"
+      ],
+      "recipe": "scripts/mainline/cameras/android/build.sh",
+      "recipe_sha256": "e0c1318eb7fc37e1ee2ebbed8ebd6d222adc1ae1e0999cd8838d27e5a9e3c223",
+      "status": "built source hashes verified",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text",
+      "build_receipt": "integrated-build.json",
+      "build_receipt_sha256": "91a165ef6650097ca4558d16bad027376f205724fb819b6d5f2995962e037252"
+    },
+    {
+      "path": "/vendor/bin/a9-gpu-probe",
+      "sha256": "d9642d32bb1c643bbd799c807cddb85375f8cd69e3eb4e2ce7dab5678836bb76",
+      "sources": {
+        "scripts/mainline/android/gpu/a9-gpu-probe.c": "49125f8ee0ea5cdbdf723e984611fb22eac0286bdc561c79d290011a374c039f"
+      },
+      "source_declared_licenses": [],
+      "recipe": "scripts/mainline/android/build-vendor.sh",
+      "recipe_sha256": "a2cc58737d919f8461c7532159e63cf1a557ebbbad4a2d2005a39b1c4750a41a",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/bin/a9-eink-compat",
+      "sha256": "f4504d5b0885d0aff091fd4933b1dd86650925e92dc8987d28c261a9ea5c3db5",
+      "sources": {
+        "scripts/mainline/eink-compat/eink-compat.c": "6d6c232f6a456056ed7e986888f63c98f034117dc04d074d31b510ee7385b482",
+        "scripts/mainline/eink-compat/eink-policy.h": "e9e77e8e345b048196e3361e3911e9333a3378fa2e1d6d1fe07bfb6d510fe8dc"
+      },
+      "source_declared_licenses": [
+        "MIT"
+      ],
+      "recipe": "scripts/mainline/eink-compat/Makefile",
+      "recipe_sha256": "17133d0177f13cb76addad5fb4f3980d5967fdafe272ad5de2d3602b69ed4dad",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/bin/a9-gnss-loc",
+      "sha256": "318a27fc4dd0ccdc8b687863ec44185b7e9d8122bc0c606ed9ce7ecaa5ee7f4c",
+      "sources": {
+        "scripts/mainline/android/gnss-hal/loc-main.c": "316a98844cd158bfca65c996fee8f06c0557749a4871afe21f0c9d771040a03b",
+        "scripts/mainline/android/gnss-hal/upstream/g1-loc.c": "2bb9f8b8092ffd199858c2690aed39c907b7e6ea49d829b351b6c949087c67d3",
+        "scripts/mainline/android/gnss-hal/upstream/g1-loc.h": "655d73699404603ba9b1b0e6170f644c065b04fb28da278dff338dceb95c3a2c",
+        "scripts/mainline/android/gnss-hal/upstream/sandbox-policy.h": "d5a735000e7cdd7a27a7212135eb1ec7dc8f21dbb75d73d11d3651d126829aa5"
+      },
+      "source_declared_licenses": [
+        "Apache-2.0",
+        "MIT"
+      ],
+      "recipe": "scripts/mainline/android/gnss-hal/build.py",
+      "recipe_sha256": "2f5b0c6aa207881623de5017de6df7f5795731bb97cd8acc29a2fb8b3d1f6bd8",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/bin/hw/android.hardware.gnss-service.a9",
+      "sha256": "10917f80fb3535e22a7f4659fe9d0ceab50620643eb8ec13d1750481c26bcd74",
+      "sources": {
+        "scripts/mainline/android/gnss-hal/service.cpp": "0b19fd6a409816d83ff168e5aac48660b9c641c250c611039d0a5a6a5dd4a3ab",
+        "scripts/mainline/android/gnss-hal/runtime.cpp": "0b43cad75921aa6c0aa1aaefc9051deb3fa79a81b92123fd432bbedbcaa0b2ac",
+        "scripts/mainline/android/gnss-hal/runtime.h": "631009d0c696f743e5a4a2fc100914fb5f4b61cd625397bd89dbc838790f84b7",
+        "scripts/mainline/android/gnss-hal/wire.h": "3658b4c3b8abe44df6327479e1324d741e19e23db5ede00d8ac8c9e013fa9fdb",
+        "scripts/mainline/android/gnss-hal/time-inject.h": "f3ab7e0bac54784164ce1db3b571ca6588cc4dbc21e893a5a1e151fb8cf3940c"
+      },
+      "source_declared_licenses": [
+        "Apache-2.0"
+      ],
+      "recipe": "scripts/mainline/android/gnss-hal/build.py",
+      "recipe_sha256": "2f5b0c6aa207881623de5017de6df7f5795731bb97cd8acc29a2fb8b3d1f6bd8",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/bin/hw/android.hardware.sensors-service.a9",
+      "sha256": "ea05827a5ad52e090e05301c44ab45fe95b8fb7d4290a4c7a52b83376f5e4908",
+      "sources": {
+        "scripts/mainline/android/sensors-hal/Sensors.cpp": "42da1a711eb0334ac8c623cf857fe887494cce110aa54ed34ba9f62c6e31b956",
+        "scripts/mainline/android/sensors-hal/sensors_core.cpp": "0ee00ba918a6b7086735b1bcd1c6e7fdca1f7202b16bd4caeae0bcb9623a32ad",
+        "scripts/mainline/android/sensors-hal/sensors_core.h": "c6ad82b6c1b33a57c9c2cf4b18413afdf5e39f3822a705811ef980986fdf7709",
+        "scripts/mainline/android/sensors-hal/fmq_writer.cpp": "7e00b97cc6c82d6893cd2195caa0602cebe99af62e4dce6ac10d852644167e76",
+        "scripts/mainline/android/sensors-hal/fmq_writer.h": "c3299f0fba10745817946cfa5e5af5736c216f8e1366a5dc0552e53e1efcb66b"
+      },
+      "source_declared_licenses": [],
+      "recipe": "scripts/mainline/android/sensors-hal/build.sh",
+      "recipe_sha256": "6facaadfbf30d1f2858e4cf857234fcdee76d753abcea36ec93a20f08bc044b0",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/bin/hw/android.hardware.thermal-service.a9",
+      "sha256": "14c53d19d0accb2be77c4de08e60033fe2eb30380da92bb7ca990e2e85199933",
+      "sources": {
+        "scripts/mainline/android/thermal-hal/Thermal.cpp": "0e0b4717d6118e8e11b1b7e84b77db2cc10a96aa77fe0aad657b1f5f5d6855c5",
+        "scripts/mainline/android/thermal-hal/thermal_core.cpp": "150bf610405dc64cf9a1ac12f29bc203a5b8299981a1d2afe9f3decc8ca810cc",
+        "scripts/mainline/android/thermal-hal/thermal_core.h": "4a4e22cc221643cb03d554b684f6bd65b328fe9974cae3a05bb9bdb587c32c61"
+      },
+      "source_declared_licenses": [],
+      "recipe": "scripts/mainline/android/thermal-hal/build.sh",
+      "recipe_sha256": "01aa808fa21312ea3c105dfee6926c4ac5e8e906344d3d1d831482c6afd5bf75",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/bin/hw/android.hardware.usb.gadget-service.a9",
+      "sha256": "2aeb2a6380d6588e2713da24705799f5a2b89844b12509da0017ca7890f8d67e",
+      "sources": {
+        "scripts/mainline/usb/service.cpp": "5e45e7466cdb0142db1d571dcbcde5ac45b5a256619a07da828a1c11196ae00b",
+        "scripts/mainline/usb/UsbGadget.cpp": "1f330c5cea35bfc51c5988a517579ec3f8e74a678957e790947056c1d7742cc0",
+        "scripts/mainline/usb/UsbGadget.h": "1492a9502b51537b4e731df58c008cdd363028fb3fce7ee17624f84776eb8969",
+        "scripts/mainline/usb/gadget_core.cpp": "09a13ffb3fa93d6491b04df006d349c410ef633a3abdad31ee3c95b7dd7987f8",
+        "scripts/mainline/usb/gadget_core.h": "66e8599119983981ecc304e719fc75405876fe319171ad6cc0e6b7cb79a7554a"
+      },
+      "source_declared_licenses": [
+        "Apache-2.0"
+      ],
+      "recipe": "scripts/mainline/usb/build.py",
+      "recipe_sha256": "9471c944dfb48b4f5cf411532667f7864d0a5c06d288602457eb5e0033501a4b",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/bin/hw/android.hardware.vibrator-service.a9",
+      "sha256": "29cbf1a1b0057b0085e2c3b68c0511f345d3709a0a66c7bc1088bfb1e2f86182",
+      "sources": {
+        "scripts/mainline/vibration/Vibrator.cpp": "c8b808add78f7af78f2af1700a12780f53a3e3f4522727d54137f56c70db1e59"
+      },
+      "source_declared_licenses": [
+        "Apache-2.0"
+      ],
+      "recipe": "scripts/mainline/vibration/build-hal.sh",
+      "recipe_sha256": "3c0264e44fa72faad9da0436ea8f325bcb22c86f923b66b9447fa918fed723c3",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/bin/hw/android.hardware.radio-service.a9",
+      "sha256": "ed20b9e9a7d4fd89e0b673545497d74ed018492c9309efefa726efb8616725d2",
+      "sources": {
+        "scripts/mainline/cellular/src/hal/service.cpp": "2883aa9123dc8741d68e0c56d83c262b60cdfeadcf4be8055de5203fbd60ee85"
+      },
+      "source_declared_licenses": [
+        "Apache-2.0"
+      ],
+      "recipe": "scripts/mainline/cellular/build.py",
+      "recipe_sha256": "bd3bba268008bec61797f98bd749296f1ac626cc69e5213bf2733c03dce75012",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/lib64/a9-wrapped-stock/liba9-fbe-trace.so",
+      "sha256": "17ed5417246b2df1d9ce30a7f0e794fb31f0f1057f92650a60c4441a4fa9b7ba",
+      "sources": {
+        "scripts/mainline/reboot/fbe-trace.c": "6b5c7b84ed819a30a35d8ccdfc961b3c85b3ff47b80fe70d84d0a88a91c8d9cd",
+        "scripts/mainline/reboot/fbe-trace-abi.h": "50855fc25a9baaeacc695c4ac00a6194c6d9fcb92269ce2e0a6f3763439dd7cb"
+      },
+      "source_declared_licenses": [
+        "Apache-2.0"
+      ],
+      "recipe": "scripts/mainline/reboot/test-fbe-trace.py",
+      "recipe_sha256": "6913ff49de0e9b5b2bbc5a3769d3d8e1b24f29ba959d0e95f71d02506497655e",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/lib64/a9-wrapped-stock/liba9-attest-fs.so",
+      "sha256": "e15df87d9c7014f62a0a832388b0c007e713dcbbe39b4a310b848cff33774e3b",
+      "sources": {
+        "scripts/mainline/qseecom/diagnostics/attest-fs.c": "d6818f094dfaac1a8d20aeb965e2ed5b64dcf1701127afa283a043d90d8e3ee9",
+        "scripts/mainline/qseecom/diagnostics/backend-fs.c": "f7c9da2326b066cfaa08866ca469fb2f59a44848a6ea94412615ea66bb54877d",
+        "scripts/mainline/qseecom/diagnostics/attest-fs.map": "02af76e5d97f13982c750d75745991402513c8281b3f79c6c3782d53a3b02dea"
+      },
+      "source_declared_licenses": [
+        "Apache-2.0"
+      ],
+      "recipe": "scripts/mainline/qseecom/diagnostics/attest-build.py",
+      "recipe_sha256": "9ddd9bb0955e110244982b44923a846553067b1cd50f3b8453f09c898fb48989",
+      "status": "built source hashes verified",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text",
+      "build_receipt": "build.json",
+      "build_receipt_sha256": "2ef735d27ec8486d58b43515b51af2081af109d8703b919cd272e87aad3f7023"
+    },
+    {
+      "path": "/vendor/lib64/a9-camera/liba9-camera-import.so",
+      "sha256": "570b3651a65537967fa53336279e97e06359a57ccfa3c5b4761979977f60cf5b",
+      "sources": {
+        "scripts/mainline/cameras/android/import-guard.cpp": "914d523b13a072e6495450213608d89f5dbfee6406613033146803040412fad3"
+      },
+      "source_declared_licenses": [
+        "Apache-2.0"
+      ],
+      "recipe": "scripts/mainline/cameras/android/native-payload.py",
+      "recipe_sha256": "cfae946379a8bd22f532dc1319185e1a9c7444756c697e0bbf3a47079bc9031e",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/lib64/a9-stock-radio/liba9-rtp-getline.so",
+      "sha256": "512a095a5069c425b9246e7b1f6f5ae99f9b6bf677c453307cf7bc010135ef51",
+      "sources": {
+        "scripts/mainline/cellular/stock/compat/rtp-getline.c": "3d12872eb89b91ff1a53b9dbc3075c9097b87739e677d39ba8634bfb60e4435f",
+        "scripts/mainline/cellular/stock/compat/exports.map": "06dbe7db0b363c1c7f16069a7b81a91f1d6c46dbeb4e451c1a8cd2e4dcb53d71"
+      },
+      "source_declared_licenses": [],
+      "recipe": "scripts/mainline/cellular/stock/integrate.py",
+      "recipe_sha256": "5e93a3055355bb26fc77e902024a879b519626ab596e3501ddcb206caa59892f",
+      "status": "source recipe mapped; exact built-source receipt pending",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text"
+    },
+    {
+      "path": "/vendor/lib64/a9-audio/liba9audioroute.so",
+      "sha256": "8ca49e4a9575f8c53c2a113caa38e77f12e3e0641dbe2c74a1a8b4946d357e59",
+      "sources": {
+        "scripts/mainline/audio/output/a9-audio-route.c": "d22c8ea16533b88bbfb6a0988b57923e6d95ded1a66f17948cfa9866a958bb20",
+        "scripts/mainline/audio/output/a9-audio-memfd.c": "b7e6736ff24d6f28e813d54c2d7afc709d82db434d65798963ecd99876e26d1e",
+        "scripts/mainline/audio/output/a9-audio-period.h": "8129035633e0a0c6418b21c44dce6e02c53dab9d82e6322fe982b8e57bb5dd5f"
+      },
+      "source_declared_licenses": [
+        "Apache-2.0",
+        "GPL-2.0-only"
+      ],
+      "recipe": "scripts/mainline/audio/output/build-period.py",
+      "recipe_sha256": "85170ad04ee3006fd39cfdd9f7c172bd49e8a1fdea8b481aef672426d5d4a537",
+      "status": "built source hashes verified",
+      "copyright_policy": "retain verbatim source attribution; do not invent copyright holders or treat SPDX as a complete text",
+      "source_revision": "421d910f8c34935f92e6f67dde96857fbcedd2c1",
+      "build_receipt": "bridge-r2-full/source.json + overlay.json",
+      "build_receipt_sha256": "5478f5c6adc237ce419b1f49878194da78b1d544680823fb0dfb8e2466821b33"
+    },
+    {
+      "path": "/vendor/bin/hw/android.hardware.camera.provider@2.4-service.a9",
+      "sha256": "2bf5ea4175767f5405a5729882fef4ecb262fdcb792330aba91ff23ae00e7972",
+      "source_origin": "Cuttlefish15581820 camera.provider@2.4-service_64 renamed; transport-sources.json preserves image/path/hash",
+      "status": "public prebuilt provenance mapped; NOTICE/source receipt binding pending"
+    },
+    {
+      "path": "/vendor/bin/hw/android.hardware.audio.service-aidl.a9",
+      "sha256": "35eaf467087e8c51354f5660fd042be0459785ca62197f3abe82e6f4a7068f8c",
+      "source_origin": "Cuttlefish AIDL primary HAL plus source patch/build-period.py and primary-fast-latency.S; exact35eaf467 output recorded in bridge-r2-full/overlay.json",
+      "status": "public prebuilt provenance mapped; NOTICE/source receipt binding pending"
+    }
+  ]
+}

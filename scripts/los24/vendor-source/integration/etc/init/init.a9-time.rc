@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+on post-fs-data && property:vendor.a9.data.ready=1
+    mkdir /data/vendor/time 0700 system system
+    restorecon_recursive /data/vendor/time
+    chmod 0660 /dev/rtc0
+    chown system system /dev/rtc0
+    exec_start a9_time_restore
+    start a9_time_watch
+
+service a9_time_restore /vendor/bin/a9-time --restore
+    user system
+    group system
+    capabilities SYS_TIME
+    disabled
+    oneshot
+
+service a9_time_watch /vendor/bin/a9-time --watch ${ro.build.date.utc}
+    user system
+    group system
+    capabilities SYS_TIME
+    disabled
+    oneshot
+
+on shutdown && property:vendor.a9.data.ready=1
+    stop a9_time_watch
+    exec_start a9_time_save
+
+service a9_time_save /vendor/bin/a9-time --save ${ro.build.date.utc}
+    user system
+    group system
+    disabled
+    oneshot
+    timeout_period 5

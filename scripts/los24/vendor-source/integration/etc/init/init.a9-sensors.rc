@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+on post-fs-data && property:persist.a9.sensors=1 && property:ro.vendor.a9ml.sensors=1
+    mkdir /mnt/a9-wifi 0700 root root
+    mkdir /mnt/a9-wifi/firmware 0755 root root
+    exec_start a9ml_wifi_firmware
+    # Owner preparation and sensors run at early-boot, after post-fs-data.
+
+service vendor.a9-sensors /system/bin/sh /vendor/bin/a9-sensors.sh start
+    seclabel u:r:a9ml_sensors:s0
+    user root
+    group root system
+    oneshot
+    disabled
