@@ -27,7 +27,7 @@ ssh-keygen -lf ~/.ssh/<github-key>.pub                                  # finger
 GitHub allows 2 GiB per asset; the largest file is `system.img.xz` at 855 MB, so every asset fits.
 ```sh
 gh release create RC2 --repo dmayala/hisense-a9-toolkit --draft --title "LineageOS 24 RC2 for Hisense A9 (HLTE556N)" \
-  --notes-file docs/release/README-xda-draft.md \
+  --notes-file docs/release/los24-rc2-guide.md \
   /share/build/los24-rc2-release/assets/{a9-owner-kit-RC2.tar.xz,a9-owner-lp,boot.img,dtbo.img,recovery.img,release.json,system.img.xz,SHA256SUMS,SHA256SUMS.sig}
 ```
 Add the key fingerprint and the `SHA256SUMS` text to the notes before publishing the draft. Check the draft page, then publish it (user action).

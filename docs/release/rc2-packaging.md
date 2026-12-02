@@ -65,7 +65,7 @@ Final assets (2026-12-01, r228 addendum), `SHA256SUMS` passes and `verify-releas
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| `a9-owner-kit-RC2.tar.xz` | 96,620,012 | `23ef9465b7a13f207ad9c5dfc5e60848928fadb5a9eaa34e32c4a96322e96c9b` |
+| `a9-owner-kit-RC2.tar.xz` | 96,622,432 | `e954cc0dac4f9ad96163d8eb965d18f3c8e4390f351b6c954253e3c51103cc9a` (rebuilt 2026-12-01 with `LICENSE.qcom`; the earlier kit was `23ef9465…`) |
 | `a9-owner-lp` | 2,187,040 | `e384d0575b3d609ad61c89dcb8d6951f6bb725cb61575204cdfe0844c3b2e702` |
 | `boot.img` | 13,959,168 | `924ab82cc45566f0ba8bdf14f5e05da6a44873fac2c5cbb34f7e18e19838cfb0` |
 | `dtbo.img` | 512 | `14c8c5a9946ad29131c26f54334e0ad9383742e5f8325ecb3c8c6d782f7577b9` |

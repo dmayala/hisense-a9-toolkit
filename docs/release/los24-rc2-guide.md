@@ -1,8 +1,12 @@
 # LineageOS 24 for the Hisense A9 (HLTE556N), release candidate 2
 
-**Release candidate 2.** Facts below come from the developer's test runs (reports r213 through r231). The final ZIP and installer completed two clean installs on a phone (r231). Items marked **[PENDING]** were not measured.
+**Release candidate 2.** The facts below come from my own test runs on one phone. The final ZIP and installer completed two clean installs on my phone. Anything not listed as tested has not been tested.
 
-This is an unofficial port of LineageOS 24 (Android 17, SDK 37, build `CP2A.260605.016`) to the Hisense A9 E Ink phone (model HLTE556N, Snapdragon 662). It runs a mainline Linux kernel (7.2.10) with its own E Ink display driver. It is a release candidate: it runs on the developer's phone, but it has been tested on very little hardware and with no SIM card.
+This is an unofficial port of LineageOS 24 (Android 17, SDK 37, build `CP2A.260605.016`) to the Hisense A9 E Ink phone (model HLTE556N, Snapdragon 662). It runs a mainline Linux kernel (7.2.10) with its own E Ink display driver. This is a release candidate. It runs on my phone, but I have tested it on very little hardware and with no SIM card.
+
+**Work in progress, not a daily driver.** Phone service (calls, SMS, mobile data) most likely does not work: I cannot test phone service in my country, so I have never tried it. Do not rely on this phone for emergency calls.
+
+A simple flashable ZIP that needs no computer build is in progress. This release is mainly for developers: the source is all here, and contributions are welcome (issues and pull requests on GitHub).
 
 **You can brick this phone.** Read the whole guide before you start. Do not skip the backups. Nobody is responsible for your phone but you.
 
@@ -12,12 +16,12 @@ This is an unofficial port of LineageOS 24 (Android 17, SDK 37, build `CP2A.2606
 * **No Google apps** and no Updater. Install your own GApps package if you want them. Google sign-in and Play Store are not tested.
 * Not rooted. Rooting with the normal Magisk app works (see below).
 * Hardware-backed (wrapped-key) file encryption, the same type the stock firmware uses.
-* E Ink controls: Settings > E Ink, and a bottom sheet opened by the phone's E Ink key (refresh mode, dynamic refresh, frontlight, dark text, clear interval); also manual clear, warmth, Always On Display and a power-off image. The developer looked at the E Ink screen on the RC2 user build on 2026-12-01 and it looks good; the screenshots below were taken from this build.
+* E Ink controls: Settings > E Ink, and a bottom sheet opened by the phone's E Ink key (refresh mode, dynamic refresh, frontlight, dark text, clear interval); also manual clear, warmth, Always On Display and a power-off image. I looked at the E Ink screen on the RC2 user build on 2026-12-01 and it looks good; the screenshots below were taken from this build.
 * No over-the-air updates. Updating means reinstalling (see "Updating").
 
 ## What works, what does not (honest list)
 
-Tested by the developer on one phone, **without a SIM card**:
+Tested by me on one phone, **without a SIM card**:
 
 | Works | Notes |
 |---|---|
@@ -32,7 +36,7 @@ Tested by the developer on one phone, **without a SIM card**:
 
 | Not tested or not working | Notes |
 |---|---|
-| **Calls, SMS, mobile data, VoLTE, emergency calling** | No SIM was available. **Do not rely on this phone for emergency calls.** |
+| **Calls, SMS, mobile data, VoLTE, emergency calling** | **Likely not working, never tested.** I cannot test it in my country, and I had no SIM. **Do not rely on this phone for emergency calls.** |
 | GPS, fingerprint reader | Not tested on this release. |
 | E Ink screen (rendering, refresh) | Checked by eye on the RC2 user build on 2026-12-01: the screen looks good. Each individual refresh mode was not timed or compared. |
 | Frontlight, Always On Display, camera, speaker | Not verified on the user build. They worked on earlier builds. |
@@ -49,7 +53,7 @@ You need:
 * A Hisense A9, model HLTE556N only, charged above 50%. Other models and regions are not supported.
 * A Linux computer (x86-64 or ARM64) with Python 3, a C compiler and about 30 GB free disk space for the backup and the assembly (details in `DEPENDENCIES.md` inside the owner kit). The owner kit does not run on Windows or macOS.
 * A USB data cable and the standard `adb` and `fastboot` platform tools.
-* The **original Hisense stock firmware package `L2037.6.04.06.00`** (the QFIL/EDL package from 2022-07-12). Four files from it are needed: `NON-HLOS.bin`, `NON-HLOS_001360E1.bin`, `BTFM.bin`, `super_2.img`. The kit checks each by SHA-256 and refuses any other version. We cannot ship these files. The community wiki [aimindseye/hisense-a9](https://github.com/aimindseye/hisense-a9) links the package as a Google Drive folder: [stock ROM L2037.6.04.06.00](https://drive.google.com/drive/folders/1_5PvcvgA9TltEU_XwmiL-t2Eh0VM6C40). That is a third-party link we do not control; the links answered when checked on 2026-12-01 (we did not download the package from it). **Verify this hash** for each file before you use it (they are also pinned inside the kit):
+* The **original Hisense stock firmware package `L2037.6.04.06.00`** (the QFIL/EDL package from 2022-07-12). Four files from it are needed: `NON-HLOS.bin`, `NON-HLOS_001360E1.bin`, `BTFM.bin`, `super_2.img`. The kit checks each by SHA-256 and refuses any other version. I cannot ship these files. The community wiki [aimindseye/hisense-a9](https://github.com/aimindseye/hisense-a9) links the package as a Google Drive folder: [stock ROM L2037.6.04.06.00](https://drive.google.com/drive/folders/1_5PvcvgA9TltEU_XwmiL-t2Eh0VM6C40). That is a third-party link I do not control. It answered when I checked on 2026-12-01, but I did not download the package from it. **Verify this hash** for each file before you use it (they are also pinned inside the kit):
 
   | File | SHA-256 |
   |---|---|
@@ -58,12 +62,12 @@ You need:
   | `BTFM.bin` (1,028,096 bytes) | `97c0f68adcd0b5ed7bab01e995b7be79d8a1c9bd2a5b9d76fdef82cc71a704ce` |
   | `super_2.img` (4,273,311,744 bytes) | `645323843390057afc5e4cf25a5c78f4115bc4e5a8716e7f85fa8744ea3165e6` |
 
-  If the folder has gone or the hashes differ, there is no other trustworthy public source we know of; do not use a file that does not match.
+  If the folder has gone or the hashes differ, I know of no other trustworthy public source; do not use a file that does not match.
 * A **separate** place for the backups (another disk). The install erases the phone's storage.
 
 ### 1. Unlock the bootloader
 
-The bootloader must be unlocked. A locked phone needs the Hisense-specific `fastboot` (by Denzil Ferreira); the Google one does not have the command. The community wiki links it as a Google Drive folder with Windows and Linux builds: [custom fastboot](https://drive.google.com/drive/folders/1TB3I6_ejs7Y8GyEumty0aDFiJvycEgWH) (take `linux-x86.zip` on Linux). It is a third-party download we do not host. **Verify this hash** of the Linux `fastboot` binary inside the zip (14,251,920 bytes): `2c8b23f63e8e6d06e20956e381cd7f90de7fc90bfed30bd1581a06a2a69f74eb`. Use it only for the unlock command; use the normal platform-tools for everything else.
+The bootloader must be unlocked. A locked phone needs the Hisense-specific `fastboot` (by Denzil Ferreira); the Google one does not have the command. The community wiki links it as a Google Drive folder with Windows and Linux builds: [custom fastboot](https://drive.google.com/drive/folders/1TB3I6_ejs7Y8GyEumty0aDFiJvycEgWH) (take `linux-x86.zip` on Linux). It is a third-party download that I do not host. **Verify this hash** of the Linux `fastboot` binary inside the zip (14,251,920 bytes): `2c8b23f63e8e6d06e20956e381cd7f90de7fc90bfed30bd1581a06a2a69f74eb`. Use it only for the unlock command; use the normal platform-tools for everything else.
 
 * The command is `fastboot Hisense unlock`. It **wipes the phone**. Back up your data first.
 * **Never** run `fastboot Hisense lock`, `fastboot flashing lock` or `lock_critical` afterward. With custom images a locked bootloader can leave the phone unbootable.
@@ -71,11 +75,11 @@ The bootloader must be unlocked. A locked phone needs the Hisense-specific `fast
 
 ### 2. Back up your phone
 
-Do all three. They are cheap compared to losing your IMEI.
+Do all three; losing your IMEI costs far more.
 
 1. **Your data**: boot the stock ROM, copy photos and documents to the computer, and note your apps.
 2. **A TWRP backup and partition export** (made in step 5 with the supplied tool): Data, internal storage, and the original boot, DTBO, vbmeta, recovery and system images.
-3. **A full EDL backup** (everything except user data, including the modem calibration partitions and the IMEI/QCN data). Use bkerler's `edl` command-line tool in Qualcomm 9008 mode: `edl rl <dir> --memory=ufs --loader=<programmer> --skip=userdata --genxml`. On the developer's phone this takes about 20 minutes and writes roughly 7 to 12 GB. EDL needs a real USB controller: it does not work through virtual machine USB passthrough. This is the only copy of your IMEI and radio calibration if something goes wrong. The programmer is `prog_firehose_ddr_001360E1.elf` (the `_001360E1` variant; the plain `prog_firehose_ddr.elf` in the same package differs). The community wiki links it as a Google Drive file: [FireHose ELF for A9](https://drive.google.com/file/d/16tMxSO-fa9BHyBZqoZD7rywGcmyZC_aW/view). It is also inside the stock package folder above. Third-party link, not hosted by us. **Verify this hash** (638,972 bytes): `ace5afb567f625184055998f66cdc1990ef435833410d46951547832afd2d8e7`.
+3. **A full EDL backup** (everything except user data, including the modem calibration partitions and the IMEI/QCN data). Use bkerler's `edl` command-line tool in Qualcomm 9008 mode: `edl rl <dir> --memory=ufs --loader=<programmer> --skip=userdata --genxml`. On my phone this takes about 20 minutes and writes roughly 7 to 12 GB. EDL needs a real USB controller: it does not work through virtual machine USB passthrough. This is the only copy of your IMEI and radio calibration if something goes wrong. The programmer is `prog_firehose_ddr_001360E1.elf` (the `_001360E1` variant; the plain `prog_firehose_ddr.elf` in the same package differs). The community wiki links it as a Google Drive file: [FireHose ELF for A9](https://drive.google.com/file/d/16tMxSO-fa9BHyBZqoZD7rywGcmyZC_aW/view). It is also inside the stock package folder above. Third-party link, not hosted by me. **Verify this hash** (638,972 bytes): `ace5afb567f625184055998f66cdc1990ef435833410d46951547832afd2d8e7`.
 
 Keep the backups until you have used the ROM for a while and are happy.
 
@@ -98,7 +102,7 @@ curl -fsSL https://github.com/dmayala.keys | sed 's/^/a9-release /' > allowed_si
 ./a9-owner-kit/verify-release.sh . allowed_signers
 ```
 
-It prints `signature OK` after the hash check. This proves the files are the ones the holder of that GitHub key published; it does not prove anything beyond that. Compare the key fingerprint with the one in the release notes if you want to be sure.
+It prints `signature OK` after the hash check. This shows only that the holder of that GitHub key published the files. Compare the key fingerprint with the one in the release notes if you want to be sure.
 
 ### 4. Install the recovery (TWRP)
 
@@ -146,16 +150,16 @@ It verifies the assets against `SHA256SUMS` and `release.json`, builds `vendor.i
    sh /sdcard/A9-Tools/owner.sh finish
    ```
    This formats Data exactly once (it refuses to repeat), saves the version receipt, clears the boot command and selects the new slot with TWRP's `bootctl`. A second fresh install for the same backup is refused.
-5. Choose **Reboot, System**. The first boot sets up encryption and can take several minutes; do not unplug it. The setup wizard comes next. The two-step flow (ZIP, then `owner.sh finish`) completed twice on the developer's phone (r231), including a resume after an interrupted `finish`.
+5. Choose **Reboot, System**. The first boot sets up encryption and can take several minutes; do not unplug it. The setup wizard comes next. The two-step flow (ZIP, then `owner.sh finish`) completed twice on my phone, including a resume after an interrupted `finish`.
 
 ### 8. First boot
 
-* **Finish the setup wizard first.** On an unprovisioned user build Android 16 and later appear to keep the phone in "trade-in mode" (the developer's phone accepted the adb connection but refused every service; this is the likely cause, not proven). After setup the phone was not in trade-in mode (`tradeinmode getstatus` reports it unavailable) and `adb` worked as normal.
+* **Finish the setup wizard first.** On an unprovisioned user build Android 16 and later appear to keep the phone in "trade-in mode" (my phone accepted the adb connection but refused every service; this is the likely cause, not proven). After setup the phone was not in trade-in mode (`tradeinmode getstatus` reports it unavailable) and `adb` worked as normal.
 * **adb is off at first**, and the USB mode is file transfer only. Open **Settings, About phone**, tap **Build number** seven times, then turn on **USB debugging** in **Developer options**. Approve the computer on the phone. `adb root` is not available on this user build.
 * Wait about two minutes after boot for the modem to come up.
 * Do not wipe Cache in TWRP during or after install.
 * The phone reads its own Wi-Fi and Bluetooth identity and calibration data from its own partitions at boot. Never copy another phone's data onto it.
-* Install GApps yourself if you want them. **[PENDING: no GApps package has been tested.]**
+* No Google apps are included. RC2 has not been tested with any GApps package.
 
 ## Rooting with Magisk
 
@@ -175,7 +179,7 @@ There is no OTA updater. A newer release is installed like a fresh install and w
 ## Going back to stock
 
 1. Boot TWRP on the LOS24 slot. Copy `A9-Tools` and your original, verified `A9-Owner/backup` back to internal storage and recreate `A9-Owner/BACKUP-EXPORTED` with the original manifest hash. Keep the computer copy: the next format deletes the local one.
-2. Mount Cache and Metadata and run `sh /sdcard/A9-Tools/owner.sh return`. It checks that your original slot is unchanged, resets Data once, blocks the LOS24 slot and selects your original slot. **[PENDING T1/T8: not yet run on a phone with this ZIP.]**
+2. Mount Cache and Metadata and run `sh /sdcard/A9-Tools/owner.sh return`. It checks that your original slot is unchanged, resets Data once, blocks the LOS24 slot and selects your original slot. **Untested in RC2.** Use it only if you have a backup and can reflash your original firmware.
 3. Boot the original slot once so it creates its own encrypted storage, then restore your data from TWRP.
 4. If that fails, the full EDL backup from step 2 is the last resort: restore it with the same `edl` tool. Do not write the `devinfo` or `diag` partitions, never flash part of the boot chain from another firmware package (the phone's bootloader is newer than the 2022 package), and do not relock the bootloader.
 
@@ -197,10 +201,14 @@ There is no OTA updater. A newer release is installed like a fresh install and w
 
 * LineageOS and AOSP parts: Apache-2.0 and their own licenses.
 * Kernel and kernel modules: GPL-2.0-only. Source: the `hisense-a9-kernel` repository (https://github.com/dmayala/hisense-a9-kernel), tag `los24-rc2`, commit `38be39e152783fff964b9f2ca9f2b1c76aebdcb4` (also named in `kernel/build-result.json` of the owner kit). The exact recipe that rebuilds the shipped `Image.gz` (sha256 `3626294f7432771c5881293b6a248f15cdc4d1b6a864e09e05a2ed45716be392`) and the 103 modules is `scripts/mainline/kernel/rc2/` (README there): the clean RC1-G source, the files of `rc2/overlay/`, and `rc2/kernel.config`. Rebuilt from that tag, the image and 102 modules are byte-identical to the shipped ones; the shipped `msm.ko` carried a wrong author string and the kit's `msm.ko` is rebuilt from the corrected source.
-* The kernel inside `recovery.img` is **not built by this project**. It is the unmodified Hisense stock Linux 4.19.157 kernel binary taken from the phone's own recovery, the same one the stock recovery runs. We hold no source for it. As of 2026-12-01 we found no Hisense source release for the A9 (HLTE556N): Hisense's GitHub organization (`opensource-hisense`) lists only TV sources, and A9 forum threads report that no source has been published. To obtain the source, ask Hisense (the manufacturer) for the GPL source of the A9 kernel, quoting the model HLTE556N and kernel version 4.19.157; we cannot host a copy we do not have. Nothing else in this release (boot image, modules, ROM) uses that kernel.
-* Recovery: TWRP, built from the public device tree (commit `c780683`) and recovery repositories by GitHub Actions (run 46682032114). It carries Hisense/Qualcomm files already published with its device tree; see its NOTICE.
-* Owner kit: contains no stock Hisense or Qualcomm file; `NOTICE.md` inside the kit lists every part and its license. The `vendor.img` you build contains your own stock-derived firmware and must not be redistributed.
-* This project does not ship Hisense or Qualcomm firmware or the stock Google apps.
+* The kernel inside `recovery.img` is **not built by this project**. It is the unmodified Hisense stock Linux 4.19.157 kernel binary taken from the phone's own recovery, the same one the stock recovery runs. I hold no source for it. As of 2026-12-01 I found no Hisense source release for the A9 (HLTE556N): Hisense's GitHub organization (`opensource-hisense`) lists only TV sources, and A9 forum threads report that no source has been published. To obtain the source, ask Hisense (the manufacturer) for the GPL source of the A9 kernel, quoting the model HLTE556N and kernel version 4.19.157; I cannot host a copy I do not have. Nothing else in this release (boot image, modules, ROM) uses that kernel.
+* Recovery: TWRP, built from the public device tree (commit `c780683`) and recovery repositories by GitHub Actions (run 46682032114). See "Third-party binaries" below.
+* Owner kit: contains no Hisense- or Qualcomm-authored stock file (the public linux-firmware GPU blob `a630_sqe.fw` ships with its `LICENSE.qcom`); `NOTICE.md` inside the kit lists every part and its license. The `vendor.img` you build contains your own stock-derived firmware and must not be redistributed.
+* This project does not ship Hisense or Qualcomm firmware (apart from the recovery binaries below) or the stock Google apps.
+
+### Third-party binaries
+
+`recovery.img` (TWRP) includes unmodified stock binaries: the Qualcomm keymaster, gatekeeper and `qseecomd` decryption set, `libhmct_epd.so` (Hisense E Ink display library), Hisense's stock 4.19.157 recovery kernel and DTBs, and the Hisense power-off logo. They are redistributed as they are so that TWRP can show the E Ink screen and decrypt `/data`. They are not under an open license. The recovery kernel source is available only from Hisense (see above). The system, boot, dtbo and owner-tool assets contain no Hisense or Qualcomm proprietary files. The vendor image is extracted by you from your own phone.
 
 ## Credits
 
@@ -212,6 +220,6 @@ There is no OTA updater. A newer release is installed like a fresh install and w
 
 ## Support and links
 
-* Downloads, hashes and signature: https://github.com/dmayala/hisense-a9-toolkit/releases/tag/los24-rc2. Bug tracker: https://github.com/dmayala/hisense-a9-toolkit/issues. Support thread: not yet created.
+* Downloads, hashes and signature: https://github.com/dmayala/hisense-a9-toolkit/releases/tag/los24-rc2. Bug tracker: https://github.com/dmayala/hisense-a9-toolkit/issues.
 * Signing key: the maintainer's GitHub SSH key (`https://github.com/dmayala.keys`), ed25519, fingerprint `SHA256:b9waAcupkmJbWDQhg+9tL0I/hkF3bUpCnqCwvyFmpVw`. `SHA256SUMS.sig` is an `ssh-keygen -Y sign -n a9-release` signature; `a9-owner-kit/verify-release.sh` checks it.
 * When reporting a problem, include what you flashed (file names and hashes), what you saw, and the recovery log if the install failed. Do not post your backup folders, IMEI, serial number or MAC addresses.

@@ -97,6 +97,8 @@ KNOWN_PINNED_PATHS = {
     'bundles/integration/integration/etc/selinux/vendor_sepolicy.cil',
     'toolkit/scripts/los24/rc2-vb/integration/etc/selinux/vendor_sepolicy.cil',
 }
+LICENSE_QCOM = Path(__file__).with_name('kit-licenses') / 'LICENSE.qcom'
+LICENSE_QCOM_SHA256 = 'be904cd28cb292b80cdb6cf412ab0d9159d431671e987ad433c1f62e0988a9bc'
 README_ENTRY = Path(__file__).with_name('kit')  # kit/ holds a9-owner-build.sh, DEPENDENCIES.md, ...
 
 
@@ -209,6 +211,9 @@ def main():
     (out / 'kernel/build-result.json').write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')
     for name, digest in WIFI_PINS.items():
         copy(a.wifi_bin_dir / name, out / 'wifi-bin' / name, digest)
+    # linux-firmware's Qualcomm licence travels with the a630 firmware (upstream tag 20250917, pinned hash)
+    for d in ('vendor/firmware/qcom', 'vendor/firmware/a9gpu/qcom'):
+        copy(LICENSE_QCOM, out / 'bundles/firmware' / d / 'LICENSE.qcom', LICENSE_QCOM_SHA256)
 
     # ---- toolkit and device subsets
     for rel in TOOLKIT_FILES:
