@@ -251,6 +251,7 @@ There is no OTA updater. A newer release is installed like a fresh install and w
 * The [aimindseye/hisense-a9](https://github.com/aimindseye/hisense-a9) community wiki, for collecting the stock firmware and tools.
 * Denzil Ferreira, for the Hisense `fastboot` that unlocks the bootloader.
 * bkerler, for [edl](https://github.com/bkerler/edl).
+* PaddleStroke, for the [Hisense A6L LineageOS 24 port](https://github.com/PaddleStroke/hisense-a6l-lineageos). It showed a mainline kernel plus LineageOS 24 could work on a Hisense E Ink phone, and I borrowed a lot from its flashing, logging and E Ink notes.
 * The LineageOS, TWRP (TeamWin), Magisk and mainline Linux (Qualcomm SM6115) projects.
 
 ## Support and links
