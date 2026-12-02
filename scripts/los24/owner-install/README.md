@@ -157,3 +157,19 @@ need independent review and Android-shell rehearsal before a phone run.
   (host or static AArch64 via nix cross) with `sha256_shim.c`; `host-build/mkfixture.cpp` builds
   synthetic supers. `test_owner_lp_real.py` runs the real helper on the factory 3-slot Virtual A/B
   super geometry (`A9_OWNER_LP_HOST`, `A9_STOCK_SUPER_HEAD`).
+
+## Public ZIP (RC2, no computer build step)
+
+`package.py --public` builds `los24-rc2-hisense-a9.zip`: boot, dtbo, system and the public vendor
+(identical for every phone on stock `L2037.6.04.06.00`; release.json pins it) plus this installer. It is
+fresh-install only (new Data) and deflate-compressed (a stored ZIP is 3.2 GB, over GitHub's 2 GiB asset limit).
+
+* **No vbmeta is shipped.** `common.sh build_vbmeta` reads the phone's own current vbmeta (booted slot),
+  checks AVB0 / version 1.0, sets the header flags word (offset 120) to 3 and writes it to the target slot with
+  read-back. Same transform as `package.py disable_vbmeta`.
+* **Gate:** `mkdir -p /sdcard/A9-Install; echo I-HAVE-A-BACKUP > /sdcard/A9-Install/confirm` before installing.
+  This replaces the computer-verified `BACKUP-EXPORTED` hash. The confirm file is the explicit intent, so no
+  `request` file is needed; the format erases `/sdcard`, so the confirmation is consumed and a repeat needs a new one.
+* **Tools:** the ZIP copies `owner.sh`, `common.sh` and `a9-owner-lp` to `/sdcard/A9-Install/` (before any
+  slot change). Then: `sh /sdcard/A9-Install/owner.sh finish` (single format, receipts, slot select; resumable).
+* Everything else (model, battery, bootloader, slot isolation, write+read-back, two-step finish) is the owner flow.

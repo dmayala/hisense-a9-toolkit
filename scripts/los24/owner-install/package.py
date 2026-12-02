@@ -87,7 +87,7 @@ def validate_helper(path):
             raise ValueError('helper must be static (no PT_INTERP)')
 
 
-def build(images, helper, output, data_id, tools_output=None, release_info=None, against=None, operation=None):
+def build(images, helper, output, data_id, tools_output=None, release_info=None, against=None, operation=None, public=False):
     if output.exists() or not re.fullmatch('[0-9a-f]{64}', data_id):
         raise ValueError('new output and 64-character data compatibility SHA256 required')
     if release_info is None:raise ValueError('measured release version metadata required')
@@ -102,7 +102,9 @@ def build(images, helper, output, data_id, tools_output=None, release_info=None,
         if result['status']!='PASS':raise ValueError('; '.join(result['errors']))
     elif against is not None:raise ValueError('fresh is a Data transition, not an in-place update')
     validate_helper(helper)
-    names = BASE + EXTRA
+    if public and (operation!='fresh' or against is not None):raise ValueError('the public ZIP is fresh-install only')
+    if public and (images/'vbmeta.img').exists():raise ValueError('the public ZIP must not carry any vbmeta')
+    names = BASE if public else BASE + EXTRA
     rows = [validate_image(images / name) for name in names]
     actual={n:dict(sha256=h,size=s) for h,s,n in rows if n in BASE}
     extra=[r for r in rows if r[2] in EXTRA]; rows=[r for r in rows if r[2] in BASE]
@@ -114,7 +116,7 @@ def build(images, helper, output, data_id, tools_output=None, release_info=None,
                     data_id=data_id, initializer=None,
                     images={n: dict(sha256=h, size=s) for h, s, n in rows+extra},version=release_info,operation=operation)
     output.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(output, 'x', compression=zipfile.ZIP_STORED, allowZip64=True) as archive:
+    with zipfile.ZipFile(output, 'x', compression=zipfile.ZIP_DEFLATED if public else zipfile.ZIP_STORED, compresslevel=6 if public else None, allowZip64=True) as archive:
         for name in names:
             archive.write(images / name, 'images/' + name)
         for name in ('common.sh', 'install.sh', 'owner.sh'):
@@ -128,6 +130,7 @@ def build(images, helper, output, data_id, tools_output=None, release_info=None,
         archive.writestr('installer/compat.tsv',policy.compatibility_tsv(release_info))
         archive.writestr('installer/steady-images.tsv',policy.images_tsv(release_info))
         archive.writestr('installer/operation',operation+'\n')
+        if public:archive.writestr('installer/public','1\n')
         if against is not None:
             archive.writestr('installer/source-compat.tsv',policy.compatibility_tsv(against))
             archive.writestr('installer/source-images.tsv',policy.images_tsv(against))
@@ -147,12 +150,13 @@ def main():
     p.add_argument('--images', type=Path, required=True)
     p.add_argument('--helper', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
-    p.add_argument('--tools-output', type=Path, required=True)
+    p.add_argument('--tools-output', type=Path, required=False)
     p.add_argument('--data-id', required=True)
     p.add_argument('--release-info',type=Path,required=True,help='measured owner-local version descriptor')
     p.add_argument('--against',type=Path,help='exact installed owner-local version descriptor')
     p.add_argument('--operation',choices=['fresh','update','rollback'])
     p.add_argument('--owner-vbmeta', type=Path, help='owner backup vbmeta.img; writes images/vbmeta.img with verification disabled when absent')
+    p.add_argument('--public', action='store_true', help='public ZIP: no vbmeta shipped (built on the phone from its own), confirm-file gate, fresh only')
     p.add_argument('--skip-selftest', action='store_true', help='no AArch64 runner available; the helper hash is the release pin')
     p.add_argument('--runner', nargs='+', help='AArch64 runner for the static helper, e.g. qemu-aarch64')
     a = p.parse_args()
@@ -160,10 +164,11 @@ def main():
     runner = a.runner or ([] if platform.machine() in ('aarch64', 'arm64') else ['qemu-aarch64'])
     if not a.skip_selftest:
         subprocess.run([*runner, str(a.helper.resolve()), 'self-test'], check=True)
+    if a.public and a.owner_vbmeta:p.error('--public ships no vbmeta')
     if a.owner_vbmeta and not (a.images / 'vbmeta.img').exists():
         (a.images / 'vbmeta.img').write_bytes(disable_vbmeta(a.owner_vbmeta.read_bytes()))
     build(a.images, a.helper, a.output, a.data_id, a.tools_output,
-          json.loads(a.release_info.read_text()),json.loads(a.against.read_text()) if a.against else None,a.operation)
+          json.loads(a.release_info.read_text()),json.loads(a.against.read_text()) if a.against else None,a.operation,a.public)
     print('Owner-local ZIP and recovery tools created. Sign using the published RC test OTA key before distribution.')
 
 

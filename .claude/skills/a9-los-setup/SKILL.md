@@ -141,3 +141,10 @@ Traps (each one bit on 2026-10-10):
 - `pm disable-user` is per-user and survives reboots. `pm enable` reverts it.
 - Don't `pm uninstall` the wizard on a GSI: it lives in `/system`, the
   uninstall only hides it for user 0, and the skip above is cleaner.
+
+## Trap: never toggle adb_enabled from a foreground adb shell
+
+`settings put global adb_enabled 0` drops the host's adb connection; the shell that was going to run `... 1` dies with it
+(r236, 2026-12-02: first boot of a fresh /data left MTP-only, user had to re-enable USB debugging). Use
+`scripts/los24/persist-adb.sh` (detached toggle, waits for adb, verifies `persist.sys.usb.config`), or run the toggle under
+`nohup sh -c '...' &` on the phone.

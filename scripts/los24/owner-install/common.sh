@@ -10,6 +10,8 @@ MOUNTS=/proc/mounts
 META=/metadata
 CACHE=/cache
 OWNER=/sdcard/A9-Owner
+# Public ZIP flow: owner confirmation and the tools `finish` needs live here (no computer step).
+PUBLIC=/sdcard/A9-Install
 SUPER=$BY/super
 LP=$TOOLS/a9-owner-lp
 owned_map=
@@ -131,6 +133,36 @@ check_backup() {
     (cd "$OWNER/backup" && sha256sum -c SHA256SUMS >/dev/null 2>&1) || die "owner backup differs"
     source=$(cat "$OWNER/backup/source-slot")
     case "$source" in a) target=b ;; b) target=a ;; *) die "invalid backup slot" ;; esac
+}
+# Public flow: explicit owner confirmation instead of a computer-verified backup hash.
+public_id() { printf %s I-HAVE-A-BACKUP | sha256sum | cut -d' ' -f1; }
+public_confirm() {
+    [ -f "$PUBLIC/confirm" ] && [ "$(tr -d ' \r\n' < "$PUBLIC/confirm")" = I-HAVE-A-BACKUP ] ||
+        die "back up what you need, then: mkdir -p /sdcard/A9-Install; echo I-HAVE-A-BACKUP > /sdcard/A9-Install/confirm  (this install ERASES all data)"
+}
+# vbmeta for the target slot = this phone's OWN current vbmeta (source slot) with only the header
+# flags word (offset 120, big-endian) set to 3 = HASHTREE_DISABLED|VERIFICATION_DISABLED. Same transform
+# as package.py disable_vbmeta; nothing from any other phone is shipped. Output: $1 (65536 bytes max).
+build_vbmeta() {
+    src=$BY/vbmeta_$source; out=$1
+    have=$(size "$src"); n=65536; [ "$have" -ge "$n" ] || n=$have
+    [ "$n" -ge 256 ] || die "vbmeta partition too small"
+    quiet dd if="$src" of="$out" bs=$n count=1
+    # AVB0 magic, required_libavb_version major 1 minor 0.
+    [ "$(head -c 4 "$out")" = AVB0 ] || die "this phone's vbmeta is not an AVB image"
+    [ "$(dd if="$out" bs=1 skip=4 count=8 2>/dev/null | od -An -tx1 | tr -d ' \n')" = 0000000100000000 ] || die "unsupported vbmeta version"
+    printf '\000\000\000\003' | dd of="$out" bs=1 seek=120 conv=notrunc >/dev/null 2>&1 || die "vbmeta patch failed"
+    [ "$(stat -c %s "$out")" = "$n" ] || die "vbmeta size changed"
+    [ "$(dd if="$out" bs=1 skip=120 count=4 2>/dev/null | od -An -tx1 | tr -d ' \n')" = 00000003 ] || die "vbmeta flags not set"
+    vbmeta_bytes=$n
+}
+flash_vbmeta() {
+    dest=$BY/vbmeta_$target
+    [ "$(size "$dest")" -ge "$vbmeta_bytes" ] || die "vbmeta partition too small"
+    dd if="$1" of="$dest" bs=4096 conv=fsync >/dev/null 2>&1 || die "vbmeta write failed"
+    quiet sync
+    quiet blockdev --flushbufs "$dest"
+    [ "$(head -c "$vbmeta_bytes" "$dest" | sha256sum | cut -d' ' -f1)" = "$(file_sha "$1")" ] || die "vbmeta readback differs; remain in TWRP"
 }
 flash_member() {
     member=$1; dest=$2

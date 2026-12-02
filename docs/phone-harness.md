@@ -105,7 +105,7 @@ if needed, `a9-escape.sh reboot-system`, then `session-end` from Android. After 
 1. adbsafe boot: `adb shell id -u` is 0 and `base64 /data/property/persistent_properties` works (toybox `base64`).
 2. `setprop persist.sys.usb.config adb` from the adbsafe root shell is allowed by SELinux AND the value appears in the
    persistent file afterwards (`public-boot-gate.sh` re-verifies from the file). If denied, use `--fix` output and
-   toggle `adb_enabled` 0 -> 1 instead.
+   toggle `adb_enabled` 0 -> 1 instead. **Run the toggle DETACHED** (`scripts/los24/persist-adb.sh`, or `nohup sh -c 'settings put global adb_enabled 0; sleep 3; settings put global adb_enabled 1' &`): turning adb off drops the host connection, a foreground `adb shell` dies with it and never runs the `1` (r236, 2026-12-02: phone left MTP-only on its first LineageOS boot).
 3. Owner/mode/label of `adb_keys` on a known-good phone really is `1000 2000 640 u:object_r:adb_keys_file:s0`
    (inferred from AOSP defaults, not measured).
 4. `tradeinmode getstatus` output on adbsafe: the regex only trips on "foyer"/"evaluation"; the authoritative

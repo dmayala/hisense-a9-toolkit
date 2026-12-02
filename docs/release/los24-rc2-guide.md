@@ -6,7 +6,7 @@ This is an unofficial port of LineageOS 24 (Android 17, SDK 37, build `CP2A.2606
 
 **Work in progress, not a daily driver.** Phone service (calls, SMS, mobile data) most likely does not work: I cannot test phone service in my country, so I have never tried it. Do not rely on this phone for emergency calls.
 
-A simple flashable ZIP that needs no computer build is in progress. This release is mainly for developers: the source is all here, and contributions are welcome (issues and pull requests on GitHub).
+The flashable ZIP is the main way to install this release. I tested it from stock InkOS on both slots, through TWRP, to LineageOS. This release is mainly for developers: the source is all here, and contributions are welcome (issues and pull requests on GitHub). The owner kit, a computer build of the vendor image, is still there under "Advanced".
 
 **You can brick this phone.** Read the whole guide before you start. Do not skip the backups. Nobody is responsible for your phone but you.
 
@@ -51,19 +51,11 @@ Tested by me on one phone, **without a SIM card**:
 You need:
 
 * A Hisense A9, model HLTE556N only, charged above 50%. Other models and regions are not supported.
-* A Linux computer (x86-64 or ARM64) with Python 3, a C compiler and about 30 GB free disk space for the backup and the assembly (details in `DEPENDENCIES.md` inside the owner kit). The owner kit does not run on Windows or macOS.
-* A USB data cable and the standard `adb` and `fastboot` platform tools.
-* The **original Hisense stock firmware package `L2037.6.04.06.00`** (the QFIL/EDL package from 2022-07-12). Four files from it are needed: `NON-HLOS.bin`, `NON-HLOS_001360E1.bin`, `BTFM.bin`, `super_2.img`. The kit checks each by SHA-256 and refuses any other version. I cannot ship these files. The community wiki [aimindseye/hisense-a9](https://github.com/aimindseye/hisense-a9) links the package as a Google Drive folder: [stock ROM L2037.6.04.06.00](https://drive.google.com/drive/folders/1_5PvcvgA9TltEU_XwmiL-t2Eh0VM6C40). That is a third-party link I do not control. It answered when I checked on 2026-12-01, but I did not download the package from it. **Verify this hash** for each file before you use it (they are also pinned inside the kit):
-
-  | File | SHA-256 |
-  |---|---|
-  | `NON-HLOS.bin` (103,256,064 bytes) | `500bfb9ebc446fe82152fdfe7ec37555bec26ea3134ed53cbf4bcb14e5bc4eb1` |
-  | `NON-HLOS_001360E1.bin` (104,042,496 bytes) | `b6caadf56572732e3dc182f966787a8c455eb323408337f36d014c2099762ef2` |
-  | `BTFM.bin` (1,028,096 bytes) | `97c0f68adcd0b5ed7bab01e995b7be79d8a1c9bd2a5b9d76fdef82cc71a704ce` |
-  | `super_2.img` (4,273,311,744 bytes) | `645323843390057afc5e4cf25a5c78f4115bc4e5a8716e7f85fa8744ea3165e6` |
-
-  If the folder has gone or the hashes differ, I know of no other trustworthy public source; do not use a file that does not match.
+* A USB data cable and the standard `adb` and `fastboot` platform tools, on any computer.
+* About 4 GB of free space on the computer for the downloads, and 2 GB free on the phone for the ZIP.
 * A **separate** place for the backups (another disk). The install erases the phone's storage.
+
+The Linux computer, the roughly 30 GB of disk space and the stock firmware package are needed only for the optional owner kit (see "Advanced: build the vendor image yourself").
 
 ### 1. Unlock the bootloader
 
@@ -78,14 +70,14 @@ The bootloader must be unlocked. A locked phone needs the Hisense-specific `fast
 Do all three; losing your IMEI costs far more.
 
 1. **Your data**: boot the stock ROM, copy photos and documents to the computer, and note your apps.
-2. **A TWRP backup and partition export** (made in step 5 with the supplied tool): Data, internal storage, and the original boot, DTBO, vbmeta, recovery and system images.
+2. **A TWRP backup of Data** (made in step 5): copy it off the phone to your computer.
 3. **A full EDL backup** (everything except user data, including the modem calibration partitions and the IMEI/QCN data). Use bkerler's `edl` command-line tool in Qualcomm 9008 mode: `edl rl <dir> --memory=ufs --loader=<programmer> --skip=userdata --genxml`. On my phone this takes about 20 minutes and writes roughly 7 to 12 GB. EDL needs a real USB controller: it does not work through virtual machine USB passthrough. This is the only copy of your IMEI and radio calibration if something goes wrong. The programmer is `prog_firehose_ddr_001360E1.elf` (the `_001360E1` variant; the plain `prog_firehose_ddr.elf` in the same package differs). The community wiki links it as a Google Drive file: [FireHose ELF for A9](https://drive.google.com/file/d/16tMxSO-fa9BHyBZqoZD7rywGcmyZC_aW/view). It is also inside the stock package folder above. Third-party link, not hosted by me. **Verify this hash** (638,972 bytes): `ace5afb567f625184055998f66cdc1990ef435833410d46951547832afd2d8e7`.
 
 Keep the backups until you have used the ROM for a while and are happy.
 
 ## Install
 
-Files in the release: `recovery.img` (TWRP), `boot.img`, `system.img.xz`, `a9-owner-lp`, `dtbo.img`, `release.json`, `a9-owner-kit-RC2.tar.xz` (the owner kit), `SHA256SUMS`.
+Files for the install: `recovery.img` (TWRP), `los24-rc2-hisense-a9.zip`, `SHA256SUMS` and `SHA256SUMS.sig`. The other files (`boot.img`, `system.img.xz`, `vendor.img.xz`, `dtbo.img`, `a9-owner-lp`, `release.json`, `a9-owner-kit-RC2.tar.xz`) are the parts of the ZIP and the owner kit, listed for developers.
 
 ### 3. Check the downloads
 
@@ -93,16 +85,16 @@ Files in the release: `recovery.img` (TWRP), `boot.img`, `system.img.xz`, `a9-ow
 sha256sum -c SHA256SUMS
 ```
 
-Every line must say `OK`. Stop if anything does not match. `SHA256SUMS` is also printed in the release notes: compare the two copies.
+Put the files in one folder first. Every line must say `OK`. Stop if anything does not match. `SHA256SUMS` is also printed in the release notes: compare the two copies.
 
-`SHA256SUMS` is signed with the maintainer's GitHub SSH key (file `SHA256SUMS.sig`, namespace `a9-release`). To verify it, build the allowed-signers file from the keys GitHub publishes for the maintainer and run the check from the kit:
+`SHA256SUMS` is signed with the maintainer's GitHub SSH key (file `SHA256SUMS.sig`, namespace `a9-release`). To verify it, build the allowed-signers file from the keys GitHub publishes for the maintainer and check the signature with `ssh-keygen`:
 
 ```sh
 curl -fsSL https://github.com/dmayala.keys | sed 's/^/a9-release /' > allowed_signers
-./a9-owner-kit/verify-release.sh . allowed_signers
+ssh-keygen -Y verify -f allowed_signers -I a9-release -n a9-release -s SHA256SUMS.sig < SHA256SUMS
 ```
 
-It prints `signature OK` after the hash check. This shows only that the holder of that GitHub key published the files. Compare the key fingerprint with the one in the release notes if you want to be sure.
+It prints `Good "a9-release" signature` when it matches. (The owner kit's `verify-release.sh` does both checks in one go.) This shows only that the holder of that GitHub key published the files. Compare the key fingerprint with the one in the release notes if you want to be sure.
 
 ### 4. Install the recovery (TWRP)
 
@@ -115,16 +107,68 @@ fastboot flash recovery_b recovery.img
 
 **Use the TWRP in this release (`recovery.img`, build from CI run 46682032114, device repository commit `c780683`, SHA-256 `16001f4787dee152c15db5429647638e330f3c9f8ccd88a61c4eecad484dd6be`).** Earlier TWRP builds carry an older `a9-owner-lp` that refuses the stock partition layout and cannot run the installer. Write both slots and leave the active slot alone. Then boot recovery (`fastboot reboot recovery` or Power plus Volume Up). TWRP must show an E Ink screen with Install, Wipe, Backup, Restore, Mount; it comes up authorized over `adb`. The image is 96 MiB, v2 boot header, with the recovery DTBO embedded.
 
-### 5. Back up in TWRP and read your firmware inputs
+### 5. Back up Data in TWRP
 
-The vendor image needs some files from your own stock firmware (modem, Wi-Fi, GPU, sensor and E Ink calibration data). They are never redistributed: you build them on your computer from your own phone and your own stock package.
+Boot into TWRP (`fastboot reboot recovery`, or Power plus Volume Up) and decrypt Data with your PIN if you set one. In **Backup**, select **Data**, use internal storage, and name it `pre-los24`. Then copy the backup folder off the phone to your computer (MTP or `adb pull`) and keep it private. This is your way back to your own apps and files; it does not hold the system.
+
+### 6. Install the ZIP and run the finish step
+
+The install needs 1.4 GB free on the phone's internal storage and wipes it, so make sure step 5 is safely on your computer.
+
+1. Copy `los24-rc2-hisense-a9.zip` to the phone (MTP, or `adb push los24-rc2-hisense-a9.zip /sdcard/`).
+2. Confirm that you have a backup. In the TWRP terminal (Advanced, Terminal) or over `adb shell`:
+   ```sh
+   mkdir -p /sdcard/A9-Install
+   echo I-HAVE-A-BACKUP > /sdcard/A9-Install/confirm
+   ```
+   The installer refuses without this file. The format in the finish step erases it, so a second install needs a new one.
+3. In **Install**, select the ZIP. It checks the model, battery, bootloader state and slot, copies its tools to `/sdcard/A9-Install/`, then writes and reads back boot, DTBO, system and vendor on the **other** slot (the one you are not running), and builds the vbmeta from your own phone's. It blocks your original slot. It does **not** format Data and does not reboot. In my test I started it with `twrp install` over adb; I did not use the Install screen. If it refuses, TWRP prints the reason.
+4. **Run the finish step yourself.** TWRP does not show the installer's instruction to do this, so the install looks finished when it is not. Do not reboot yet. In the TWRP terminal run:
+   ```sh
+   sh /sdcard/A9-Install/owner.sh finish
+   ```
+   It formats Data exactly once (it refuses to repeat), saves the version receipt, clears the boot command and selects the new slot with TWRP's `bootctl`. In my test it took about 15 seconds.
+5. Choose **Reboot, System**. The first boot sets up encryption and can take several minutes; do not unplug it. The setup wizard comes next.
+
+If an attempt fails halfway, the half-finished session stays in `/cache` and the next run refuses with "prior session exists". I have not written a clean way to clear it yet; ask in an issue before deleting anything.
+
+### 7. First boot
+
+* **Finish the setup wizard first.** On an unprovisioned user build Android 16 and later appear to keep the phone in "trade-in mode" (my phone accepted the adb connection but refused every service; this is the likely cause, not proven). After setup the phone was not in trade-in mode (`tradeinmode getstatus` reports it unavailable) and `adb` worked as normal.
+* **adb is off at first**, and the USB mode is file transfer only. Open **Settings, About phone**, tap **Build number** seven times, then turn on **USB debugging** in **Developer options**. Approve the computer on the phone. `adb root` is not available on this user build.
+* Wait about two minutes after boot for the modem to come up.
+* Do not wipe Cache in TWRP during or after install.
+* The phone reads its own Wi-Fi and Bluetooth identity and calibration data from its own partitions at boot. Never copy another phone's data onto it.
+* No Google apps are included. RC2 has not been tested with any GApps package.
+
+## Advanced: build the vendor image yourself
+
+The ZIP already contains the vendor image that I built. If you would rather build it from your own phone and your own stock firmware, use the owner kit. It needs these extra things:
+
+* A Linux computer (x86-64 or ARM64) with Python 3, a C compiler and about 30 GB free disk space for the backup and the assembly (details in `DEPENDENCIES.md` inside the owner kit). The owner kit does not run on Windows or macOS.
+* The **original Hisense stock firmware package `L2037.6.04.06.00`** (the QFIL/EDL package from 2022-07-12). Four files from it are needed: `NON-HLOS.bin`, `NON-HLOS_001360E1.bin`, `BTFM.bin`, `super_2.img`. The kit checks each by SHA-256 and refuses any other version. I cannot ship these files. The community wiki [aimindseye/hisense-a9](https://github.com/aimindseye/hisense-a9) links the package as a Google Drive folder: [stock ROM L2037.6.04.06.00](https://drive.google.com/drive/folders/1_5PvcvgA9TltEU_XwmiL-t2Eh0VM6C40). That is a third-party link I do not control. It answered when I checked on 2026-12-01, but I did not download the package from it. **Verify this hash** for each file before you use it (they are also pinned inside the kit):
+
+  | File | SHA-256 |
+  |---|---|
+  | `NON-HLOS.bin` (103,256,064 bytes) | `500bfb9ebc446fe82152fdfe7ec37555bec26ea3134ed53cbf4bcb14e5bc4eb1` |
+  | `NON-HLOS_001360E1.bin` (104,042,496 bytes) | `b6caadf56572732e3dc182f966787a8c455eb323408337f36d014c2099762ef2` |
+  | `BTFM.bin` (1,028,096 bytes) | `97c0f68adcd0b5ed7bab01e995b7be79d8a1c9bd2a5b9d76fdef82cc71a704ce` |
+  | `super_2.img` (4,273,311,744 bytes) | `645323843390057afc5e4cf25a5c78f4115bc4e5a8716e7f85fa8744ea3165e6` |
+
+  If the folder has gone or the hashes differ, I know of no other trustworthy public source; do not use a file that does not match.
+
+(The kit builds from the same pinned inputs as the ZIP; the ZIP simply carries the result.)
+
+### A1. Back up in TWRP and read your firmware inputs
+
+The vendor image needs some files from your own stock firmware (modem, Wi-Fi, GPU, sensor and E Ink calibration data). The ZIP already contains them. With the kit you build them yourself on your computer from your own phone and your own stock package.
 
 1. Boot your stock ROM once to check it works, then boot TWRP on the same slot and decrypt Data with your PIN.
 2. In TWRP **Backup**, select **Data**, use internal storage, name it `pre-los24`.
 3. On the computer, unpack the owner kit and make the tools folder: `tar xf a9-owner-kit-RC2.tar.xz && cd a9-owner-kit && ./a9-owner-build.sh --tools-only --release ../rc2-assets --out ../A9-Tools`. Copy `A9-Tools` to the phone's internal storage over MTP. In **Advanced, Terminal**: `sh /sdcard/A9-Tools/owner.sh backup`. It copies your Data backup, internal storage, the original boot, DTBO, vbmeta, recovery and system images and your signed modem and keymaster firmware into `A9-Owner/backup`. It does not read your IMEI, `persist` or the modem calibration partitions.
 4. Copy the whole `A9-Owner/backup` folder to the computer and keep it private. Run `sha256sum -c SHA256SUMS` inside it.
 
-### 6. Build your package on the computer
+### A2. Build your package on the computer
 
 Read the kit's `DEPENDENCIES.md`, and put the downloaded release files in one folder (`rc2-assets` below). Then run the single entry point from the kit folder:
 
@@ -134,9 +178,9 @@ Read the kit's `DEPENDENCIES.md`, and put the downloaded release files in one fo
                     --release ../rc2-assets --out ../build-out
 ```
 
-It verifies the assets against `SHA256SUMS` and `release.json`, builds `vendor.img` from your own files (a few minutes; scratch space about 20 GB), checks that the result equals the hash in `release.json`, and writes `rc2-owner.zip` plus `A9-Tools/`. At the end it prints the command that confirms your backup on the phone. The ZIP contains firmware derived from your phone: **do not share or upload it.**
+It verifies the assets against `SHA256SUMS` and `release.json`, builds `vendor.img` from your own files (a few minutes; scratch space about 20 GB), checks that the result equals the hash in `release.json`, and writes `rc2-owner.zip` plus `A9-Tools/`. At the end it prints the command that confirms your backup on the phone. The ZIP it writes contains firmware derived from your phone. It is not the public ZIP: **do not share or upload it.**
 
-### 7. Install the ROM
+### A3. Install the ROM
 
 1. Boot TWRP. Copy `rc2-owner.zip` to the phone. Decrypt Data. In **Mount**, mount Cache and Metadata and leave system and vendor unmounted.
 2. In the terminal, confirm the backup and request a fresh install (the build printed the first line):
@@ -151,15 +195,6 @@ It verifies the assets against `SHA256SUMS` and `release.json`, builds `vendor.i
    ```
    This formats Data exactly once (it refuses to repeat), saves the version receipt, clears the boot command and selects the new slot with TWRP's `bootctl`. A second fresh install for the same backup is refused.
 5. Choose **Reboot, System**. The first boot sets up encryption and can take several minutes; do not unplug it. The setup wizard comes next. The two-step flow (ZIP, then `owner.sh finish`) completed twice on my phone, including a resume after an interrupted `finish`.
-
-### 8. First boot
-
-* **Finish the setup wizard first.** On an unprovisioned user build Android 16 and later appear to keep the phone in "trade-in mode" (my phone accepted the adb connection but refused every service; this is the likely cause, not proven). After setup the phone was not in trade-in mode (`tradeinmode getstatus` reports it unavailable) and `adb` worked as normal.
-* **adb is off at first**, and the USB mode is file transfer only. Open **Settings, About phone**, tap **Build number** seven times, then turn on **USB debugging** in **Developer options**. Approve the computer on the phone. `adb root` is not available on this user build.
-* Wait about two minutes after boot for the modem to come up.
-* Do not wipe Cache in TWRP during or after install.
-* The phone reads its own Wi-Fi and Bluetooth identity and calibration data from its own partitions at boot. Never copy another phone's data onto it.
-* No Google apps are included. RC2 has not been tested with any GApps package.
 
 ## Rooting with Magisk
 
@@ -203,12 +238,12 @@ There is no OTA updater. A newer release is installed like a fresh install and w
 * Kernel and kernel modules: GPL-2.0-only. Source: the `hisense-a9-kernel` repository (https://github.com/dmayala/hisense-a9-kernel), tag `los24-rc2`, commit `38be39e152783fff964b9f2ca9f2b1c76aebdcb4` (also named in `kernel/build-result.json` of the owner kit). The exact recipe that rebuilds the shipped `Image.gz` (sha256 `3626294f7432771c5881293b6a248f15cdc4d1b6a864e09e05a2ed45716be392`) and the 103 modules is `scripts/mainline/kernel/rc2/` (README there): the clean RC1-G source, the files of `rc2/overlay/`, and `rc2/kernel.config`. Rebuilt from that tag, the image and 102 modules are byte-identical to the shipped ones; the shipped `msm.ko` carried a wrong author string and the kit's `msm.ko` is rebuilt from the corrected source.
 * The kernel inside `recovery.img` is **not built by this project**. It is the unmodified Hisense stock Linux 4.19.157 kernel binary taken from the phone's own recovery, the same one the stock recovery runs. I hold no source for it. As of 2026-12-01 I found no Hisense source release for the A9 (HLTE556N): Hisense's GitHub organization (`opensource-hisense`) lists only TV sources, and A9 forum threads report that no source has been published. To obtain the source, ask Hisense (the manufacturer) for the GPL source of the A9 kernel, quoting the model HLTE556N and kernel version 4.19.157; I cannot host a copy I do not have. Nothing else in this release (boot image, modules, ROM) uses that kernel.
 * Recovery: TWRP, built from the public device tree (commit `c780683`) and recovery repositories by GitHub Actions (run 46682032114). See "Third-party binaries" below.
-* Owner kit: contains no Hisense- or Qualcomm-authored stock file (the public linux-firmware GPU blob `a630_sqe.fw` ships with its `LICENSE.qcom`); `NOTICE.md` inside the kit lists every part and its license. The `vendor.img` you build contains your own stock-derived firmware and must not be redistributed.
-* This project does not ship Hisense or Qualcomm firmware (apart from the recovery binaries below) or the stock Google apps.
+* Owner kit: contains no Hisense- or Qualcomm-authored stock file (the public linux-firmware GPU blob `a630_sqe.fw` ships with its `LICENSE.qcom`); `NOTICE.md` inside the kit lists every part and its license. The `vendor.img` the kit builds is the same one the ZIP carries.
+* This project ships Hisense and Qualcomm vendor firmware in `vendor.img` and the recovery binaries below, but not the stock Google apps.
 
 ### Third-party binaries
 
-`recovery.img` (TWRP) includes unmodified stock binaries: the Qualcomm keymaster, gatekeeper and `qseecomd` decryption set, `libhmct_epd.so` (Hisense E Ink display library), Hisense's stock 4.19.157 recovery kernel and DTBs, and the Hisense power-off logo. They are redistributed as they are so that TWRP can show the E Ink screen and decrypt `/data`. They are not under an open license. The recovery kernel source is available only from Hisense (see above). The system, boot, dtbo and owner-tool assets contain no Hisense or Qualcomm proprietary files. The vendor image is extracted by you from your own phone.
+`recovery.img` (TWRP) includes unmodified stock binaries: the Qualcomm keymaster, gatekeeper and `qseecomd` decryption set, `libhmct_epd.so` (Hisense E Ink display library), Hisense's stock 4.19.157 recovery kernel and DTBs, and the Hisense power-off logo. They are redistributed as they are so that TWRP can show the E Ink screen and decrypt `/data`. They are not under an open license. The recovery kernel source is available only from Hisense (see above). `vendor.img` (also inside `los24-rc2-hisense-a9.zip`, and as `vendor.img.xz`) now contains Hisense and Qualcomm vendor firmware: modem, Wi-Fi, Bluetooth, GPU, sensor and E Ink calibration files. I redistribute it as LineageOS device builds redistribute vendor blobs, and it is not under an open license. I checked that it holds no per-phone data (it is built only from files of the stock firmware package, each pinned by hash). The system, boot, dtbo and owner-tool assets contain no Hisense or Qualcomm proprietary files.
 
 ## Credits
 

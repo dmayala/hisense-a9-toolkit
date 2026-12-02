@@ -59,7 +59,7 @@ elif name=='a9-owner-lp':
  cmd=a[0]
  if cmd=='claim':pathlib.Path(a[1]).mkdir(mode=0o700)
  elif cmd=='journal':
-  if s.get('journal_fail'):sys.exit(1)
+  if s.get('journal_fail') or a[2] not in ('source-slot','target-slot','data-id','phase','tuple-id','backup-id','slot'):sys.exit(1)
   pathlib.Path(a[1],a[2]).write_text(a[3]+'\n')
  elif cmd=='idle':
   if s.get('snapshot'):sys.exit(1)
@@ -80,7 +80,7 @@ elif name=='twrp':
  if a==['format','data']:
   event('format')
   if s.get('wipe_sdcard'):
-   shutil.rmtree(r/'sdcard/A9-Owner',ignore_errors=True)
+   shutil.rmtree(r/'sdcard/A9-Owner',ignore_errors=True);shutil.rmtree(r/'sdcard/A9-Install',ignore_errors=True)
   rows=[l for l in (r/'mounts').read_text().splitlines() if not l.split()[1].endswith(('/metadata','/cache'))]
   (r/'mounts').write_text('\n'.join(rows)+'\n')
   pathlib.Path(os.environ['FIXTURE'],'tools/owner.sh').unlink(missing_ok=True);shutil.rmtree(r/'metadata/vold',ignore_errors=True);shutil.rmtree(r/'metadata/a9-los24-initialize',ignore_errors=True)
@@ -523,6 +523,94 @@ class OwnerInstallTests(unittest.TestCase):
             f.reload();f.state['marked']={'0':False,'1':False};f.save()
             self.assertEqual(f.run('fresh').returncode,0)
             self.assertEqual(f.owner_run('finish').returncode,0)
+        finally:f.close()
+
+
+def make_public(f):
+    """Turn a Fixture into a public-ZIP install: no vbmeta in the ZIP, a real AVB vbmeta on the phone,
+    no computer backup, no request file."""
+    r=f.root
+    for s in ('a','b'):
+        v=bytearray(os.urandom(65536));v[:4]=b'AVB0';struct.pack_into('>II',v,4,1,0);struct.pack_into('>I',v,120,0)
+        (r/'by-name'/f'vbmeta_{s}').write_bytes(bytes(v))
+    shutil.rmtree(f.owner);(r/'tools/public').write_text('1\n');(r/'tools/extra.tsv').write_text('')
+    with zipfile.ZipFile(f.zip,'w') as z:
+        for n in pkg.BASE:z.writestr('images/'+n,(r/'images'/n).read_bytes())
+    (r/'sdcard/A9-Install').mkdir()
+    return r/'sdcard/A9-Install'
+
+
+class PublicInstallTests(unittest.TestCase):
+    def run_public(self,f):
+        return sp.run([*SHELL,str(f.root/'tools/install.sh'),str(f.zip),str(f.root/'tools')],env=f.env,text=True,capture_output=True,timeout=45)
+
+    def test_1_package(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);images=root/'images';images.mkdir()
+            for name in pkg.BASE:
+                data=bytearray(12288)
+                if name=='boot.img':
+                    data[:8]=b'ANDROID!';struct.pack_into('<II',data,36,4096,2);struct.pack_into('<I',data,1648,4096)
+                elif name=='dtbo.img':struct.pack_into('>8I',data,0,0xd7b7ab1e,4096,32,32,1,32,4096,0)
+                else:data[1080:1082]=b'\x53\xef'
+                (images/name).write_bytes(data)
+            elf=bytearray(120);elf[:6]=b'\x7fELF\x02\x01';struct.pack_into('<H',elf,18,183);struct.pack_into('<Q',elf,32,64);struct.pack_into('<HH',elf,54,56,1)
+            helper=root/'helper';helper.write_bytes(elf)
+            info=version({n:dict(sha256=pkg.digest(images/n),size=(images/n).stat().st_size) for n in pkg.BASE})
+            out=root/'public.zip';pkg.build(images,helper,out,'a'*64,release_info=info,operation='fresh',public=True)
+            with zipfile.ZipFile(out) as z:
+                names=z.namelist();self.assertIn('installer/public',names);self.assertNotIn('images/vbmeta.img',names)
+                self.assertEqual(z.read('installer/extra.tsv'),b'');self.assertTrue(all(z.getinfo('images/'+n).compress_type==zipfile.ZIP_DEFLATED for n in pkg.BASE))
+                self.assertEqual(z.read('installer/operation'),b'fresh\n')
+            (images/'vbmeta.img').write_bytes(b'x'*512)
+            with self.assertRaisesRegex(ValueError,'vbmeta'):pkg.build(images,helper,root/'b.zip','a'*64,release_info=info,operation='fresh',public=True)
+            (images/'vbmeta.img').unlink()
+            with self.assertRaises(ValueError):pkg.build(images,helper,root/'c.zip','a'*64,release_info=info,operation='update',against=info,public=True)
+
+    def test_2_refusals_leave_phone_untouched(self):
+        for case in ('no-confirm','wrong-confirm','vbmeta-not-avb','battery'):
+            with self.subTest(case=case):
+                f=Fixture()
+                try:
+                    inst=make_public(f)
+                    if case!='no-confirm':(inst/'confirm').write_text('yes\n' if case=='wrong-confirm' else 'I-HAVE-A-BACKUP\n')
+                    if case=='vbmeta-not-avb':(f.root/'by-name'/f'vbmeta_{f.source}').write_bytes(b'v'*65536)
+                    if case=='battery':(f.root/'battery').write_text('20\n')
+                    r=self.run_public(f);self.assertNotEqual(r.returncode,0,r.stdout+r.stderr);self.assertEqual(f.events(),[])
+                    self.assertFalse((f.root/'cache/a9-owner-install').exists())
+                finally:f.close()
+
+    def test_3_install_finish_both_directions(self):
+        for source in ('a','b'):
+            f=Fixture(source)
+            try:
+                inst=make_public(f);(inst/'confirm').write_text('I-HAVE-A-BACKUP\n')
+                own=(f.root/'by-name'/f'vbmeta_{source}').read_bytes()
+                r=self.run_public(f);self.assertEqual(r.returncode,0,r.stdout+r.stderr)
+                self.assertIn('/sdcard/A9-Install/owner.sh finish'.replace('/sdcard',str(f.root/'sdcard')),r.stdout)
+                self.assertNotIn('format',f.events())
+                got=(f.root/'by-name'/f'vbmeta_{f.target}').read_bytes()
+                self.assertEqual(struct.unpack_from('>I',got,120)[0],3);self.assertEqual(got[:120]+got[124:],own[:120]+own[124:])
+                self.assertEqual((f.root/'by-name'/f'vbmeta_{source}').read_bytes(),own)  # source slot untouched
+                for n in ('owner.sh','common.sh','a9-owner-lp'):self.assertTrue((inst/n).exists(),n)
+                self.assertEqual((f.root/'cache/a9-owner-install/backup-id').read_text().strip(),hashlib.sha256(b'I-HAVE-A-BACKUP').hexdigest())
+                self.assertEqual((f.root/'cache/a9-owner-install/phase').read_text(),'awaiting-format\n')
+                fin=lambda:sp.run([*SHELL,str(inst/'owner.sh'),'finish'],env=f.env,text=True,capture_output=True,timeout=45)
+                r=fin();self.assertEqual(r.returncode,0,r.stdout+r.stderr)
+                ev=f.events();self.assertEqual(ev.count('format'),1);self.assertLess(ev.index('format'),ev.index('select:'+str(int(f.target=='b'))))
+                self.assertEqual((f.root/'cache/a9-owner-install/phase').read_text(),'complete\n')
+                self.assertNotEqual(fin().returncode,0)   # never formats twice
+                self.assertEqual(f.events().count('format'),1)
+                self.assertNotEqual(self.run_public(f).returncode,0)   # confirm was consumed with /sdcard? here: still needs a fresh confirm run
+            finally:f.close()
+
+    def test_4_finish_refuses_without_confirm(self):
+        f=Fixture()
+        try:
+            inst=make_public(f);(inst/'confirm').write_text('I-HAVE-A-BACKUP\n')
+            self.assertEqual(self.run_public(f).returncode,0);(inst/'confirm').unlink()
+            r=sp.run([*SHELL,str(inst/'owner.sh'),'finish'],env=f.env,text=True,capture_output=True,timeout=45)
+            self.assertNotEqual(r.returncode,0);self.assertNotIn('format',f.events())
         finally:f.close()
 
 

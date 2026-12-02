@@ -9,9 +9,12 @@ mkdir "$tools"
 trap 'rm -rf "$tools"' EXIT
 unzip -o "$zip" 'installer/*' -d "$tools" >/dev/null
 chmod 700 "$tools/installer/a9-owner-lp"
-if /system/bin/sh "$tools/installer/install.sh" "$zip" "$tools/installer"; then
+if /system/bin/sh "$tools/installer/install.sh" "$zip" "$tools/installer" 2> "$tools/err"; then
+    cat "$tools/err" >&2
     printf 'ui_print A9 owner installation step complete.\nui_print\n' > "/proc/self/fd/$outfd"
 else
+    # Show WHY it refused in TWRP's output (install.sh reports through stderr).
+    while IFS= read -r line || [ -n "$line" ]; do printf 'ui_print %s\n' "$line" > "/proc/self/fd/$outfd"; done < "$tools/err"
     printf 'ui_print A9 installation refused or incomplete. Stay in TWRP; see the terminal log.\nui_print\n' > "/proc/self/fd/$outfd"
     exit 1
 fi

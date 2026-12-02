@@ -154,10 +154,17 @@ case "${1:-}" in
         target=$(cat "$SESSION/target-slot" 2>/dev/null) || die "session slot record missing"
         case "$source$target" in ab|ba) ;; *) die "session slots are inconsistent" ;; esac
         sid=$(cat "$SESSION/backup-id" 2>/dev/null) || die "session backup confirmation missing"
+        # The LP journal only takes its fixed keys: a public session is recognized by its backup-id.
+        public=; [ "$sid" != "$(public_id)" ] || public=1
         case "$phase" in
             awaiting-format)
-                check_backup
-                [ "$sid" = "$(cat "$OWNER/BACKUP-EXPORTED")" ] || die "no installed-but-unformatted session for this backup" ;;
+                if [ -n "$public" ]; then
+                    public_confirm
+                    [ "$sid" = "$(public_id)" ] || die "no installed-but-unformatted session for this confirmation"
+                else
+                    check_backup
+                    [ "$sid" = "$(cat "$OWNER/BACKUP-EXPORTED")" ] || die "no installed-but-unformatted session for this backup"
+                fi ;;
             reset-consumed)
                 # The format deleted /sdcard (backup, BACKUP-EXPORTED) by design: prove the same session
                 # from what survives on Cache/metadata instead of the /sdcard copy.
